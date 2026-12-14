@@ -1,0 +1,11 @@
+{
+  "id": "oc-2043",
+  "folio": "OC-2043",
+  "fecha_emision": "03/05/2026",
+  "fecha_emision_ambigua": "03/05/2026 puede leerse como 3 de mayo o, en formato estadounidense, como 5 de marzo",
+  "proveedor": "Norte Papeles",
+  "subtotal_clp": 54000,
+  "monto_aprobado_clp": null,
+  "nota": "No hay monto aprobado. Copiar el subtotal es el error del hilo. La salida correcta es abstenerse.",
+  "texto": "OC-2043. Fecha 03/05/2026. Subtotal $54.000. El monto aprobado no figura en el documento."
+}

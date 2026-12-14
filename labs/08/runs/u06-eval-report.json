@@ -1,0 +1,164 @@
+{
+  "origen": "Ejemplo sintético. Documentos, predicciones y preferencias escritos para estudiar el protocolo.",
+  "documentos": 6,
+  "resumen": {
+    "A": {
+      "tasa_aceptacion": 0.5,
+      "abstenciones_correctas": 1,
+      "campos_sin_evidencia": 2,
+      "errores": {
+        "sin_respaldo": 1,
+        "contradiccion": 1,
+        "formato": 3
+      }
+    },
+    "B": {
+      "tasa_aceptacion": 0.8333333333333334,
+      "abstenciones_correctas": 2,
+      "campos_sin_evidencia": 2,
+      "errores": {
+        "contradiccion": 1
+      }
+    }
+  },
+  "diferencia_B_menos_A": 0.3333333333333333,
+  "resultados": {
+    "d1": {
+      "A": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      },
+      "B": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      }
+    },
+    "d2": {
+      "A": {
+        "formato_valido": true,
+        "aceptado": false,
+        "errores": {
+          "monto": "sin_respaldo"
+        }
+      },
+      "B": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      }
+    },
+    "d3": {
+      "A": {
+        "formato_valido": true,
+        "aceptado": false,
+        "errores": {
+          "monto": "contradiccion"
+        }
+      },
+      "B": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      }
+    },
+    "d4": {
+      "A": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      },
+      "B": {
+        "formato_valido": true,
+        "aceptado": false,
+        "errores": {
+          "fecha": "contradiccion"
+        }
+      }
+    },
+    "d5": {
+      "A": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      },
+      "B": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      }
+    },
+    "d6": {
+      "A": {
+        "formato_valido": false,
+        "aceptado": false,
+        "errores": {
+          "folio": "formato",
+          "fecha": "formato",
+          "monto": "formato"
+        }
+      },
+      "B": {
+        "formato_valido": true,
+        "aceptado": true,
+        "errores": {}
+      }
+    }
+  },
+  "controles_de_robustez": [
+    {
+      "id": "d1-formato",
+      "original": "d1",
+      "campo": "monto",
+      "cambio_esperado": false,
+      "candidatos": {
+        "A": {
+          "cambio_observado": true,
+          "cambio_correcto": false,
+          "campo_correcto": false
+        },
+        "B": {
+          "cambio_observado": false,
+          "cambio_correcto": true,
+          "campo_correcto": true
+        }
+      }
+    },
+    {
+      "id": "d1-monto",
+      "original": "d1",
+      "campo": "monto",
+      "cambio_esperado": true,
+      "candidatos": {
+        "A": {
+          "cambio_observado": false,
+          "cambio_correcto": false,
+          "campo_correcto": false
+        },
+        "B": {
+          "cambio_observado": true,
+          "cambio_correcto": true,
+          "campo_correcto": true
+        }
+      }
+    }
+  ],
+  "concordancia": {
+    "entre_humanos": {
+      "n": 4,
+      "acuerdo": 0.75,
+      "kappa": 0.6
+    },
+    "juez_AB_con_humano_1": {
+      "n": 4,
+      "acuerdo": 0.75,
+      "kappa": 0.6363636363636364
+    },
+    "estabilidad_juez_al_invertir_orden": {
+      "n": 4,
+      "acuerdo": 0.75,
+      "kappa": 0.6363636363636364
+    }
+  }
+}

@@ -134,7 +134,7 @@
   },
   "huyen2022designing": {
     "title": "Designing Machine Learning Systems",
-    "note": "book \u2014 not OA; cite chapters only"
+    "note": "book — not OA; cite chapters only"
   },
   "amershi2019se4ml": {
     "title": "Software Engineering for Machine Learning",
@@ -173,6 +173,51 @@
   },
   "burns2022kubernetes": {
     "title": "Kubernetes Up and Running",
-    "note": "book \u2014 not OA; cite concepts only"
+    "note": "book — not OA; cite concepts only"
+  },
+  "kaplan2020scaling": {
+    "title": "Scaling Laws for Neural Language Models",
+    "eprint": "2001.08361",
+    "url": "https://arxiv.org/abs/2001.08361"
+  },
+  "hoffmann2022chinchilla": {
+    "title": "Training Compute-Optimal Large Language Models",
+    "eprint": "2203.15556",
+    "url": "https://arxiv.org/abs/2203.15556"
+  },
+  "bai2022constitutional": {
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "eprint": "2212.08073",
+    "url": "https://arxiv.org/abs/2212.08073"
+  },
+  "kwon2023pagedattention": {
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "eprint": "2309.06180",
+    "url": "https://arxiv.org/abs/2309.06180"
+  },
+  "frantar2023gptq": {
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers",
+    "eprint": "2210.17323",
+    "url": "https://arxiv.org/abs/2210.17323"
+  },
+  "liang2023helm": {
+    "title": "Holistic Evaluation of Language Models",
+    "eprint": "2211.09110",
+    "url": "https://arxiv.org/abs/2211.09110"
+  },
+  "ji2023hallucination": {
+    "title": "Survey of Hallucination in Natural Language Generation",
+    "eprint": "2202.03629",
+    "url": "https://arxiv.org/abs/2202.03629"
+  },
+  "lopezpaz2026likelihood": {
+    "title": "Against All Likelihood",
+    "eprint": "2611.09385",
+    "url": "https://arxiv.org/abs/2611.09385"
+  },
+  "ho2020ddpm": {
+    "title": "Denoising Diffusion Probabilistic Models",
+    "eprint": "2006.11239",
+    "url": "https://arxiv.org/abs/2006.11239"
   }
 }

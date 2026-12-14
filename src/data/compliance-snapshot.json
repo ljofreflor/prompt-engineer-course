@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-30T23:02:42Z",
+  "generated_at": "2026-12-13T22:52:03Z",
   "framework": "COMPLIANCE.md",
   "regenerate": "make compliance-snapshot",
   "dashboard": "/cumplimiento/",
@@ -25,42 +25,43 @@
   },
   "hard_gap_counts": {},
   "hours_fill": {
-    "method": "content_minutes_heuristic_v1",
+    "method": "mixed_guion_and_deck_v1",
+    "guion_units": 9,
     "fill_min_band": 0.75,
     "fill_severe_band": 0.5,
-    "underfill_n": 25,
-    "underfill_severe_n": 25,
-    "mean_fill_pct": 34.7,
-    "fill_ok_n": 0
+    "underfill_n": 16,
+    "underfill_severe_n": 16,
+    "mean_fill_pct": 58.8,
+    "fill_ok_n": 9
   },
   "devil": {
-    "mean_score": 55.1,
-    "max_score": 72,
-    "min_score": 42,
+    "mean_score": 43.0,
+    "max_score": 64,
+    "min_score": 12,
     "grade_hist": {
-      "A": 0,
-      "B": 0,
+      "A": 2,
+      "B": 5,
       "C": 0,
-      "D": 19,
-      "F": 6
+      "D": 16,
+      "F": 2
     },
     "flag_counts": {
-      "hours_underfill_severe": 25,
       "hours_manim_unproven": 25,
       "l4_unpaid": 25,
-      "viz_below_block_quota": 24,
-      "lab_no_run_json": 6,
+      "viz_below_block_quota": 17,
+      "hours_underfill_severe": 16,
+      "lab_no_run_json": 9,
       "course_no_process_json": 2
     },
-    "verdict": "Riesgo de no llenar horas: 25/25 bajo ≥75% del plan (media fill ≈35%; 25 severas). L3 shippable no absuelve horas lectivas."
+    "verdict": "Riesgo de no llenar horas: 16/25 bajo ≥75% del plan (media fill ≈59%; 16 severas). L3 shippable no absuelve horas lectivas."
   },
   "objections": [
     {
       "id": "hours_underfill",
       "severity": "high",
       "priority": 0,
-      "title": "Riesgo de no llenar horas: 25/25 bajo ≥75% del plan (25 severas <50%)",
-      "detail": "Heurística content→min (media fill ≈35%). Peor: 08/u06 62.0/240.0 min. L3 shippable ≠ 4 h de clase cubiertas. Manim = gold; engrosar deck/taller."
+      "title": "Riesgo de no llenar horas: 16/25 bajo ≥75% del plan (16 severas <50%)",
+      "detail": "Heurística content→min (media fill ≈59%). Peor: 11/u01 79.0/240.0 min. L3 shippable ≠ 4 h de clase cubiertas. Manim = gold; engrosar deck/taller."
     },
     {
       "id": "course_process_hole",
@@ -73,14 +74,14 @@
       "id": "lab_runs",
       "severity": "high",
       "priority": 2,
-      "title": "6 labs sin JSON de corrida por unidad",
+      "title": "9 labs sin JSON de corrida por unidad",
       "detail": "Hay `lab:` en la unit page pero no hay artefacto en `labs/<NN>/runs/` que evidencie process+product para esa unidad."
     },
     {
       "id": "viz_quota",
       "severity": "high",
       "priority": 2,
-      "title": "24/25 unidades bajo cuota aspiracional de viz",
+      "title": "17/25 unidades bajo cuota aspiracional de viz",
       "detail": "Soft `viz_density_hint` solo falla con 0 viz y ≥4 bloques; el diablo exige dens ≥1 viz/bloque (AGENTS: ≥1 diagrama fuerte / ~60 min)."
     },
     {
@@ -88,7 +89,7 @@
       "severity": "high",
       "priority": 3,
       "title": "Meta §8 incumplida: Evidencia process+product",
-      "detail": "7 JSON; lab-courses ok=3/4 (08:1, 09:5, 10:0, 11:1) · target ≥1 JSON run/course with labs"
+      "detail": "9 JSON; lab-courses ok=3/4 (08:2, 09:6, 10:0, 11:1) · target ≥1 JSON run/course with labs"
     },
     {
       "id": "hours_manim",
@@ -112,13 +113,6 @@
       "detail": "Cero soft ✗ no implica calidad: la barra soft es piso. El dashboard marca deuda de piso (floor pass) aparte de L3."
     },
     {
-      "id": "practice_audit_missing",
-      "severity": "med",
-      "priority": 4,
-      "title": "Sin `tmp/practice-audit.md` reciente",
-      "detail": "El auditor de práctica (tip-theater vs producción) no ha corrido o no dejó scratch; riesgo de L3 tip-like sin señal externa."
-    },
-    {
       "id": "metric_m_two_lane",
       "severity": "low",
       "priority": 4,
@@ -129,8 +123,8 @@
       "id": "equations_latex",
       "severity": "low",
       "priority": 5,
-      "title": "LaTeX / ecuaciones: TODO §4.9 (sin KaTeX en clase)",
-      "detail": "Fórmulas deben escribirse en LaTeX ya; renderer y check `equations_latex` siguen pendientes (no gatean L2)."
+      "title": "LaTeX / ecuaciones: cobertura manual §4.9",
+      "detail": "KaTeX valida la sintaxis al compilar las diapositivas de ecuación. El chequeo de cobertura `equations_latex` sigue pendiente."
     }
   ],
   "courses": [
@@ -143,10 +137,10 @@
       "L2": 0,
       "L3": 7,
       "avg": 3.0,
-      "devil_avg": 53.7,
-      "devil_max": 64,
-      "worst_unit": "u04",
-      "runs_json": 1
+      "devil_avg": 20.6,
+      "devil_max": 24,
+      "worst_unit": "u02",
+      "runs_json": 2
     },
     {
       "course": "09-prompt-engineering",
@@ -157,10 +151,10 @@
       "L2": 0,
       "L3": 6,
       "avg": 3.0,
-      "devil_avg": 52.3,
-      "devil_max": 64,
-      "worst_unit": "u03",
-      "runs_json": 5
+      "devil_avg": 50.3,
+      "devil_max": 52,
+      "worst_unit": "u02",
+      "runs_json": 6
     },
     {
       "course": "10-diseno-sistemas-ia",
@@ -171,9 +165,9 @@
       "L2": 0,
       "L3": 6,
       "avg": 3.0,
-      "devil_avg": 58.7,
-      "devil_max": 72,
-      "worst_unit": "u01",
+      "devil_avg": 48.7,
+      "devil_max": 52,
+      "worst_unit": "u02",
       "runs_json": 0
     },
     {
@@ -193,20 +187,6 @@
   ],
   "courses_by_debt": [
     {
-      "course": "10-diseno-sistemas-ia",
-      "code": "10",
-      "units": 6,
-      "L0": 0,
-      "L1": 0,
-      "L2": 0,
-      "L3": 6,
-      "avg": 3.0,
-      "devil_avg": 58.7,
-      "devil_max": 72,
-      "worst_unit": "u01",
-      "runs_json": 0
-    },
-    {
       "course": "11-aiops-cloud",
       "code": "11",
       "units": 6,
@@ -221,20 +201,6 @@
       "runs_json": 1
     },
     {
-      "course": "08-genai-llms",
-      "code": "08",
-      "units": 7,
-      "L0": 0,
-      "L1": 0,
-      "L2": 0,
-      "L3": 7,
-      "avg": 3.0,
-      "devil_avg": 53.7,
-      "devil_max": 64,
-      "worst_unit": "u04",
-      "runs_json": 1
-    },
-    {
       "course": "09-prompt-engineering",
       "code": "09",
       "units": 6,
@@ -243,10 +209,38 @@
       "L2": 0,
       "L3": 6,
       "avg": 3.0,
-      "devil_avg": 52.3,
-      "devil_max": 64,
-      "worst_unit": "u03",
-      "runs_json": 5
+      "devil_avg": 50.3,
+      "devil_max": 52,
+      "worst_unit": "u02",
+      "runs_json": 6
+    },
+    {
+      "course": "10-diseno-sistemas-ia",
+      "code": "10",
+      "units": 6,
+      "L0": 0,
+      "L1": 0,
+      "L2": 0,
+      "L3": 6,
+      "avg": 3.0,
+      "devil_avg": 48.7,
+      "devil_max": 52,
+      "worst_unit": "u02",
+      "runs_json": 0
+    },
+    {
+      "course": "08-genai-llms",
+      "code": "08",
+      "units": 7,
+      "L0": 0,
+      "L1": 0,
+      "L2": 0,
+      "L3": 7,
+      "avg": 3.0,
+      "devil_avg": 20.6,
+      "devil_max": 24,
+      "worst_unit": "u02",
+      "runs_json": 2
     }
   ],
   "pedagogy": [
@@ -271,7 +265,7 @@
     {
       "id": "m_viz_density",
       "label": "Densidad viz",
-      "value": "mean=0.76; hint 100% (25/25)",
+      "value": "mean=0.83; hint 100% (25/25)",
       "pct": 100.0,
       "target": "mean ≥0.25; hint ≥80%",
       "ok": true,
@@ -289,7 +283,7 @@
     {
       "id": "m_lab_deck_align",
       "label": "Lab en deck",
-      "value": "100% (11/11)",
+      "value": "100% (16/16)",
       "pct": 100.0,
       "target": "100% of lab: units",
       "ok": true,
@@ -308,7 +302,7 @@
     {
       "id": "m_process_product",
       "label": "Evidencia process+product",
-      "value": "7 JSON; lab-courses ok=3/4 (08:1, 09:5, 10:0, 11:1)",
+      "value": "9 JSON; lab-courses ok=3/4 (08:2, 09:6, 10:0, 11:1)",
       "pct": 75.0,
       "target": "≥1 JSON run/course with labs",
       "ok": false,
@@ -318,8 +312,8 @@
     {
       "id": "m_hours_fidelity",
       "label": "Fidelidad de horas",
-      "value": "fill≥75%: 0% (0/25); media fill=35%",
-      "pct": 0.0,
+      "value": "fill≥75%: 36% (9/25); media fill=59%",
+      "pct": 36.0,
       "target": "≥80% unidades con estimate≥75% del plan",
       "ok": false,
       "manual": false,
@@ -347,33 +341,21 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
+      "devil_score": 12,
+      "devil_grade": "A",
+      "n_viz": 4,
       "n_blocks": 4,
-      "viz_density": 0.75,
+      "viz_density": 1.0,
       "has_lab": true,
       "lab_run_evidence": true,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 91.0,
-      "hours_fill_ratio": 0.3792,
-      "hours_fill_pct": 37.9,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 15,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 21,
       "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "91/240 min (38% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
         {
           "id": "hours_manim_unproven",
           "severity": "med",
@@ -388,8 +370,6 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
         "hours_manim_unproven",
         "l4_unpaid"
       ]
@@ -404,32 +384,26 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
+      "devil_score": 24,
+      "devil_grade": "B",
+      "n_viz": 4,
       "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": false,
+      "viz_density": 1.0,
+      "has_lab": true,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 84.0,
-      "hours_fill_ratio": 0.35,
-      "hours_fill_pct": 35.0,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 13,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 19,
       "flags": [
         {
-          "id": "hours_underfill_severe",
+          "id": "lab_no_run_json",
           "severity": "high",
-          "pts": 30,
-          "detail": "84/240 min (35% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+          "pts": 12,
+          "detail": "lab: en unit sin JSON en labs/08/runs/ que mencione u02"
         },
         {
           "id": "hours_manim_unproven",
@@ -445,8 +419,7 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
+        "lab_no_run_json",
         "hours_manim_unproven",
         "l4_unpaid"
       ]
@@ -461,32 +434,26 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
+      "devil_score": 24,
+      "devil_grade": "B",
+      "n_viz": 4,
       "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": false,
+      "viz_density": 1.0,
+      "has_lab": true,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 84.0,
-      "hours_fill_ratio": 0.35,
-      "hours_fill_pct": 35.0,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 13,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 19,
       "flags": [
         {
-          "id": "hours_underfill_severe",
+          "id": "lab_no_run_json",
           "severity": "high",
-          "pts": 30,
-          "detail": "84/240 min (35% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+          "pts": 12,
+          "detail": "lab: en unit sin JSON en labs/08/runs/ que mencione u03"
         },
         {
           "id": "hours_manim_unproven",
@@ -502,8 +469,7 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
+        "lab_no_run_json",
         "hours_manim_unproven",
         "l4_unpaid"
       ]
@@ -518,38 +484,26 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 64,
-      "devil_grade": "F",
-      "n_viz": 3,
+      "devil_score": 24,
+      "devil_grade": "B",
+      "n_viz": 4,
       "n_blocks": 4,
-      "viz_density": 0.75,
+      "viz_density": 1.0,
       "has_lab": true,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 80.0,
-      "hours_fill_ratio": 0.3333,
-      "hours_fill_pct": 33.3,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 12,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 16,
       "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "80/240 min (33% · SEVERE underfill; band ≥75%)"
-        },
         {
           "id": "lab_no_run_json",
           "severity": "high",
           "pts": 12,
           "detail": "lab: en unit sin JSON en labs/08/runs/ que mencione u04"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
         },
         {
           "id": "hours_manim_unproven",
@@ -565,9 +519,7 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
         "lab_no_run_json",
-        "viz_below_block_quota",
         "hours_manim_unproven",
         "l4_unpaid"
       ]
@@ -582,32 +534,26 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
+      "devil_score": 24,
+      "devil_grade": "B",
+      "n_viz": 4,
       "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": false,
+      "viz_density": 1.0,
+      "has_lab": true,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 66.0,
-      "hours_fill_ratio": 0.275,
-      "hours_fill_pct": 27.5,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 13,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 17,
       "flags": [
         {
-          "id": "hours_underfill_severe",
+          "id": "lab_no_run_json",
           "severity": "high",
-          "pts": 30,
-          "detail": "66/240 min (28% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+          "pts": 12,
+          "detail": "lab: en unit sin JSON en labs/08/runs/ que mencione u05"
         },
         {
           "id": "hours_manim_unproven",
@@ -623,8 +569,7 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
+        "lab_no_run_json",
         "hours_manim_unproven",
         "l4_unpaid"
       ]
@@ -639,33 +584,21 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
+      "devil_score": 12,
+      "devil_grade": "A",
+      "n_viz": 4,
       "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": false,
-      "lab_run_evidence": false,
+      "viz_density": 1.0,
+      "has_lab": true,
+      "lab_run_evidence": true,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 62.0,
-      "hours_fill_ratio": 0.2583,
-      "hours_fill_pct": 25.8,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 12,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 21,
       "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "62/240 min (26% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
         {
           "id": "hours_manim_unproven",
           "severity": "med",
@@ -680,8 +613,6 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
         "hours_manim_unproven",
         "l4_unpaid"
       ]
@@ -696,32 +627,26 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
+      "devil_score": 24,
+      "devil_grade": "B",
+      "n_viz": 4,
       "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": false,
+      "viz_density": 1.0,
+      "has_lab": true,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 84.0,
-      "hours_fill_ratio": 0.35,
-      "hours_fill_pct": 35.0,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 13,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 17,
       "flags": [
         {
-          "id": "hours_underfill_severe",
+          "id": "lab_no_run_json",
           "severity": "high",
-          "pts": 30,
-          "detail": "84/240 min (35% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+          "pts": 12,
+          "detail": "lab: en unit sin JSON en labs/08/runs/ que mencione u07"
         },
         {
           "id": "hours_manim_unproven",
@@ -737,8 +662,7 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
+        "lab_no_run_json",
         "hours_manim_unproven",
         "l4_unpaid"
       ]
@@ -860,13 +784,13 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 64,
-      "devil_grade": "F",
+      "devil_score": 52,
+      "devil_grade": "D",
       "n_viz": 3,
       "n_blocks": 4,
       "viz_density": 0.75,
       "has_lab": true,
-      "lab_run_evidence": false,
+      "lab_run_evidence": true,
       "hours_planned_min": 240.0,
       "hours_estimate_min": 88.0,
       "hours_fill_ratio": 0.3667,
@@ -880,12 +804,6 @@
           "severity": "high",
           "pts": 30,
           "detail": "88/240 min (37% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "lab_no_run_json",
-          "severity": "high",
-          "pts": 12,
-          "detail": "lab: en unit sin JSON en labs/09/runs/ que mencione u03"
         },
         {
           "id": "viz_below_block_quota",
@@ -908,7 +826,6 @@
       ],
       "flag_ids": [
         "hours_underfill_severe",
-        "lab_no_run_json",
         "viz_below_block_quota",
         "hours_manim_unproven",
         "l4_unpaid"
@@ -1095,27 +1012,21 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 72,
-      "devil_grade": "F",
+      "devil_score": 42,
+      "devil_grade": "D",
       "n_viz": 3,
       "n_blocks": 4,
       "viz_density": 0.75,
       "has_lab": true,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 80.0,
-      "hours_fill_ratio": 0.3333,
-      "hours_fill_pct": 33.3,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 12,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
+      "hours_n_content": 13,
       "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "80/240 min (33% · SEVERE underfill; band ≥75%)"
-        },
         {
           "id": "lab_no_run_json",
           "severity": "high",
@@ -1148,7 +1059,6 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
         "lab_no_run_json",
         "viz_below_block_quota",
         "course_no_process_json",
@@ -1223,27 +1133,21 @@
       "hard_gaps": 0,
       "soft_gaps": 0,
       "blockers": [],
-      "devil_score": 72,
-      "devil_grade": "F",
+      "devil_score": 42,
+      "devil_grade": "D",
       "n_viz": 3,
       "n_blocks": 4,
       "viz_density": 0.75,
       "has_lab": true,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 80.0,
-      "hours_fill_ratio": 0.3333,
-      "hours_fill_pct": 33.3,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
+      "hours_estimate_min": 240.0,
+      "hours_fill_ratio": 1.0,
+      "hours_fill_pct": 100.0,
+      "hours_underfill": false,
+      "hours_underfill_severe": false,
       "hours_n_content": 12,
       "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "80/240 min (33% · SEVERE underfill; band ≥75%)"
-        },
         {
           "id": "lab_no_run_json",
           "severity": "high",
@@ -1276,7 +1180,6 @@
         }
       ],
       "flag_ids": [
-        "hours_underfill_severe",
         "lab_no_run_json",
         "viz_below_block_quota",
         "course_no_process_json",
@@ -1815,276 +1718,6 @@
   "worst": [],
   "top_debt": [
     {
-      "course": "10-diseno-sistemas-ia",
-      "code": "10",
-      "unit": "u01",
-      "title": "De la decisión al sistema — especificación y requisitos",
-      "level": 3,
-      "failed": [],
-      "hard_gaps": 0,
-      "soft_gaps": 0,
-      "blockers": [],
-      "devil_score": 72,
-      "devil_grade": "F",
-      "n_viz": 3,
-      "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": true,
-      "lab_run_evidence": false,
-      "hours_planned_min": 240.0,
-      "hours_estimate_min": 80.0,
-      "hours_fill_ratio": 0.3333,
-      "hours_fill_pct": 33.3,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 12,
-      "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "80/240 min (33% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "lab_no_run_json",
-          "severity": "high",
-          "pts": 12,
-          "detail": "lab: en unit sin JSON en labs/10/runs/ que mencione u01"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
-        {
-          "id": "course_no_process_json",
-          "severity": "high",
-          "pts": 8,
-          "detail": "curso 10 con labs y 0 JSON en labs/10/runs/"
-        },
-        {
-          "id": "hours_manim_unproven",
-          "severity": "med",
-          "pts": 8,
-          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
-        },
-        {
-          "id": "l4_unpaid",
-          "severity": "low",
-          "pts": 4,
-          "detail": "L4 brand + editor pedagógico no auto-scored"
-        }
-      ],
-      "flag_ids": [
-        "hours_underfill_severe",
-        "lab_no_run_json",
-        "viz_below_block_quota",
-        "course_no_process_json",
-        "hours_manim_unproven",
-        "l4_unpaid"
-      ]
-    },
-    {
-      "course": "10-diseno-sistemas-ia",
-      "code": "10",
-      "unit": "u03",
-      "title": "Datos como infraestructura del sistema",
-      "level": 3,
-      "failed": [],
-      "hard_gaps": 0,
-      "soft_gaps": 0,
-      "blockers": [],
-      "devil_score": 72,
-      "devil_grade": "F",
-      "n_viz": 3,
-      "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": true,
-      "lab_run_evidence": false,
-      "hours_planned_min": 240.0,
-      "hours_estimate_min": 80.0,
-      "hours_fill_ratio": 0.3333,
-      "hours_fill_pct": 33.3,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 12,
-      "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "80/240 min (33% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "lab_no_run_json",
-          "severity": "high",
-          "pts": 12,
-          "detail": "lab: en unit sin JSON en labs/10/runs/ que mencione u03"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
-        {
-          "id": "course_no_process_json",
-          "severity": "high",
-          "pts": 8,
-          "detail": "curso 10 con labs y 0 JSON en labs/10/runs/"
-        },
-        {
-          "id": "hours_manim_unproven",
-          "severity": "med",
-          "pts": 8,
-          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
-        },
-        {
-          "id": "l4_unpaid",
-          "severity": "low",
-          "pts": 4,
-          "detail": "L4 brand + editor pedagógico no auto-scored"
-        }
-      ],
-      "flag_ids": [
-        "hours_underfill_severe",
-        "lab_no_run_json",
-        "viz_below_block_quota",
-        "course_no_process_json",
-        "hours_manim_unproven",
-        "l4_unpaid"
-      ]
-    },
-    {
-      "course": "08-genai-llms",
-      "code": "08",
-      "unit": "u04",
-      "title": "Modelos abiertos y cerrados — la decisión de aprovisionamiento",
-      "level": 3,
-      "failed": [],
-      "hard_gaps": 0,
-      "soft_gaps": 0,
-      "blockers": [],
-      "devil_score": 64,
-      "devil_grade": "F",
-      "n_viz": 3,
-      "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": true,
-      "lab_run_evidence": false,
-      "hours_planned_min": 240.0,
-      "hours_estimate_min": 80.0,
-      "hours_fill_ratio": 0.3333,
-      "hours_fill_pct": 33.3,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 12,
-      "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "80/240 min (33% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "lab_no_run_json",
-          "severity": "high",
-          "pts": 12,
-          "detail": "lab: en unit sin JSON en labs/08/runs/ que mencione u04"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
-        {
-          "id": "hours_manim_unproven",
-          "severity": "med",
-          "pts": 8,
-          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
-        },
-        {
-          "id": "l4_unpaid",
-          "severity": "low",
-          "pts": 4,
-          "detail": "L4 brand + editor pedagógico no auto-scored"
-        }
-      ],
-      "flag_ids": [
-        "hours_underfill_severe",
-        "lab_no_run_json",
-        "viz_below_block_quota",
-        "hours_manim_unproven",
-        "l4_unpaid"
-      ]
-    },
-    {
-      "course": "09-prompt-engineering",
-      "code": "09",
-      "unit": "u03",
-      "title": "Razonamiento, descomposición y verificación",
-      "level": 3,
-      "failed": [],
-      "hard_gaps": 0,
-      "soft_gaps": 0,
-      "blockers": [],
-      "devil_score": 64,
-      "devil_grade": "F",
-      "n_viz": 3,
-      "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": true,
-      "lab_run_evidence": false,
-      "hours_planned_min": 240.0,
-      "hours_estimate_min": 88.0,
-      "hours_fill_ratio": 0.3667,
-      "hours_fill_pct": 36.7,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 14,
-      "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "88/240 min (37% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "lab_no_run_json",
-          "severity": "high",
-          "pts": 12,
-          "detail": "lab: en unit sin JSON en labs/09/runs/ que mencione u03"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
-        {
-          "id": "hours_manim_unproven",
-          "severity": "med",
-          "pts": 8,
-          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
-        },
-        {
-          "id": "l4_unpaid",
-          "severity": "low",
-          "pts": 4,
-          "detail": "L4 brand + editor pedagógico no auto-scored"
-        }
-      ],
-      "flag_ids": [
-        "hours_underfill_severe",
-        "lab_no_run_json",
-        "viz_below_block_quota",
-        "hours_manim_unproven",
-        "l4_unpaid"
-      ]
-    },
-    {
       "course": "11-aiops-cloud",
       "code": "11",
       "unit": "u02",
@@ -2213,10 +1846,10 @@
       ]
     },
     {
-      "course": "08-genai-llms",
-      "code": "08",
-      "unit": "u01",
-      "title": "Arquitectura y comportamiento del transformer generativo",
+      "course": "09-prompt-engineering",
+      "code": "09",
+      "unit": "u02",
+      "title": "El prompt como artefacto de ingeniería",
       "level": 3,
       "failed": [],
       "hard_gaps": 0,
@@ -2229,6 +1862,234 @@
       "viz_density": 0.75,
       "has_lab": true,
       "lab_run_evidence": true,
+      "hours_planned_min": 240.0,
+      "hours_estimate_min": 88.0,
+      "hours_fill_ratio": 0.3667,
+      "hours_fill_pct": 36.7,
+      "hours_underfill": true,
+      "hours_underfill_severe": true,
+      "hours_n_content": 14,
+      "flags": [
+        {
+          "id": "hours_underfill_severe",
+          "severity": "high",
+          "pts": 30,
+          "detail": "88/240 min (37% · SEVERE underfill; band ≥75%)"
+        },
+        {
+          "id": "viz_below_block_quota",
+          "severity": "med",
+          "pts": 10,
+          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+        },
+        {
+          "id": "hours_manim_unproven",
+          "severity": "med",
+          "pts": 8,
+          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
+        },
+        {
+          "id": "l4_unpaid",
+          "severity": "low",
+          "pts": 4,
+          "detail": "L4 brand + editor pedagógico no auto-scored"
+        }
+      ],
+      "flag_ids": [
+        "hours_underfill_severe",
+        "viz_below_block_quota",
+        "hours_manim_unproven",
+        "l4_unpaid"
+      ]
+    },
+    {
+      "course": "09-prompt-engineering",
+      "code": "09",
+      "unit": "u03",
+      "title": "Razonamiento, descomposición y verificación",
+      "level": 3,
+      "failed": [],
+      "hard_gaps": 0,
+      "soft_gaps": 0,
+      "blockers": [],
+      "devil_score": 52,
+      "devil_grade": "D",
+      "n_viz": 3,
+      "n_blocks": 4,
+      "viz_density": 0.75,
+      "has_lab": true,
+      "lab_run_evidence": true,
+      "hours_planned_min": 240.0,
+      "hours_estimate_min": 88.0,
+      "hours_fill_ratio": 0.3667,
+      "hours_fill_pct": 36.7,
+      "hours_underfill": true,
+      "hours_underfill_severe": true,
+      "hours_n_content": 14,
+      "flags": [
+        {
+          "id": "hours_underfill_severe",
+          "severity": "high",
+          "pts": 30,
+          "detail": "88/240 min (37% · SEVERE underfill; band ≥75%)"
+        },
+        {
+          "id": "viz_below_block_quota",
+          "severity": "med",
+          "pts": 10,
+          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+        },
+        {
+          "id": "hours_manim_unproven",
+          "severity": "med",
+          "pts": 8,
+          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
+        },
+        {
+          "id": "l4_unpaid",
+          "severity": "low",
+          "pts": 4,
+          "detail": "L4 brand + editor pedagógico no auto-scored"
+        }
+      ],
+      "flag_ids": [
+        "hours_underfill_severe",
+        "viz_below_block_quota",
+        "hours_manim_unproven",
+        "l4_unpaid"
+      ]
+    },
+    {
+      "course": "09-prompt-engineering",
+      "code": "09",
+      "unit": "u04",
+      "title": "Del prompt al agente",
+      "level": 3,
+      "failed": [],
+      "hard_gaps": 0,
+      "soft_gaps": 0,
+      "blockers": [],
+      "devil_score": 52,
+      "devil_grade": "D",
+      "n_viz": 3,
+      "n_blocks": 4,
+      "viz_density": 0.75,
+      "has_lab": true,
+      "lab_run_evidence": true,
+      "hours_planned_min": 240.0,
+      "hours_estimate_min": 88.0,
+      "hours_fill_ratio": 0.3667,
+      "hours_fill_pct": 36.7,
+      "hours_underfill": true,
+      "hours_underfill_severe": true,
+      "hours_n_content": 14,
+      "flags": [
+        {
+          "id": "hours_underfill_severe",
+          "severity": "high",
+          "pts": 30,
+          "detail": "88/240 min (37% · SEVERE underfill; band ≥75%)"
+        },
+        {
+          "id": "viz_below_block_quota",
+          "severity": "med",
+          "pts": 10,
+          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+        },
+        {
+          "id": "hours_manim_unproven",
+          "severity": "med",
+          "pts": 8,
+          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
+        },
+        {
+          "id": "l4_unpaid",
+          "severity": "low",
+          "pts": 4,
+          "detail": "L4 brand + editor pedagógico no auto-scored"
+        }
+      ],
+      "flag_ids": [
+        "hours_underfill_severe",
+        "viz_below_block_quota",
+        "hours_manim_unproven",
+        "l4_unpaid"
+      ]
+    },
+    {
+      "course": "09-prompt-engineering",
+      "code": "09",
+      "unit": "u05",
+      "title": "Sistemas multiagentes",
+      "level": 3,
+      "failed": [],
+      "hard_gaps": 0,
+      "soft_gaps": 0,
+      "blockers": [],
+      "devil_score": 52,
+      "devil_grade": "D",
+      "n_viz": 3,
+      "n_blocks": 4,
+      "viz_density": 0.75,
+      "has_lab": false,
+      "lab_run_evidence": false,
+      "hours_planned_min": 240.0,
+      "hours_estimate_min": 83.0,
+      "hours_fill_ratio": 0.3458,
+      "hours_fill_pct": 34.6,
+      "hours_underfill": true,
+      "hours_underfill_severe": true,
+      "hours_n_content": 13,
+      "flags": [
+        {
+          "id": "hours_underfill_severe",
+          "severity": "high",
+          "pts": 30,
+          "detail": "83/240 min (35% · SEVERE underfill; band ≥75%)"
+        },
+        {
+          "id": "viz_below_block_quota",
+          "severity": "med",
+          "pts": 10,
+          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+        },
+        {
+          "id": "hours_manim_unproven",
+          "severity": "med",
+          "pts": 8,
+          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
+        },
+        {
+          "id": "l4_unpaid",
+          "severity": "low",
+          "pts": 4,
+          "detail": "L4 brand + editor pedagógico no auto-scored"
+        }
+      ],
+      "flag_ids": [
+        "hours_underfill_severe",
+        "viz_below_block_quota",
+        "hours_manim_unproven",
+        "l4_unpaid"
+      ]
+    },
+    {
+      "course": "09-prompt-engineering",
+      "code": "09",
+      "unit": "u06",
+      "title": "Evaluación del comportamiento agéntico, robustez y límites del control",
+      "level": 3,
+      "failed": [],
+      "hard_gaps": 0,
+      "soft_gaps": 0,
+      "blockers": [],
+      "devil_score": 52,
+      "devil_grade": "D",
+      "n_viz": 3,
+      "n_blocks": 4,
+      "viz_density": 0.75,
+      "has_lab": false,
+      "lab_run_evidence": false,
       "hours_planned_min": 240.0,
       "hours_estimate_min": 91.0,
       "hours_fill_ratio": 0.3792,
@@ -2270,10 +2131,10 @@
       ]
     },
     {
-      "course": "08-genai-llms",
-      "code": "08",
+      "course": "10-diseno-sistemas-ia",
+      "code": "10",
       "unit": "u02",
-      "title": "El pipeline de post-entrenamiento",
+      "title": "Patrones de arquitectura para sistemas de IA",
       "level": 3,
       "failed": [],
       "hard_gaps": 0,
@@ -2327,10 +2188,10 @@
       ]
     },
     {
-      "course": "08-genai-llms",
-      "code": "08",
-      "unit": "u03",
-      "title": "Vías de adaptación y criterio de decisión",
+      "course": "10-diseno-sistemas-ia",
+      "code": "10",
+      "unit": "u04",
+      "title": "Diseño de la interacción humano-IA",
       "level": 3,
       "failed": [],
       "hard_gaps": 0,
@@ -2344,123 +2205,9 @@
       "has_lab": false,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 84.0,
-      "hours_fill_ratio": 0.35,
-      "hours_fill_pct": 35.0,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 13,
-      "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "84/240 min (35% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
-        {
-          "id": "hours_manim_unproven",
-          "severity": "med",
-          "pts": 8,
-          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
-        },
-        {
-          "id": "l4_unpaid",
-          "severity": "low",
-          "pts": 4,
-          "detail": "L4 brand + editor pedagógico no auto-scored"
-        }
-      ],
-      "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
-        "hours_manim_unproven",
-        "l4_unpaid"
-      ]
-    },
-    {
-      "course": "08-genai-llms",
-      "code": "08",
-      "unit": "u05",
-      "title": "Inferencia — costo, latencia y contexto",
-      "level": 3,
-      "failed": [],
-      "hard_gaps": 0,
-      "soft_gaps": 0,
-      "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
-      "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": false,
-      "lab_run_evidence": false,
-      "hours_planned_min": 240.0,
-      "hours_estimate_min": 66.0,
-      "hours_fill_ratio": 0.275,
-      "hours_fill_pct": 27.5,
-      "hours_underfill": true,
-      "hours_underfill_severe": true,
-      "hours_n_content": 13,
-      "flags": [
-        {
-          "id": "hours_underfill_severe",
-          "severity": "high",
-          "pts": 30,
-          "detail": "66/240 min (28% · SEVERE underfill; band ≥75%)"
-        },
-        {
-          "id": "viz_below_block_quota",
-          "severity": "med",
-          "pts": 10,
-          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
-        },
-        {
-          "id": "hours_manim_unproven",
-          "severity": "med",
-          "pts": 8,
-          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
-        },
-        {
-          "id": "l4_unpaid",
-          "severity": "low",
-          "pts": 4,
-          "detail": "L4 brand + editor pedagógico no auto-scored"
-        }
-      ],
-      "flag_ids": [
-        "hours_underfill_severe",
-        "viz_below_block_quota",
-        "hours_manim_unproven",
-        "l4_unpaid"
-      ]
-    },
-    {
-      "course": "08-genai-llms",
-      "code": "08",
-      "unit": "u06",
-      "title": "Evaluación de modelos generativos",
-      "level": 3,
-      "failed": [],
-      "hard_gaps": 0,
-      "soft_gaps": 0,
-      "blockers": [],
-      "devil_score": 52,
-      "devil_grade": "D",
-      "n_viz": 3,
-      "n_blocks": 4,
-      "viz_density": 0.75,
-      "has_lab": false,
-      "lab_run_evidence": false,
-      "hours_planned_min": 240.0,
-      "hours_estimate_min": 62.0,
-      "hours_fill_ratio": 0.2583,
-      "hours_fill_pct": 25.8,
+      "hours_estimate_min": 80.0,
+      "hours_fill_ratio": 0.3333,
+      "hours_fill_pct": 33.3,
       "hours_underfill": true,
       "hours_underfill_severe": true,
       "hours_n_content": 12,
@@ -2469,7 +2216,7 @@
           "id": "hours_underfill_severe",
           "severity": "high",
           "pts": 30,
-          "detail": "62/240 min (26% · SEVERE underfill; band ≥75%)"
+          "detail": "80/240 min (33% · SEVERE underfill; band ≥75%)"
         },
         {
           "id": "viz_below_block_quota",
@@ -2498,10 +2245,10 @@
       ]
     },
     {
-      "course": "08-genai-llms",
-      "code": "08",
-      "unit": "u07",
-      "title": "Multimodalidad, riesgos del modelo e integración",
+      "course": "10-diseno-sistemas-ia",
+      "code": "10",
+      "unit": "u05",
+      "title": "Evaluación del sistema, monitoreo y superficie de riesgo",
       "level": 3,
       "failed": [],
       "hard_gaps": 0,
@@ -2515,9 +2262,66 @@
       "has_lab": false,
       "lab_run_evidence": false,
       "hours_planned_min": 240.0,
-      "hours_estimate_min": 84.0,
-      "hours_fill_ratio": 0.35,
-      "hours_fill_pct": 35.0,
+      "hours_estimate_min": 88.0,
+      "hours_fill_ratio": 0.3667,
+      "hours_fill_pct": 36.7,
+      "hours_underfill": true,
+      "hours_underfill_severe": true,
+      "hours_n_content": 14,
+      "flags": [
+        {
+          "id": "hours_underfill_severe",
+          "severity": "high",
+          "pts": 30,
+          "detail": "88/240 min (37% · SEVERE underfill; band ≥75%)"
+        },
+        {
+          "id": "viz_below_block_quota",
+          "severity": "med",
+          "pts": 10,
+          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+        },
+        {
+          "id": "hours_manim_unproven",
+          "severity": "med",
+          "pts": 8,
+          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
+        },
+        {
+          "id": "l4_unpaid",
+          "severity": "low",
+          "pts": 4,
+          "detail": "L4 brand + editor pedagógico no auto-scored"
+        }
+      ],
+      "flag_ids": [
+        "hours_underfill_severe",
+        "viz_below_block_quota",
+        "hours_manim_unproven",
+        "l4_unpaid"
+      ]
+    },
+    {
+      "course": "10-diseno-sistemas-ia",
+      "code": "10",
+      "unit": "u06",
+      "title": "Documento de diseño, revisión crítica y defensa",
+      "level": 3,
+      "failed": [],
+      "hard_gaps": 0,
+      "soft_gaps": 0,
+      "blockers": [],
+      "devil_score": 52,
+      "devil_grade": "D",
+      "n_viz": 3,
+      "n_blocks": 4,
+      "viz_density": 0.75,
+      "has_lab": false,
+      "lab_run_evidence": false,
+      "hours_planned_min": 240.0,
+      "hours_estimate_min": 85.0,
+      "hours_fill_ratio": 0.3542,
+      "hours_fill_pct": 35.4,
       "hours_underfill": true,
       "hours_underfill_severe": true,
       "hours_n_content": 13,
@@ -2526,7 +2330,64 @@
           "id": "hours_underfill_severe",
           "severity": "high",
           "pts": 30,
-          "detail": "84/240 min (35% · SEVERE underfill; band ≥75%)"
+          "detail": "85/240 min (35% · SEVERE underfill; band ≥75%)"
+        },
+        {
+          "id": "viz_below_block_quota",
+          "severity": "med",
+          "pts": 10,
+          "detail": "dens=0.75 (viz=3 blocks≈4); soft hint pasa, cuota aspiracional ≥1/bloque no"
+        },
+        {
+          "id": "hours_manim_unproven",
+          "severity": "med",
+          "pts": 8,
+          "detail": "sin MP4 Manim medido (heurística interim OK; gold = hours-audit --render)"
+        },
+        {
+          "id": "l4_unpaid",
+          "severity": "low",
+          "pts": 4,
+          "detail": "L4 brand + editor pedagógico no auto-scored"
+        }
+      ],
+      "flag_ids": [
+        "hours_underfill_severe",
+        "viz_below_block_quota",
+        "hours_manim_unproven",
+        "l4_unpaid"
+      ]
+    },
+    {
+      "course": "11-aiops-cloud",
+      "code": "11",
+      "unit": "u01",
+      "title": "Del cuaderno a producción — reproducibilidad y fundamentos",
+      "level": 3,
+      "failed": [],
+      "hard_gaps": 0,
+      "soft_gaps": 0,
+      "blockers": [],
+      "devil_score": 52,
+      "devil_grade": "D",
+      "n_viz": 3,
+      "n_blocks": 4,
+      "viz_density": 0.75,
+      "has_lab": true,
+      "lab_run_evidence": true,
+      "hours_planned_min": 240.0,
+      "hours_estimate_min": 79.0,
+      "hours_fill_ratio": 0.3292,
+      "hours_fill_pct": 32.9,
+      "hours_underfill": true,
+      "hours_underfill_severe": true,
+      "hours_n_content": 12,
+      "flags": [
+        {
+          "id": "hours_underfill_severe",
+          "severity": "high",
+          "pts": 30,
+          "detail": "79/240 min (33% · SEVERE underfill; band ≥75%)"
         },
         {
           "id": "viz_below_block_quota",

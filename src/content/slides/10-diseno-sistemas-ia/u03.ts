@@ -133,7 +133,7 @@ export const slides: Slide[] = [
     kicker: "Entregable",
     title: "Sección de datos del design doc",
     items: [
-      "Lab: labs/10/u03/contrato_datos.md — plantilla de contrato (sin datos reales / PII).",
+      "Lab: labs/10/u03/contrato_datos.md — plantilla. Ejemplo: labs/10/u03/contrato_ejemplo.md. Guion: labs/hours/guiones/10-diseno-sistemas-ia-u03.md.",
       "Contratos del caso propio (p. ej. feeds de precios o tickets en retail Chile).",
       "Puntos de desalineación potencial train/serve.",
       "Versionar en Git; diagramar con Mermaid/draw.io.",

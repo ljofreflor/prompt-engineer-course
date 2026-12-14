@@ -5,7 +5,7 @@ export OPENAI_BASE_URL ?= http://localhost:1234/v1
 export OPENAI_API_KEY ?= lm-studio
 export OPENAI_MODEL ?= local-model
 
-.PHONY: help smoke lab-08-u04 lab-09-u01 lab-09-u01-compaction lab-09-u02 lab-09-u03 lab-09-u04 lab-09-u04-harness labs-09 lab-11-u01 referents-fetch hours-audit-demo compliance-snapshot
+.PHONY: help smoke lab-08-u01 lab-08-u03 lab-08-u04 lab-08-u05 lab-08-u06 lab-09-u01 lab-09-u01-compaction lab-09-u02 lab-09-u03 lab-09-u04 lab-09-u04-harness labs-09 lab-11-u01 referents-fetch hours-audit-demo compliance-snapshot
 
 # Optional: make hours-audit-demo RENDER=1  (requires manim + ffmpeg)
 RENDER ?=
@@ -13,7 +13,11 @@ RENDER ?=
 help:
 	@echo "Targets:"
 	@echo "  make smoke            — ping LM Studio / API local"
-	@echo "  make lab-08-u04       — cruce costo abierto(local) vs cerrado(API)"
+	@echo "  make lab-08-u01       — decodificación con LM Studio"
+	@echo "  make lab-08-u03       — análisis de ejemplo LoRA, sin GPU"
+	@echo "  make lab-08-u04       — costo local y API en CLP por mes"
+	@echo "  make lab-08-u05       — comparación de inferencia con datos sintéticos"
+	@echo "  make lab-08-u06       — evaluación pareada y concordancia"
 	@echo "  make lab-09-u01       — salida estructurada"
 	@echo "  make lab-09-u01-compaction — bloat vs compaction (SII/boletas) + rúbrica"
 	@echo "  make lab-09-u02       — regresión + rúbrica (JSON en labs/09/runs/)"
@@ -29,8 +33,20 @@ help:
 smoke:
 	python3 labs/smoke_local.py
 
+lab-08-u01:
+	python3 labs/08/u01/run_decode_probe.py
+
+lab-08-u03:
+	python3 labs/08/u03/lora_lab.py --demo
+
 lab-08-u04:
 	python3 labs/08/u04/estimate_cost.py
+
+lab-08-u05:
+	python3 labs/08/u05/measure_inference.py
+
+lab-08-u06:
+	python3 labs/08/u06/evaluate.py
 
 lab-09-u01:
 	python3 labs/09/u01/run_structured.py

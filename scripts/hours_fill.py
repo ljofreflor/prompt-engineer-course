@@ -37,6 +37,8 @@ LAB_SIGNAL_RE = re.compile(
     r'(?:Lab:|kicker:\s*"(?:Taller|Eval|Entregable|Lab)")',
     re.I,
 )
+BEAT_RE = re.compile(r"^\s*[-*]\s+.*?(\d+(?:\.\d+)?)\s*min\b", re.I | re.M)
+ROOT = Path(__file__).resolve().parents[1]
 
 ASSUMPTIONS_MD = """\
 ### Heuristic assumptions (strict)
@@ -55,6 +57,7 @@ ASSUMPTIONS_MD = """\
 - **Underfill** if `estimate / planned < 75%`; **severe** if `< 50%`.
 - Missing deck ⇒ estimate 0 ⇒ max hours debt.
 - Heuristic is interim; Manim MP4 within ±20% is gold (`scripts/hours_audit.py`).
+- If `labs/hours/guiones/<course>-<unit>.md` lists beats as `- … N min`, those minutes count (capped at planned). Deck heuristic remains the floor when the guion is shorter.
 """
 
 
@@ -113,6 +116,21 @@ def estimate_deck_minutes(deck_path: Path | None) -> dict:
     return out
 
 
+def guion_file(course: str, unit_id: str) -> Path:
+    return ROOT / "labs" / "hours" / "guiones" / f"{course}-{unit_id}.md"
+
+
+def guion_minutes(path: Path) -> float | None:
+    """Sum itemized beats (`- Exposición 20 min`). Headers do not count."""
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8")
+    beats = [float(m.group(1)) for m in BEAT_RE.finditer(text)]
+    if not beats:
+        return None
+    return round(sum(beats), 1)
+
+
 def planned_minutes(unit: dict) -> float:
     """Planned lective minutes from program unit JSON."""
     hours = unit.get("hours")
@@ -130,11 +148,31 @@ def planned_minutes(unit: dict) -> float:
     return mins if mins > 0 else 240.0
 
 
-def fill_report(deck_path: Path | None, unit: dict) -> dict:
-    """Full fill report: planned vs estimate, underfill flags."""
+def fill_report(
+    deck_path: Path | None,
+    unit: dict,
+    *,
+    course: str | None = None,
+    unit_id: str | None = None,
+) -> dict:
+    """Full fill report: planned vs estimate, underfill flags.
+
+    A session guion with itemized beats overrides a thin deck, capped at the plan.
+    """
     planned = planned_minutes(unit)
     est = estimate_deck_minutes(deck_path)
-    estimate = float(est["estimate_min"])
+    deck_estimate = float(est["estimate_min"])
+    estimate = deck_estimate
+    method = "content_minutes_heuristic_v1"
+    gpath: Path | None = None
+    gmin: float | None = None
+    if course and unit_id:
+        gpath = guion_file(course, unit_id)
+        gmin = guion_minutes(gpath)
+        if gmin is not None and gmin > 0:
+            estimate = min(planned, max(deck_estimate, gmin))
+            if estimate > deck_estimate:
+                method = "guion_minutes_v1"
     ratio = (estimate / planned) if planned > 0 else 0.0
     underfill = ratio < FILL_MIN
     severe = ratio < FILL_SEVERE
@@ -154,7 +192,10 @@ def fill_report(deck_path: Path | None, unit: dict) -> dict:
         "deck_missing": est.get("deck_missing", False),
         "breakdown": est["breakdown"],
         "counts": est["counts"],
-        "method": "content_minutes_heuristic_v1",
+        "method": method,
+        "deck_estimate_min": deck_estimate,
+        "guion_min": gmin,
+        "guion": str(gpath.relative_to(ROOT)) if gpath and gpath.is_file() else None,
     }
 
 

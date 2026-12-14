@@ -99,7 +99,7 @@ Orden global: **peor caso primero** (menor L / más ✗ → densidad viz → sev
 
 ### 4.4 Prelectura (Reveal = preparación)
 
-El alumno puede **estudiar solo** el deck (defs + tesis + lecturas + qué practicará).
+El alumno **estudia el deck en silencio**, sin que el docente lo narre: qué se afirma, qué significa cada término nuevo y qué va a practicar. La clase viva (demo, corrección, taller) está en el guion (`labs/hours/guiones/`); no rellena una diapositiva opaca.
 
 | Criterio | Expectativa | Auto |
 |----------|-------------|------|
@@ -108,7 +108,7 @@ El alumno puede **estudiar solo** el deck (defs + tesis + lecturas + qué practi
 | Lecturas | Deck + unit; keys OK | L2 |
 | Portada limpia | Título humano ≤2 líneas; sin path/URL stack en hero | soft `title_no_path` |
 | Paths | Solo en `Lab:` / unit page | soft + AGENTS |
-| Densidad / vivo vs solo / anti tip-deck | Teoría anclada; vivo = demo/lab/Q&A | manual / editor |
+| Estudiar en silencio | Título = afirmación. Término nuevo definido ahí o antes. Viz/ecuación con idea en prosa. Ritmo **setup → tensión → punch** (TED/stand-up): no tres “Implicancia/Evidencia” seguidas ni densificar prosa. Bullet ≠ nota de orador | manual editor; no gatea L |
 
 | En el deck | En unit / `/herramientas` |
 |------------|---------------------------|
@@ -144,8 +144,9 @@ Invocar: skill compliance-auditor → `tmp/compliance-audit.md` (peor unidad + u
 
 ### 4.9 Notación / ecuaciones (LaTeX)
 
-Fórmulas canónicas en **LaTeX** (`\(...\)` / `$...$`). No unicode-only, ASCII `x^2`, ni PNG de ecuación. Prosa (`≠`/`≥`) OK. Labels D3: `x_t` ASCII.  
-**Auto:** pendiente soft `equations_latex` (§7; alto FP). **Renderer:** sin KaTeX en clase aún — escribir LaTeX ya; vendor = follow-up.
+Fórmulas canónicas en **LaTeX**. En clase, `type: "equation"` se compila con KaTeX a HTML y MathML. En contenido de unidad, usar `\(...\)` o `$...$`. Labels D3: `x_t` ASCII.
+
+**Auto:** la compilación valida la sintaxis de la diapositiva. El chequeo de cobertura `equations_latex` sigue pendiente (§7; alto FP).
 
 ### 4.10 Horas lectivas (heurística + Manim)
 
@@ -153,7 +154,7 @@ Fórmulas canónicas en **LaTeX** (`\(...\)` / `$...$`). No unicode-only, ASCII 
 
 | Pieza | Valor |
 |-------|-------|
-| Interim (todas las unidades) | `scripts/hours_fill.py`: min conservadores por tipo (`title`1 / `section`1.5 / `bullets`4 / `prose`5 / `viz`6 / `image`3 +18 si Lab/Taller); chrome bajo peso |
+| Interim (todas las unidades) | Slides (`hours_fill.py`) **o** guion `labs/hours/guiones/<curso>-<unidad>.md` (beats `N min`, tope = plan) |
 | Underfill | `estimate/planned < 75%` = deuda; `< 50%` = severa; deck ausente = max deuda |
 | Gold | Manim MP4 (`hours_audit.py --render`) vs plan ±**20%** (draft) |
 | Auto | Heurística en `compliance_check` / devil; audit escribe ambos → `tmp/hours-audit.md` (**no** gatea L) |
@@ -220,7 +221,7 @@ Promover solo con baja FP. Soft ya vivos: `prelectura_thesis`, `title_no_path`, 
 | `two_lane_signal` | abstener/HITL cuando outcome = usar LLM | Alto | Semántico |
 | `equations_latex` | unicode/ASCII math sin `$`/`\(` | **Alto** | Manual §4.9 hasta heurística conservadora |
 
-**Solo manual:** alineación outcome↔actividad plena; tip-deck; vivo vs solo; lecturas inventadas; “viz enseña outcome”; LaTeX §4.9; pacing vivo vs Manim.
+**Solo manual:** alineación outcome↔actividad plena; estudiar en silencio (§4.4); lecturas inventadas; “viz enseña outcome”; LaTeX §4.9; pacing vivo vs Manim.
 
 Al implementar: actualizar §3, docstring del script, bullet corto en AGENTS (pointer).
 

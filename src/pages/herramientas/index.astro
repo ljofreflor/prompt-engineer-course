@@ -64,7 +64,11 @@ const shots = [
 export OPENAI_API_KEY=lm-studio
 export OPENAI_MODEL=google/gemma-4-e4b
 make smoke          # o: python3 labs/smoke_local.py
-make lab-08-u04     # dual-stack costo abierto vs cerrado + rúbrica
+make lab-08-u01     # temperatura y variabilidad con LM Studio
+make lab-08-u03     # análisis de salidas LoRA de ejemplo
+make lab-08-u04     # punto de cruce local y API
+make lab-08-u05     # inferencia con datos sintéticos
+make lab-08-u06     # evaluación pareada, robustez y concordancia
 make lab-09-u01-compaction  # bloat→compact (SII) + rúbrica
 make lab-09-u02     # regresión + rúbrica → labs/09/runs/
 make lab-09-u04-harness     # from-scratch vs harness (ClaveÚnica)

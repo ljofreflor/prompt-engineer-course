@@ -1,0 +1,33 @@
+{
+  "lab": "09/u03-verify",
+  "model_status": "unavailable",
+  "note": "LM Studio no respondió en localhost:1234. La verificación programática (fuente de verdad del lab) sí corrió. No se afirma score del modelo.",
+  "cases": [
+    {
+      "id": "a",
+      "expr": "17 + 25",
+      "expect": 42,
+      "programmatic": 42,
+      "verify_ok": true,
+      "model": null
+    },
+    {
+      "id": "b",
+      "expr": "9 * 8 - 3",
+      "expect": 69,
+      "programmatic": 69,
+      "verify_ok": true,
+      "model": null
+    },
+    {
+      "id": "c",
+      "expr": "(100 - 40) / 5",
+      "expect": 12,
+      "programmatic": 12.0,
+      "verify_ok": true,
+      "model": null
+    }
+  ],
+  "verify_passed": 3,
+  "verify_total": 3
+}

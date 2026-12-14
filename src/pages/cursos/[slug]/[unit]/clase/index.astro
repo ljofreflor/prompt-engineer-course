@@ -2,6 +2,9 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import katex from "katex";
+import "katex/dist/katex.min.css";
+import SlideSources from "../../../../../components/SlideSources.astro";
 import { courses, getCourse } from "../../../../../data/courses";
 import { getProgram } from "../../../../../data/programs";
 import { slidesFromUnit, type Slide } from "../../../../../lib/slides";
@@ -91,7 +94,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
       }
     </style>
   </head>
-  <body>
+  <body class:list={{ "class-08": course.slug === "08-genai-llms" }}>
     <header class="slide-topbar">
       <div class="slide-topbar__brand">
         <img class="slide-topbar__logo" src={logo} alt="UAI" />
@@ -115,6 +118,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                   <hr class="title-rule" />
                   <h1>{s.title}</h1>
                   {s.subtitle && <p class="uai-muted">{s.subtitle}</p>}
+                  <SlideSources sources={s.sources} />
                 </section>
               );
             }
@@ -125,6 +129,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                   <div class="slide-section__inner">
                     <p class="uai-kicker">{parts.kicker}</p>
                     <h2>{parts.topic}</h2>
+                    <SlideSources sources={s.sources} />
                   </div>
                 </section>
               );
@@ -139,6 +144,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                       <li>{item}</li>
                     ))}
                   </ul>
+                  <SlideSources sources={s.sources} />
                 </section>
               );
             }
@@ -149,16 +155,34 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                   <h2>{s.title}</h2>
                   <img class="slide-shot" src={asset(s.src)} alt={s.alt} />
                   {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
+                  <SlideSources sources={s.sources} />
                 </section>
               );
             }
             if (s.type === "viz") {
               return (
-                <section class="slide-content slide-viz" data-background-color="#ffffff">
+                <section class:list={["slide-content", "slide-viz", { "slide-viz--sourced": s.sources?.length }]} data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
                   <div class="uai-viz" data-viz={s.viz} aria-label={s.title}></div>
                   {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
+                  <SlideSources sources={s.sources} />
+                </section>
+              );
+            }
+            if (s.type === "equation") {
+              return (
+                <section class="slide-content slide-equation" data-background-color="#ffffff">
+                  {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
+                  <h2>{s.title}</h2>
+                  <div class="slide-equation__math" set:html={katex.renderToString(s.latex, {
+                    displayMode: true,
+                    throwOnError: true,
+                    strict: "error",
+                    trust: false,
+                  })} />
+                  {s.explanation && <p>{s.explanation}</p>}
+                  <SlideSources sources={s.sources} />
                 </section>
               );
             }
@@ -169,6 +193,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 {s.paragraphs.map((p) => (
                   <p class={/^Lab\b/i.test(p) ? "uai-lab" : undefined}>{p}</p>
                 ))}
+                <SlideSources sources={s.sources} />
               </section>
             );
           })
@@ -186,6 +211,11 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             console.error("Motor de diapositivas no cargó (window.Reveal ausente).");
             return;
           }
+          const course08 = document.body.classList.contains("class-08");
+          const narrowScreen = window.matchMedia("(max-width: 600px)");
+          const slideSize = () => course08 && narrowScreen.matches
+            ? { width: 560, height: 720 }
+            : { width: 1280, height: 720 };
           window.Reveal.initialize({
             hash: true,
             slideNumber: "c/t",
@@ -195,11 +225,14 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             transition: "fade",
             backgroundTransition: "fade",
             transitionSpeed: "default",
-            width: 1280,
-            height: 720,
+            ...slideSize(),
+            ...(course08 ? { scrollActivationWidth: 600, scrollLayout: "compact" } : {}),
             margin: 0.04,
           })
             .then(function () {
+              if (course08) {
+                narrowScreen.addEventListener("change", () => window.Reveal.configure(slideSize()));
+              }
               if (window.UaiRevealViz && typeof window.UaiRevealViz.scan === "function") {
                 window.UaiRevealViz.scan(document);
               }

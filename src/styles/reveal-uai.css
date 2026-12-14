@@ -375,6 +375,49 @@ body {
   max-width: 52ch;
 }
 
+.reveal .slides section .slide-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.8em;
+  padding-left: 0;
+  margin-top: 0.5em;
+  font-size: 0.63em;
+  line-height: 1.35;
+}
+
+.reveal .slides section .slide-sources li {
+  margin: 0;
+  font-size: inherit;
+}
+
+.reveal .slides section .slide-sources li::before {
+  content: none;
+}
+
+.reveal .slide-sources a {
+  color: var(--uai-negro);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.reveal .slide-equation__math {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.45em 0.8em;
+  margin: 0.45em 0;
+  background: var(--uai-bg-soft);
+}
+
+.reveal .slide-equation__math .katex-display {
+  margin: 0;
+}
+
+.reveal .slide-equation > p:not(.uai-kicker) {
+  max-width: 34em;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+
 /* Ilustraciones D3 */
 .reveal .slides section.slide-viz h2 {
   margin-bottom: 0.35em;
@@ -388,6 +431,14 @@ body {
   border: 1px solid var(--uai-border);
   border-radius: 2px;
   overflow: hidden;
+}
+
+.reveal .slide-viz--sourced .uai-viz {
+  height: 340px;
+}
+
+.reveal .slide-viz--sourced .slide-caption {
+  max-width: 70ch;
 }
 
 .reveal .uai-viz svg {
@@ -405,4 +456,29 @@ body {
 }
 .reveal .slides section .fragment.visible {
   opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .class-08 .slide-topbar__program,
+  .class-08 .slide-chrome__meta--org {
+    display: none;
+  }
+
+  .class-08 .reveal .slides section {
+    padding: 3rem 1.8rem;
+  }
+
+  .class-08 .reveal .slides section.slide-title h1,
+  .class-08 .reveal .slides section.slide-section h2 {
+    font-size: 1.75em;
+  }
+
+  .class-08 .reveal .uai-viz {
+    height: 240px;
+  }
+
+  .class-08 .reveal .slide-equation__math {
+    font-size: 0.7em;
+    overflow-x: auto;
+  }
 }

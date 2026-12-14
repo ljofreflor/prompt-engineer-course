@@ -645,7 +645,12 @@ def hours_fill_for_unit(s: UnitScore, unit_meta: dict | None = None) -> dict:
     """Content→minutes fill vs planned hours (all units; interim for m_hours_fidelity)."""
     deck_path = SLIDES_DIR / s.course / f"{s.unit}.ts"
     meta = unit_meta or {"hours": 4}
-    return fill_report(deck_path if deck_path.is_file() else None, meta)
+    return fill_report(
+        deck_path if deck_path.is_file() else None,
+        meta,
+        course=s.course,
+        unit_id=s.unit,
+    )
 
 
 def load_program_unit_hours() -> dict[tuple[str, str], dict]:
@@ -1086,10 +1091,10 @@ def build_objections(
             "id": "equations_latex",
             "severity": "low",
             "priority": 5,
-            "title": "LaTeX / ecuaciones: TODO §4.9 (sin KaTeX en clase)",
+            "title": "LaTeX / ecuaciones: cobertura manual §4.9",
             "detail": (
-                "Fórmulas deben escribirse en LaTeX ya; renderer y check "
-                "`equations_latex` siguen pendientes (no gatean L2)."
+                "KaTeX valida la sintaxis al compilar las diapositivas de ecuación. "
+                "El chequeo de cobertura `equations_latex` sigue pendiente."
             ),
         }
     )
@@ -1482,7 +1487,16 @@ def build_snapshot(scores: list[UnitScore]) -> dict:
         "soft_gap_counts": soft_gap_counts,
         "hard_gap_counts": dict(sorted(hard_gap_counts.items(), key=lambda kv: -kv[1])),
         "hours_fill": {
-            "method": "content_minutes_heuristic_v1",
+            "method": (
+                "guion_minutes_v1"
+                if hours_fills and all(f.get("method") == "guion_minutes_v1" for f in hours_fills)
+                else (
+                    "mixed_guion_and_deck_v1"
+                    if any(f.get("method") == "guion_minutes_v1" for f in hours_fills)
+                    else "content_minutes_heuristic_v1"
+                )
+            ),
+            "guion_units": sum(1 for f in hours_fills if f.get("method") == "guion_minutes_v1"),
             "fill_min_band": FILL_MIN,
             "fill_severe_band": FILL_SEVERE,
             "underfill_n": under_n,

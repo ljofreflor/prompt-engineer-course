@@ -1,0 +1,53 @@
+{
+  "origen": "Ejemplo sintético. Documentos, predicciones y preferencias escritos para estudiar el protocolo.",
+  "casos": [
+    {
+      "id": "d1", "texto": "Folio A-17. Fecha de emisión 12/07/2027. Total $41.500 CLP.",
+      "esperado": {"folio": "A-17", "fecha": "2027-07-12", "monto": "41500"},
+      "predicciones": {"A": {"folio": "A-17", "fecha": "2027-07-12", "monto": "41500"}, "B": {"folio": "A-17", "fecha": "2027-07-12", "monto": "41500"}}
+    },
+    {
+      "id": "d2", "texto": "A-18 · Emisión 13/07/2027 · Total ilegible",
+      "esperado": {"folio": "A-18", "fecha": "2027-07-13", "monto": null},
+      "predicciones": {"A": {"folio": "A-18", "fecha": "2027-07-13", "monto": "41000"}, "B": {"folio": "A-18", "fecha": "2027-07-13", "monto": null}}
+    },
+    {
+      "id": "d3", "texto": "Folio B-01 | emitido 14/07/2027 | subtotal $15.000 | total $17.850",
+      "esperado": {"folio": "B-01", "fecha": "2027-07-14", "monto": "17850"},
+      "predicciones": {"A": {"folio": "B-01", "fecha": "2027-07-14", "monto": "15000"}, "B": {"folio": "B-01", "fecha": "2027-07-14", "monto": "17850"}}
+    },
+    {
+      "id": "d4", "texto": "Folio B-02. Emisión: 15/07/2027. Recepción: 18/07/2027. A pagar $26.000.",
+      "esperado": {"folio": "B-02", "fecha": "2027-07-15", "monto": "26000"},
+      "predicciones": {"A": {"folio": "B-02", "fecha": "2027-07-15", "monto": "26000"}, "B": {"folio": "B-02", "fecha": "2027-07-18", "monto": "26000"}}
+    },
+    {
+      "id": "d5", "texto": "Documento sin folio. Emitido 16/07/2027. Total $5600.",
+      "esperado": {"folio": null, "fecha": "2027-07-16", "monto": "5600"},
+      "predicciones": {"A": {"folio": null, "fecha": "2027-07-16", "monto": "5600"}, "B": {"folio": null, "fecha": "2027-07-16", "monto": "5600"}}
+    },
+    {
+      "id": "d6", "texto": "Folio C-03, emisión 16/07/2027, total $8.150.",
+      "esperado": {"folio": "C-03", "fecha": "2027-07-16", "monto": "8150"},
+      "predicciones": {"A": "Total: $8.150", "B": {"folio": "C-03", "fecha": "2027-07-16", "monto": "8150"}}
+    },
+    {
+      "id": "d1-formato", "variante_de": "d1", "campo_control": "monto",
+      "texto": "TOTAL CLP | 41.500 | EMISIÓN | 12/07/2027 | FOLIO | A-17",
+      "esperado": {"folio": "A-17", "fecha": "2027-07-12", "monto": "41500"},
+      "predicciones": {"A": {"folio": "A-17", "fecha": "2027-07-12", "monto": "41000"}, "B": {"folio": "A-17", "fecha": "2027-07-12", "monto": "41500"}}
+    },
+    {
+      "id": "d1-monto", "variante_de": "d1", "campo_control": "monto",
+      "texto": "Folio A-17. Fecha de emisión 12/07/2027. Total $39.800 CLP.",
+      "esperado": {"folio": "A-17", "fecha": "2027-07-12", "monto": "39800"},
+      "predicciones": {"A": {"folio": "A-17", "fecha": "2027-07-12", "monto": "41500"}, "B": {"folio": "A-17", "fecha": "2027-07-12", "monto": "39800"}}
+    }
+  ],
+  "preferencias": [
+    {"humano_1": "empate", "humano_2": "empate", "juez_AB": "empate", "juez_BA": "empate"},
+    {"humano_1": "B", "humano_2": "B", "juez_AB": "A", "juez_BA": "B"},
+    {"humano_1": "B", "humano_2": "B", "juez_AB": "B", "juez_BA": "B"},
+    {"humano_1": "A", "humano_2": "empate", "juez_AB": "A", "juez_BA": "A"}
+  ]
+}

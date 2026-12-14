@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="480" viewBox="0 0 850 480">
+  <title>Orden de compra sintética con dos tarjetas, cotización anterior y orden vigente</title>
+  <rect width="850" height="480" fill="#ffffff"/>
+  <rect x="28" y="28" width="794" height="84" fill="#15171a"/>
+  <g font-family="sans-serif">
+    <text x="54" y="65" font-size="28" font-weight="700" fill="#ffffff">Abastecimiento municipal · ejercicio</text>
+    <text x="54" y="94" font-size="18" fill="#f3f5f7">Documento sintético · folio OC-027</text>
+    <rect x="44" y="150" width="358" height="244" fill="#f3f5f7" stroke="#616365"/>
+    <rect x="448" y="150" width="358" height="244" fill="#f3f5f7" stroke="#616365"/>
+    <rect x="44" y="150" width="358" height="52" fill="#e5e7eb"/>
+    <rect x="448" y="150" width="358" height="52" fill="#00afd8"/>
+    <g fill="#15171a">
+      <text x="68" y="184" font-size="21" font-weight="700">Cotización anterior</text>
+      <text x="472" y="184" font-size="21" font-weight="700">Orden vigente</text>
+      <text x="68" y="245" font-size="18">Fecha</text>
+      <text x="472" y="245" font-size="18">Fecha de emisión</text>
+      <text x="68" y="277" font-size="24" font-weight="700">2027-07-03</text>
+      <text x="472" y="277" font-size="24" font-weight="700">2027-07-19</text>
+      <text x="68" y="324" font-size="18">Monto de referencia</text>
+      <text x="472" y="324" font-size="18">Monto total vigente</text>
+      <text x="68" y="356" font-size="24" font-weight="700">CLP 44200</text>
+      <text x="472" y="356" font-size="24" font-weight="700">CLP 48100</text>
+    </g>
+    <text x="44" y="440" font-size="18" fill="#616365">Expediente de práctica · los valores y la institución son ficticios</text>
+  </g>
+</svg>

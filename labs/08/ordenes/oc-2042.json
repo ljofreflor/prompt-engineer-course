@@ -1,0 +1,17 @@
+{
+  "id": "oc-2042",
+  "folio": "OC-2042",
+  "fecha_emision": "2026-04-02",
+  "fecha_recepcion": "2026-04-09",
+  "proveedor": "Sur Logística Ltda.",
+  "lineas": [
+    {"descripcion": "Cajas de archivo", "subtotal_clp": 70000, "autorizada": true},
+    {"descripcion": "Flete express", "subtotal_clp": 26000, "autorizada": false}
+  ],
+  "subtotal_clp": 96000,
+  "iva_clp": 18240,
+  "total_clp": 114240,
+  "monto_aprobado_clp": 70000,
+  "nota": "Mismo contraste que OC-2041: el subtotal no es el monto aprobado.",
+  "texto": "Orden de compra OC-2042. Emisión 02/04/2026. Recepción 09/04/2026. Cajas de archivo $70.000 autorizadas. Flete express $26.000 no autorizado. Subtotal $96.000. Total $114.240. Monto aprobado: $70.000."
+}

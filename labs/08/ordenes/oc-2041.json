@@ -1,0 +1,17 @@
+{
+  "id": "oc-2041",
+  "folio": "OC-2041",
+  "fecha_emision": "2026-03-12",
+  "fecha_recepcion": "2026-03-18",
+  "proveedor": "Andes Insumos SpA",
+  "lineas": [
+    {"descripcion": "Resmas carta", "subtotal_clp": 180000, "autorizada": true},
+    {"descripcion": "Tóner no pedido", "subtotal_clp": 45000, "autorizada": false}
+  ],
+  "subtotal_clp": 225000,
+  "iva_clp": 42750,
+  "total_clp": 267750,
+  "monto_aprobado_clp": 180000,
+  "nota": "El monto aprobado cubre solo las resmas. El subtotal y el total con IVA incluyen el tóner.",
+  "texto": "Orden de compra OC-2041. Emisión 12/03/2026. Recepción 18/03/2026. Proveedor Andes Insumos SpA. Línea 1: resmas carta, subtotal $180.000, autorizada. Línea 2: tóner, subtotal $45.000, no autorizada. Subtotal $225.000. IVA $42.750. Total $267.750. Monto aprobado: $180.000."
+}

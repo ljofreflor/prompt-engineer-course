@@ -13,10 +13,10 @@ export const slides: Slide[] = [
     kicker: "Tesis",
     title: "Si no está automatizado, no está listo",
     items: [
-      "La imagen (o el entorno fijado) es el artefacto de despliegue.",
-      "CI valida contrato: tests + health + versión.",
-      "Secretos fuera del repo; config por ambiente.",
-      "El modelo local (LM Studio) puede ser el backend de CI smoke.",
+      "La imagen, o un entorno fijado, es el artefacto que se despliega: lleva runtime, código y configuración no secreta.",
+      "La integración continua falla el merge si los tests, el health o la versión no cumplen el contrato.",
+      "Las claves viven fuera del repositorio. Lo que cambia entre ambientes es configuración, no un parche a mano.",
+      "Un modelo local puede responder el smoke. No hace falta un proveedor cloud para saber si el servicio arranca.",
     ],
   },
   {
@@ -36,35 +36,34 @@ export const slides: Slide[] = [
   },
   {
     type: "bullets",
-    kicker: "Teoría",
-    title: "CI/CD como principio MLOps",
+    kicker: "Definiciones",
+    title: "El artefacto es lo que se puede promover y revertir",
     items: [
-      "Kreuzberger et al. (2023): automatización CI/CD es principio P1 de MLOps.",
-      "Beyer et al. (2016), SRE — release engineering: el artefacto debe ser promovible y reversible.",
-      "Sin smoke de health, el build verde no garantiza servicio usable.",
+      "Artefacto de despliegue — imagen o entorno fijado (runtime, código y configuración) con etiqueta, que se promueve y se puede volver atrás.",
+      "CI — integración continua: el merge falla si los tests, el health o el contrato no pasan.",
+      "Smoke — prueba mínima, después del build, de que el servicio responde (por ejemplo /health).",
+      "Secret store — lugar fuera del repositorio para las claves. La configuración que no es secreta sí se versiona.",
+    ],
+  },
+  {
+    type: "bullets",
+    kicker: "Teoría",
+    title: "Un build verde no dice que el servicio responda",
+    items: [
+      "Kreuzberger et al. (2023) ponen la automatización de integración y entrega como principio P1 de MLOps: sin ese gate, el sistema no está operado.",
+      "Beyer et al. (2016) tratan el release como un artefacto que se promueve y se revierte, no como un servidor que alguien configura a mano.",
+      "El smoke de health es la prueba que falta: compiló, y además /health responde.",
     ],
   },
   {
     type: "bullets",
     kicker: "Imagen",
-    title: "Qué entra en el artefacto",
+    title: "La imagen lleva runtime y código; las claves se quedan afuera",
     items: [
-      "Runtime + deps fijadas.",
-      "Código y config no secreta.",
-      "Usuario no-root; healthcheck en la imagen.",
-      "Etiquetas: git sha + versión semántica.",
-    ],
-  },
-
-  {
-    type: "bullets",
-    kicker: "Definiciones",
-    title: "Léxico de empaquetado",
-    items: [
-      "Artefacto de despliegue — imagen o entorno fijado (runtime, código, config) etiquetado y promovible.",
-      "CI — automatización que falla el merge si tests, health o contrato no pasan.",
-      "Smoke — prueba mínima post-build de que el servicio responde (p. ej. /health).",
-      "Secret store — lugar fuera del repo para API keys; la config no secreta sí se versiona.",
+      "El runtime y las dependencias van fijados en la imagen, para que otro equipo obtenga el mismo proceso.",
+      "Entran el código y la configuración que no es secreta.",
+      "El proceso no corre como root, y el healthcheck forma parte de la imagen.",
+      "La etiqueta junta el git sha con una versión semántica: es lo que se promueve y lo que se revierte.",
     ],
   },
   {
@@ -82,19 +81,19 @@ export const slides: Slide[] = [
   {
     type: "viz",
     kicker: "Gates",
-    title: "Pipeline mínimo que puede fallar",
+    title: "El pipeline mínimo es el que puede fallar el merge",
     viz: "ci-pipeline",
     caption: "Sin smoke de health, el build verde no garantiza servicio usable.",
   },
   {
     type: "bullets",
     kicker: "Checks",
-    title: "Qué debe fallar el pipeline",
+    title: "El merge falla si el servicio no cumple el contrato",
     items: [
-      "Lint / unit tests del wrapper.",
-      "Smoke contra /health (modelo alcanzable).",
-      "Regresión de contrato OpenAI-compatible.",
-      "No subir secretos ni pesos gigantes al git.",
+      "El lint y los tests del wrapper frenan el merge cuando el código no cumple lo que el pipeline exige.",
+      "El smoke contra /health falla si el modelo no es alcanzable, aunque la imagen haya compilado.",
+      "Una regresión del contrato compatible con la API de chat falla aunque el proceso siga en pie.",
+      "Secretos y pesos grandes no entran al repositorio: el pipeline también vigila eso.",
     ],
   },
   {
@@ -105,12 +104,12 @@ export const slides: Slide[] = [
   {
     type: "bullets",
     kicker: "Ambientes",
-    title: "Dev · staging · prod",
+    title: "El ambiente cambia la URL y las claves, no la imagen",
     items: [
-      "OPENAI_BASE_URL por ambiente.",
-      "API keys solo en el secret store.",
-      "Feature flags / modelos distintos sin rebuild si es posible.",
-      "Documentar rollback de imagen.",
+      "OPENAI_BASE_URL apunta al backend de ese ambiente. La imagen puede ser la misma.",
+      "Las claves viven solo en el secret store. El archivo versionado dice el nombre de la variable, no el valor.",
+      "Un modelo distinto puede entrar por configuración, sin reconstruir la imagen, si el contrato de la API se mantiene.",
+      "El rollback es volver a la etiqueta anterior. Se escribe antes del incidente, no durante el incidente.",
     ],
   },
 
@@ -129,17 +128,17 @@ export const slides: Slide[] = [
   {
     type: "prose",
     kicker: "Lab",
-    title: "Smoke del health wrapper",
+    title: "El smoke exige status ok y latencia bajo el umbral",
     paragraphs: [
-      "Reusar el health wrapper del lab 11/u01 en un job CI o script local.",
+      "El mismo health wrapper de la unidad anterior corre en un job de CI o en un script local. Pasa si el estado es ok y la latencia queda bajo el umbral que el equipo escribió.",
       "Lab: labs/11/u01/health_wrapper.py",
-      "Gate: status=ok y latencia bajo umbral (p. ej. asistente interno sector público Chile — sin PII en logs).",
+      "El caso de práctica es un asistente interno del sector público. Los logs no llevan datos personales: el smoke prueba el servicio, no el contenido de una consulta real.",
     ],
   },
   {
     type: "image",
     kicker: "Backend local",
-    title: "LM Studio en el ciclo",
+    title: "El smoke puede correr contra un modelo local",
     src: "labs/screenshots/lmstudio-server-status.png",
     alt: "Servidor LM Studio",
     caption: "Smoke sin proveedor cloud · localhost:1234",
@@ -147,16 +146,16 @@ export const slides: Slide[] = [
   {
     type: "bullets",
     kicker: "Lecturas",
-    title: "Para profundizar",
+    title: "Dos lecturas: el principio y el release",
     items: [
-      "Kreuzberger et al. (2023) — kreuzberger2023mlops",
-      "Beyer et al. (2016), SRE — beyer2016sre (caps. release; texto OA en sre.google)",
+      "Kreuzberger et al. (2023) — kreuzberger2023mlops. De ahí sale P1: sin automatización de integración y entrega no hay MLOps.",
+      "Beyer et al. (2016), SRE — beyer2016sre, capítulos de release. El artefacto se promueve y se revierte. Texto abierto en sre.google.",
     ],
   },
   {
     type: "title",
     kicker: "Cierre",
-    title: "Preguntas",
+    title: "Listo significa imagen etiquetada y smoke verde",
     subtitle: "Siguiente: servicio de inferencia y despliegue (Unidad 3)",
   },
 ];

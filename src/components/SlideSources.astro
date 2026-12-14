@@ -1,0 +1,18 @@
+---
+import type { SlideSource } from "../lib/slides";
+
+interface Props {
+  sources?: SlideSource[];
+}
+
+const { sources } = Astro.props;
+---
+{
+  sources?.length ? (
+    <ul class="slide-sources" aria-label="Fuentes de la diapositiva">
+      {sources.map(({ key, label, locator, url }) => (
+        <li><a href={url} data-bib-key={key}>{label} · {locator}</a></li>
+      ))}
+    </ul>
+  ) : null
+}

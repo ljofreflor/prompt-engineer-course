@@ -1,0 +1,35 @@
+[
+  {
+    "id": "orden-01",
+    "fragments": [
+      "Orden de compra municipal. Folio OC-031. Emisión 2027-07-13.",
+      "Monto total: CLP 48000. IVA incluido. Confirmación por correo.",
+      "Referencia: cotización del 2027-07-06, por CLP 45000.",
+      "Anexo: la recepción queda sujeta a disponibilidad de despacho."
+    ],
+    "retrieved": [0, 1],
+    "expected": { "folio": "OC-031", "fecha": "2027-07-13", "monto": "48000" }
+  },
+  {
+    "id": "orden-02",
+    "fragments": [
+      "Anexo 9. En la versión preliminar se indicaba CLP 18000.",
+      "Orden OC-073. Emisión 2027-07-14.",
+      "El total vigente corresponde a CLP 21800.",
+      "Anexo: los plazos de entrega empiezan al aprobar este documento."
+    ],
+    "retrieved": [0, 1],
+    "expected": { "folio": "OC-073", "fecha": "2027-07-14", "monto": "21800" }
+  },
+  {
+    "id": "orden-03",
+    "fragments": [
+      "Orden OC-109. Emisión 2027-07-17.",
+      "Monto total: [campo ilegible].",
+      "Anexo: la cotización descartada del 2027-07-15 tenía CLP 32000.",
+      "Adjunto: el destinatario valida la fecha y el folio."
+    ],
+    "retrieved": [0, 1],
+    "expected": { "folio": "OC-109", "fecha": "2027-07-17", "monto": null }
+  }
+]

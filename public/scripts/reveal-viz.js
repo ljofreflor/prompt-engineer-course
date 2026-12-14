@@ -5131,7 +5131,469 @@
     }
   }
 
+  function vizUai08Isoflop(el) {
+    var svg = svgRoot(el, 1000, 330);
+    svg.append("title").text("Pérdida ilustrativa para dos presupuestos fijos de entrenamiento");
+    var x = d3.scaleLog().domain([0.25, 8]).range([135, 930]);
+    var y = d3.scaleLinear().domain([1.25, 1.65]).range([245, 40]);
+    var budgets = [
+      { compute: 1, color: COLORS.negro, label: "Presupuesto base" },
+      { compute: 4, color: COLORS.primaryDark, label: "Presupuesto 4 veces mayor" },
+    ];
+    var modelSizes = d3.range(101).map(function (step) {
+      return 0.25 * Math.pow(32, step / 100);
+    });
+    var loss = function (size, compute) {
+      return 1 + 0.2 / Math.sqrt(size) + 0.2 / Math.sqrt(compute / size);
+    };
+    var tickValues = [0.25, 0.5, 1, 2, 4, 8];
+
+    svg.append("g")
+      .attr("transform", "translate(0,245)")
+      .call(d3.axisBottom(x).tickValues(tickValues).tickFormat(function (v) {
+        return String(v).replace(".", ",");
+      }))
+      .attr("font-family", "Roboto, sans-serif")
+      .attr("font-size", 18);
+    svg.append("line").attr("x1", 135).attr("x2", 135).attr("y1", 40).attr("y2", 245)
+      .attr("stroke", COLORS.negro);
+    label(svg, 136, 25, "Pérdida", { size: 20, anchor: "start" });
+    label(svg, 532, 302, "Tamaño del modelo (unidades relativas)", { size: 22 });
+    label(svg, 117, 64, "Mayor", { size: 17, fill: COLORS.gray, anchor: "end" });
+    label(svg, 117, 230, "Menor", { size: 17, fill: COLORS.gray, anchor: "end" });
+
+    budgets.forEach(function (budget, index) {
+      var curve = d3.line().x(x).y(function (size) { return y(loss(size, budget.compute)); });
+      var minSize = Math.sqrt(budget.compute);
+      var minY = y(loss(minSize, budget.compute));
+      svg.append("path").datum(modelSizes).attr("d", curve)
+        .attr("fill", "none").attr("stroke", budget.color).attr("stroke-width", 5);
+      svg.append("line").attr("x1", x(minSize)).attr("x2", x(minSize))
+        .attr("y1", minY).attr("y2", 245).attr("stroke", budget.color)
+        .attr("stroke-dasharray", "5 5").attr("stroke-width", 2);
+      svg.append("circle").attr("cx", x(minSize)).attr("cy", minY).attr("r", 7)
+        .attr("fill", COLORS.white).attr("stroke", budget.color).attr("stroke-width", 4);
+      var legendY = 52 + index * 33;
+      svg.append("line").attr("x1", 515).attr("x2", 550)
+        .attr("y1", legendY - 7).attr("y2", legendY - 7)
+        .attr("stroke", budget.color).attr("stroke-width", 5);
+      label(svg, 566, legendY, budget.label, { size: 20, anchor: "start" });
+    });
+  }
+
+  function vizUai08NextTokenLoss(el) {
+    var svg = svgRoot(el, 1000, 320);
+    svg.append("title").text("Predicciones consecutivas del siguiente token y su pérdida");
+    var examples = [
+      { prefix: "Folio", target: "F-018", probability: 0.80 },
+      { prefix: "Folio F-018", target: "Total", probability: 0.60 },
+      { prefix: "Folio F-018 Total", target: "$10.540", probability: 0.20 },
+    ];
+    label(svg, 500, 36, "El texto observado proporciona el objetivo en cada posición", { size: 24, weight: 700 });
+    examples.forEach(function (example, index) {
+      var cardX = 35 + 315 * index;
+      var center = cardX + 150;
+      svg.append("rect").attr("x", cardX).attr("y", 70).attr("width", 300).attr("height", 210)
+        .attr("rx", 14).attr("fill", COLORS.soft);
+      label(svg, center, 110, example.prefix, { size: 23, weight: 700 });
+      label(svg, center, 150, "Objetivo: " + example.target, { size: 21 });
+      svg.append("rect").attr("x", cardX + 42).attr("y", 173).attr("width", 216).attr("height", 13)
+        .attr("rx", 3).attr("fill", COLORS.border);
+      svg.append("rect").attr("x", cardX + 42).attr("y", 173)
+        .attr("width", example.probability * 216).attr("height", 13)
+        .attr("rx", 3).attr("fill", COLORS.primary);
+      label(svg, center, 219, Math.round(example.probability * 100) + " % de probabilidad", { size: 19 });
+      label(svg, center, 254, "Pérdida: " + (-Math.log(example.probability)).toFixed(2).replace(".", ","),
+        { size: 22, weight: 700 });
+    });
+  }
+
+  function vizUai08Attribution(el) {
+    var svg = svgRoot(el, 1000, 325);
+    svg.append("title").text("Diseño de una comparación controlada entre un modelo base y su versión de instrucciones");
+    svg.append("rect").attr("x", 255).attr("y", 12).attr("width", 490).attr("height", 54)
+      .attr("rx", 10).attr("fill", COLORS.negro);
+    label(svg, 500, 47, "Mismos documentos y parámetros de muestreo", { size: 21, fill: COLORS.white });
+
+    var candidates = [
+      { center: 255, title: "Modelo base", detail: "Registra su plantilla", fill: COLORS.soft },
+      { center: 745, title: "Modelo de instrucciones", detail: "Registra su plantilla", fill: COLORS.primary },
+    ];
+    candidates.forEach(function (candidate) {
+      svg.append("line").attr("x1", 500).attr("x2", candidate.center).attr("y1", 66).attr("y2", 113)
+        .attr("stroke", COLORS.gray).attr("stroke-width", 2);
+      svg.append("rect").attr("x", candidate.center - 175).attr("y", 113)
+        .attr("width", 350).attr("height", 96).attr("rx", 12).attr("fill", candidate.fill);
+      label(svg, candidate.center, 151, candidate.title, { size: 25, weight: 700 });
+      label(svg, candidate.center, 183, candidate.detail, { size: 20 });
+      svg.append("line").attr("x1", candidate.center).attr("x2", 500).attr("y1", 209).attr("y2", 255)
+        .attr("stroke", COLORS.gray).attr("stroke-width", 2);
+    });
+
+    svg.append("rect").attr("x", 228).attr("y", 255).attr("width", 544).attr("height", 52)
+      .attr("rx", 10).attr("fill", COLORS.negro);
+    label(svg, 500, 289, "Compara fidelidad, formato, latencia y tokens", { size: 23, fill: COLORS.white });
+  }
+
+  function uai08StageCards(svg, stages) {
+    stages.forEach(function (stage, i) {
+      var x = 36 + i * 300;
+      svg.append("rect").attr("x", x).attr("y", 104).attr("width", 248)
+        .attr("height", 118).attr("rx", 8).attr("fill", COLORS.soft)
+        .attr("stroke", COLORS.border);
+      label(svg, x + 124, 147, stage[0], { size: 24, weight: 800 });
+      label(svg, x + 124, 185, stage[1], { size: 18, fill: COLORS.gray });
+    });
+  }
+
+  function vizUai08AdaptationDecision(el) {
+    var svg = svgRoot(el, 920, 300);
+    svg.append("title").text("Cuando la evidencia está ausente se recupera una fuente. Con evidencia disponible se prueba la instrucción. Un fallo persistente con datos adecuados justifica evaluar un ajuste.");
+    label(svg, 460, 56, "Clasifica la falla y verifica su causa", { size: 26, weight: 800 });
+    uai08StageCards(svg, [
+      ["Falta evidencia", "Recuperar fuente vigente"],
+      ["Falta precisión", "Mejorar la instrucción"],
+      ["Falla persistente", "Evaluar ajuste con datos"],
+    ]);
+    label(svg, 460, 272, "Vuelve a medir contra la misma línea base", { size: 21, fill: COLORS.gray });
+  }
+
+  function vizUai08LoraExperiment(el) {
+    var svg = svgRoot(el, 920, 300);
+    svg.append("title").text("Protocolo pareado. Las dos variantes comparten datos de evaluación y consigna. Se reportan diferencias por documento.");
+    label(svg, 460, 56, "Consigna y casos de evaluación comunes", { size: 26, weight: 800 });
+    uai08StageCards(svg, [
+      ["Línea base", "Mismos pesos originales"],
+      ["Ajuste LoRA", "Base + adaptador"],
+      ["Contraste", "Calidad y regresiones"],
+    ]);
+    label(svg, 460, 272, "Mantén iguales los parámetros de generación", { size: 21, fill: COLORS.gray });
+  }
+
+  function vizUai08ModelScreening(el) {
+    var svg = svgRoot(el, 920, 300);
+    svg.append("title").text("Decisión de aprovisionamiento en tres pasos. Resolver licencia y control, verificar calidad y latencia, y comparar costo total entre candidatos que cumplen.");
+    uai08StageCards(svg, [
+      ["Restricciones", "Licencia y control del dato"],
+      ["Aceptación", "Calidad y latencia"],
+      ["Comparación", "Costo total y sustitución"],
+    ]);
+    label(svg, 460, 56, "¿Qué candidatos cumplen el caso?", { size: 26, weight: 800 });
+    label(svg, 460, 272, "Compara en orden y registra cada supuesto", { size: 21, fill: COLORS.gray });
+  }
+
+  function vizUai08CostCrossing(el) {
+    var svg = svgRoot(el, 920, 350);
+    svg.append("title").text("Simulación de costo total mensual. La línea local parte en 40 mil pesos chilenos y cruza la línea de API en 100 mil documentos al mes.");
+    var fixed = 40000;
+    var local = 0.20;
+    var api = 0.60;
+    var crossing = fixed / (api - local);
+    var maxVolume = 200000;
+    var x = d3.scaleLinear().domain([0, maxVolume]).range([95, 868]);
+    var y = d3.scaleLinear().domain([0, maxVolume * api]).range([284, 58]);
+    var counts = [0, 50000, 100000, 150000, 200000];
+    var prices = [0, 40000, 80000, 120000];
+    var clpThousands = function (value) { return String(Math.round(value / 1000)); };
+
+    prices.forEach(function (price) {
+      svg.append("line").attr("x1", x(0)).attr("x2", x(maxVolume))
+        .attr("y1", y(price)).attr("y2", y(price)).attr("stroke", COLORS.border);
+      label(svg, x(0) - 14, y(price) + 6, clpThousands(price), { size: 17, anchor: "end" });
+    });
+    counts.forEach(function (count) {
+      label(svg, x(count), 306, clpThousands(count), { size: 17 });
+    });
+    label(svg, 96, 27, "Miles de CLP al mes", { size: 19, anchor: "start", weight: 800 });
+    label(svg, 480, 337, "Miles de documentos al mes", { size: 19, weight: 800 });
+
+    svg.append("line").attr("x1", x(0)).attr("x2", x(maxVolume))
+      .attr("y1", y(fixed)).attr("y2", y(fixed + local * maxVolume))
+      .attr("stroke", COLORS.negro).attr("stroke-width", 4);
+    svg.append("line").attr("x1", x(0)).attr("x2", x(maxVolume))
+      .attr("y1", y(0)).attr("y2", y(api * maxVolume))
+      .attr("stroke", COLORS.primary).attr("stroke-width", 4).attr("stroke-dasharray", "9 5");
+    svg.append("line").attr("x1", x(crossing)).attr("x2", x(crossing))
+      .attr("y1", y(api * crossing)).attr("y2", y(0)).attr("stroke", COLORS.gray)
+      .attr("stroke-dasharray", "4 5");
+    svg.append("circle").attr("cx", x(crossing)).attr("cy", y(api * crossing))
+      .attr("r", 6).attr("fill", COLORS.primary).attr("stroke", COLORS.negro).attr("stroke-width", 2);
+    label(svg, x(crossing) - 16, y(api * crossing) - 15, "Cruce: 100 mil", {
+      size: 20, weight: 800, anchor: "end",
+    });
+    label(svg, x(maxVolume), y(api * maxVolume) - 10, "API", { size: 20, weight: 800, anchor: "end" });
+    label(svg, x(maxVolume), y(fixed + local * maxVolume) - 12, "Local", {
+      size: 20, weight: 800, anchor: "end",
+    });
+  }
+
+  function uai08VizText(svg, x, y, words, size, fill, weight) {
+    return svg.append("text")
+      .attr("x", x)
+      .attr("y", y)
+      .attr("text-anchor", "middle")
+      .attr("font-family", "Roboto, system-ui, sans-serif")
+      .attr("font-size", size)
+      .attr("font-weight", weight || 500)
+      .attr("fill", fill || COLORS.negro)
+      .text(words);
+  }
+
+  function vizUai08StreamTimeline(el) {
+    var svg = svgRoot(el, 920, 340);
+    svg.append("title").text("La solicitud tarda 400 ms en mostrar el primer token. Los 24 intervalos restantes ocupan 1200 ms.");
+    var x = d3.scaleLinear().domain([0, 1600]).range([98, 822]);
+    var bars = [
+      { from: 0, to: 400, y: 92, label: "TTFT · 400 ms", fill: COLORS.negro, ink: COLORS.white },
+      { from: 400, to: 1600, y: 92, label: "24 intervalos · 1 200 ms", fill: COLORS.primary, ink: COLORS.negro },
+    ];
+    bars.forEach(function (bar) {
+      svg.append("rect")
+        .attr("x", x(bar.from)).attr("y", bar.y).attr("width", x(bar.to) - x(bar.from)).attr("height", 68)
+        .attr("fill", bar.fill);
+      uai08VizText(svg, x((bar.to + bar.from) / 2), bar.y + 42, bar.label, 20, bar.ink, 800);
+    });
+    [
+      { time: 0, label: "Solicitud" },
+      { time: 400, label: "Primer token" },
+      { time: 1600, label: "Último token" },
+    ].forEach(function (tick) {
+      svg.append("line").attr("x1", x(tick.time)).attr("x2", x(tick.time))
+        .attr("y1", 170).attr("y2", 204).attr("stroke", COLORS.negro).attr("stroke-width", 2);
+      uai08VizText(svg, x(tick.time), 236, tick.label, 19, COLORS.negro, 800);
+    });
+    uai08VizText(svg, 460, 291, "1 200 ms ÷ 24 = 50 ms por intervalo", 25, COLORS.primaryDark, 800);
+  }
+
+  function vizUai08InferenceCost(el) {
+    var svg = svgRoot(el, 920, 340);
+    svg.append("title").text("Diez intentos a 0,0036 dólares suman 0,036. Ocho aceptaciones producen un costo de 0,0045 por respuesta aceptada.");
+    var steps = [
+      { x: 62, text: "Cada intento", value: "0,0036 USD", detail: "Entrada + salida" },
+      { x: 350, text: "Diez intentos", value: "0,036 USD", detail: "Costo total" },
+      { x: 638, text: "Ocho aceptaciones", value: "0,0045 USD", detail: "Por respuesta aceptable" },
+    ];
+    steps.forEach(function (step, index) {
+      var highlight = index === steps.length - 1;
+      svg.append("rect").attr("x", step.x).attr("y", 76).attr("width", 220).attr("height", 170)
+        .attr("rx", 4).attr("fill", highlight ? COLORS.primary : COLORS.soft).attr("stroke", COLORS.border);
+      uai08VizText(svg, step.x + 110, 121, step.text, 19);
+      uai08VizText(svg, step.x + 110, 167, step.value, 28, COLORS.negro, 800);
+      uai08VizText(svg, step.x + 110, 211, step.detail, 16);
+    });
+    uai08VizText(svg, 316, 166, "× 10", 20, COLORS.gray, 800);
+    uai08VizText(svg, 604, 166, "÷ 8", 20, COLORS.gray, 800);
+  }
+
+  function vizUai08KvPages(el) {
+    var svg = svgRoot(el, 920, 340);
+    svg.append("title").text("La tabla de bloques apunta desde el bloque lógico cero al físico dos, desde el lógico uno al físico cero y desde el lógico dos al físico cuatro.");
+    var logical = [2, 0, 4];
+    var start = 115;
+    var step = 146;
+    var width = 106;
+    var logicalStart = 268;
+    var logicalStep = 148;
+    uai08VizText(svg, 460, 38, "Bloques consecutivos de una solicitud", 23, COLORS.negro, 800);
+    logical.forEach(function (physical, index) {
+      var lx = logicalStart + index * logicalStep;
+      var px = start + physical * step;
+      svg.append("path")
+        .attr("d", "M" + (lx + width / 2) + ",108 C" + (lx + width / 2) + ",167 " + (px + width / 2) + ",151 " + (px + width / 2) + ",219")
+        .attr("fill", "none").attr("stroke", index === 2 ? COLORS.primaryDark : COLORS.gray)
+        .attr("stroke-width", 2).attr("stroke-dasharray", index === 2 ? "5 4" : "none");
+      svg.append("rect").attr("x", lx).attr("y", 58).attr("width", width).attr("height", 50)
+        .attr("rx", 3).attr("fill", index === 2 ? COLORS.primary : COLORS.soft).attr("stroke", COLORS.border);
+      uai08VizText(svg, lx + width / 2, 90, "Lógico " + index, 16, COLORS.negro, 800);
+    });
+    d3.range(5).forEach(function (physical) {
+      var px = start + physical * step;
+      var filled = logical.includes(physical);
+      svg.append("rect").attr("x", px).attr("y", 219).attr("width", width).attr("height", 56)
+        .attr("rx", 3).attr("fill", physical === 4 ? COLORS.primary : filled ? COLORS.soft : COLORS.white)
+        .attr("stroke", filled ? COLORS.negro : COLORS.border);
+      uai08VizText(svg, px + width / 2, 252, "Físico " + physical, 16, COLORS.negro, 800);
+    });
+    uai08VizText(svg, 460, 316, "La tabla asigna un bloque físico al extender la secuencia", 20, COLORS.gray);
+  }
+
+  function vizUai08Diffusion(el) {
+    cineManual(el);
+    var svg = svgRoot(el, 920, 340);
+    svg.append("title").text("El proceso directo añade ruido a una imagen. Un modelo aprendido guía los pasos inversos desde ruido hacia una imagen.");
+    var states = [
+      { x: 90, mix: 0, title: "Imagen" },
+      { x: 377, mix: 0.58, title: "Estado intermedio" },
+      { x: 664, mix: 1, title: "Ruido" },
+    ];
+    var field = d3.range(144).map(function (index) {
+      var col = index % 12;
+      var row = Math.floor(index / 12);
+      var hill = row > 9 - Math.min(col, 11 - col);
+      var sun = (col - 8) * (col - 8) + (row - 3) * (row - 3) < 4;
+      var tone = hill ? COLORS.primaryDark : sun ? COLORS.negro : COLORS.soft;
+      var noise = ((index * 137 + index * index * 19) % 191) / 190;
+      return { col: col, row: row, tone: tone, noise: noise };
+    });
+    var panels = states.map(function (state) {
+      var panel = svg.append("g");
+      panel.selectAll("rect").data(field).join("rect")
+        .attr("x", function (cell) { return state.x + cell.col * 14; })
+        .attr("y", function (cell) { return 88 + cell.row * 14; })
+        .attr("width", 14).attr("height", 14)
+        .attr("fill", function (cell) {
+          var noise = d3.interpolateRgb(COLORS.white, COLORS.negro)(cell.noise);
+          return d3.interpolateRgb(cell.tone, noise)(state.mix);
+        });
+      panel.append("rect").attr("x", state.x).attr("y", 88).attr("width", 168).attr("height", 168)
+        .attr("fill", "none").attr("stroke", COLORS.border);
+      uai08VizText(panel, state.x + 84, 284, state.title, 19, COLORS.negro, 800);
+      return panel.node();
+    });
+    var forward = uai08VizText(svg, 460, 55, "Proceso directo · añadir ruido →", 22, COLORS.gray, 700).node();
+    var reverse = uai08VizText(svg, 460, 324, "← Generación · quitar ruido por pasos", 23, COLORS.primaryDark, 800).node();
+    var timeline = cineTl();
+    if (timeline) {
+      gsap.set(panels.concat([forward, reverse]), { opacity: 0 });
+      timeline.to(forward, { opacity: 1, duration: 0.25 })
+        .to(panels, { opacity: 1, duration: 0.35, stagger: 0.18 })
+        .to(reverse, { opacity: 1, duration: 0.35 });
+    }
+  }
+
+  function vizUai08Defense(el) {
+    var svg = svgRoot(el, 920, 340);
+    svg.append("title").text("Defender una recomendación requiere vincular decisión, evidencia verificable y un límite de uso.");
+    var stages = [
+      { x: 54, title: "Decisión", detail: "Qué elegir y por qué" },
+      { x: 350, title: "Evidencia", detail: "Medidas y protocolo" },
+      { x: 646, title: "Límite", detail: "Cuándo abstenerse" },
+    ];
+    stages.forEach(function (stage, index) {
+      svg.append("rect").attr("x", stage.x).attr("y", 98).attr("width", 220).attr("height", 142)
+        .attr("rx", 4).attr("fill", index === 1 ? COLORS.primary : COLORS.soft).attr("stroke", COLORS.border);
+      uai08VizText(svg, stage.x + 110, 155, stage.title, 30, COLORS.negro, 800);
+      uai08VizText(svg, stage.x + 110, 194, stage.detail, 19);
+    });
+    uai08VizText(svg, 312, 177, "→", 32, COLORS.primaryDark, 800);
+    uai08VizText(svg, 608, 177, "→", 32, COLORS.primaryDark, 800);
+  }
+
+  function uai08Text(svg, x, y, text, size, options) {
+    var style = options || {};
+    return svg.append("text")
+      .attr("x", x).attr("y", y)
+      .attr("text-anchor", style.anchor || "middle")
+      .attr("fill", style.color || COLORS.negro)
+      .attr("font-size", size)
+      .attr("font-weight", style.weight || 500)
+      .attr("font-family", "Roboto, system-ui, sans-serif")
+      .text(text);
+  }
+
+  function vizUai08EvalSplit(el) {
+    var svg = svgRoot(el, 960, 322);
+    svg.append("title").text("El conjunto piloto refina la rúbrica antes de aplicar la prueba reservada");
+    var steps = [
+      { x: 30, fill: COLORS.soft, title: "Piloto", items: ["Etiquetas visibles", "Detectar desacuerdos", "Ajustar la rúbrica"] },
+      { x: 350, fill: COLORS.primary, title: "Protocolo fijo", items: ["Criterios de corrección", "Misma entrada", "Mismas condiciones"] },
+      { x: 670, fill: COLORS.soft, title: "Casos reservados", items: ["Etiquetas separadas", "Correr A y B", "Comparar por documento"] },
+    ];
+    steps.forEach(function (step) {
+      svg.append("rect").attr("x", step.x).attr("y", 32).attr("width", 260).attr("height", 228)
+        .attr("rx", 3).attr("fill", step.fill);
+      uai08Text(svg, step.x + 130, 90, step.title, 26, { weight: 800 });
+      step.items.forEach(function (item, index) {
+        uai08Text(svg, step.x + 130, 143 + index * 32, item, 20);
+      });
+    });
+    [320, 640].forEach(function (x) { uai08Text(svg, x, 156, "→", 30, { weight: 800 }); });
+    uai08Text(svg, 480, 302, "Familias de documentos separadas desde el muestreo", 20, { color: COLORS.gray });
+  }
+
+  function vizUai08Helm(el) {
+    var svg = svgRoot(el, 960, 302);
+    svg.append("title").text("Un escenario y una adaptación específicos permiten comparar varios criterios");
+    var steps = [
+      { x: 20, title: "Escenario", lines: ["Documentos en español", "Campos ausentes"], fill: COLORS.soft },
+      { x: 350, title: "Adaptación", lines: ["Mismo conjunto de casos", "Instrucciones registradas"], fill: COLORS.soft },
+      { x: 680, title: "Métricas", lines: ["Corrección por campo", "Abstención y costo"], fill: COLORS.primary },
+    ];
+    steps.forEach(function (step) {
+      svg.append("rect").attr("x", step.x).attr("y", 45).attr("width", 260).attr("height", 211)
+        .attr("rx", 3).attr("fill", step.fill);
+      uai08Text(svg, step.x + 130, 107, step.title, 28, { weight: 800 });
+      step.lines.forEach(function (line, index) {
+        uai08Text(svg, step.x + 130, 167 + index * 35, line, 21);
+      });
+    });
+    [315, 645].forEach(function (x) { uai08Text(svg, x, 163, "→", 33, { weight: 800 }); });
+  }
+
+  function vizUai08JudgeOrder(el) {
+    var svg = svgRoot(el, 940, 330);
+    svg.append("title").text("Al invertir el orden hay que comparar la identidad elegida, no su posición");
+    var columns = [
+      { x: 86, label: "Izquierda" },
+      { x: 273, label: "Derecha" },
+      { x: 475, label: "Juez elige" },
+      { x: 700, label: "Identidad elegida" },
+    ];
+    columns.forEach(function (column) {
+      uai08Text(svg, column.x, 58, column.label, 20, { weight: 800, anchor: "start" });
+    });
+    [
+      { y: 83, data: ["A", "B", "Izquierda", "A"] },
+      { y: 163, data: ["B", "A", "Izquierda", "B"] },
+    ].forEach(function (row) {
+      svg.append("rect").attr("x", 55).attr("y", row.y).attr("width", 830).attr("height", 70)
+        .attr("rx", 3).attr("fill", COLORS.soft);
+      svg.append("rect").attr("x", 680).attr("y", row.y).attr("width", 205).attr("height", 70)
+        .attr("rx", 3).attr("fill", COLORS.primary);
+      row.data.forEach(function (value, index) {
+        uai08Text(svg, columns[index].x, row.y + 44, value, 25, { weight: 800, anchor: "start" });
+      });
+    });
+    uai08Text(svg, 470, 284, "Misma posición, candidato distinto", 24, { weight: 800 });
+  }
+
+  function vizUai08Invariance(el) {
+    var svg = svgRoot(el, 960, 330);
+    svg.append("title").text("Reformatear conserva la etiqueta, cambiar el monto cambia la etiqueta");
+    var rows = [
+      { label: "Original", text: "Total $41.500 CLP.", value: "$41.500", y: 75 },
+      { label: "Reformateo", text: "TOTAL CLP | 41.500", value: "$41.500", y: 152 },
+      { label: "Cambio de dato", text: "Total $39.800 CLP.", value: "$39.800", y: 229 },
+    ];
+    uai08Text(svg, 638, 47, "Monto correcto", 20, { weight: 800, anchor: "start" });
+    rows.forEach(function (row, index) {
+      svg.append("rect").attr("x", 35).attr("y", row.y).attr("width", 880).attr("height", 62)
+        .attr("rx", 3).attr("fill", COLORS.soft);
+      svg.append("rect").attr("x", 608).attr("y", row.y).attr("width", 307).attr("height", 62)
+        .attr("rx", 3).attr("fill", index === 2 ? COLORS.primary : COLORS.border);
+      uai08Text(svg, 55, row.y + 39, row.label, 21, { weight: 800, anchor: "start" });
+      uai08Text(svg, 275, row.y + 39, row.text, 24, { anchor: "start" });
+      uai08Text(svg, 638, row.y + 39, row.value, 24, { weight: 800, anchor: "start" });
+    });
+  }
+
   var registry = {
+    "uai08-isoflop": vizUai08Isoflop,
+    "uai08-next-token-loss": vizUai08NextTokenLoss,
+    "uai08-attribution": vizUai08Attribution,
+    "uai08-adaptation-decision": vizUai08AdaptationDecision,
+    "uai08-lora-experiment": vizUai08LoraExperiment,
+    "uai08-model-screening": vizUai08ModelScreening,
+    "uai08-cost-crossing": vizUai08CostCrossing,
+    "uai08-stream-timeline": vizUai08StreamTimeline,
+    "uai08-inference-cost": vizUai08InferenceCost,
+    "uai08-kv-pages": vizUai08KvPages,
+    "uai08-diffusion": vizUai08Diffusion,
+    "uai08-defense": vizUai08Defense,
+    "uai08-eval-split": vizUai08EvalSplit,
+    "uai08-helm": vizUai08Helm,
+    "uai08-judge-order": vizUai08JudgeOrder,
+    "uai08-eval-invariance": vizUai08Invariance,
     "react-loop": vizReactLoop,
     "prompt-anatomy": vizPromptAnatomy,
     "prompt-sensitivity": vizPromptSensitivity,

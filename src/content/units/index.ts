@@ -246,6 +246,7 @@ const units08: UnitContent[] = [
       "Explicar generación autorregresiva y atribuir comportamientos a ella.",
       "Determinar efectos de la tokenización en español y en costo.",
       "Configurar decodificación (temperatura, top-p) según la tarea.",
+      "Interpretar las curvas de escalamiento a presupuesto de cómputo fijo.",
     ],
     blocks: [
       {
@@ -271,11 +272,14 @@ const units08: UnitContent[] = [
     ],
     readings: [
       "Vaswani et al. (2017) — vaswani2017attention",
+      "Jurafsky y Martin (2026), borrador caps. 2 y 7 — jurafskymartin2026slp",
       "Liu et al. (2024) Lost in the Middle — liu2024lostmiddle",
+      "Kaplan et al. (2020) — kaplan2020scaling",
+      "Hoffmann et al. (2022), Fig. 3 — hoffmann2022chinchilla",
     ],
     lab: {
       title: "Lab local — tokenización y decodificación",
-      body: "Con LM Studio: medí tokens de un párrafo en español vs inglés; variá temperature/top_p y registrá diversidad en 10 corridas.",
+      body: "make lab-08-u01 ejecuta cinco continuaciones por temperatura en LM Studio. La guía de labs/08/u01 incluye ejercicios de tokenización y una línea base de extracción documental.",
     },
   },
   {
@@ -312,7 +316,12 @@ const units08: UnitContent[] = [
       "Ouyang et al. (2022) — ouyang2022instruct",
       "Brown et al. (2020) §§1–3 — brown2020fewshot",
       "Rafailov et al. (2023) DPO — rafailov2023dpo",
+      "Bai et al. (2022), Fig. 1 — bai2022constitutional",
     ],
+    lab: {
+      title: "Taller de atribución",
+      body: "Usa labs/08/u02/README.md para contrastar un modelo base y uno de instrucciones de la misma familia. Registra cambios de plantilla, costo, latencia e hipótesis alternativas.",
+    },
   },
   {
     courseSlug: "08-genai-llms",
@@ -347,7 +356,12 @@ const units08: UnitContent[] = [
       "Hu et al. (2022) LoRA — hu2022lora",
       "Lewis et al. (2020) RAG — lewis2020rag",
       "Dettmers et al. (2023) QLoRA — dettmers2023qlora",
+      "Gao et al. (2024), §§1–3 — gao2024ragsurvey",
     ],
+    lab: {
+      title: "Taller 1 · Adaptación con LoRA",
+      body: "make lab-08-u03 analiza predicciones de ejemplo. La ejecución de entrenamiento se documenta en labs/08/u03/README.md. Compara la base y su adaptador sobre los mismos documentos reservados.",
+    },
   },
   {
     courseSlug: "08-genai-llms",
@@ -381,7 +395,7 @@ const units08: UnitContent[] = [
     readings: ["Bommasani et al. (2021) — bommasani2021foundation"],
     lab: {
       title: "Lab — costo local vs API",
-      body: "Estimá costo/hora de un 7B cuantizado en laptop vs precio por token de un API cerrado para 10k requests/día.",
+      body: "make lab-08-u04 compara costo local y API en CLP por mes. Usa los escenarios de volumen, sensibilidad y capacidad de labs/08/u04/README.md para verificar el punto de cruce.",
     },
   },
   {
@@ -415,9 +429,13 @@ const units08: UnitContent[] = [
     ],
     readings: [
       "Liu et al. (2024) — liu2024lostmiddle",
-      "Lewis et al. (2020) — lewis2020rag",
-      "Dettmers et al. (2023) — dettmers2023qlora",
+      "Kwon et al. (2023), Fig. 6 — kwon2023pagedattention",
+      "Frantar et al. (2023) GPTQ — frantar2023gptq",
     ],
+    lab: {
+      title: "Taller 2 · Inferencia comparable",
+      body: "make lab-08-u05 compara ejemplos de contexto completo y fragmentos seleccionados. Sigue labs/08/u05/README.md para medir con un modelo y reporta calidad, latencia y costo por respuesta aceptable.",
+    },
   },
   {
     courseSlug: "08-genai-llms",
@@ -425,6 +443,7 @@ const units08: UnitContent[] = [
     learningOutcomes: [
       "Construir un set de evaluación de dominio.",
       "Usar modelo juez con mitigación de sesgos.",
+      "Medir concordancia humana y distinguir fidelidad, sensibilidad al formato y abstención.",
     ],
     blocks: [
       {
@@ -448,7 +467,16 @@ const units08: UnitContent[] = [
         body: "Fidelidad a fuente, alucinación, sensibilidad al formato.",
       },
     ],
-    readings: ["Zheng et al. (2023) — zheng2023judge"],
+    readings: [
+      "Liang et al. (2023), §§1–3 — liang2023helm",
+      "Zheng et al. (2023), §§3.3–3.4 — zheng2023judge",
+      "Ji et al. (2023), §2 — ji2023hallucination",
+      "Lopez-Paz (2026), §6 · prepublicación — lopezpaz2026likelihood",
+    ],
+    lab: {
+      title: "Taller 3 · Evaluación de dominio",
+      body: "make lab-08-u06 compara candidatos con datos sintéticos y mide concordancia y robustez. Usa el protocolo de labs/08/u06/README.md para construir una comparación propia.",
+    },
   },
   {
     courseSlug: "08-genai-llms",
@@ -456,6 +484,7 @@ const units08: UnitContent[] = [
     learningOutcomes: [
       "Evaluar aplicabilidad multimodal y riesgo de memorización.",
       "Distinguir riesgos del modelo vs del sistema.",
+      "Explicar el mecanismo de difusión y defender una selección de modelo con resultados reproducibles.",
     ],
     blocks: [
       {
@@ -482,9 +511,12 @@ const units08: UnitContent[] = [
     readings: [
       "Carlini et al. (2021) — carlini2021extracting",
       "Bommasani et al. (2021) — bommasani2021foundation",
-      "Greshake et al. (2023) — greshake2023injection",
-      "Perez & Ribeiro (2022) — perez2022ignore",
+      "Ho et al. (2020), §§2–3 — ho2020ddpm",
     ],
+    lab: {
+      title: "Práctica multimodal y defensa",
+      body: "Compara el texto y la imagen del mismo documento con la guía de labs/08/u07/README.md. Lleva a la defensa el informe con la comparación, sus límites y los pasos para reproducirla.",
+    },
   },
 ];
 

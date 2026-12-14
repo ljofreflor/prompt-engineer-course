@@ -51,12 +51,36 @@ export type VizId =
   | "concept-drift"
   | "portability-edge"
   | "decode-controls"
-  | "align-tax";
+  | "align-tax"
+  | "uai08-isoflop"
+  | "uai08-next-token-loss"
+  | "uai08-attribution"
+  | "uai08-adaptation-decision"
+  | "uai08-lora-experiment"
+  | "uai08-model-screening"
+  | "uai08-cost-crossing"
+  | "uai08-stream-timeline"
+  | "uai08-inference-cost"
+  | "uai08-kv-pages"
+  | "uai08-diffusion"
+  | "uai08-defense"
+  | "uai08-eval-split"
+  | "uai08-helm"
+  | "uai08-judge-order"
+  | "uai08-eval-invariance";
 
-export type Slide =
+export type SlideSource = {
+  key: string;
+  label: string;
+  locator: string;
+  url: string;
+};
+
+export type Slide = { sources?: SlideSource[] } & (
   | { type: "title"; kicker: string; title: string; subtitle?: string }
   | { type: "bullets"; kicker?: string; title: string; items: string[] }
   | { type: "prose"; kicker?: string; title: string; paragraphs: string[] }
+  | { type: "equation"; kicker?: string; title: string; latex: string; explanation?: string }
   | { type: "section"; title: string; subtitle?: string }
   | {
       type: "image";
@@ -72,7 +96,8 @@ export type Slide =
       title: string;
       viz: VizId;
       caption?: string;
-    };
+    }
+);
 
 /** Deck por defecto a partir del programa de la unidad (4 bloques × 60 min). */
 export function slidesFromUnit(course: Course, program: Program, unit: ProgramUnit): Slide[] {

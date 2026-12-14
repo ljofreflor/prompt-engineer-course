@@ -15,6 +15,7 @@
   "dependencies": {
     "astro": "^7.4.4",
     "gsap": "^3.15.0",
+    "katex": "0.19.1",
     "reveal.js": "^6.0.2"
   }
 }
