@@ -165,12 +165,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Corre el modelo base sobre OC-2041 sin tocar decodificación",
-    paragraphs: [
-      "Lab: labs/08/u02/README.md · corpus labs/08/ordenes/oc-2041.json.",
-      "Métrica: monto, evidencia citada, JSON parseable. Guion: labs/hours/guiones/08-genai-llms-u02.md.",
+    lines: [
+      "# labs/08/u02/README.md",
+      "# corpus labs/08/ordenes/oc-2041.json",
+      "# Métrica: monto, evidencia citada, JSON parseable. Guion: labs/hours/guiones/08-genai-llms-u02.md"
     ],
   },
 
@@ -250,12 +251,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Compara base e instruct con la misma plantilla y decodificación",
-    paragraphs: [
-      "Lab: labs/08/u02/README.md · hipótesis previa: qué cambia (formato, obediencia, monto). Corpus: labs/08/ordenes/.",
-      "Guion: labs/hours/guiones/08-genai-llms-u02.md.",
+    lines: [
+      "# labs/08/u02/README.md",
+      "# hipótesis previa: qué cambia (formato, obediencia, monto). Corpus: labs/08/ordenes/",
+      "# Guion: labs/hours/guiones/08-genai-llms-u02.md"
     ],
   },
 
@@ -333,12 +335,12 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Documenta un par preferido/rechazado y una tarea de control",
-    paragraphs: [
-      "Lab: labs/08/u02/README.md — par con criterio de rúbrica versionado. Incluye control que no sea solo OC-2041.",
-      "Guion: labs/hours/guiones/08-genai-llms-u02.md.",
+    lines: [
+      "# labs/08/u02/README.md — par con criterio de rúbrica versionado. Incluye control que no sea solo OC-2041",
+      "# Guion: labs/hours/guiones/08-genai-llms-u02.md"
     ],
   },
 
@@ -416,12 +418,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Congela protocolo y cierra base vs instruct",
-    paragraphs: [
-      "Lab: labs/08/u02/README.md · corpus labs/08/ordenes/. Casos piloto, decodificación fija, tabla por campo.",
-      "Guion: labs/hours/guiones/08-genai-llms-u02.md.",
+    lines: [
+      "# labs/08/u02/README.md",
+      "# corpus labs/08/ordenes/. Casos piloto, decodificación fija, tabla por campo",
+      "# Guion: labs/hours/guiones/08-genai-llms-u02.md"
     ],
   },
 

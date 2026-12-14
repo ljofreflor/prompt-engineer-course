@@ -154,12 +154,14 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Mide folio, fecha y monto por canal antes de hablar de difusión",
-    paragraphs: [
-      "Lab: labs/08/u07/README.md · insumos orden-visual.png y orden-transcripcion.txt · corpus labs/08/ordenes/.",
-      "Guion: labs/hours/guiones/08-genai-llms-u07.md. Sin proveedor: evalúa a mano y declara qué quedó pendiente.",
+    lines: [
+      "# labs/08/u07/README.md",
+      "# insumos orden-visual.png y orden-transcripcion.txt",
+      "# corpus labs/08/ordenes/",
+      "# Guion: labs/hours/guiones/08-genai-llms-u07.md. Sin proveedor: evalúa a mano y declara qué quedó pendiente"
     ],
   },
 
@@ -251,12 +253,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Llena tabla de pasos, semilla, latencia y criterios visuales",
-    paragraphs: [
-      "Lab: labs/08/u07/README.md. Guion: labs/hours/guiones/08-genai-llms-u07.md.",
-      "Dos corridas comparables; anota qué compraste con el tiempo extra.",
+    lines: [
+      "# labs/08/u07/README.md. Guion: labs/hours/guiones/08-genai-llms-u07.md",
+      "# Dos corridas comparables",
+      "# anota qué compraste con el tiempo extra"
     ],
   },
 
@@ -348,12 +351,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Prepara la defensa: un hallazgo que movió la recomendación",
-    paragraphs: [
-      "Lab: labs/08/u07/README.md · plantilla labs/capstone/DESIGN.md. Guion: labs/hours/guiones/08-genai-llms-u07.md.",
-      "Incluye un fallo que activaría abstención o revisión humana — sin datos personales reales.",
+    lines: [
+      "# labs/08/u07/README.md",
+      "# plantilla labs/capstone/DESIGN.md. Guion: labs/hours/guiones/08-genai-llms-u07.md",
+      "# Incluye un fallo que activaría abstención o revisión humana — sin datos personales reales"
     ],
   },
 
@@ -448,12 +452,12 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Presentación del proyecto y síntesis del magíster parcial",
-    paragraphs: [
-      "Lab: labs/08/u07/README.md. Guion: labs/hours/guiones/08-genai-llms-u07.md.",
-      "Cuatro preguntas del curso, una defensa: comportamiento, vía, compromiso de modelo, prueba de dominio.",
+    lines: [
+      "# labs/08/u07/README.md. Guion: labs/hours/guiones/08-genai-llms-u07.md",
+      "# Cuatro preguntas del curso, una defensa: comportamiento, vía, compromiso de modelo, prueba de dominio"
     ],
   },
 

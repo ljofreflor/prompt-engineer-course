@@ -172,12 +172,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "measure_inference.py registra primer y último evento por condición",
-    paragraphs: [
-      "Lab: labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md.",
-      "Por defecto usa tiempos simulados para practicar el protocolo. Con --model mide un servidor OpenAI-compatible.",
+    lines: [
+      "$ make lab-08-u05",
+      "# labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md",
+      "# Por defecto usa tiempos simulados para practicar el protocolo. Con --model mide un servidor OpenAI-compatible"
     ],
   },
 
@@ -264,12 +265,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "La tabla del script resume costo por intento y por intento aceptable",
-    paragraphs: [
-      "Lab: labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md.",
-      "Si conoces la tarifa, pasa --input-rate, --output-rate, --currency y --rate-source.",
+    lines: [
+      "$ make lab-08-u05",
+      "# labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md",
+      "# Si conoces la tarifa, pasa --input-rate, --output-rate, --currency y --rate-source"
     ],
   },
 
@@ -367,12 +369,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Repite el protocolo con dos precisiones y anota memoria pico",
-    paragraphs: [
-      "Lab: labs/08/u05/README.md y measure_inference.py. Misma base, mismos documentos, mismo hardware.",
-      "Guion: labs/hours/guiones/08-genai-llms-u05.md.",
+    lines: [
+      "$ make lab-08-u05",
+      "# labs/08/u05/README.md y measure_inference.py. Misma base, mismos documentos, mismo hardware",
+      "# Guion: labs/hours/guiones/08-genai-llms-u05.md"
     ],
   },
 
@@ -461,12 +464,14 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Eval 2 cierra calidad, latencia y costo sobre las mismas órdenes",
-    paragraphs: [
-      "Lab: labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md.",
-      "Entrega el JSON, el protocolo y una recomendación que nombra qué evidencia la cambiaría. Un factor por corrida; mediana y rango.",
+    lines: [
+      "$ make lab-08-u05",
+      "# labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md",
+      "# Entrega el JSON, el protocolo y una recomendación que nombra qué evidencia la cambiaría. Un factor por corrida",
+      "# mediana y rango"
     ],
   },
 

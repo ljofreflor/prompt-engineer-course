@@ -169,12 +169,15 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Anota el token que cambió la entrada del paso 2",
-    paragraphs: [
-      "Lab: labs/08/u01/README.md · labs/08/u01/run_decode_probe.py · corpus labs/08/ordenes/oc-2041.json.",
-      "Misma plantilla y temperatura. Métrica: token₁ del monto y si cae en 180000 o 225000.",
+    lines: [
+      "$ make lab-08-u01",
+      "# labs/08/u01/README.md",
+      "$ python labs/08/u01/run_decode_probe.py",
+      "# corpus labs/08/ordenes/oc-2041.json",
+      "# Misma plantilla y temperatura. Métrica: token₁ del monto y si cae en 180000 o 225000"
     ],
   },
 
@@ -260,12 +263,14 @@ export const slides: Slide[] = [
     sources: [position],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Cuenta tokens y prueba tres posiciones del monto aprobado",
-    paragraphs: [
-      "Lab: labs/08/u01/README.md · corpus labs/08/ordenes/. Mismo tokenizador que servirá la corrida.",
-      "Métrica: tokens de entrada, monto extraído, fragmento citado en inicio / centro / final.",
+    lines: [
+      "$ make lab-08-u01",
+      "# labs/08/u01/README.md",
+      "# corpus labs/08/ordenes/. Mismo tokenizador que servirá la corrida",
+      "# Métrica: tokens de entrada, monto extraído, fragmento citado en inicio / centro / final"
     ],
   },
 
@@ -350,12 +355,14 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Cinco continuaciones por temperatura con un solo control",
-    paragraphs: [
-      "Lab: labs/08/u01/run_decode_probe.py · corpus labs/08/ordenes/. Registra temperature, top_p, modelo y plantilla.",
-      "Métrica: parseo OK, monto correcto, abstención — sin mezclar dos motores en un promedio.",
+    lines: [
+      "$ make lab-08-u01",
+      "$ python labs/08/u01/run_decode_probe.py",
+      "# corpus labs/08/ordenes/. Registra temperature, top_p, modelo y plantilla",
+      "# Métrica: parseo OK, monto correcto, abstención — sin mezclar dos motores en un promedio"
     ],
   },
 
@@ -440,12 +447,15 @@ export const slides: Slide[] = [
     sources: [scaling, isoflop],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Cierra la traza con OC-2041 antes de pasar de unidad",
-    paragraphs: [
-      "Lab: labs/08/u01/README.md · run_decode_probe.py · corpus labs/08/ordenes/.",
-      "Entrega: una discrepancia etiquetada (tokenización o muestreo) + acierto del monto aprobado con evidencia citada.",
+    lines: [
+      "$ make lab-08-u01",
+      "# labs/08/u01/README.md",
+      "$ python run_decode_probe.py",
+      "# corpus labs/08/ordenes/",
+      "# Entrega: una discrepancia etiquetada (tokenización o muestreo) + acierto del monto aprobado con evidencia citada"
     ],
   },
 

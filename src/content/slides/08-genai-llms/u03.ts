@@ -161,12 +161,14 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Registra la línea base por instrucción sobre OC-2041 — sin entrenar aún",
-    paragraphs: [
-      "Lab: labs/08/u03/lora_lab.py --demo · corpus labs/08/ordenes/oc-2041.json. No uses OC-2042 en el ajuste.",
-      "Métrica: JSON parseable, monto aprobado, evidencia, abstención. Guion: labs/hours/guiones/08-genai-llms-u03.md.",
+    lines: [
+      "$ make lab-08-u03",
+      "# labs/08/u03/lora_lab.py --demo",
+      "# corpus labs/08/ordenes/oc-2041.json. No uses OC-2042 en el ajuste",
+      "# Métrica: JSON parseable, monto aprobado, evidencia, abstención. Guion: labs/hours/guiones/08-genai-llms-u03.md"
     ],
   },
 
@@ -249,12 +251,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "En el demo, etiqueta cada error: consigna, evidencia o patrón",
-    paragraphs: [
-      "Lab: labs/08/u03/lora_lab.py --demo. Anota si el fallo se arreglaría sin tocar pesos.",
-      "Guion: labs/hours/guiones/08-genai-llms-u03.md.",
+    lines: [
+      "$ make lab-08-u03",
+      "# labs/08/u03/lora_lab.py --demo. Anota si el fallo se arreglaría sin tocar pesos",
+      "# Guion: labs/hours/guiones/08-genai-llms-u03.md"
     ],
   },
 
@@ -347,12 +350,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "--train adapta; --demo no exige GPU en sala",
-    paragraphs: [
-      "Lab: labs/08/u03/README.md y labs/08/u03/lora_lab.py. Corpus de ajuste distinto de OC-2042.",
-      "Guion: labs/hours/guiones/08-genai-llms-u03.md.",
+    lines: [
+      "$ make lab-08-u03",
+      "# labs/08/u03/README.md y labs/08/u03/lora_lab.py. Corpus de ajuste distinto de OC-2042",
+      "# Guion: labs/hours/guiones/08-genai-llms-u03.md"
     ],
   },
 
@@ -433,12 +437,15 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Eval 1",
     title: "Veinte minutos de ajuste, veinticinco de comparación, quince de decisión",
-    paragraphs: [
-      "Lab: labs/08/u03/lora_lab.py · corpus labs/08/ordenes/ (OC-2042 reservada). Compara base y adaptador; interpreta una mejora y una regresión.",
-      "Entregable: modelo, r, semilla, partición, tabla por campo, control y decisión. Guion: labs/hours/guiones/08-genai-llms-u03.md.",
+    lines: [
+      "$ make lab-08-u03",
+      "$ python labs/08/u03/lora_lab.py",
+      "# corpus labs/08/ordenes/ — OC-2042 reservada",
+      "# compara base vs adaptador: mejora y regresión",
+      "# entregable: modelo, r, semilla, partición, tabla por campo",
     ],
   },
   {

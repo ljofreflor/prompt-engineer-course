@@ -165,12 +165,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Guarda URL, fecha y el dato que falta para cerrar cada ficha",
-    paragraphs: [
-      "Lab: labs/08/u04/README.md. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md.",
-      "Fichas: Qwen2.5-0.5B-Instruct y GPT-4.1 mini. Sin evidencia de licencia o de retención de datos, el candidato no está listo para el cruce.",
+    lines: [
+      "$ make lab-08-u04",
+      "# labs/08/u04/README.md. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md",
+      "# Fichas: Qwen2.5-0.5B-Instruct y GPT-4.1 mini. Sin evidencia de licencia o de retención de datos, el candidato no está listo para el cruce"
     ],
   },
 
@@ -255,12 +256,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Puntúa A1–A3 antes de abrir estimate_cost.py",
-    paragraphs: [
-      "Lab: labs/08/u04/README.md. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md.",
-      "Congela el mínimo de monto, abstención y latencia. Solo si ambos candidatos pasan, comparas costo mensual y costo por respuesta aceptable.",
+    lines: [
+      "$ make lab-08-u04",
+      "# labs/08/u04/README.md. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md",
+      "# Congela el mínimo de monto, abstención y latencia. Solo si ambos candidatos pasan, comparas costo mensual y costo por respuesta aceptable"
     ],
   },
 
@@ -342,12 +344,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Dos volúmenes, un supuesto que invierte, JSON como evidencia",
-    paragraphs: [
-      "Lab: labs/08/u04/estimate_cost.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md.",
-      "Corre el caso base, una tarifa reducida y LOCAL_HOURS_PER_DAY=1. Compara qué supuesto cambió el veredicto.",
+    lines: [
+      "$ make lab-08-u04",
+      "# labs/08/u04/estimate_cost.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md",
+      "# Corre el caso base, una tarifa reducida y LOCAL_HOURS_PER_DAY=1. Compara qué supuesto cambió el veredicto"
     ],
   },
 
@@ -433,12 +436,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Redacta el memo con cruce, supuesto y sustituto C del README",
-    paragraphs: [
-      "Lab: labs/08/u04/estimate_cost.py y labs/08/u04/README.md. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md.",
-      "Incluye qué prueba pedirías antes de aceptar C y qué modo mantienes mientras tanto.",
+    lines: [
+      "$ make lab-08-u04",
+      "# labs/08/u04/estimate_cost.py y labs/08/u04/README.md. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md",
+      "# Incluye qué prueba pedirías antes de aceptar C y qué modo mantienes mientras tanto"
     ],
   },
 

@@ -97,6 +97,14 @@ export type Slide = { sources?: SlideSource[] } & (
       viz: VizId;
       caption?: string;
     }
+  | {
+      /** Comandos / salidas de consola — se renderizan como panel terminal (AGENTS). */
+      type: "terminal";
+      kicker?: string;
+      title: string;
+      lines: string[];
+      caption?: string;
+    }
 );
 
 /** Deck por defecto a partir del programa de la unidad (4 bloques × 60 min). */

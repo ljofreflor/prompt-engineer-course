@@ -55,7 +55,7 @@ Reveal theme: `public/styles/reveal-uai.css` (keep in sync with `src/styles/reve
 - After visual changes: screenshot title + section + bullets locally; then verify live Pages once deploy lands (CDP/`getComputedStyle` on `h1` ≈ 80px and `.slide-topbar` present)
 - `devToolbar.enabled: false` in `astro.config.mjs` — keeps clase screenshots clean; re-enable temporarily if debugging Astro islands
 - Prose paragraphs that start with `Lab:` render as `.uai-lab` (mono + soft strip); keep lab paths in that form in slide copy
-- **Terminal se ve terminal:** comandos, salidas de shell, `make …`, trazas CLI y prompts de REPL van en aspecto terminal (mono, panel tipo consola — hoy `.uai-lab` / equivalente). Nunca como viñeta de prosa ni título Corporativo. Si es lo que el alumno escribe o pega en la terminal, debe leerse como terminal
+- **Terminal se ve terminal:** comandos, salidas de shell, `make …`, trazas CLI y prompts de REPL usan `type: "terminal"` (`lines[]` → panel `.uai-terminal` en clase). Paths cortos en prosa pueden seguir con `Lab:` → `.uai-lab`. Nunca como viñeta Roboto ni título Corporativo si el contenido es lo que se escribe o pega en consola
 - Never use a filesystem path as the slide `title` / h2 — human title in Corporativo; path only in a `Lab:` prose line
 - Critique log (scratch): `tmp/reveal-uai-critique.md` — promote durable lessons into **this file**
 - Keep Reveal overrides registered in `src/content/slides/index.ts` whenever adding `uNN.ts` decks; pair with `src/content/units` blocks when the unit page should show full syllabus copy
@@ -256,7 +256,7 @@ En la interfaz que ve el alumno o el profesor el chrome sigue diciendo Clase, no
 
 ## 4. Restricciones de Calidad y Estilo Visual
 * **Densidad máxima:** Máximo 90–110 palabras por diapositiva (excluyendo bloques de código). Si un concepto requiere más extensión, dividirlo en una secuencia vertical (`<section>` anidado).
-* **Terminal se ve terminal:** todo lo que el alumno escribe o ve en consola — `make …`, curl, python, salidas JSON de labs, trazas LM Studio/Ollama — se presenta como **terminal** (mono + panel consola; párrafos `Lab:` → `.uai-lab`). Prohibido disfrazarlo de bullet Roboto o de prosa de tesis. El título de la lámina sigue siendo assertion-evidence; el cuerpo del comando/salida es chrome de terminal.
+* **Terminal se ve terminal:** todo lo que el alumno escribe o ve en consola — `make …`, curl, python, salidas JSON de labs, trazas LM Studio/Ollama — usa `type: "terminal"` con `lines` (panel `.uai-terminal`). Paths breves pueden quedar en prosa `Lab:` → `.uai-lab`. Prohibido disfrazar comandos de bullet Roboto. El título sigue assertion-evidence; el cuerpo es chrome de terminal.
 * **Bloques de código legibles:** Usar `highlight.js` con números de línea (`data-line-numbers`) resaltando progresivamente las líneas clave (`data-line-numbers="1-3|5-8|10"`).
 * **Consistencia de Stack:** Los ejemplos de código deben alternar explícitamente entre pesos abiertos (`transformers`, `vLLM`, `Ollama`) y APIs cerradas (`OpenAI`, `Anthropic`, `Gemini`), reflejando la dualidad metodológica de la Unidad 4 y respetando las restricciones de privacidad de datos (solo datos públicos o sintéticos, Ley N° 21.719).
 

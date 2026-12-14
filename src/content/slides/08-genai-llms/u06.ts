@@ -163,12 +163,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Antes de evaluate.py, escribe escenario, métrica primaria y umbral",
-    paragraphs: [
-      "Lab: labs/08/u06/README.md. Propón dos tipos de documento que un ranking generalista casi nunca incluye.",
-      "Guion: labs/hours/guiones/08-genai-llms-u06.md.",
+    lines: [
+      "$ make lab-08-u06",
+      "# labs/08/u06/README.md. Propón dos tipos de documento que un ranking generalista casi nunca incluye",
+      "# Guion: labs/hours/guiones/08-genai-llms-u06.md"
     ],
   },
 
@@ -246,12 +247,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Congela demo.json antes de comparar candidatos",
-    paragraphs: [
-      "Lab: labs/08/u06/evaluate.py y labs/08/u06/demo.json. Corpus: labs/08/ordenes/. Etiqueta dos pilotos en forma independiente.",
-      "Guion: labs/hours/guiones/08-genai-llms-u06.md.",
+    lines: [
+      "$ make lab-08-u06",
+      "# labs/08/u06/evaluate.py y labs/08/u06/demo.json. Corpus: labs/08/ordenes/. Etiqueta dos pilotos en forma independiente",
+      "# Guion: labs/hours/guiones/08-genai-llms-u06.md"
     ],
   },
 
@@ -338,12 +340,13 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "evaluate.py imprime concordancia y el JSON de la comparación",
-    paragraphs: [
-      "Lab: labs/08/u06/evaluate.py — make lab-08-u06. Salida: labs/08/runs/u06-eval-report.json.",
-      "Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u06.md.",
+    lines: [
+      "$ make lab-08-u06",
+      "# labs/08/u06/evaluate.py — make lab-08-u06. Salida: labs/08/runs/u06-eval-report.json",
+      "# Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u06.md"
     ],
   },
 
@@ -422,12 +425,14 @@ export const slides: Slide[] = [
     ],
   },
   {
-    type: "prose",
+    type: "terminal",
     kicker: "Lab",
     title: "Corre la comparación pareada y una variante de formato",
-    paragraphs: [
-      "Lab: labs/08/u06/evaluate.py — make lab-08-u06. Salida: labs/08/runs/u06-eval-report.json. Corpus: labs/08/ordenes/.",
-      "Reformatea un documento sin cambiar datos; en otra variante cambia el monto y verifica que la predicción siga al texto. Guion: labs/hours/guiones/08-genai-llms-u06.md.",
+    lines: [
+      "$ make lab-08-u06",
+      "# labs/08/u06/evaluate.py — make lab-08-u06. Salida: labs/08/runs/u06-eval-report.json. Corpus: labs/08/ordenes/",
+      "# Reformatea un documento sin cambiar datos",
+      "# en otra variante cambia el monto y verifica que la predicción siga al texto. Guion: labs/hours/guiones/08-genai-llms-u06.md"
     ],
   },
 

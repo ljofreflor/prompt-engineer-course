@@ -119,6 +119,72 @@ body {
   max-width: 42em;
 }
 
+/* Terminal panel — UAI institutional (negro + primary), no tech-purple */
+.reveal .slides section.slide-terminal .uai-terminal {
+  margin-top: 0.45em;
+  max-width: 44em;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #2a2d32;
+  background: #15171a;
+  box-shadow: none;
+}
+
+.reveal .slides section.slide-terminal .uai-terminal__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.35em 0.65em;
+  background: #1c1f24;
+  border-bottom: 1px solid #2a2d32;
+}
+
+.reveal .slides section.slide-terminal .uai-terminal__dot {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: #616365;
+  display: inline-block;
+}
+
+.reveal .slides section.slide-terminal .uai-terminal__dot:nth-child(1) {
+  background: #c45c5c;
+}
+.reveal .slides section.slide-terminal .uai-terminal__dot:nth-child(2) {
+  background: #c4a35c;
+}
+.reveal .slides section.slide-terminal .uai-terminal__dot:nth-child(3) {
+  background: #5ca37a;
+}
+
+.reveal .slides section.slide-terminal .uai-terminal__label {
+  margin-left: 0.5em;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.42em;
+  color: #9aa0a6;
+  letter-spacing: 0.04em;
+}
+
+.reveal .slides section.slide-terminal .uai-terminal__body {
+  margin: 0;
+  padding: 0.7em 0.85em 0.85em;
+  background: #15171a;
+  color: #e8eaed;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.52em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+}
+
+.reveal .slides section.slide-terminal .uai-terminal__body code {
+  font-family: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
 .reveal .slides section.slide-image .slide-shot {
   margin-top: 0.35em;
 }

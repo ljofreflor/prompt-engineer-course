@@ -186,6 +186,25 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 </section>
               );
             }
+            if (s.type === "terminal") {
+              return (
+                <section class="slide-content slide-terminal" data-background-color="#ffffff">
+                  {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
+                  <h2>{s.title}</h2>
+                  <div class="uai-terminal" role="region" aria-label="Terminal">
+                    <div class="uai-terminal__chrome" aria-hidden="true">
+                      <span class="uai-terminal__dot" />
+                      <span class="uai-terminal__dot" />
+                      <span class="uai-terminal__dot" />
+                      <span class="uai-terminal__label">bash</span>
+                    </div>
+                    <pre class="uai-terminal__body"><code>{s.lines.join("\n")}</code></pre>
+                  </div>
+                  {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
+                  <SlideSources sources={s.sources} />
+                </section>
+              );
+            }
             return (
               <section class="slide-content slide-prose" data-background-color="#ffffff">
                 {s.kicker && <p class="uai-kicker">{s.kicker}</p>}

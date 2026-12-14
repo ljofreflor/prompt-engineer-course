@@ -27,6 +27,8 @@ MIN_BY_TYPE: dict[str, float] = {
     "prose": 5.0,
     "viz": 6.0,
     "image": 3.0,
+    "equation": 5.0,
+    "terminal": 4.0,
 }
 MIN_UNKNOWN = 3.0
 # One workshop bump if deck signals Lab / Taller / Eval / Entregable (not per occurrence).
