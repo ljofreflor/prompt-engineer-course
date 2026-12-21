@@ -31,3 +31,9 @@ Fuente de verdad: programa oficial, planificación docente, diapositivas y guion
 
 ## Protocolo de cada pasada
 Detectar → localizar láminas y evidencia → formular diagnóstico → contrastar programa y bibliografía → proponer corrección mínima → comprobar secuencia y tiempos → registrar decisión. Actualizar este prompt antes de cualquier nueva pasada.
+
+## Hallazgos del barrido, láminas 16 y 17 (2026-12-21)
+- **Lámina 16 — «¿Cómo explicaríamos que se copió el subtotal?»**: título descontextualizado. Recuperar explícitamente la orden OC-2041, los montos (aprobado $180.000; subtotal $225.000; total $267.750) y mostrar la salida equivocada antes de pedir explicaciones. Distinguir error hipotético de observación experimental real. No exigir recordar información que no está visible.
+- **Lámina 17 — «¿Qué guardarías si solo pudieras leer una vez?»**: motivación implícita y analogía ambigua. Identificar quién procesa la secuencia, qué información debe conservar y con qué propósito. Definir el problema de memoria de secuencias antes de introducir la RNN y su estado oculto. Evitar insinuar que la recurrencia obliga a olvidar o que «leer una vez» es una restricción universal. Una RNN actualiza un estado vectorial a cada paso; su capacidad y aprendizaje de dependencias largas requieren discusión separada.
+- **Regla nueva del prompt**: títulos interrogativos y analogías deben ser autosuficientes respecto del problema planteado; si dependen de un caso anterior, reponer el contexto mínimo. Distinguir explícitamente demostración hipotética, simulación y resultado medido. No presentar una metáfora como definición técnica.
+- **Estado**: hallazgos registrados; no se han modificado las diapositivas. Continuar barrido una lámina a la vez y esperar la discusión antes de avanzar.
