@@ -119,6 +119,71 @@
       dibujar(0);
     }
 
+    function costo() {
+      let n = 4, causal = false;
+      const capa = svg.append("g");
+      function dibujar() {
+        capa.selectAll("*").remove();
+        texto(capa, 310, 32, "Recurrencia · " + (n - 1) + " pasos", 25, 800);
+        const x = j => 40 + j * 540 / (n-1);
+        capa.append("path").attr("d", "M40,85 H580").attr("stroke", c.negro).attr("stroke-width", 3);
+        d3.range(n).forEach(j => {
+          capa.append("circle").attr("cx", x(j)).attr("cy", 85).attr("r", n > 8 ? 12 : 20)
+            .attr("fill", j === 0 || j === n - 1 ? c.primary : c.negro);
+        });
+        capa.append("path").attr("d", "M40,113 C40,172 580,172 580,113")
+          .attr("stroke", c.primaryDark).attr("fill", "none").attr("stroke-width", 5);
+        capa.append("path").attr("d", "M580,107 l-15,15 20,5 Z").attr("fill", c.primaryDark);
+        texto(capa, 313, 208, "Atención · 1 paso de la primera a la última", 24, 800);
+        const lado = 218 / n;
+        const pares = causal ? n * (n + 1) / 2 : n * n;
+        d3.range(n).forEach(fila => d3.range(n).forEach(col => {
+          const color = causal && col > fila ? c.soft : fila === n - 1 && col === 0 ? c.negro : c.primary;
+          caja(capa, 660 + col * lado, 7 + fila * lado, lado - 2, lado - 2, color).attr("rx", 1);
+        }));
+        texto(capa, 973, 89, String(pares), 44, 800);
+        texto(capa, 973, 124, "pares", 25);
+        texto(capa, 973, 154, "permitidos", 25);
+        estado.text(n + " posiciones · " + n*n + " celdas · " + pares + " pares permitidos · En negro, la última consulta a la primera clave.");
+      }
+      opciones("Longitud del texto", ["4 posiciones", "8 posiciones", "16 posiciones"], 0, i => { n = 4 * 2 ** i; dibujar(); });
+      opciones("Acceso en una capa", ["Completo", "Causal"], 0, i => { causal = i === 1; dibujar(); });
+      dibujar();
+    }
+
+    function fusiones() {
+      // Mismos IDs y prefijos del vocabulario que Tokenizador(n) de mecanismos.py.
+      const vocab = { 256: "00", 263: "000", 270: "18", 275: "180", 276: "225" };
+      const capa = svg.append("g");
+      const montos = ["$180.000", "$225.000"];
+      const pasos = [0, 1, 8, 15, 64];
+      function dibujar(i) {
+        capa.selectAll("*").remove();
+        const tamaños = montos.map((m, j) => {
+          const grupo = j ? [50, 50, 53] : [49, 56, 48];
+          const entero = i === 4 ? [275 + j] : i === 3 && !j ? [270, 48] : grupo;
+          const miles = i === 0 ? [48, 48, 48] : i === 1 ? [256, 48] : [263];
+          const ids = [36, ...entero, 46, ...miles];
+          const y = 6 + 115*j;
+          texto(capa, 8, y+44, m, 28, 800, "start");
+          texto(capa, 8, y+91, "ID", 23, 700, "start");
+          let x = 206;
+          ids.forEach(id => {
+            const v = vocab[id] || String.fromCharCode(id);
+            const w = 106 * v.length;
+            caja(capa, x, y, w - 6, 62, id > 255 ? c.primary : c.soft);
+            texto(capa, x + (w - 6)/2, y+42, v, 34, 800);
+            texto(capa, x + (w - 6)/2, y+91, String(id), 23);
+            x += w;
+          });
+          return ids.length;
+        });
+        estado.text(pasos[i] + " fusiones aprendidas · " + tamaños[0] + " tokens en la aprobación · " + tamaños[1] + " en el subtotal.");
+      }
+      opciones("Reglas de fusión aprendidas", pasos.map(k => k + (k === 1 ? " fusión" : " fusiones")), 0, dibujar);
+      dibujar(0);
+    }
+
     function ventana() {
       const frases = ["La orden fue aprobad", "El pago fue aprobad"];
       const fin = 924, paso = 41;
@@ -374,6 +439,7 @@
 
     const ejemplos = {
       "uai08-pairs": pares, "uai08-align": alineacion,
+      "uai08-pares-costo": costo, "uai08-bpe": fusiones,
       "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria,
       "uai08-query": consulta, "uai08-mask": mascara,
       "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-loss": perdida,

@@ -92,8 +92,12 @@ export type HitoU01 =
   | "mascara"
   | "costo"
   | "segmentacion"
+  | "fusiones"
   | "pruebaA"
+  | "copia"
+  | "estudio"
   | "posicion"
+  | "control"
   | "pruebaB"
   | "bloque3"
   | "salida"
@@ -562,7 +566,20 @@ export const slides: Slide[] = [
     hito: "bloque2",
     title: "Bloque 2",
     subtitle: "60 min — ¿Puede influir un dato que quedó fuera?",
-    prompt: "18:15 · Recupera tu predicción. En la fila 2, la consulta vale 1 y las claves son 0, ln 3 y 9. Aplica la máscara, calcula las tres exponenciales y normaliza. Combina los valores 2, 6 y 100. Guarda los pesos y su suma antes de ejecutar Python.",
+    prompt: "18:15 · Abre tu hoja por la fila 2. La consulta vale 1. Las claves son 0, ln 3 y 9. Los valores son 2, 6 y 100. Antes de calcular, recuerda tu predicción. Si el 100 se convierte en 1.000, ¿qué parte de la operación podría cambiar?",
+  },
+  {
+    type: "table",
+    kicker: "En parejas · Una fila de atención causal",
+    title: "Completa la fila antes de ejecutar el código",
+    headers: ["Posición", "Puntaje tras la máscara", "Masa exponencial", "Valor"],
+    rows: [
+      ["1 · Pasado", "0", "exp(0)", "2"],
+      ["2 · Presente", "ln 3", "exp(ln 3)", "6"],
+      ["3 · Futuro", "−∞", "0", "100"],
+    ],
+    caption: "Divide cada masa por la suma de las tres. Comprueba que los pesos sumen uno. Multiplica cada valor por su peso y suma. Si obtienes tres números como salida de esta cabeza de ancho uno, ¿qué operación te falta?",
+    sources: [cabeza],
   },
   {
     type: "viz",
@@ -576,7 +593,7 @@ export const slides: Slide[] = [
   },
   {
     type: "terminal",
-    kicker: "Práctica",
+    kicker: "Práctica · Cambia una sola variable en cada llamada",
     title: "Separa el efecto del valor del efecto del acceso",
     lines: [
       "cd labs/08/u01",
@@ -600,64 +617,129 @@ export const slides: Slide[] = [
       ["Con posición", "Los mismos pares. Suma ln 2 al puntaje de la columna 2 en ambas corridas.", "¿A qué valor favorece ahora ese lugar?"],
       ["Cambia a fila 1", "Repite el intercambio sin sumar ln 2.", "¿Siguen visibles las mismas pistas?"],
     ],
-    caption: "El sesgo es un ejemplo de aula. Vaswani añade señales de posición a la entrada. La máscara causal ya distingue qué parte del texto puede consultar cada fila.",
+    caption: "En la práctica, el sesgo de aula favorece el segundo lugar. El Transformer original añade una señal de posición al vector de entrada. Explica por qué permutar dos pares visibles y pasar a la primera fila son pruebas diferentes.",
+    sources: [posicion],
+  },
+  {
+    type: "viz",
+    hito: "costo",
+    kicker: "18:30 · Vaswani et al. · Tabla 1 · Alcance y costo",
+    title: "Una ruta corta puede exigir muchos cálculos",
+    viz: "uai08-pares-costo",
+    fallback: "Con 4 posiciones, la cadena tiene 3 pasos, la matriz tiene 16 celdas y el triángulo causal admite 10 pares. Con 8 son 7 pasos, 64 celdas y 36 pares. La última posición puede consultar la primera en un paso de atención.",
+    caption: "Recorre la cadena desde la aprobación hasta la última palabra. Luego cuenta los pares de consulta y clave en una capa de atención. Al duplicar la longitud, ¿qué pasa con los pasos en serie y con el tamaño de la matriz?",
     sources: [posicion],
   },
   {
     type: "prose",
-    hito: "costo",
-    kicker: "18:30 · ¿Qué demuestra el ejemplo?",
-    title: "Una pista llega en un paso. ¿Cuánto cuesta?",
-    paragraphs: [
-      "Con recurrencia, el dato de aprobación pasa por los estados intermedios. Con atención densa, la última posición puede consultarlo directamente. Dibuja ambas rutas.",
-      "Pasar de 4 a 8 posiciones lleva la matriz de 16 a 64 celdas. Al contar solo pares causales se pasa de 10 a 36. A ancho fijo, el trabajo por pares crece cuadráticamente.",
+    kicker: "Una afirmación de Google Research · 2017",
+    title: "¿Cuatro veces más pares implica cuatro veces más demora?",
+    examples: [
+      { label: "Entrada de 4", before: "4 × 4 = ", focus: "16", after: " pares en la matriz completa" },
+      { label: "Entrada de 8", before: "8 × 8 = ", focus: "64", after: " pares en la matriz completa" },
     ],
-    reveal: "Google destaca el paralelismo. Para medir velocidad hace falta cronometrar. Para explicar una respuesta hace falta intervenir. ¿Cuántas posiciones ocupa en realidad una orden?",
+    paragraphs: [
+      "A ancho fijo, comparar todos los pares cuesta trabajo cuadrático en la longitud. La atención permite resolver muchas comparaciones en paralelo. ¿Cómo medirías si se ahorra tiempo?",
+    ],
+    reveal: "Fija equipo, modelo y lote. Repite la lectura de entradas de ambas longitudes y cronometra. Antes de comparar, hay que saber cuántos tokens ocupa la orden.",
     sources: [posicion, blog],
   },
   {
     type: "prose",
     hito: "segmentacion",
-    kicker: "Volvamos al vocabulario · De 2003 a 2015",
-    title: "¿Cuántos tokens ocupa una palabra nueva?",
+    kicker: "18:35 · Prueba A · Por qué volver a 2003 y a 2015",
+    title: "¿Qué hace el modelo con una palabra que nunca vio?",
     paragraphs: [
       "Bengio y colaboradores aprendían un vector por palabra en una ventana fija. ¿Qué vector usar si «autoatención» nunca apareció? Las subpalabras permiten combinar piezas conocidas para formar palabras nuevas.",
       "En 2015, Sennrich y colaboradores adaptaron la codificación por pares (BPE) a la traducción. Se fusiona el par vecino más frecuente y se vuelve a contar. Así «t» y «o» pueden formar «to».",
     ],
-    reveal: "En la práctica partimos de bytes. Una letra con tilde puede ocupar varios. ¿Qué piezas de «$180.000» se juntaron?",
+    reveal: "Con BPE aprendemos qué piezas unir en un conjunto de textos. Al leer una orden nueva aplicamos esas uniones en el orden aprendido. Probemos con «$180.000».",
     sources: [bengio, bpe, tokens],
+  },
+  {
+    type: "viz",
+    hito: "fusiones",
+    kicker: "A · BPE sobre bytes · Vocabulario entrenado en el laboratorio",
+    title: "Una fusión cambia las piezas y conserva el importe",
+    viz: "uai08-bpe",
+    fallback: "Con cero fusiones, $180.000 ocupa ocho piezas. Tras una regla, dos ceros forman «00». Con ocho reglas aparece «000». Con 15 aparece «18». Con 64 quedan cuatro piezas, $ | 180 | . | 000. En $225.000, la regla 15 aún deja «2», «2» y «5» separados.",
+    caption: "Cada recuadro representa una pieza y debajo figura su ID. Aplica las primeras reglas aprendidas. Compara los montos con 15 reglas y luego con 64. ¿Por qué dos textos del mismo largo pueden costar distinto?",
+    sources: [bpe, tokens],
   },
   {
     type: "table",
     kicker: "A · Dos representaciones locales de $180.000",
-    title: "Recuperamos la misma cifra con menos piezas",
+    title: "Seis dígitos pueden ocupar solo dos piezas numéricas",
     headers: ["Tokenizador", "IDs en orden", "Piezas"],
     rows: [
       ["Bytes · v1", "36, 49, 56, 48, 46, 48, 48, 48", "$  1  8  0  .  0  0  0"],
       ["BPE de aula · v1", "36, 275, 46, 263", "$  |  180  |  .  |  000"],
     ],
-    caption: "Tras 64 fusiones, «180» tiene un solo ID. El precio de leer el monto puede bajar. Pero un programa que cuenta piezas numéricas para contar dígitos acaba de cambiar su respuesta. ¿Dónde falla esa regla?",
+    caption: "Prueba a contar los dígitos sumando uno por cada pieza formada solo por cifras. ¿Cuándo se equivoca esa regla? Reconstruye el texto con los IDs y vuelve a contar. Comprueba también «$10.540».",
     sources: [tokens],
   },
   {
     type: "terminal",
     hito: "pruebaA",
-    kicker: "A · 15 minutos en pareja, incluida la explicación",
-    title: "¿La orden cuesta menos? ¿Todavía se lee completa?",
-    lines: ["python3 labs/08/u01/laboratorio.py a"],
-    caption: "A · Calcula el costo de mil copias de OC-2041 a 2 CLP por mil tokens de entrada, tarifa ficticia. Revisa folio, fecha y montos. En dos órdenes breves equivalentes en español e inglés, intenta copiar el total leyendo solo 48 tokens. Repite sin recorte. ¿Qué explica la diferencia?",
+    kicker: "A · Parejas · 15 min incluida la explicación",
+    title: "Presupuesta mil órdenes y verifica una copia",
+    lines: [
+      "python3 labs/08/u01/laboratorio.py a",
+      "# Compara UAI-bytes-0-v1 con UAI-bytes-64-v1",
+      "# Conserva los IDs, las piezas y el texto reconstruido",
+    ],
+    caption: "La tarifa de aula es 2 CLP por mil tokens de entrada. Si una orden tiene 250, mil órdenes cuestan 500 CLP. Calcula el costo real del ejercicio con OC-2041. Contrasta el folio, la fecha, los montos, una frase con tilde y un término técnico. ¿Siempre ahorra el segundo vocabulario?",
     sources: [tokens],
   },
   {
     type: "prose",
-    kicker: "18:50 · Ventana y caché",
-    title: "Una cosa es conservar la pista y otra usarla",
+    hito: "copia",
+    kicker: "A · Español e inglés · Copia literal con un límite de 48 tokens",
+    title: "¿Cuándo llega a leerse la cifra completa?",
+    examples: [
+      { label: "ES", before: "La orden de compra incluyó tóner y papel. ", focus: "Total aprobado $10.540." },
+      { label: "EN", before: "The purchase order included toner and paper. ", focus: "Approved total $10.540." },
+    ],
+    paragraphs: [
+      "Para cada vocabulario, predice qué monto podrá copiar el lector con el límite de 48 tokens. Compara la última pieza visible con la copia sin recorte.",
+    ],
+    reveal: "Una diferencia entre estas frases puede deberse al vocabulario aprendido y al recorte. ¿Qué más habría que controlar para comparar el desempeño en dos idiomas?",
+    sources: [tokens, bpe],
+  },
+  {
+    type: "prose",
+    kicker: "18:50 · Prueba B · Ventana de contexto y caché KV",
+    title: "¿Qué parte del documento sigue disponible?",
     paragraphs: [
       "La ventana de contexto limita cuántos tokens están disponibles. Si el recorte elimina la aprobación, ninguna cabeza puede consultar directamente ese fragmento.",
       "La caché KV guarda las claves y los valores de las posiciones previas en cada capa. Al añadir «$» a la respuesta se calculan los nuevos y se reutilizan los de la orden. El ahorro de cálculo exige memoria que crece con la longitud.",
     ],
-    reveal: "La nueva consulta puede mirar las pistas guardadas y su propia posición. ¿Podría equivocarse aunque la orden entera cupiera en la ventana?",
+    reveal: "La caché permite reutilizar trabajo. La atención todavía debe comparar la consulta nueva con las claves visibles. ¿Cuántas comparaciones hace al escribir una pieza más?",
     sources: [cache, posicion],
+  },
+  {
+    type: "table",
+    kicker: "B · Una cabeza de atención causal densa con caché de claves y valores",
+    title: "Al añadir una pieza hace falta una fila nueva",
+    headers: ["Paso", "Qué se conserva", "Qué se calcula"],
+    rows: [
+      ["Leer 100 tokens", "Se guardan 100 claves y 100 valores.", "Se procesan las posiciones de la entrada."],
+      ["Incorporar «$»", "Se reutilizan los 100 pares anteriores.", "Se añaden una clave y un valor. La nueva consulta compara 101 claves."],
+    ],
+    caption: "La fila nueva crece con el prefijo. Guardar los pares consume memoria y evita volver a calcularlos. Si la orden cabe completa y todas las pistas están disponibles, ¿importará dónde pusimos la aprobación?",
+    sources: [cache],
+  },
+  {
+    type: "prose",
+    hito: "estudio",
+    kicker: "6 de julio de 2023 · Prepublicación · TACL 2024",
+    title: "Lost in the Middle puso a prueba el lugar de la evidencia",
+    paragraphs: [
+      "Liu y colaboradores pidieron responder una pregunta con varios documentos. Movieron el documento que contenía la respuesta entre otros que distraían.",
+      "En varias condiciones los modelos acertaron más cuando la información estaba en los extremos. La figura 1 permite comparar modelos. ¿Qué predices para una aprobación en el centro de nuestra orden?",
+    ],
+    reveal: "Separa dos hipótesis. El fragmento pudo quedar fuera de la ventana, o el lector pudo ignorarlo aunque estuviera presente. Diseña una prueba que distinga ambas.",
+    sources: [liu],
   },
   {
     type: "viz",
@@ -666,25 +748,40 @@ export const slides: Slide[] = [
     title: "¿Importa dónde ponemos la aprobación?",
     viz: "uai08-position",
     fallback: "Secuencia fija de distractores: folio, fecha, borrador, copia. Inserta «Total aprobado $10.540.» en el lugar 1, 3 o 5. Tapa los tres bloques interiores y vuelve a leer. Después destápalos todos.",
-    caption: "En P01 compiten un borrador y un total aprobado. Mueve solo la aprobación entre cinco bloques. Un lector consulta los extremos y otro lee todo. Antes de cambiar de lector, predice cuál fallará en el centro y por qué.",
+    caption: "En P01 compiten el borrador de $10.450 y la aprobación de $10.540. Un lector consulta solo los extremos y otro lee los cinco bloques. Mueve la aprobación. ¿Qué resultado depende de la regla que programamos?",
+  },
+  {
+    type: "prose",
+    hito: "control",
+    kicker: "B · Diseñar un control antes de comparar",
+    title: "Dos entradas de igual longitud pueden dar pistas distintas",
+    examples: [
+      { label: "Original", focus: "A A B", after: "   ·   Dos apariciones de A" },
+      { label: "Prueba 1", focus: "A B B", after: "   ·   Dos apariciones de B" },
+      { label: "Prueba 2", focus: "B A A", after: "   ·   Dos apariciones de A" },
+    ],
+    paragraphs: [
+      "El multiconjunto de IDs conserva la cantidad de veces que aparece cada pieza. ¿Con cuál de las dos pruebas puedes estudiar el orden sin cambiar esas cantidades?",
+    ],
+    reveal: "Con la segunda. En la orden conserva también la pregunta y el orden relativo de los distractores. Comprueba los IDs después de unir los fragmentos.",
   },
   {
     type: "terminal",
     kicker: "B · 25 minutos en pareja, incluida la discusión",
-    title: "Para aislar la posición, conserva las repeticiones",
+    title: "Mueve el aprobado y registra tanto la cifra como la cita",
     lines: ["python3 labs/08/u01/laboratorio.py b"],
-    caption: "«A A B» y «A B B» miden lo mismo, pero repiten pistas distintas. El multiconjunto de IDs conserva cuántas veces aparece cada pieza. Verifica que coincida en las tres entradas. Registra acierto y cita por posición. ¿Dónde pondrías la aprobación?",
+    caption: "En P01, predice el resultado al inicio, al centro y al final. Verifica los recuentos de IDs. Cambia de rol en la pareja. Completa seis filas, una por posición y lector. Anota cuándo se copió el monto correcto y qué frase lo respalda.",
   },
   {
     type: "prose",
     hito: "pruebaB",
-    kicker: "6 de julio de 2023 · Prepublicación · TACL 2024",
-    title: "¿El fallo estaba en la regla o en el modelo?",
+    kicker: "B · Discusión de resultados · Límite del simulador",
+    title: "¿Qué harías si las tres posiciones empatan?",
     paragraphs: [
-      "Nuestro lector de extremos omite el centro por diseño. En cambio, Liu y colaboradores movieron una pista en contextos largos y midieron modelos reales. En varias condiciones, los aciertos cayeron en el centro.",
-      "La figura 1 del artículo muestra diferencias entre modelos. Antes de rediseñar la orden comprueba si hubo recorte, mantén la plantilla y revisa los IDs del motor.",
+      "El lector de extremos omite el centro por diseño. El que revisa cada bloque puede empatar en las tres posiciones. Ambos son reglas de aula. Liu y colaboradores midieron modelos de lenguaje.",
+      "Si falla el centro, propone una nueva ubicación para la aprobación. Si hay empate, explica qué conservarías y qué nuevo caso pondrías a prueba.",
     ],
-    reveal: "Propón un orden si falla el centro y otro si empatan. Si el lector sí encuentra la aprobación, ¿qué podría llevarlo a escribir el borrador?",
+    reveal: "Con un modelo real, verifica su plantilla, recorte e IDs y repite las mediciones. Aun cuando pueda leer el aprobado y el borrador, ¿por qué podría elegir el segundo?",
     sources: [liu],
   },
 

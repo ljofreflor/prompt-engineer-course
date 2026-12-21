@@ -6,10 +6,10 @@ Anota primero tu hipótesis. En pareja, una persona ejecuta y la otra verifica. 
 
 ## 1 · De la letra a la orden · 17:00–18:00
 
-1. Individual. Escribe las clases de ПРАВИЛ y APROBADA. Pares CV ___ / consonantes con sucesora ___. ¿Qué perderías al sustituir A por O?
+1. Individual. Escribe las clases de ПРАВИЛ y APROBADA. Pares CV ___ / consonantes con sucesora ___. Reordena las seis letras rusas. ¿Qué frecuencia cambia? En español, ¿qué perderías al sustituir A por O?
 2. En pareja. Con «ad» apuesto por ___ porque ___. Al recuperar el sujeto cambio ___. Construye dos contextos donde aún prefieras el trigrama.
 3. OC-2041. Monto defendible ___ y cita literal ___. Continuación probable ___. Marca qué información falta en el sufijo. ¿Cuántos pasos consume cada monto con cada tokenizador? Marca la primera pieza que separa ambas rutas y explica cómo condiciona la siguiente predicción.
-4. Dibuja un estado recurrente que conserve la pista y otro que la pierda. Dibuja el acceso a los estados en traducción. Propón una forma de prescindir de la recurrencia e indica cómo distinguir el orden.
+4. Dibuja un estado recurrente que conserve la pista y otro que la pierda. Compara el resumen fijo de Cho con dos mezclas de Bahdanau. Dibuja las tres rutas del Transformer. Propón una forma de prescindir de la recurrencia e indica cómo distinguir el orden.
 5. Individual antes de la pausa. En fila 2 predigo que al multiplicar por diez el valor futuro ocurrirá ___ porque ___. Dibuja las posiciones permitidas. Deja esta fila visible.
 
 ## 2 · De la máscara al documento · 18:15–19:15
@@ -24,17 +24,25 @@ Antes de ejecutar, calcula a mano los tres pesos, su suma y la salida. Adjunta c
 | Pares permutados | | | | |
 | Posición añadida y permutación | | | | |
 
-A. Folio, fecha, dos montos, frase con tilde y término técnico. Adjunta la tabla de IDs, piezas y reconstrucciones. Tarifa ___ y costo de mil órdenes ___. Error de conteo ___ y un contraejemplo ___. Para las versiones breves registra por tokenizador e idioma qué pasó con 48 tokens y al retirar el límite. ¿Qué otra tarea medirías antes de hablar de desempeño en español?
+A. Folio, fecha, montos, una frase con tilde y un término técnico. A las 15 fusiones, ¿qué cifra ocupa más piezas? Adjunta la tabla de IDs, piezas y reconstrucciones. Tarifa ___ y costo de mil órdenes ___. Error de conteo ___ y un contraejemplo ___. Para las versiones breves registra por tokenizador e idioma qué pasó con 48 tokens y al retirar el límite. ¿Qué otra tarea medirías antes de hablar de desempeño en español?
 
 | Tokenizador e idioma | Tokens de la orden breve | Final que alcanzas a leer | Copia con límite | Copia completa |
 |---|---|---|---|---|
-| | | | | |
+| Bytes · ES | | | | |
+| Bytes · EN | | | | |
+| 64 fusiones · ES | | | | |
+| 64 fusiones · EN | | | | |
 
 B. Predicción antes de mover la pista ___. Longitud ___ y comprobación de frecuencias ___. Completa una fila por lector y posición.
 
 | Lector | Posición | Monto | Acierto | Cita literal | Respaldo | Límite |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| Extremos | Inicio | | | | | |
+| Extremos | Centro | | | | | |
+| Extremos | Final | | | | | |
+| Todos | Inicio | | | | | |
+| Todos | Centro | | | | | |
+| Todos | Final | | | | | |
 
 ¿Dónde situarías la aprobación según tus resultados? Justifica tu decisión si el centro falla y si hay empate. ¿Qué dato te haría cambiar de diseño?
 

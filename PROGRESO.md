@@ -10,6 +10,8 @@ El guion y el programa mantienen 240 minutos lectivos. Se conserva la pregunta d
 
 **Primera entrega · 69 láminas.** Se rehizo el primer bloque, láminas 1–36. Antes de combinar los valores de atención se distinguen las notas de Cho, las consultas de Bahdanau y las tres rutas del Transformer. Se añadió una comparación de recuentos con las mismas letras en distinto orden. El índice resuelve sus enlaces por tema. Se verificaron el programa, la compilación, los 20 tramos del guion, la proyección y la lectura continua. Siguen tokenización, posición, decodificación, escalamiento y transferencia.
 
+**Segunda entrega · 76 láminas.** El segundo bloque llega hasta la 55. La demostración de pares contrapone la longitud de una ruta a las celdas de la matriz. La de BPE coincide con `Tokenizador(n)` para 0, 1, 8, 15 y 64 fusiones en los dos importes de OC-2041. La hoja separa las cuatro condiciones de copia y las seis de posición. La clase conserva los contrastes de tiempo e IDs incluso cuando los lectores empatan.
+
 ## Registro anterior · Preparación de las 57 láminas
 
 ### 1 · Diagnóstico

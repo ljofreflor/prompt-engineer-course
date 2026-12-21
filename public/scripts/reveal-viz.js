@@ -5585,6 +5585,8 @@
   var registry = {
     "uai08-pairs": vizUai08Lesson,
     "uai08-align": vizUai08Lesson,
+    "uai08-pares-costo": vizUai08Lesson,
+    "uai08-bpe": vizUai08Lesson,
     "uai08-window": vizUai08Lesson,
     "uai08-prefix": vizUai08Lesson,
     "uai08-state": vizUai08Lesson,

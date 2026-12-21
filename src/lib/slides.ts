@@ -54,6 +54,8 @@ export type VizId =
   | "align-tax"
   | "uai08-pairs"
   | "uai08-align"
+  | "uai08-pares-costo"
+  | "uai08-bpe"
   | "uai08-window"
   | "uai08-prefix"
   | "uai08-state"

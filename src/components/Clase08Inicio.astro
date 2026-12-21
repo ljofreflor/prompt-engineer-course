@@ -44,12 +44,13 @@ const entregas = [
 if (!resultados || resultados.length !== entregas.length) throw new Error("Revisar los resultados del programa 08/U1 y sus evidencias");
 const bloques = [numeroU01("inicio"), numeroU01("bloque2"), numeroU01("bloque3"), numeroU01("bloque4")];
 const atajos = [
-  { n: numeroU01("pares"), texto: "Márkov" }, { n: numeroU01("orden"), texto: "OC-2041" },
-  { n: numeroU01("ventana"), texto: "Ventana" }, { n: numeroU01("prefijo"), texto: "Prefijo" }, { n: numeroU01("memoria"), texto: "Memoria" },
+  { n: numeroU01("pares"), texto: "Márkov" },
+  { n: numeroU01("ventana"), texto: "Ventana" }, { n: numeroU01("orden"), texto: "OC-2041" }, { n: numeroU01("prefijo"), texto: "Prefijo" }, { n: numeroU01("memoria"), texto: "Memoria" },
   { n: numeroU01("lstm"), texto: "LSTM" }, { n: numeroU01("cho"), texto: "Cho" },
   { n: numeroU01("bahdanau"), texto: "Bahdanau" },
   { n: numeroU01("transformer"), texto: "Attention Is All You Need" }, { n: numeroU01("consulta"), texto: "Consulta, clave y valor" },
   { n: numeroU01("mascara"), texto: "Máscara" },
+  { n: numeroU01("costo"), texto: "Costo de atención" }, { n: numeroU01("fusiones"), texto: "BPE" },
   { n: numeroU01("posicion"), texto: "Posición" }, { n: numeroU01("muestreo"), texto: "Muestreo" },
   { n: numeroU01("curva"), texto: "Escalamiento" }, { n: numeroU01("laboratorio"), texto: "Laboratorio" },
 ];
