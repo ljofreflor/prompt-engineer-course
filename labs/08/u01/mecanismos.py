@@ -78,7 +78,19 @@ BYTE, BPE = Tokenizador(0), Tokenizador(64)
 def transiciones(palabra, vocales):
     clases = "".join("V" if c in vocales else "C" for c in palabra)
     pares = Counter(a + b for a, b in zip(clases, clases[1:]))
-    return dict(clases=clases, pares=dict(pares), cv=pares["CV"], con_sucesora=pares["CV"] + pares["CC"])
+    return dict(clases=clases, pares=dict(pares),
+                cv=pares["CV"], con_sucesora=pares["CV"] + pares["CC"],
+                vv=pares["VV"], vocales_con_sucesora=pares["VV"] + pares["VC"])
+
+
+def frecuencias_oneguin():
+    """Cálculo con los recuentos de Márkov (1913), traducción de 2006, pp. 594 y 596."""
+    letras, vocales, vv, cc = 20_000, 8_638, 1_104, 3_827
+    # El fragmento comienza y termina en C. Cada V tiene antecesora y sucesora.
+    cv = vocales - vv
+    return dict(letras=letras, vocales=vocales, vv=vv, cc=cc, cv=cv, vc=cv,
+                p_vocal=vocales / letras, p_vocal_tras_c=cv / (cv + cc),
+                p_vocal_tras_v=vv / vocales)
 
 
 def trigrama():

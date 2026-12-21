@@ -20,7 +20,9 @@ El programa tiene 28 horas lectivas en siete sesiones, 92 autónomas y 4 crédit
 
 ### 1 · De las letras a una predicción
 
-En 1913, Márkov comparó categorías de letras en 20.000 letras de *Eugenio Oneguin*. Al reducir una secuencia a vocales y consonantes se pueden contar dependencias y se pierde la identidad de cada letra. En 1948 Shannon generó aproximaciones al inglés con estadísticas de distinto orden. En 1951 midió predicciones de lectores. Reconstruimos la pregunta en español con datos distintos.
+En 1913, Márkov contó vocales y consonantes en 20.000 letras de *Eugenio Oneguin*. De ellas, 8.638 eran vocales. En el texto completo de esa muestra, ¿por qué apostarías por consonante? Después de responder, contrasta tu apuesta con la que harías si la letra anterior fuera una consonante. Usa los recuentos de [Márkov, traducción de 2006, pp. 594 y 596](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6). Al clasificar letras como C y V se pueden contar dependencias y se pierde la identidad de cada letra.
+
+En 1948 Shannon generó aproximaciones al inglés con estadísticas de distinto orden. En 1951 midió predicciones de lectores. Reconstruimos la pregunta en español con datos distintos.
 
 Un **token** es una unidad del vocabulario, representada por un identificador. El prefijo contiene la entrada disponible y lo que ya se emitió. La generación **autorregresiva** calcula una distribución para el token que sigue, elige uno y lo agrega al prefijo. La probabilidad de una secuencia ordenada se obtiene multiplicando las probabilidades condicionales sucesivas. Si el primer paso tiene probabilidad 0,5 y el segundo, dado el primero, 0,4, la ruta tiene probabilidad 0,2. Eso no es la probabilidad de que el monto esté autorizado.
 

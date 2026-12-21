@@ -2,7 +2,8 @@ import type { Slide as BaseSlide, SlideSource } from "../../../lib/slides";
 
 const source = (key: string, label: string, locator: string, url: string): SlideSource =>
   ({ key, label, locator, url });
-const markov = source("markov1913onegin", "Márkov (1913)", "traducción de 2006, resumen", "https://doi.org/10.1017/S0269889706001074");
+const markov = source("markov1913onegin", "Márkov (1913)", "trad. de 2006, pp. 591, 594 y 596", "https://doi.org/10.1017/S0269889706001074");
+const recuento = { ...markov, locator: "traducción de 2006, pp. 594 y 596 · PDF", url: "https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6" };
 const shannon = source("shannon1948communication", "Shannon (1948)", "§3", "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf");
 const lectores = source("shannon1951prediction", "Shannon (1951)", "§3", "https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf");
 const elman = source("elman1990time", "Elman (1990)", "resumen", "https://doi.org/10.1207/s15516709cog1402_1");
@@ -41,8 +42,8 @@ export const lecturasU01 = [
   },
   {
     title: "De la letra al estado",
-    prompt: "Compara el recuento de letras con la generación de muestras y las predicciones de lectores. ¿Qué podría conservar un estado recurrente?",
-    links: [markov, shannon, lectores, elman, lstm, historiaLSTM, bengio],
+    prompt: "Con las páginas 594 y 596, compara la frecuencia de vocales en el texto y después de otra vocal. ¿Qué problema distinto plantea Shannon a sus lectores?",
+    links: [markov, recuento, shannon, lectores, elman, lstm, historiaLSTM, bengio],
   },
   {
     title: "Dos secuencias, tres consultas",
@@ -147,7 +148,7 @@ export const slides: Slide[] = [
       { label: "Cinco pares", focus: "ПР", after: "   ·   РА   ·   АВ   ·   ВИ   ·   ИЛ" },
     ],
     paragraphs: [
-      "Márkov estudió 20.000 letras de la novela en verso de Pushkin. Preguntó si la frecuencia de una vocal cambiaba según la clase de la letra anterior.",
+      "Márkov estudió 20.000 letras del primer capítulo y las primeras dieciséis estrofas del segundo. ¿Cambia la frecuencia de una vocal según la clase de la letra anterior?",
       "En nuestra muestra hay cuatro consonantes. ¿En cuántas puedes observar lo que viene después?",
     ],
     reveal: "Solo en tres. La Л final no abre un par dentro de esta muestra. Señala los pares en que una consonante va seguida de una vocal.",
@@ -159,21 +160,22 @@ export const slides: Slide[] = [
     kicker: "Experimento · Seis letras del texto de Pushkin",
     title: "¿Qué cambia si reordenamos las letras?",
     viz: "uai08-pairs",
-    fallback: "En ПРАВИЛ, los pares CC, CV, VC, CV y VC dan dos CV entre tres pares que comienzan en C. En АИПРВЛ hay tres CC y ningún CV. Al añadir А a la muestra original, la última Л abre un cuarto par que comienza en C.",
-    caption: "Cuenta una oportunidad cada vez que una consonante tiene sucesora. Conserva las letras y cambia su orden. ¿Se conserva la fracción de vocales después de consonante? Prueba luego a añadir А.",
+    fallback: "ПРАВИЛ da CC, CV, VC, CV y VC. Hay dos CV de tres pares que empiezan con C y cero VV de dos que empiezan con V. Repite con АИПРВЛ y con ПРАВИЛА.",
+    caption: "Cuenta por separado los pares que empiezan en C y los que empiezan en V. En cada grupo, ¿cuántos terminan en vocal? Reordena sin cambiar las letras. Luego añade А. ¿Por qué ahora cuenta la Л?",
     sources: [markov],
   },
   {
     type: "table",
     kicker: "1913 · Del recuento a una predicción de primer orden",
-    title: "Dos textos con las mismas vocales dan apuestas distintas",
-    headers: ["Muestra de aula", "Vocales entre todas las letras", "Vocales después de C"],
+    title: "En Oneguin, ¿qué ganas al mirar una letra atrás?",
+    headers: ["Muestra", "Vocales en total", "Vocal tras C", "Vocal tras V"],
     rows: [
-      ["ПРАВИЛ", "2 de 6", "2 de 3"],
-      ["АИПРВЛ · reordenada", "2 de 6", "0 de 3"],
+      ["ПРАВИЛ", "2 de 6", "2 de 3", "0 de 2"],
+      ["АИПРВЛ · reordenada", "2 de 6", "0 de 3", "1 de 2"],
+      ["Márkov · 20.000 letras", "43,19 %", "≈ 66,3 %", "≈ 12,8 %"],
     ],
-    caption: "Un modelo de primer orden usa solo la clase anterior para asignar probabilidades a la siguiente. Aquí el orden cambia el recuento. Con seis letras, ¿te atreverías a afirmar que jamás habrá una vocal después de C?",
-    sources: [markov, shannon],
+    caption: "Un modelo de primer orden usa solo la clase anterior para predecir la siguiente. En el texto de Márkov, sin esa pista conviene apostar por consonante. Acabas de leer una C. ¿Cambiarías tu apuesta? ¿Sabes ya qué letra escribir?",
+    sources: [recuento],
   },
   {
     type: "image",

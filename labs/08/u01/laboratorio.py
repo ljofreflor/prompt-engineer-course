@@ -10,13 +10,15 @@ import platform
 from pathlib import Path
 
 from documentos import CONSIGNA, ORDEN, RAIZ, linea_base, prueba_a, prueba_b
-from mecanismos import (CONFIGS, LOGITS, MONTOS, PREFIJO, consultar_orden, controles, escala, nucleo,
-                         transiciones, trigrama)
+from mecanismos import (CONFIGS, LOGITS, MONTOS, PREFIJO, consultar_orden, controles, escala,
+                         frecuencias_oneguin, nucleo, transiciones, trigrama)
 
 
 def apertura():
     return {
         "oneguin": transiciones("ПРАВИЛ", "АЕЁИОУЫЭЮЯ"),
+        "reordenada": transiciones("АИПРВЛ", "АЕЁИОУЫЭЮЯ"),
+        "oneguin_1913": frecuencias_oneguin(),
         "orden": transiciones("APROBADA", "AEIOU"),
         "pago": transiciones("APROBADO", "AEIOU"),
         "orden_fuente": ORDEN["texto"],
@@ -34,7 +36,7 @@ def prueba_c():
 
 # El tipo identifica el alcance incluso cuando se guarda una sola etapa.
 ETAPAS = {
-    "inicio": ("cálculo exacto · muestras de aula", apertura),
+    "inicio": ("cálculo con recuentos publicados y muestras de aula", apertura),
     "atencion": ("cálculo exacto · una cabeza didáctica", controles),
     "a": ("cálculo exacto · tokenizadores didácticos y tarifa supuesta", prueba_a),
     "b": ("simulación · lector de extremos y lector completo", prueba_b),
@@ -48,7 +50,7 @@ def guardar(datos, carpeta):
     """Escribe en un directorio nuevo por corrida. Conserva la evidencia anterior."""
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=False)
-    informe = {"python": platform.python_version(), "version_lab": "1.1",
+    informe = {"python": platform.python_version(), "version_lab": "1.2",
                "consigna": CONSIGNA, "etapas": datos}
     (carpeta / "registro.json").write_text(
         json.dumps(informe, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -63,7 +65,13 @@ def guardar(datos, carpeta):
 
 def resumen(etapa, datos):
     if etapa == "inicio":
-        for caso in ("oneguin", "orden", "pago"):
+        for caso in ("oneguin", "reordenada"):
+            print(caso, datos[caso])
+        estudio = datos["oneguin_1913"]
+        print("Márkov (1913) · 20.000 letras · cálculo a partir de los recuentos publicados")
+        print(f"Vocal {estudio['p_vocal']:.2%} · tras C {estudio['p_vocal_tras_c']:.1%} · "
+              f"tras V {estudio['p_vocal_tras_v']:.1%}".replace(".", ","))
+        for caso in ("orden", "pago"):
             print(caso, datos[caso])
         print(datos["orden_fuente"])
         print(*datos["reconstrucciones"], sep="\n")

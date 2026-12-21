@@ -33,3 +33,5 @@ Append-only. Formato: `## [YYYY-MM-DD] ingest|query|lint | resumen`
 ## [2026-12-21] lint | 08/U1 · [Historia de las versiones](synthesis/acid-08-u01.md). La nota de unas 94 láminas del día 16 precede a la reescritura. El paquete de GitHub Pages de e1d1bd4 contiene 48 y la presentación de 667533f tiene 57.
 
 ## [2026-12-21] query | 08/U1 · [Reconstrucción en 90 láminas](synthesis/acid-08-u01.md). El [guion](../labs/hours/guiones/08-genai-llms-u01.md) articula 20 tramos y 14 experimentos con los [cinco resultados](synthesis/teach-08-u01.md). El índice permite buscar por número, título, autor o año.
+
+## [2026-12-21] ingest | 08/U1 · [Márkov, traducción de 2006](https://doi.org/10.1017/S0269889706001074), pp. 594 y 596. La lámina 4 y el [laboratorio](../labs/08/u01/README.md) distinguen el recuento de cinco pares de los 19.999 pares del estudio.

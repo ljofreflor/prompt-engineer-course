@@ -23,7 +23,7 @@ Una persona puede adivinar una letra mirando el sujeto. Autorizar un gasto exige
 
 | Hora | Láminas | Problema, intervención y producto |
 |---|---|---|
-| 17:00–17:20 | 1–16 | Márkov, Shannon y un trigrama de aula. Cambiar el primer importe conservando el sufijo. Guardar conteos, predicción y cita. |
+| 17:00–17:20 | 1–16 | Márkov, Shannon y un trigrama de aula. Comparar cinco pares con las frecuencias de 1913. Cambiar el primer importe conservando el sufijo. Guardar conteos, predicción y cita. |
 | 17:20–18:00 | 17–36 | RNN, LSTM y dos redes recurrentes de traducción. Dibujar qué llega al decodificador y por qué un resumen puede perder la pista. Proponer una alternativa antes de la lámina 26. Dejar la segunda fila enmascarada y registrar una apuesta. |
 | 18:00–18:15 | 36 | Pausa. Conservar el estado de la pizarra. |
 | 18:15–18:35 | 37–43 | Completar la fila, cambiar el valor futuro, restaurarlo y quitar la máscara. Distinguir peso, acceso y posición. Entregar el cálculo, el código y una conclusión limitada a la cabeza estudiada. |

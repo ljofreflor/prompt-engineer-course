@@ -6,7 +6,7 @@ Anota primero tu hipótesis. En pareja, una persona ejecuta y la otra verifica. 
 
 ## 1 · De la letra a la orden · 17:00–18:00
 
-1. Individual. Escribe las clases de ПРАВИЛ y APROBADA. Pares CV ___ / consonantes con sucesora ___. Reordena las seis letras rusas. ¿Qué frecuencia cambia? En español, ¿qué perderías al sustituir A por O?
+1. Individual. Escribe las clases de ПРАВИЛ y APROBADA. Pares CV ___ / consonantes con sucesora ___. Pares VV ___ / vocales con sucesora ___. Reordena las seis letras rusas. Compara con Márkov. ¿Por qué podría engañarte la primera coincidencia? En español, ¿qué perderías al sustituir A por O?
 2. En pareja. Con «ad» apuesto por ___ porque ___. Al recuperar el sujeto cambio ___. Construye dos contextos donde aún prefieras el trigrama.
 3. OC-2041. Monto defendible ___ y cita literal ___. Continuación probable ___. Marca qué información falta en el sufijo. ¿Cuántos pasos consume cada monto con cada tokenizador? Marca la primera pieza que separa ambas rutas y explica cómo condiciona la siguiente predicción.
 4. Dibuja un estado recurrente que conserve la pista y otro que la pierda. Compara el resumen fijo de Cho con dos mezclas de Bahdanau. Dibuja las tres rutas del Transformer. Propón una forma de prescindir de la recurrencia e indica cómo distinguir el orden.

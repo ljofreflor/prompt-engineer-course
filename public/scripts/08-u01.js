@@ -74,14 +74,16 @@
         });
         pares.forEach((par, j) => {
           const medio = x(j + .5);
-          const cv = par === "CV";
+          const terminaEnVocal = par[1] === "V";
           capa.append("path").attr("d", "M" + x(j) + ",147 L" + medio + ",171 L" + x(j+1) + ",147")
-            .attr("stroke", cv ? c.primaryDark : c.border).attr("stroke-width", cv ? 4 : 2).attr("fill", "none");
-          texto(capa, medio, 207, par, 28, cv ? 800 : 400);
+            .attr("stroke", terminaEnVocal ? c.primaryDark : c.border).attr("stroke-width", terminaEnVocal ? 4 : 2).attr("fill", "none");
+          texto(capa, medio, 207, par, 28, terminaEnVocal ? 800 : 400);
         });
-        const oportunidades = pares.filter(p => p[0] === "C").length;
-        const aciertos = pares.filter(p => p === "CV").length;
-        estado.text(series[i] + " · " + oportunidades + " consonantes con sucesora · " + aciertos + " pares CV · Frecuencia " + aciertos + "/" + oportunidades);
+        const frecuencia = previa => {
+          const grupo = pares.filter(par => par[0] === previa);
+          return grupo.filter(par => par[1] === "V").length + "/" + grupo.length;
+        };
+        estado.text(series[i] + " · Vocal tras C " + frecuencia("C") + " · Vocal tras V " + frecuencia("V"));
       }
       opciones("Muestra de aula", ["Texto de inicio", "Reordenar letras", "Añadir А al original"], 0, dibujar);
       dibujar(0);

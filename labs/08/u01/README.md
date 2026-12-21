@@ -29,7 +29,9 @@ Son **240 minutos lectivos**. Las pausas van de 18:00 a 18:15 y de 20:15 a 20:30
 
 ## ¿Qué hizo perder la pista?
 
-Empieza con «La orden fue aprobad_» y «El pago fue aprobad_». Las dos terminaciones son vocales y las dos vienen detrás de «ad». Para decidir la letra tuviste que volver al sujeto. En la orden de compra la pista que importa cambia. Ahora necesitas distinguir «autorizada» de «subtotal». Anota tu predicción antes de mirar cada resultado y conserva el primer intento.
+En la lámina 3 cuenta los pares que empiezan en C y en V. ¿Qué fracción de cada grupo termina en V? Compara ПРАВИЛ con АИПРВЛ. La etapa `inicio` guarda los dos recuentos y reconstruye las frecuencias de la lámina 4 en `oneguin_1913`. Usa los recuentos publicados por [Márkov, traducción de 2006, pp. 594 y 596](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6). Son 19.999 pares en 20.000 letras. No se requiere descargar la novela.
+
+Pasa a «La orden fue aprobad_» y «El pago fue aprobad_». Las dos terminaciones son vocales y las dos vienen detrás de «ad». Para decidir la letra tuviste que volver al sujeto. En la orden de compra la pista que importa cambia. Ahora necesitas distinguir «autorizada» de «subtotal». Anota tu predicción antes de mirar cada resultado y conserva el primer intento.
 
 ## Dos predicciones para una orden
 

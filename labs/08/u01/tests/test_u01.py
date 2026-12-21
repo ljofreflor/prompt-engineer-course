@@ -28,6 +28,19 @@ class Secuencia(unittest.TestCase):
         self.assertEqual(inicio["orden"]["cv"], 3)
         self.assertEqual(m.transiciones("Л", "А")["con_sucesora"], 0)
 
+    def test_orden_y_frecuencias_de_oneguin(self):
+        muestra = lab.apertura()
+        original, permutada = muestra["oneguin"], muestra["reordenada"]
+        self.assertEqual(sorted(original["clases"]), sorted(permutada["clases"]))
+        for fila, cv, vv in [(original, 2, 0), (permutada, 0, 1)]:
+            self.assertEqual((fila["cv"], fila["con_sucesora"]), (cv, 3))
+            self.assertEqual((fila["vv"], fila["vocales_con_sucesora"]), (vv, 2))
+        libro = muestra["oneguin_1913"]
+        self.assertEqual(sum(libro[p] for p in ("vv", "vc", "cv", "cc")), libro["letras"] - 1)
+        self.assertAlmostEqual(libro["p_vocal"], 0.4319)
+        self.assertAlmostEqual(libro["p_vocal_tras_c"], 0.663, places=3)
+        self.assertAlmostEqual(libro["p_vocal_tras_v"], 0.128, places=3)
+
     def test_control_cambia_una_cifra_completa(self):
         a, b = lab.apertura()["reconstrucciones"]
         self.assertEqual(a.replace(*m.MONTOS), b)

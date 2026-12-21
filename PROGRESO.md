@@ -18,6 +18,8 @@ El guion y el programa mantienen 240 minutos lectivos. Se conserva la pregunta d
 
 **Índice y comprobaciones.** La [página de la unidad](https://ljofreflor.github.io/prompt-engineer-course/cursos/08-genai-llms/u01/#indice) y la [presentación](https://ljofreflor.github.io/prompt-engineer-course/cursos/08-genai-llms/u01/clase/) permiten buscar por número, título, autor o año. Se comprobaron los 90 destinos en móvil y proyección, cinco ecuaciones centradas, 35 láminas con revelado y 69 combinaciones con teclado en 14 experimentos. Se verificó la lectura con y sin JavaScript. Los resultados del programa se contrastaron con el Word. El ensayo en la sala, la medición en un modelo real y el tiempo que requiere cada grupo siguen pendientes.
 
+**Contraste con la fuente de 1913.** Las láminas 3 y 4 permiten contar los pares CV y VV y contrastarlos con 19.999 pares del estudio de Márkov. La versión 1.2 del laboratorio calcula el 43,19 % de vocales, el 66,3 % tras consonante y el 12,8 % tras vocal a partir de las páginas 594 y 596 de la traducción de 2006. Coinciden tabla, código y cuaderno. Se ejecutaron 19 pruebas y las 11 celdas desde la descarga.
+
 ## Registro anterior · Preparación de las 57 láminas
 
 ### 1 · Diagnóstico
