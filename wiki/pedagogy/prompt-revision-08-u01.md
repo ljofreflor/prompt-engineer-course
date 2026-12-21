@@ -74,3 +74,12 @@ Detectar → localizar láminas y evidencia → formular diagnóstico → contra
 - Mantener inventario bibliográfico de programas, fecha de consulta, enlaces, duración, prerrequisitos, ejercicios, evaluación y licencia de reutilización; no reproducir diapositivas o materiales de terceros sin permiso/licencia.
 - Separar claramente **auditoría curricular** de curiosidades surgidas en conversación (Sparse GPT, series temporales, cripto, EMD), que no deben incorporarse al curso por inercia.
 - Estado: benchmarking inicial documentado; falta cotejo exhaustivo contra programa oficial y cronograma de cada una de las siete unidades. No se modificaron diapositivas.
+
+## Diseño docente presencial integral: siete sesiones de cuatro horas (2026-12-21)
+- **Escala real:** siete clases presenciales de 240 minutos, 28 horas totales. El docente considera que su reputación profesional depende de poder presentar, argumentar, mantener interés y responder preguntas con solvencia. No evaluar únicamente corrección técnica o cantidad de diapositivas.
+- **Unidad de diseño:** cada sesión y el curso completo. Elaborar matriz de progresión entre las siete unidades: prerrequisitos, objetivos oficiales, habilidades demostrables, ejemplos recurrentes, práctica, evaluación, transferencia y puente a la sesión siguiente.
+- **Por sesión:** cronograma realista de 240 minutos con apertura, recuperación de lo anterior, explicación, demostración, práctica individual/grupal, discusión, pausas, verificación de aprendizaje y cierre. No imponer una distribución fija a todas las clases; adecuarla a objetivos y audiencia.
+- **Guion docente separado de diapositivas:** propósito de cada lámina, explicación oral, ejemplo, transición, preguntas previsibles y respuestas, dificultades comunes, duración y plan alternativo ante demoras o fallas técnicas.
+- **Ensayo presencial:** realizar ensayo cronometrado, idealmente con preguntas simuladas, validando ritmo, cambios de actividad, interacción, herramientas y duración. Revisar sobrecarga cognitiva, bloques demasiado teóricos y tiempo muerto.
+- **Identidad visual:** preservar dibujos propios y estilo artístico del curso, sin sacrificar claridad de títulos, conceptos y ejemplos. Benchmark de cursos externos como comparación, no como molde ni material para copiar.
+- **Criterio de aprobación:** contenido correcto + narrativa convincente + actividades funcionales + viabilidad temporal + continuidad entre sesiones. No modificar aún diapositivas: mantener como requisitos del prompt evolutivo para revisión posterior.
