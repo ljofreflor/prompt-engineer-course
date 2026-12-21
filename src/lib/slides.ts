@@ -55,6 +55,7 @@ export type VizId =
   | "uai08-window"
   | "uai08-prefix"
   | "uai08-state"
+  | "uai08-query"
   | "uai08-mask"
   | "uai08-position"
   | "uai08-nucleus"

@@ -10,7 +10,7 @@ import platform
 from pathlib import Path
 
 from documentos import CONSIGNA, ORDEN, RAIZ, linea_base, prueba_a, prueba_b
-from mecanismos import (CONFIGS, LOGITS, MONTOS, PREFIJO, controles, escala, nucleo,
+from mecanismos import (CONFIGS, LOGITS, MONTOS, PREFIJO, consultar_orden, controles, escala, nucleo,
                          transiciones, trigrama)
 
 
@@ -22,6 +22,7 @@ def apertura():
         "orden_fuente": ORDEN["texto"],
         "reconstrucciones": [PREFIJO.format(monto=m) for m in MONTOS],
         "trigrama": trigrama(),
+        "consulta_oc": [dict(q=q, **consultar_orden(q)) for q in (1, -1, 0)],
     }
 
 
@@ -68,6 +69,7 @@ def resumen(etapa, datos):
         print(*datos["reconstrucciones"], sep="\n")
         print("Piezas", datos["trigrama"]["respuestas"])
         print(*datos["trigrama"]["pasos"], sep="\n")
+        print("Láminas 20 y 21 · Las tres consultas se guardan en el campo consulta_oc de registro.json.")
     elif etapa == "a":
         for nombre, informe in datos.items():
             print(nombre, "· tarifa CLP por mil tokens", informe["tarifa_clp_por_mil"])

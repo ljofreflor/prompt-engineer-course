@@ -39,6 +39,14 @@ class Secuencia(unittest.TestCase):
         self.assertEqual(len(x), len(y))
         self.assertEqual(x[-2:], y[-2:])
 
+    def test_una_orden_tres_consultas(self):
+        for q, w, y in [(1, 1/3, 8), (-1, 2/3, 6), (0, 1/2, 7)]:
+            r = m.consultar_orden(q)
+            self.assertAlmostEqual(r["pesos"][0], w)
+            self.assertAlmostEqual(r["pesos"][1], 1-w)
+            self.assertAlmostEqual(r["salida"], y)
+        self.assertGreater(m.consultar_orden(2)["salida"], m.consultar_orden(1)["salida"])
+
     def test_causal_y_controles(self):
         casos = m.controles()
         self.assertEqual(casos["referencia"]["pesos"], [0.25, 0.75, 0])

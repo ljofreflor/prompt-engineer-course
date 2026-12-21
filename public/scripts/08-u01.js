@@ -138,6 +138,46 @@
       dibujar();
     }
 
+    function consulta() {
+      // Una coordenada ficticia por pista. Los importes identifican el texto,
+      // mientras que las señales 4 y 10 son los valores de la cabeza.
+      const pistas = [
+        { nombre: "Subtotal", monto: "$225.000", k: 0, v: 4 },
+        { nombre: "Aprobación", monto: "$180.000", k: Math.log(2), v: 10 },
+      ];
+      const columnas = [138, 337, 499, 740, 980];
+      ["Pista en la orden", "Clave K", "Puntaje", "Peso", "Valor V"].forEach((s, i) =>
+        texto(svg, columnas[i], 26, s, 23, 800));
+      const filas = pistas.map(({ nombre, monto, k, v }, i) => {
+        const y = 40 + i * 96;
+        caja(svg, 6, y, 1068, 86);
+        texto(svg, columnas[0], y + 34, nombre, 24, 800);
+        texto(svg, columnas[0], y + 66, monto, 24);
+        texto(svg, columnas[1], y + 52, k ? "ln 2" : "0", 27);
+        texto(svg, columnas[4], y + 52, v, 29, 800);
+        return {
+          puntaje: texto(svg, columnas[2], y + 52, "", 27),
+          barra: caja(svg, 608, y + 16, 0, 54, c.primary),
+          peso: texto(svg, columnas[3], y + 52, "", 26, 800),
+        };
+      });
+      function dibujar(i) {
+        const q = [1, -1, 0][i];
+        const masas = pistas.map(d => Math.exp(q * d.k));
+        const total = d3.sum(masas);
+        const pesos = masas.map(m => m / total);
+        filas.forEach(({puntaje, barra, peso}, j) => {
+          puntaje.text(!j || !q ? "0" : q > 0 ? "ln 2" : "−ln 2");
+          mover(barra).attr("width", 264 * pesos[j]);
+          peso.text(fmtPct(pesos[j]));
+        });
+        const mezcla = d3.sum(pistas, (d,j) => pesos[j] * d.v);
+        estado.text(`Consulta Q = ${q} · Salida de la cabeza = ${numero(mezcla, 0)} · La salida representa una señal interna de la red.`);
+      }
+      opciones("Consulta de la misma orden", ["Monto aprobado", "Subtotal", "Sin preferencia"], 0, dibujar);
+      dibujar(0);
+    }
+
     function mascara() {
       let fila = 1, causal = true;
       const tabla = [];
@@ -267,7 +307,8 @@
     }
 
     const ejemplos = {
-      "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria, "uai08-mask": mascara,
+      "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria,
+      "uai08-query": consulta, "uai08-mask": mascara,
       "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-loss": perdida,
     };
     ejemplos[host.dataset.viz]();

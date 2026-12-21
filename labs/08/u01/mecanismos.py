@@ -111,11 +111,11 @@ CLAVES = (0.0, log(3), 9.0)
 VALORES = (2, 6, 100)
 
 
-def atencion(fila=2, claves=CLAVES, valores=VALORES, causal=True, posicion=False):
-    """Una cabeza, todas las consultas escalares iguales a 1. Filas desde 1."""
+def atencion(fila=2, claves=CLAVES, valores=VALORES, causal=True, posicion=False, q=1):
+    """Una cabeza con una coordenada por vector. La primera fila es la 1."""
     if not 1 <= fila <= len(claves) or len(claves) != len(valores):
         raise ValueError("Revisa la fila y los pares clave-valor")
-    q, dk = 1, 1
+    dk = 1
     puntajes = []
     for j, k in enumerate(claves, start=1):
         # Control de posición sintético. Esta bonificación no reproduce la señal de Vaswani.
@@ -125,6 +125,11 @@ def atencion(fila=2, claves=CLAVES, valores=VALORES, causal=True, posicion=False
     pesos = softmax(puntajes)
     salida = fsum(p * v for p, v in zip(pesos, valores))
     return dict(pesos=pesos, salida=salida)
+
+
+def consultar_orden(q):
+    """Láminas 20 y 21. Cada pista aporta una señal interna, no una cantidad en CLP."""
+    return atencion(claves=(0, log(2)), valores=(4, 10), q=q)
 
 
 def controles():
