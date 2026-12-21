@@ -153,7 +153,14 @@
   background: var(--r-link-color-dark);
   font-weight: 800;
 }
-.u01 .reveal .slide-equation__math { font-size: 1.03em; margin: .1em 0 .75em; }
+.u01 .reveal .slide-equation__math {
+  align-self: center;
+  box-sizing: border-box;
+  font-size: 1.03em;
+  margin: .1em auto .75em;
+  text-align: center;
+}
+.u01 .reveal .slide-equation__math .katex-display > .katex { text-align: center; }
 .u01 .reveal .slides section.slide-terminal .uai-terminal { margin: 0 0 24px; }
 .u01 .reveal .slides section.slide-terminal .uai-terminal__body {
   font-size: 24px;
@@ -281,7 +288,7 @@ html:has(.u01-lectura), .u01-lectura {
   }
   .u01-lectura .reveal .slides section .slide-equation__math {
     padding: .55rem .35rem;
-    font-size: min(5vw, 1.23rem);
+    font-size: min(4.4vw, 1.23rem);
   }
   .u01-lectura .reveal .slides section .uai-terminal__body { white-space: pre-wrap; word-break: break-word; }
 }
