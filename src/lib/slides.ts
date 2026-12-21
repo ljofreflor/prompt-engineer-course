@@ -52,6 +52,12 @@ export type VizId =
   | "portability-edge"
   | "decode-controls"
   | "align-tax"
+  | "uai08-window"
+  | "uai08-state"
+  | "uai08-mask"
+  | "uai08-position"
+  | "uai08-nucleus"
+  | "uai08-loss"
   | "uai08-isoflop"
   | "uai08-next-token-loss"
   | "uai08-attribution"
@@ -77,17 +83,27 @@ export type SlideSource = {
 };
 
 export type Slide = { sources?: SlideSource[] } & (
-  | { type: "title"; kicker: string; title: string; subtitle?: string }
-  | { type: "bullets"; kicker?: string; title: string; items: string[] }
-  | { type: "prose"; kicker?: string; title: string; paragraphs: string[] }
+  | { type: "title"; kicker: string; title: string; subtitle?: string; illustration?: { src: string; alt: string; reveal: string } }
+  | { type: "bullets"; kicker?: string; title: string; items: string[]; resources?: boolean }
+  | { type: "prose"; kicker?: string; title: string; paragraphs: string[]; reveal?: string }
   | { type: "equation"; kicker?: string; title: string; latex: string; explanation?: string }
-  | { type: "section"; title: string; subtitle?: string }
+  | { type: "section"; title: string; subtitle?: string; prompt?: string }
+  | {
+      type: "table";
+      kicker: string;
+      title: string;
+      headers: string[];
+      rows: string[][];
+      caption: string;
+      animate?: string;
+    }
   | {
       type: "image";
       kicker?: string;
       title: string;
       src: string;
       alt: string;
+      prompt?: string;
       caption?: string;
     }
   | {
@@ -95,6 +111,7 @@ export type Slide = { sources?: SlideSource[] } & (
       kicker?: string;
       title: string;
       viz: VizId;
+      fallback?: string;
       caption?: string;
     }
   | {

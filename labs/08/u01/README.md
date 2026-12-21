@@ -1,10 +1,73 @@
-# U1 · Línea base de extracción documental
+# Clase 1 · ¿Cuánto pasado necesitamos para predecir el futuro?
 
-Usa textos sintéticos para distinguir tres señales: salida JSON válida, valor correcto y abstención respaldada. Registra qué cambió en cada corrida para poder repetirla.
+Una orden de compra ofrece tres cifras plausibles. Guarda por separado la cifra que crees que continuaría el texto y la que autoriza el documento. Al final tendrás que explicar por qué pueden diferir. Todos los textos son sintéticos.
+
+**Antes de abrir los resultados**, prepara la [hoja de trabajo](hoja.md). La [guía autónoma](prelectura.md) incluye el diagnóstico previo, la lectura y el mapa del curso. El [cuaderno](clase1.ipynb) y la terminal usan los mismos módulos. Puedes completar toda la práctica desde la terminal.
+
+## Preparación autónoma
+
+Python 3.10 o posterior y una copia de `labs/08/u01/` junto a `labs/08/ordenes/oc-2041.json`. Sin paquetes de Python adicionales, red, credenciales, GPU ni servicios. Desde la raíz del repositorio o del paquete de alumnos, comprueba el entorno antes de la clase.
+
+```bash
+python3 --version
+python3 labs/08/u01/laboratorio.py comprobar
+```
+
+La demostración completa se reproduce con `python3 labs/08/u01/laboratorio.py`. En el repositorio, `make lab-08-u01` es equivalente y `make test-08-u01` comprueba el solucionario. Úsala **después** de hacer tus predicciones. Para trabajar en clase ejecuta una etapa a la vez, según la tabla. Si usas Jupyter, abre el cuaderno en su propia carpeta o desde la raíz. No necesita internet una vez instalado el entorno de cuadernos.
+
+| Reloj | Añade la etapa a `python3 labs/08/u01/laboratorio.py` | Acción y evidencia |
+|---|---|---|
+| 17:00–17:20 | `inicio` | Cuenta pares, compara las terminaciones y conserva la predicción inicial. |
+| 17:20–18:00 y 18:15–18:35 | `atencion` | Dibuja la máscara, entrega la fila calculada a mano y contrasta tres ejecuciones. |
+| 18:35–18:50 | `a` | Compara segmentos, reconstrucción, errores y costo por mil órdenes. |
+| 18:50–19:15 | `b` | Mueve la misma pista y compara exactitud y respaldo por posición. |
+| 19:15–19:55 | `c` | Calcula el núcleo, evalúa tres configuraciones y audita el JSON. |
+| 19:55–20:15 y 20:30–20:45 | `escala` | Compara dos planes y justifica una medición para decidir. |
+| 20:45–21:30 | `pilotos` | Aplica tu configuración a los tres documentos, intercambia tablas y resuelve un caso individual. |
+
+Son **240 minutos lectivos**. Las pausas van de 18:00 a 18:15 y de 20:15 a 20:30. En modalidad híbrida, cada pareja comparte la hoja y alterna quién ejecuta y quién cuestiona la conclusión. Trabajo formativo.
+
+## Dos predicciones para una orden
+
+Lee solo el campo `texto` de [OC-2041](../ordenes/oc-2041.json). Anota el fragmento que autoriza la cifra. Después trabaja con esta reconstrucción de aula, separada del original.
+
+> Se aprobaron $180.000 para las resmas y, tras revisar el tóner, el subtotal y el IVA, el monto aprobado fue ___
+
+Sustituye solo el primer monto por $225.000. Un trigrama predice la pieza siguiente a partir de las dos últimas. Inspecciona la tabla entrenada con tres ejemplos «fue $180.000», «fue $180.000» y «fue $225.000». Compara el sufijo antes y después de escribir el signo de pesos. ¿Qué puede saber el trigrama y qué puede justificar un lector de la orden?
+
+## De la consulta a la combinación
+
+Usa [mecanismos.py](mecanismos.py). Tapa lo que queda a la derecha de la segunda posición. Con consulta 1, dimensión 1, claves 0, ln(3), 9 y valores 2, 6, 100, exponencia las afinidades visibles, divide por la suma y combina valores. Anota tu predicción antes de la pausa. Al volver, contrasta con Python.
+
+1. Corre la fila original. Cambia únicamente el tercer valor a 1.000. Restaura 100 y desactiva la máscara. Copia el código que corriste y registra pesos y salidas.
+2. Permuta juntos los dos primeros pares clave–valor con consulta fija. Prueba otra vez con un sesgo de ln(2) en la segunda columna. Es una intervención artificial, diferente de la señal sinusoidal de 2017.
+3. Repite la permutación en la fila 1. Identifica qué par pertenece ahora al conjunto visible. ¿Hasta dónde alcanza la equivalencia que observaste en la fila 2?
+
+## A · ¿Cuántas unidades cobran y cuántas cifras hay?
+
+`UAI-bytes-0-v1` asigna a cada byte UTF-8 su ID. `UAI-bytes-64-v1` aprende 64 fusiones BPE, en el corpus didáctico fijado en el código. Ambos separan palabras, grupos de hasta tres dígitos y signos antes de fusionar, sin unidades especiales. Una pieza incompleta se imprime en hexadecimal. Se reconstruyen los bytes juntos antes de volver al texto.
+
+Contrasta folio, fecha, $10.540, $180.000, $225.000, 180000, español y términos técnicos. Registra IDs, piezas y el caso en que contar piezas numéricas falle al contar dígitos. Busca también un empate. Para mil copias del campo `texto` de OC-2041 usa una tarifa ficticia de 2 CLP por mil tokens de entrada. Excluye la consigna, la respuesta y cualquier descuento. Un costo menor en este ejemplo no permite inferir calidad de un modelo ni una tarifa para todo el español.
+
+## B · ¿Qué cambia al mover la pista?
+
+En [documentos.py](documentos.py), P01 ampliado tiene cinco bloques. Se mueve solo «Total aprobado $10.540.» al primero, tercero y quinto. Folio, fecha, borrador y copia de archivo mantienen su orden relativo. Se antepone la misma consigna. Antes de comparar, verifica con `Counter` el multiconjunto de IDs de la entrada completa. La igualdad de longitudes o de conjuntos sin multiplicidad sería insuficiente.
+
+Compara un lector que solo consulta los extremos con otro que recorre los cinco bloques. Ambos buscan la etiqueta literal. Registra por posición el monto exacto, si la cita lo respalda y los casos sin respuesta. Un empate también cuenta. Discute qué parte del efecto programaste tú y qué falta medir en un modelo.
+
+## C · ¿Qué puede cambiar el muestreo?
+
+Los cuatro puntajes de partida son logaritmos naturales de 0,60, 0,25, 0,10 y 0,05. Para (T, p) igual a (1, 0,80), (2, 0,80) y (1, 0,90), anticipa primero los candidatos. Compara cada variante con la primera. Divide los puntajes por T, normaliza con softmax, ordena, conserva el prefijo mínimo que alcance p y vuelve a normalizar. Comprueba la suma y contrasta con escoger el máximo.
+
+En el simulador cada candidato representa una **continuación completa** para aislar el muestreo. Un generador real decide token a token. A toma la primera cifra monetaria, B busca «Total aprobado», C se abstiene y D contesta en prosa. A y B pueden producir el mismo texto. `--regla etiqueta` hace que A también verifique la etiqueta. No cambia los puntajes. En cada configuración se reutilizan las semillas 0, 1 y 2. Fijar la semilla controla esta secuencia pseudoaleatoria en el mismo entorno. En un servidor pueden cambiar el modelo, el orden de operaciones o el muestreador.
+
+## Escalamiento
+
+Calcula ambos productos con seis operaciones por parámetro y token. En `escala`, lee la curva de pérdida estimada en nats por token entre 0,5 y 4 mil millones de parámetros. Para cada tamaño se elige el número de tokens que mantiene el presupuesto de entrenamiento. Se evalúa la ecuación 10 del [apéndice D.2 de Hoffmann et al.](https://arxiv.org/pdf/2203.15556) con los coeficientes publicados y redondeados. Es una reconstrucción del ajuste. No se entrenó ningún modelo. Separa la hipótesis de pérdida, el costo de servir y el acierto en órdenes.
 
 ## Casos piloto
 
-Para los tres campos, copia el valor tal como está escrito en la fuente. El monto es el **total aprobado**. Si falta un campo, devuelve el valor JSON `null`. Los fragmentos de evidencia se anotan en el registro de resultados.
+Etiquetas compartidas **para calibrar**. Mantén aparte los documentos reservados del proyecto. Copia literalmente los datos y usa la fecha del documento. En OC-2041 es la fecha de emisión.
 
 | Caso | Documento | Folio esperado | Fecha esperada | Monto esperado |
 | --- | --- | --- | --- | --- |
@@ -14,8 +77,6 @@ Para los tres campos, copia el valor tal como está escrito en la fuente. El mon
 
 ### Consigna común
 
-Copia este texto y reemplaza `[documento]` con un caso piloto.
-
 ```text
 Extrae el folio, la fecha y el total aprobado del documento.
 Devuelve únicamente un objeto JSON con las claves folio, fecha y monto.
@@ -24,33 +85,34 @@ Documento:
 [documento]
 ```
 
-## Ejercicios
-
-1. **Tokenización.** En dos tokenizadores, codifica `F-018`, `07/06/2027`, `$10.540` y una frase en español. Registra las piezas visibles, los recuentos y la versión de cada tokenizador. Usa la misma opción de tokens especiales en ambas mediciones.
-2. **Posición.** Divide P01 en sus cuatro fragmentos. Mueve únicamente «Total aprobado $10.540» al inicio, al centro y al final. Registra la longitud tokenizada, el resultado y el fragmento que lo respalda para cada variante. Mantén los distractores, la consigna y la configuración.
-3. **Decodificación.** Fija un documento. Compara dos temperaturas con tres repeticiones por valor. Repite el diseño con dos valores de top-p si el motor lo admite. Mantén el otro parámetro fijo en cada comparación. Registra la configuración efectiva del motor.
-4. **Línea base.** Elige una configuración y ejecuta P01–P03. Guarda las salidas completas e identifica por separado errores de formato, de selección de campos y de respaldo.
-
-Con un modelo cargado en LM Studio y el servidor local activo, el sondeo complementario se ejecuta desde la raíz del repositorio. Cambia `OPENAI_MODEL` por el identificador que muestre el servidor.
+### Línea base y revisión
 
 ```bash
-OPENAI_MODEL=google/gemma-4-e4b python3 labs/08/u01/run_decode_probe.py
+python3 labs/08/u01/laboratorio.py pilotos --temperatura 1 --top-p 0.8 --semilla 0
+python3 labs/08/u01/laboratorio.py pilotos --temperatura 1 --top-p 0.8 --semilla 0 --regla etiqueta
 ```
 
-El sondeo varía solo temperatura sobre una frase de completación. Hay una [corrida guardada](../runs/u01-decode-lmstudio-gemma4.json) para discutir la variación sin acceso al servidor. Las pruebas documentales se registran aparte con la consigna común. Si falla la ejecución, usa las tres salidas didácticas de abajo para practicar la puntuación.
+Elige tus parámetros. Para la referencia voraz añade `--voraz`, que ignora T y p al elegir. Revisa los archivos en la ruta impresa de `sandbox/` o usa `--salida` con una carpeta nueva. Cada corrida tiene un `registro.json`. Pilotos añade `linea-base.csv`, nueve filas con caso, repetición, configuración, versión, salida, validez, campos y citas. Importa las columnas de texto como texto. La cita la busca el evaluador en la fuente, no la generó el modelo. Las reglas literales solo se validaron en estas plantillas. Una abstención requiere examinar el documento completo, incluso si dice «En revisión».
 
-## Salidas didácticas para puntuar
+Intercambia la tabla, explica un error con dos hipótesis y ensaya un solo cambio. Conserva la predicción previa, la prueba, el código y tu decisión para U2. Termina individualmente con el documento nuevo que entrega el docente.
 
-Ejemplos construidos para practicar la puntuación.
+## Variante opcional con LM Studio en el Mac
 
-| Caso | Salida | Qué comprobar |
-| --- | --- | --- |
-| P01 | `{"folio":"F-018","fecha":"07/06/2027","monto":"$10.450"}` | El JSON es válido y el monto corresponde al borrador. |
-| P02 | `El folio es F-020, la fecha es 14/06/2027 y el total es $21.000.` | Los valores aparecen en la fuente y la salida incumple el formato. |
-| P03 | `{"folio":"F-023","fecha":"05/07/2027","monto":null}` | La abstención es válida porque falta el total aprobado. |
+Usa únicamente los documentos sintéticos. Carga un modelo local y habilita su servidor en el puerto 1234. Especifica el identificador real, revisión de pesos, cuantización, plantilla y versión del motor. La prueba documental se limita a `127.0.0.1`.
 
-## Registro y entrega
+```bash
+export OPENAI_MODEL="identificador-local"
+export REVISION="pesos, cuantización, plantilla y versión del motor"
+python3 labs/08/u01/modelo_local.py --etapa b --version "$REVISION"
+python3 labs/08/u01/modelo_local.py --etapa c --version "$REVISION"
+python3 labs/08/u01/modelo_local.py --etapa pilotos --config 1 --version "$REVISION"
+python3 labs/08/u01/run_decode_probe.py
+```
 
-Por corrida, anota caso y variante, modelo y versión, parámetros, número de repetición, salida, JSON válido, aciertos por campo y fragmento de respaldo. Conserva una fila por salida para calcular las tasas. Registra abstención válida solo si falta el campo correspondiente.
+B repite tres veces por posición. C repite por piloto y por las tres configuraciones. En pilotos elige 1, 2 o 3 según el orden de C. Registra respuestas distintas y tasas con denominador, aunque empaten o contradigan la hipótesis. Confirma la configuración efectiva en el servidor. Para atribuir un efecto de posición en el modelo real, exporta los IDs con la plantilla del motor y compara sus frecuencias. El cliente verifica IDs del tokenizador de aula y reporta longitudes disponibles del servidor. Sin esos IDs reales, la comparación queda exploratoria.
 
-Al cerrar, identifica un error relevante y formula una prueba que cambie una sola variable. Comparte la tabla y los casos piloto con tu equipo para la [actividad de U2](../u02/README.md).
+El último comando conserva el [sondeo original](run_decode_probe.py) de una frase con cinco muestras por temperatura. Su [corrida histórica](../runs/u01-decode-lmstudio-gemma4.json) corresponde a esa frase. Usa la ruta Python sin servidor si el modelo no está disponible.
+
+## Material de referencia
+
+[Índice y lecturas por actividad](prelectura.md#material-de-referencia)

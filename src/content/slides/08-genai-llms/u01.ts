@@ -1,555 +1,643 @@
-import type { Slide } from "../../../lib/slides";
+import type { Slide, SlideSource } from "../../../lib/slides";
 
-const attention = {
-  key: "vaswani2017attention",
-  label: "Vaswani et al. (2017)",
-  locator: "§§3.1–3.2, ec. 1",
-  url: "https://arxiv.org/html/1706.03762#S3",
-};
-const tokens = {
-  key: "jurafskymartin2026slp",
-  label: "Jurafsky y Martin (2026)",
-  locator: "cap. 2, borrador del 19 de agosto",
-  url: "https://web.stanford.edu/~jurafsky/slp3/2.pdf",
-};
-const decoding = {
-  ...tokens,
-  locator: "cap. 7, borrador del 19 de agosto",
-  url: "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
-};
-const position = {
-  key: "liu2024lostmiddle",
-  label: "Liu et al. (2024)",
-  locator: "Fig. 1, §2",
-  url: "https://arxiv.org/html/2307.03172#S2",
-};
-const scaling = {
-  key: "kaplan2020scaling",
-  label: "Kaplan et al. (2020)",
-  locator: "§1.1",
-  url: "https://arxiv.org/abs/2001.08361",
-};
-const isoflop = {
-  key: "hoffmann2022chinchilla",
-  label: "Hoffmann et al. (2022)",
-  locator: "§3.2, Fig. 3",
-  url: "https://arxiv.org/html/2203.15556#S3.SS2",
-};
+const source = (key: string, label: string, locator: string, url: string): SlideSource =>
+  ({ key, label, locator, url });
+const markov = source("markov1913onegin", "Márkov (1913)", "traducción de 2006, resumen", "https://doi.org/10.1017/S0269889706001074");
+const shannon = source("shannon1948communication", "Shannon (1948)", "§3", "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf");
+const lectores = source("shannon1951prediction", "Shannon (1951)", "§3", "https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf");
+const elman = source("elman1990time", "Elman (1990)", "resumen", "https://doi.org/10.1207/s15516709cog1402_1");
+const lstm = source("hochreiter1997lstm", "Hochreiter y Schmidhuber (1997)", "resumen", "https://doi.org/10.1162/neco.1997.9.8.1735");
+const bengio = source("bengio2003neural", "Bengio et al. (2003)", "§2", "https://www.jmlr.org/papers/v3/bengio03a.html");
+const cho = source("cho2014learning", "Cho et al. (2014)", "§2.2", "https://arxiv.org/abs/1406.1078");
+const inversion = source("sutskever2014sequence", "Sutskever et al. (2014)", "§3.3", "https://arxiv.org/abs/1409.3215");
+const alineacion = source("bahdanau2015align", "Bahdanau et al. (2014/15)", "§3, fig. 1", "https://arxiv.org/abs/1409.0473");
+const transformer = source("vaswani2017attention", "Vaswani et al. (2017)", "fig. 1 y §3.2.3", "https://arxiv.org/pdf/1706.03762");
+const cabeza = { ...transformer, locator: "§3.2.1, ec. 1" };
+const posicion = { ...transformer, locator: "§3.5 y tabla 1" };
+const gpt = source("radford2018gpt", "Radford et al. (2018)", "§3.1 y fig. 1", "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf");
+const bert = source("devlin2019bert", "Devlin et al. (2018/19)", "§3.1", "https://aclanthology.org/N19-1423/");
+const tokens = source("jurafskymartin2026slp", "Jurafsky y Martin (2026)", "borrador, §2.4", "https://web.stanford.edu/~jurafsky/slp3/2.pdf");
+const generacion = { ...tokens, locator: "borrador, §7.6", url: "https://web.stanford.edu/~jurafsky/slp3/7.pdf" };
+const cache = { ...generacion, locator: "fig. 7.23" };
+const bpe = source("sennrich2016subword", "Sennrich et al. (2015/16)", "§3.2", "https://aclanthology.org/P16-1162/");
+const liu = source("liu2024lostmiddle", "Liu et al. (2023/24)", "fig. 1 y §2", "https://aclanthology.org/2024.tacl-1.9/");
+const nucleo = source("holtzman2020nucleus", "Holtzman et al. (2019/20)", "§§3.1 y 3.3", "https://arxiv.org/abs/1904.09751");
+const json = source("bray2017json", "Bray (2017)", "RFC 8259, §§3–4", "https://www.rfc-editor.org/rfc/rfc8259");
+const formato = source("openai2024structured", "OpenAI (2024)", "Constrained decoding", "https://openai.com/index/introducing-structured-outputs-in-the-api/");
+const kaplan = source("kaplan2020scaling", "Kaplan et al. (2020)", "fig. 1 y §2", "https://arxiv.org/abs/2001.08361");
+const chinchilla = source("hoffmann2022chinchilla", "Hoffmann et al. (2022)", "fig. 3 y tabla 2", "https://arxiv.org/abs/2203.15556");
+const ajuste = { ...chinchilla, locator: "§3.3 y apéndice D.2, ec. 10" };
+const blog = source("google2017transformer", "Google Research (2017)", "Transformer", "https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/");
+const deepmind = source("deepmind2022compute", "DeepMind (2022)", "Chinchilla", "https://deepmind.google/discover/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/");
+const curso = source("stanford2025cs336", "Stanford CS336 (2025)", "clases 1 y 11", "https://stanford-cs336.github.io/spring2025/");
+const practica = source("stanford2025basics", "Tarea 1", "licencia MIT", "https://github.com/stanford-cs336/assignment1-basics/blob/main/LICENSE");
 
-/**
- * Prelectura autónoma (lámina = libro).
- * Apertura: contrato y orden (OC-2041, Andes Insumos, aprobado vs subtotal)
- * antes de la cifra. Cada lámina de contenido: concepto + ejemplo + chequeo con respuesta.
- * Cuatro bloques × 60 min. Karpathy (clases 7–8) es referente del bloque 3, no paper.
- */
+export const lecturasU01 = [transformer, tokens, generacion, liu, kaplan, chinchilla, curso, practica];
+
+// La misma secuencia sirve para proyección y lectura continua. Las soluciones se corrigen aparte.
 export const slides: Slide[] = [
-  // —— Apertura: escena antes de la cifra ——
+  // 17:00–17:20 · La pregunta cambia de unidad.
   {
     type: "title",
-    kicker: "Curso 08 · primera clase",
-    title: "El contrato y la orden no coinciden",
-    subtitle: "Andes Insumos · OC-2041 sintética",
+    kicker: "Curso 08 · Clase 1 · Bloque 1 de 4 · 17:00–18:00",
+    title: "¿Cuánto pasado necesitamos para predecir el futuro?",
+    subtitle: "En ПРАВИЛ, de Eugenio Oneguin, А e И son vocales. Marca cada letra con V o C. ¿Cuál viene después de Р?",
+    illustration: {
+      src: "images/08/u01/00-markov-oneguin.png",
+      reveal: "C C V C V C · ¿Cuántas consonantes tienen una letra después?",
+      alt: "El aprendiz azul ordena las seis letras П, Р, А, В, И, Л frente al libro de Pushkin.",
+    },
+    sources: [markov],
   },
   {
     type: "prose",
-    kicker: "Escena",
-    title: "OC-2041 opone el aprobado al subtotal impreso",
+    kicker: "23 de enero de 1913 · San Petersburgo",
+    title: "La última letra no tiene sucesora",
     paragraphs: [
-      "Hay dos montos, no uno. El monto aprobado es lo que el contrato autoriza: solo la línea de resmas. El subtotal impreso suma también el tóner que nadie pidió.",
-      "Proveedor Andes Insumos SpA. Orden sintética y reproducible, sin datos personales reales (Ley 21.719). Finanzas firmó a partir de un extracto de ese papel.",
-      "Chequeo: ¿qué campo debe autorizar el pago? Respuesta: el monto aprobado. El subtotal impreso incluye una línea no autorizada.",
-      "Lab: labs/08/ordenes/oc-2041.json es el documento de esta escena.",
+      "Para estimar la frecuencia de una vocal después de una consonante, recorre los pares contiguos. Cuenta las veces que C va seguida de V y divide por las C que tienen sucesora.",
+      "En ПРАВИЛ observa ПР, РА, АВ, ВИ, ИЛ. Anota tu fracción. ¿Qué le ocurriría al denominador si añadiéramos una vocal al final?",
     ],
+    reveal: "Márkov estudió 20.000 letras. Acabamos de reconstruir la pregunta con seis. ¿Qué impide generalizar nuestra fracción al libro?",
+    sources: [markov],
   },
   {
-    type: "bullets",
-    kicker: "Cifras",
-    title: "La línea no pedida arma el subtotal",
-    items: [
-      "Resmas autorizadas: 180000 CLP. Tóner no pedido: 45000 CLP.",
-      "Subtotal impreso = 180000 + 45000 = 225000. El monto aprobado no se mueve: sigue en 180000.",
-      "El total con IVA, 267750, también arrastra el tóner. El extracto copió 225000.",
-      "Chequeo: ¿225000 es el contrato? Respuesta: no. Es el subtotal impreso. El contrato autoriza 180000.",
-    ],
-  },
-
-  // —— Mapa del curso ——
-  {
-    type: "section",
-    title: "Mapa",
-    subtitle: "15 min — El mapa del curso",
-  },
-  {
-    type: "bullets",
-    kicker: "Curso",
-    title: "Estudiamos el modelo, no la plataforma",
-    items: [
-      "28 horas lectivas, 92 autónomas, 4 créditos. Esta unidad explica qué hace el modelo y cómo falla.",
-      "Pipelines van a AI.Ops. Agentes, a Prompt Engineering. Topología, a Diseño de Sistemas.",
-      "Ejemplo: OC-2041 se trabaja aquí como mecanismo. El precio de servir el modelo queda para después.",
-      "Chequeo: ¿hoy se elige nube o proveedor? Respuesta: no. El objeto es la orden y el modelo.",
-    ],
-  },
-  {
-    type: "bullets",
-    kicker: "Evaluación",
-    title: "El proyecto grupal pesa el 40%",
-    items: [
-      "Talleres 30%: Eval 1 = u03 · Eval 2 = u05 · Eval 3 = u06.",
-      "Escrito 25% · proyecto grupal 40% · participación 5%.",
-      "Asistencia 75% presencial / 60% híbrida. Atraso mayor a 15 min = inasistencia.",
-      "Chequeo: ¿qué pesa más, el escrito o el proyecto? Respuesta: el proyecto, 40%. Pide evidencia por campo, como en OC-2041.",
-    ],
-  },
-  {
-    type: "bullets",
-    kicker: "Puente",
-    title: "Hoy la traza; el peso chileno vuelve después",
-    items: [
-      "CLP, soberanía y abierto o cerrado se retoman en u04–u05. No se cierran en esta unidad.",
-      "Ejemplo OC-2041: el lab deja la traza de por qué salió el subtotal, no una cotización.",
-      "Cuando el programa lo pida, la misma rúbrica corre en un modelo abierto y en una API cerrada.",
-      "Chequeo: ¿un ranking de modelos cierra la unidad? Respuesta: no. La cierra la traza con evidencia.",
-    ],
-  },
-
-  // —— Unidad ——
-  {
-    type: "title",
-    kicker: "Unidad 1 · prelectura",
-    title: "Cada token nuevo solo ve lo ya escrito",
-    subtitle: "Cuatro mecanismos · la misma orden",
-  },
-  {
-    type: "bullets",
+    type: "image",
     kicker: "Tesis",
-    title: "Sonar bien no prueba el campo",
-    items: [
-      "Tesis: una continuación fluida puede nombrar el subtotal. Fluidez no es evidencia del contrato.",
-      "Ejemplo OC-2041: el texto que dice 225000 suena a total y no es el monto aprobado.",
-      "Verificar el campo contra el documento es el criterio del curso, hasta la defensa.",
-      "Chequeo: ¿basta que la frase sea gramatical para firmar? Respuesta: no. Hay que señalar el campo.",
-    ],
-  },
-  {
-    type: "bullets",
-    kicker: "Al finalizar",
-    title: "Al terminar nombras la causa",
-    items: [
-      "Generación autorregresiva: atribuyes el 225000 al prefijo, no a un fallo sin mecanismo.",
-      "Tokenización en español y posición en el contexto cambian el costo y el acierto del monto.",
-      "Decodificación: temperatura y núcleo alteran variabilidad y reproducibilidad, no el contrato.",
-      "Chequeo: ¿el escalamiento borra ese prefijo? Respuesta: no. Más parámetros no son otra evidencia.",
-    ],
-  },
-  {
-    type: "bullets",
-    kicker: "Contrato",
-    title: "JSON válido puede mentir el monto",
-    items: [
-      "Folio, fecha y monto aprobado salen con evidencia en el texto. Si el campo no se verifica, va null.",
-      "Ejemplo OC-2041: un JSON con monto 225000 parsea y es el subtotal, no los 180000 aprobados.",
-      "Ese criterio — evidencia por campo — rige hasta la defensa de u07.",
-      "Chequeo: ¿el schema que acepta el JSON absuelve el monto? Respuesta: no. El formato no es evidencia.",
-    ],
-  },
-
-  // ========== BLOQUE 1 · Vaswani ==========
-  {
-    type: "section",
-    title: "Bloque 1",
-    subtitle: "60 min — El prefijo miente primero",
-  },
-  {
-    type: "bullets",
-    kicker: "Definición",
-    title: "El modelo solo continúa el prefijo",
-    items: [
-      "Generación autorregresiva — predice un token, lo añade al prefijo y repite. No elige la frase entera.",
-      "El transformer generativo es ese lazo con atención. No busca el campo como si fuera un índice.",
-      "Ejemplo OC-2041: «El total aprobado es» dispara una continuación, no una lectura del aprobado.",
-      "Chequeo: ¿el paso 2 ve la orden completa de antemano? Respuesta: no. Solo el prefijo, con lo ya emitido.",
-    ],
-    sources: [attention],
-  },
-  {
-    type: "bullets",
-    kicker: "Ejemplo",
-    title: "Dos continuaciones, un solo prefijo",
-    items: [
-      "Predicción A: el primer dígito sigue al aprobado, 180000. Predicción B: sigue al subtotal, 225000.",
-      "Paso: si el token es «1», el prefijo nuevo no cierra en 225000. Si es «2», no cierra en 180000.",
-      "El primer token ya eligió bando. La traza del lab lo muestra; la lógica no depende de correrlo.",
-      "Chequeo: ¿hace falta muestrear para ver que «2» cierra la otra cifra? Respuesta: no. Ya está en el prefijo.",
-    ],
-    sources: [attention],
+    title: "La pista decisiva puede quedar fuera del marco",
+    src: "images/08/u01/01-ventana-trigrama.png",
+    alt: "Un marco rojo deja ver dos figuras cercanas. La estrella queda al otro extremo de la secuencia.",
+    prompt: "La orden fue aprobad_\nEl pago fue aprobad_\n\nCompleta ambas frases. Pasa APROBADA y APROBADO a V y C. ¿Qué distinción desaparece?",
+    caption: "La estrella representa el sujeto. Aquí el marco deja ver dos letras. Una ventana mayor puede incluir la pista y aun así desaprovecharla.",
+    sources: [shannon],
   },
   {
     type: "viz",
-    kicker: "Mecanismo",
-    title: "El token emitido vuelve al contexto",
-    viz: "autoregressive",
-    caption:
-      "Autorregresión: lo elegido se suma al prefijo y condiciona el paso siguiente. En OC-2041 un «2» empuja 225000. Chequeo: ¿subir la temperatura borra ese «2»? Respuesta: no. Hay que regenerar o verificar fuera.",
-    sources: [attention],
+    kicker: "Experimento · Ventana de caracteres",
+    title: "Con el mismo final, ¿harías la misma apuesta?",
+    viz: "uai08-window",
+    fallback: "Dos letras → «ad» en ambos casos. Siete → «aprobad» en ambos. Entrada completa → «La orden fue aprobad» y «El pago fue aprobad». Compara las dos continuaciones sin tapar el sujeto.",
+    caption: "Un trigrama de caracteres estima la tercera letra a partir de dos. Amplía la ventana. ¿En qué momento puede un lector distinguir los sujetos?",
+    sources: [shannon, lectores],
   },
   {
-    type: "bullets",
-    kicker: "Definición",
-    title: "El decodificador no mira el futuro",
-    items: [
-      "Atención causal — cada posición atiende a sí misma y al pasado. El futuro queda enmascarado.",
-      "Sólo decodificador — el generativo conserva esa máscara y omite el encoder. El encoder de NLP ve toda la secuencia y no arma el monto dígito a dígito.",
-      "Ejemplo OC-2041: al escribir el primer dígito no puede asomarse al resto del monto, que aún no existe.",
-      "Chequeo: ¿atender al «futuro» corrige el «2» ya emitido? Respuesta: no. Ese futuro está tapado a propósito.",
+    type: "table",
+    kicker: "1948 y 1951 · Dos experimentos de Shannon",
+    title: "Producir texto y adivinarlo son tareas distintas",
+    headers: ["Experimento", "Quién decide", "Qué observar"],
+    rows: [
+      ["Julio de 1948", "Una fuente genera texto con frecuencias del inglés.", "Cómo cambian las muestras al usar más contexto."],
+      ["Enero de 1951", "Un lector intenta adivinar la siguiente letra.", "Cuántos intentos necesita tras ver el prefijo."],
     ],
-    sources: [attention],
+    caption: "Nuestra prueba en español es una adaptación. Si el contexto es «ad», ¿qué estadística necesitarías para preferir A sobre O?",
+    sources: [shannon, lectores],
+  },
+  {
+    type: "prose",
+    kicker: "17:12 · Andes Insumos · Documento sintético",
+    title: "¿Qué cifra autoriza la orden OC-2041?",
+    paragraphs: [
+      "«Línea 1: resmas carta, subtotal $180.000, autorizada. Línea 2: tóner, subtotal $45.000, no autorizada. Subtotal $225.000. IVA $42.750. Total $267.750. Monto aprobado: $180.000.»",
+      "Anota cuánto autorizó la orden y copia el fragmento que lo prueba. Ahora tapa la última oración. ¿Qué monto crees que continuaría el texto?",
+    ],
+    reveal: "La estrella pasa del sujeto al fragmento de aprobación. Guarda ambas respuestas. Al cierre tendrás que defender una decisión de pago.",
+  },
+  {
+    type: "table",
+    kicker: "Definición",
+    title: "Un monto puede ocupar varios pasos",
+    headers: ["Tokenizador de aula", "Piezas en $180.000", "Pasos"],
+    rows: [
+      ["Un ID por byte", "$  |  1  |  8  |  0  |  .  |  0  |  0  |  0", "8"],
+      ["64 fusiones", "$  |  180  |  .  |  000", "4"],
+    ],
+    caption: "Un token es una pieza con un identificador (ID) en el vocabulario. Estas dos segmentaciones se pueden ejecutar. ¿El primer token ya distingue $180.000 de $225.000?",
+    sources: [tokens],
+  },
+  {
+    type: "prose",
+    kicker: "Control · Cambia solo el primer monto",
+    title: "Dos historias pueden terminar en el mismo sufijo",
+    paragraphs: [
+      "«Se aprobaron $180.000 para las resmas y, tras revisar el tóner, el subtotal y el IVA, el monto aprobado fue ___». Reconstrucción sintética. Repite con $225.000 al comienzo.",
+      "La tabla de aula contiene «fue $180.000» dos veces y «fue $225.000» una vez. Tras «fue » siempre llega el signo $. Ahora solo ves un espacio y $. ¿Qué piezas competirán?",
+    ],
+    reveal: "Tras ese par contamos dos veces «180» y una «225». El trigrama fijo asigna la misma distribución a ambas historias. ¿Cuándo bastaría esa tabla barata y auditable?",
+    sources: [shannon, bengio],
   },
   {
     type: "equation",
     kicker: "Teoría",
-    title: "La máscara apaga el futuro",
-    latex: String.raw`\operatorname{Attn}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}+M\right)V`,
-    explanation:
-      "Atención escalada: el softmax reparte peso sobre los valores. M pone −∞ en el futuro, así que solo pesa lo ya escrito. En OC-2041 ese prefijo puede traer el subtotal. Chequeo: ¿M deja ver el dígito que falta? Respuesta: no.",
-    sources: [attention],
+    title: "Cada elección se incorpora al prefijo",
+    latex: String.raw`P(y_{1:m}\mid x)=\prod_{t=1}^{m}P(y_t\mid x,y_{<t})`,
+    explanation: "Generación autorregresiva significa predecir una pieza y añadirla al contexto. La entrada x puede incluir toda la orden. Para m piezas de salida, el paso t usa las ya emitidas. Tras «$» se elige «180» o «225». ¿Qué cambia al predecir el punto? La probabilidad de la ruta no certifica el monto.",
+    sources: [gpt, generacion],
   },
   {
     type: "bullets",
-    kicker: "Costo",
-    title: "Alargar la orden no es lineal",
+    kicker: "Al finalizar",
+    title: "¿Qué podrás defender con tu registro?",
     items: [
-      "Costo cuadrático — la atención densa compara posiciones entre sí. Doblar el prefijo cuesta mucho más que el doble.",
-      "Ejemplo OC-2041: pegar la orden, el IVA y anexos alarga la secuencia. El aprobado no entra gratis por alargar.",
-      "Chequeo: ¿una ventana enorme rescata el monto sin costo? Respuesta: no. El costo crece con el cuadrado de la longitud.",
+      "Reconstruir una predicción autorregresiva y calcular cómo llega una pista anterior a una posición.",
+      "Medir tokenización, costo y errores con cifras en español. Aislar el efecto de mover la evidencia.",
+      "Justificar una configuración de decodificación con repeticiones, formato y respaldo del monto.",
+      "Comparar dos planes de escalamiento y pedir la medición que falta antes de elegir un modelo.",
     ],
-    sources: [attention],
-  },
-  {
-    type: "bullets",
-    kicker: "Ejemplo",
-    title: "Un «2» cierra en el subtotal",
-    items: [
-      "Paso trabajado: el prefijo «El total aprobado es 2» ya no es compatible con 180000.",
-      "La máscara impide corregir ese «2» mirando un futuro que no se ha escrito. Verificar es otro paso, fuera del lazo.",
-      "Chequeo: ¿más VRAM permite atender al futuro? Respuesta: no. La máscara es la arquitectura, no la memoria.",
-    ],
-    sources: [attention],
-  },
-  {
-    type: "bullets",
-    kicker: "Diagnóstico",
-    title: "Lo ya emitido no se reescribe",
-    items: [
-      "A) Sí: atiende al futuro del monto. B) No: lo emitido ya es prefijo y el futuro está enmascarado. C) Sí, con más VRAM.",
-      "Ejemplo OC-2041: un «2» condiciona 225000. Ni A ni C deshacen ese token.",
-      "Chequeo: ¿qué opción respeta la máscara causal? Respuesta: B.",
-    ],
-    sources: [attention],
-  },
-  {
-    type: "terminal",
-    kicker: "Lab",
-    title: "Anota el token que cambió el paso",
-    lines: [
-      "$ make lab-08-u01",
-      "$ python labs/08/u01/run_decode_probe.py",
-      "# métrica: primer token del monto → 180000 o 225000",
-    ],
-    caption:
-      "Lab: labs/08/u01/run_decode_probe.py anota el primer token en OC-2041. Chequeo: si es «2», ¿qué cifra queda condicionada? Respuesta: 225000, el subtotal impreso.",
-    sources: [attention],
   },
 
-  // ========== BLOQUE 2 · Jurafsky cap. 2 + Liu ==========
+  // 17:20–18:35 · Sesenta minutos de atención. La pausa no consume tiempo lectivo.
+  {
+    type: "image",
+    kicker: "17:20 · De la ventana al estado",
+    title: "¿Qué tendría que viajar en la maleta?",
+    src: "images/08/u01/02-maleta-recurrencia.png",
+    alt: "El aprendiz azul lleva una maleta que primero muestra una estrella y después otras figuras.",
+    prompt: "Lee una sola vez «Se aprobaron $180.000… subtotal $225.000». Si solo puedes pasar una nota al siguiente lector, ¿qué guardas?",
+    caption: "Una red recurrente (RNN) actualiza un estado con cada entrada. La maleta representa un vector aprendido. Puede conservar la pista aunque el dibujo la pierda.",
+    sources: [elman],
+  },
+  {
+    type: "viz",
+    kicker: "Marzo de 1990 · Elman · Memoria dinámica",
+    title: "El estado nuevo depende del anterior",
+    viz: "uai08-state",
+    fallback: "Tres pasos de aula, aprobación $180.000 → subtotal $225.000 → total $267.750. Una memoria copia la última cifra. Otra conserva la autorizada. Recorre ambas a mano sin saltarte pasos.",
+    caption: "Elige una regla y avanza un paso. ¿Puede calcularse el tercer estado sin el segundo? Son dos reglas de clase. Una RNN aprende su actualización.",
+    sources: [elman],
+  },
+  {
+    type: "table",
+    kicker: "1997 y 2003 · Dos problemas distintos",
+    title: "Conservar una pista y generalizar son logros distintos",
+    headers: ["Problema", "Mecanismo", "Prueba con la orden"],
+    rows: [
+      ["Memoria · 1997", "La LSTM regula mediante compuertas qué información entra o sale de una memoria.", "Añade distractores. ¿Puede conservar el aprobado?"],
+      ["Generalización · 2003", "Bengio et al. representan palabras como vectores y comparten regularidades en una ventana fija.", "Cambia «resmas» por «papel». ¿Y si la cifra cae fuera?"],
+    ],
+    caption: "Una compuerta es un control aprendido del flujo de información. ¿En qué tarea corta seguirías usando el trigrama?",
+    sources: [lstm, bengio],
+  },
+  {
+    type: "prose",
+    kicker: "17:30 · Traducción · Junio de 2014",
+    title: "Un único resumen debe servir para toda la frase",
+    paragraphs: [
+      "Traduce una orden con dos montos. El codificador de Cho et al. lee la entrada y la resume en un vector fijo. El decodificador produce la salida a partir del resumen y los pasos anteriores.",
+      "Una persona anota el resumen y otra traduce sin mirar el original. Pregunta primero por «resmas» y luego por el monto. ¿Qué dato quedó fuera?",
+    ],
+    reveal: "Defiende este método para una frase corta. Si la entrada crece, ¿preferirías comprimir mejor, acercar las palabras o permitir nuevas consultas?",
+    sources: [cho],
+  },
+  {
+    type: "image",
+    kicker: "1 de septiembre de 2014 · Prepublicación · ICLR 2015",
+    title: "Cada salida puede volver a consultar la entrada",
+    src: "images/08/u01/03-hilos-atencion.png",
+    alt: "El aprendiz conecta una posición a varias pistas con hilos. Uno de ellos llega a la estrella lejana.",
+    prompt: "Bahdanau y colaboradores ponderan estados del codificador en cada paso. ¿Cambiarían tus consultas al traducir «resmas» y al traducir el monto?",
+    caption: "La atención combina información de varias posiciones. Los hilos dibujan rutas posibles. Su grosor aquí no mide influencia. Construir los estados todavía requiere recurrencia.",
+    sources: [alineacion],
+  },
+  {
+    type: "table",
+    kicker: "Septiembre de 2014 · Dos rutas para recuperar la pista",
+    title: "Acercar la pista o abrir otra ruta",
+    headers: ["Propuesta", "Qué cambia", "Qué queda en serie"],
+    rows: [
+      ["1 de septiembre · Bahdanau", "Cada salida consulta varios estados de la entrada.", "La construcción recurrente de los estados y la generación."],
+      ["10 de septiembre · Sutskever", "Invertir la entrada acorta algunas dependencias entre origen y destino.", "La cadena que produce el resumen y la salida."],
+    ],
+    caption: "Son fechas de prepublicación. Dibuja cómo consultarías todas las posiciones sin recurrencia. Si las consultas se hacen a la vez, ¿dónde guardarías el orden?",
+    sources: [alineacion, inversion],
+  },
+  {
+    type: "prose",
+    kicker: "17:40 · 12 de junio de 2017 · Vaswani y colaboradores",
+    title: "Attention Is All You Need",
+    paragraphs: [
+      "El Transformer de traducción usa un codificador y un decodificador. Sustituye la recurrencia por atención entre posiciones y una red aplicada por separado a cada posición.",
+      "La autoatención consulta la misma secuencia. La atención cruzada permite a la salida consultar la entrada. Dibuja ambos lados de la figura 1 con «orden aprobada» y «approved order».",
+    ],
+    reveal: "¿Qué ocurriría si, al entrenar, dejáramos que la posición encargada de predecir «order» leyera esa respuesta?",
+    sources: [transformer],
+  },
+  {
+    type: "table",
+    kicker: "Figura 1 · Reconstrucción por rutas",
+    title: "Tres consultas conectan las dos secuencias",
+    headers: ["Consulta", "En qué busca", "Ejemplo"],
+    rows: [
+      ["Codificador · autoatención", "Toda la entrada disponible", "«orden» ↔ «aprobada»"],
+      ["Decodificador · causal", "Solo el prefijo de salida, incluida la posición actual", "inicio → «approved» → ¿?"],
+      ["Decodificador · cruzada", "Estados de la entrada codificada", "«approved» vuelve a «orden»"],
+    ],
+    caption: "Al entrenar conocemos los prefijos y calculamos las filas en paralelo por capa. Al generar, ¿por qué hay que esperar al token anterior?",
+    sources: [transformer],
+  },
+  {
+    type: "prose",
+    kicker: "Junio y octubre de 2018 · Dos maneras de aprender",
+    title: "Completar un hueco permite ver otra información",
+    paragraphs: [
+      "GPT reutiliza bloques de decodificador causal para predecir el token siguiente. En «La orden fue…» aún no dispone de la continuación. No usa la atención cruzada de traducción.",
+      "BERT usa bloques de codificador bidireccional. En «La [hueco] fue aprobada» puede usar las pistas de ambos lados para recuperar el elemento oculto.",
+    ],
+    reveal: "Tapa y destapa «aprobada». ¿En cuál de las tareas se filtraría información futura? El artículo de BERT apareció en 2018 y se publicó en NAACL en 2019.",
+    sources: [gpt, bert],
+  },
+  {
+    type: "table",
+    kicker: "17:50 · Antes del cálculo · Una cabeza de atención",
+    title: "¿Qué busca una cabeza de atención?",
+    headers: ["Papel", "Pregunta sobre la orden", "Representación aprendida"],
+    rows: [
+      ["Consulta · Q", "¿Qué necesito para continuar «monto aprobado»?", "Vector de búsqueda."],
+      ["Clave · K", "¿Qué tan bien coincide cada pista con esa consulta?", "Vector para el cotejo."],
+      ["Valor · V", "¿Qué información aporta la pista si la consulto?", "Vector para la mezcla."],
+    ],
+    caption: "Cada cabeza aprende una mezcla. La afinidad es un producto escalar, la suma de productos entre coordenadas. ¿Qué posiciones excluirías?",
+    sources: [cabeza],
+  },
+  {
+    type: "prose",
+    kicker: "Del puntaje al peso",
+    title: "Ser visible no garantiza recibir el mismo peso",
+    paragraphs: [
+      "Para que los puntajes produzcan pesos que sumen uno, softmax toma la exponencial de cada puntaje y divide por la suma de las exponenciales.",
+      "Dos puntajes iguales dan mitades. Si los valores son 4 y 8, la mezcla vale 6. Si una columna está prohibida, sumar menos infinito a su puntaje le deja masa cero.",
+    ],
+    reveal: "Escalar el producto por la raíz de la dimensión de las claves modera su magnitud. Con una sola coordenada, ¿qué cambia al dividir por la raíz de uno?",
+    sources: [cabeza],
+  },
+  {
+    type: "equation",
+    kicker: "Teoría",
+    title: "La máscara se aplica antes de normalizar",
+    latex: String.raw`\operatorname{softmax}_{\rm fila}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}+M\right)V`,
+    explanation: "Para n posiciones, Q y K tienen n filas de ancho dₖ. V tiene n filas de ancho dᵥ. Los puntajes y la máscara M son cuadrados de lado n. Cada fila de pesos mezcla los valores. ¿Por qué la salida tiene ancho dᵥ? Aún falta convertir la representación en puntajes del vocabulario.",
+    sources: [cabeza],
+  },
+  {
+    type: "table",
+    kicker: "Un ejemplo escalar · Consulta 1 · Dimensión 1",
+    title: "¿Qué ocurriría si las tres pistas compitieran?",
+    headers: ["Columna", "Clave", "Valor", "Acceso desde la fila 2"],
+    rows: [
+      ["1 · pasado", "0", "2", "Disponible"],
+      ["2 · presente", "ln 3", "6", "Disponible"],
+      ["3 · futuro", "9", "100", "Disponible"],
+    ],
+    animate: "fila-causal",
+    caption: "El logaritmo natural ln deshace la exponencial. La clave 9 ofrece la mayor afinidad. Predice el efecto del valor 100 antes de imponer causalidad.",
+    sources: [cabeza],
+  },
+  {
+    type: "table",
+    kicker: "17:59 · Pausa de 18:00 a 18:15",
+    title: "Deja la segunda fila lista para calcular",
+    headers: ["Columna", "Clave", "Valor", "Acceso desde la fila 2"],
+    rows: [
+      ["1 · pasado", "0", "2", "Visible · suma 0"],
+      ["2 · presente", "ln 3", "6", "Visible · suma 0"],
+      ["3 · futuro", "9", "100", "Bloqueada · suma −∞"],
+    ],
+    animate: "fila-causal",
+    caption: "Anota sin ayuda si cambiar 100 por 1.000 afectará la salida. Conserva esta fila durante la pausa. Al volver exponencia las afinidades permitidas y divide por su suma.",
+    sources: [cabeza],
+  },
+
+  // 18:15–19:15 · La fila, el costo y la posición.
   {
     type: "section",
     title: "Bloque 2",
-    subtitle: "60 min — La misma cifra, distinto costo",
-  },
-  {
-    type: "bullets",
-    kicker: "Definición",
-    title: "El modelo ve subpalabras, no el monto",
-    items: [
-      "Token — unidad del vocabulario, casi siempre una subpalabra. No es el carácter ni la palabra entera.",
-      "Ejemplo OC-2041: «$180.000» y «180000» son el mismo dinero y secuencias distintas para el modelo.",
-      "El conteo exacto lo da el tokenizador del lab. Esta lámina no inventa esa cifra.",
-      "Chequeo: ¿la diferencia la produce la temperatura? Respuesta: no. Es la tokenización, antes de muestrear.",
-    ],
-    sources: [tokens],
-  },
-  {
-    type: "bullets",
-    kicker: "Ejemplo",
-    title: "El punto de miles parte la cifra",
-    items: [
-      "En la factura en español, el punto de miles y el signo peso cortan la cadena. No son adorno tipográfico.",
-      "Ejemplo: «$225.000» y «225000» no ocupan lo mismo en la ventana, aunque Finanzas lea un solo número.",
-      "El costo se cobra en tokens, no en palabras. Un dominio especializado se fragmenta más que el inglés llano.",
-      "Chequeo: ¿puedes decir «cuesta 4 tokens más» sin tokenizador? Respuesta: no. Sí que son secuencias distintas.",
-    ],
-    sources: [tokens],
-  },
-  {
-    type: "bullets",
-    kicker: "Definición",
-    title: "La caché acelera y no resegmenta",
-    items: [
-      "Caché de claves y valores — reutiliza K y V del prefijo ya atendido al emitir el token siguiente.",
-      "Ventana de contexto — máximo de tokens de ese prefijo. Llenarla no obliga a usar todas las posiciones igual.",
-      "Ejemplo OC-2041: repetir «El total aprobado es» aprovecha la caché. Pasar de «$180.000» a «180000» cambia la secuencia.",
-      "Chequeo: ¿vaciar la caché elige el monto aprobado? Respuesta: no. La segmentación ya ocurrió.",
-    ],
-    sources: [attention, tokens],
+    subtitle: "60 min — ¿Puede influir lo que no se ve?",
+    prompt: "18:15 · Recupera tu predicción. Con consulta 1, claves 0, ln 3 y 9, combina 2, 6 y 100 en la segunda fila causal. Entrega los pesos y su suma antes de abrir Python.",
   },
   {
     type: "viz",
-    kicker: "Mecanismo",
-    title: "El centro del contexto rinde peor",
-    viz: "lost-middle",
-    caption:
-      "Lost in the middle: con contexto largo el acierto cae si el dato está al medio. En OC-2041, el aprobado 180000 entre cláusulas pierde contra el subtotal. Chequeo: ¿ventana larga implica uso uniforme? Respuesta: no.",
-    sources: [position],
+    kicker: "18:20 · En parejas · Visibilidad",
+    title: "La fila determina qué columnas pueden participar",
+    viz: "uai08-mask",
+    fallback: "Dibuja tres columnas. Fila 1 → solo la primera. Fila 2 → primera y segunda. Fila 3 → las tres. Repite en la fila 2 sin máscara. Una posición permitida puede recibir muy poco peso.",
+    caption: "Escoge una fila y compara las columnas habilitadas. En el ejemplo todas las consultas valen 1. ¿Qué se normaliza de nuevo cuando permites ver el futuro?",
+    sources: [cabeza],
   },
   {
-    type: "bullets",
-    kicker: "Definición",
-    title: "La ventana larga no se usa pareja",
-    items: [
-      "Lost in the middle — la evidencia del centro se usa peor que la del inicio o del final, aun con ventana larga.",
-      "Ejemplo OC-2041: el mismo prompt. Solo se mueve «monto aprobado 180000» entre inicio, centro y final.",
-      "Paso: la decodificación no cambia. Si el fallo aparece solo al centro, la causa aislada es la posición.",
-      "Chequeo: ¿dónde no conviene dejar el aprobado? Respuesta: en el centro de un volcado largo.",
+    type: "terminal",
+    kicker: "Práctica",
+    title: "Cambia una sola cosa en cada ejecución",
+    lines: [
+      "cd labs/08/u01",
+      "python3 -i mecanismos.py",
+      ">>> atencion()",
+      ">>> atencion(valores=(2, 6, 1000))",
+      ">>> atencion(causal=False)",
+      ">>> exit()",
+      "cd ../../..",
     ],
-    sources: [position],
+    caption: "Copia tus tres salidas y el código. La última llamada restaura 100. Explica qué prueba quitar la máscara que no prueba aumentar el valor futuro.",
+    sources: [cabeza],
   },
   {
-    type: "bullets",
-    kicker: "Ejemplo",
-    title: "El aprobado no va al medio",
-    items: [
-      "Diseñar la entrada es decidir la posición del campo que autoriza el pago.",
-      "Ejemplo: abrir con el subtotal 225000 y esconder 180000 al medio invita a copiar el impreso.",
-      "Paso: el aprobado va al inicio o al cierre. El medio queda para cláusulas que no mandan el pago.",
-      "Chequeo: ¿alargar la ventana rescata el centro? Respuesta: no. La caída del medio sigue en ventanas largas.",
+    type: "table",
+    kicker: "Orden · El mismo conjunto visible",
+    title: "¿Qué cambia si intercambiamos dos pares?",
+    headers: ["Prueba", "Deja fijo", "Modifica"],
+    rows: [
+      ["Sin posición", "Consulta 1, fila 2, mismos pares visibles", "Intercambia juntas las claves y sus valores."],
+      ["Con posición", "El mismo intercambio de pares", "Añade ln 2 al puntaje de la columna 2 en ambas corridas."],
+      ["Cambio de fila", "Sin señal posicional añadida", "Repite la permutación en la fila 1."],
     ],
-    sources: [position],
+    caption: "El sesgo es didáctico. Vaswani suma señales de posición a la entrada. La máscara ya distingue prefijos. ¿Qué pareja deja de estar visible en la última prueba?",
+    sources: [posicion],
   },
   {
-    type: "bullets",
-    kicker: "Diagnóstico",
-    title: "La escritura cambió la secuencia",
-    items: [
-      "A) Falló la temperatura. B) La tokenización cambió lo que el modelo ve. C) Faltó un agente orquestador.",
-      "Ejemplo OC-2041: «$180.000» y «180000» dan conteos distintos con la misma decodificación.",
-      "Chequeo: ¿qué opción explica esos conteos? Respuesta: B.",
+    type: "prose",
+    kicker: "18:30 · ¿Qué demuestra el ejemplo?",
+    title: "Una ruta corta puede exigir muchos cálculos",
+    paragraphs: [
+      "En una capa recurrente, una pista atraviesa pasos intermedios. En atención densa, dos posiciones permitidas pueden conectarse en un paso. Dibuja ambas rutas con 4 y 8 posiciones.",
+      "La matriz completa pasa de 16 a 64 celdas. Si solo cuentas pares causales permitidos, pasa de 10 a 36. El trabajo por pares sigue creciendo cuadráticamente a ancho fijo.",
     ],
+    reveal: "Google destaca el paralelismo. ¿Basta contar rutas para predecir latencia? ¿Bastan los pesos de una cabeza para atribuir una respuesta de un modelo completo? Propón un control.",
+    sources: [posicion, blog],
+  },
+  {
+    type: "prose",
+    kicker: "18:35 · Volvemos a 2015 para cambiar la unidad de lectura",
+    title: "¿Cómo escribirías una palabra fuera del vocabulario?",
+    paragraphs: [
+      "Defiende una entrada por palabra. Ahora aparece «autoatención» por primera vez. Una subpalabra es una pieza reutilizable que permite formar términos nuevos.",
+      "Sennrich y colaboradores adaptaron en 2015 la codificación por pares, BPE, publicada en ACL 2016. Se cuenta cada par vecino, se fusiona el más frecuente y se repite.",
+    ],
+    reveal: "En la práctica partimos de bytes. Un byte es una unidad de almacenamiento y una letra con tilde puede necesitar más de uno. ¿Qué pierde la regla «un token, un dígito»?",
+    sources: [bpe, tokens],
+  },
+  {
+    type: "table",
+    kicker: "A · Dos representaciones locales de $180.000",
+    title: "Los mismos dígitos admiten varias segmentaciones",
+    headers: ["Tokenizador", "IDs en orden", "Piezas"],
+    rows: [
+      ["Bytes · v1", "36, 49, 56, 48, 46, 48, 48, 48", "$  1  8  0  .  0  0  0"],
+      ["BPE de aula · v1", "36, 275, 46, 263", "$  |  180  |  .  |  000"],
+    ],
+    caption: "Después de 64 fusiones, «180» tiene un ID. Reconstruye el monto. ¿Puede el programa contar solo piezas numéricas y obtener siempre el número correcto de dígitos?",
     sources: [tokens],
   },
   {
     type: "terminal",
-    kicker: "Lab",
-    title: "Cuenta tokens y mueve el aprobado",
-    lines: [
-      "$ make lab-08-u01",
-      "# tokens de $180.000 frente a 180000",
-      "# monto extraído: aprobado al inicio, al centro y al final",
+    kicker: "A · 15 minutos en pareja, incluida la explicación",
+    title: "Calcula el precio de procesar mil órdenes",
+    lines: ["python3 labs/08/u01/laboratorio.py a"],
+    caption: "Compara folio, fecha, montos, frase en español y término técnico. Usa 2 CLP por mil tokens de entrada, tarifa ficticia. Para el costo cuenta solo el texto de OC-2041. Entrega IDs, reconstrucción, error al contar y un empate. ¿Qué faltaría para comparar idiomas?",
+    sources: [tokens],
+  },
+  {
+    type: "prose",
+    kicker: "18:50 · Ventana y caché",
+    title: "Guardar claves y valores evita recalcular el pasado",
+    paragraphs: [
+      "La ventana de contexto es el límite de tokens disponibles. Si parte de la orden queda fuera, una consulta causal no puede volver a esa parte mediante atención directa.",
+      "Durante la generación, la caché KV guarda claves y valores previos de cada capa. Al añadir un token, se calculan los nuevos y su consulta compara con las claves disponibles. El almacenamiento crece con la longitud.",
     ],
-    caption:
-      "Lab: labs/08/u01/ separa conteo y posición. Chequeo: al mover solo el aprobado, ¿qué cambia? Respuesta: el acierto. El vocabulario no.",
-    sources: [tokens, position],
+    reveal: "Con 100 posiciones previas y una nueva, ¿cuántas claves puede comparar la nueva consulta? Reutilizar valores no asegura encontrar la pista ni recordarla en otra sesión.",
+    sources: [cache, posicion],
+  },
+  {
+    type: "viz",
+    kicker: "B · Control de posición · P01 ampliado",
+    title: "¿Basta con que el documento quepa?",
+    viz: "uai08-position",
+    fallback: "Secuencia fija de distractores: folio, fecha, borrador, copia. Inserta «Total aprobado $10.540.» en el lugar 1, 3 o 5. Tapa los tres bloques interiores y vuelve a leer. Después destápalos todos.",
+    caption: "Mueve una pista entre cinco bloques. Prueba un lector que consulta los extremos y otro que lee todo. Mantén fija la pregunta. ¿Qué depende de la regla que tú elegiste?",
+  },
+  {
+    type: "terminal",
+    kicker: "B · 25 minutos en pareja, incluida la discusión",
+    title: "Contar posiciones no basta para controlar el texto",
+    lines: ["python3 labs/08/u01/laboratorio.py b"],
+    caption: "El multiconjunto registra cada ID y cuántas veces aparece. El programa compara sus frecuencias en las tres entradas completas. Adjunta monto, cita y acierto por posición. ¿Por qué igual longitud permitiría cambiar un distractor?",
+  },
+  {
+    type: "prose",
+    kicker: "6 de julio de 2023 · Prepublicación · TACL 2024",
+    title: "El efecto de posición se comprueba en cada tarea",
+    paragraphs: [
+      "Liu y colaboradores movieron información relevante en contextos largos. En varias condiciones el acierto fue mayor en los extremos que en el centro. La figura 1 compara modelos y posiciones.",
+      "Nuestra regla de extremos provoca una caída por construcción. Un lector completo puede empatar. Una tercera explicación sería que el motor recortó la entrada.",
+    ],
+    reveal: "Para un modelo real, conserva la plantilla, verifica los IDs del propio motor, repite y reporta aciertos sobre intentos. ¿Qué evidencia te haría cambiar el diseño de la entrada?",
+    sources: [liu],
   },
 
-  // ========== BLOQUE 3 · Karpathy referente + Jurafsky cap. 7 ==========
+  // 19:15–20:15 · Decodificar durante 40 min y comenzar escalamiento.
   {
     type: "section",
     title: "Bloque 3",
-    subtitle: "60 min — Temperatura no reescribe",
+    subtitle: "60 min — ¿Qué dejarías al azar?",
+    prompt: "19:15 · Para copiar un monto, elige individualmente entre tomar siempre la opción más probable y sortear entre varias. ¿Mantendrías esa decisión al redactar tres títulos distintos?",
   },
   {
-    type: "bullets",
-    kicker: "Definición",
-    title: "La temperatura reescala los logits",
-    items: [
-      "Temperatura — divide los logits antes del softmax. Alta aplana y alarga la cola. Baja concentra el pico.",
-      "Karpathy, nn-zero-to-hero, clases 7–8: la temperatura está dentro del lazo. No es paper del syllabus.",
-      "Ejemplo OC-2041: un prefijo que ya empuja a 225000, con temperatura alta, baraja candidatos de ese prefijo.",
-      "Chequeo: ¿subirla recupera 180000 si el primer token fue «2»? Respuesta: no. El «2» ya es contexto.",
+    type: "prose",
+    kicker: "Del vector al vocabulario",
+    title: "La opción más probable puede estar equivocada",
+    paragraphs: [
+      "La última representación se proyecta al vocabulario. Cada logit es un puntaje antes de softmax. La decodificación es la regla que elige qué token agregar.",
+      "La elección voraz toma el máximo local. Si «225» tiene mayor puntaje que «180», repetirá el comienzo del subtotal aunque la fuente diga otra cosa.",
     ],
-    sources: [decoding],
+    reveal: "¿Cuándo querrías conservar la opción menos probable? En un sorteo, ¿cómo evitarías que una larga lista de alternativas improbables domine los resultados?",
+    sources: [generacion, nucleo],
+  },
+  {
+    type: "equation",
+    kicker: "Temperatura · Cuatro opciones de aula",
+    title: "La temperatura cambia la concentración",
+    latex: String.raw`P_T(i)=\frac{\exp(z_i/T)}{\sum_{j=1}^{4}\exp(z_j/T)},\quad T>0`,
+    explanation: "Los puntajes z son los logaritmos naturales de 0,60, 0,25, 0,10 y 0,05. A temperatura 1 recuperas esas probabilidades. Al dividir por 2 se reducen las diferencias de puntaje. ¿Cambia el orden del máximo? La elección voraz se calcula aparte.",
+    sources: [generacion, nucleo],
+  },
+  {
+    type: "prose",
+    kicker: "22 de abril de 2019 · Prepublicación · ICLR 2020",
+    title: "El núcleo crece cuando la masa se dispersa",
+    paragraphs: [
+      "Holtzman y colaboradores estudiaron repeticiones y degradación al generar texto abierto. El muestreo por núcleo, o top-p, ajusta la cantidad de opciones a la distribución de cada paso.",
+      "Primero aplica temperatura. Ordena de mayor a menor y conserva el prefijo mínimo que acumule al menos p. Divide las probabilidades elegidas por su suma y sortea solo entre ellas.",
+    ],
+    reveal: "Con 0,50, 0,30 y 0,20 y un umbral de 0,80, ¿hay que incluir la tercera? Registra tu predicción para los tres casos de cuatro opciones antes de avanzar.",
+    sources: [nucleo],
   },
   {
     type: "viz",
-    kicker: "Mecanismo",
-    title: "Más temperatura, más cola",
-    viz: "decode-controls",
-    caption:
-      "La temperatura reparte masa sobre más tokens. Diversidad no es fidelidad al monto aprobado de OC-2041. Chequeo: ¿la cola diversa corrige el subtotal? Respuesta: no.",
-    sources: [decoding],
-  },
-  {
-    type: "bullets",
-    kicker: "Ejemplo",
-    title: "Dos temperaturas, el mismo prefijo",
-    items: [
-      "Predicción: temperatura baja repite el pico. Temperatura alta muestra otras continuaciones. Ninguna re-tokeniza la orden.",
-      "Paso: prefijo «El total aprobado es 2». Las dos corridas siguen desde «2». Ninguna salta a 180000.",
-      "El muestreo por núcleo (top-p) recorta la cola. Tampoco consulta el contrato de Andes Insumos.",
-      "Chequeo: ¿qué cambió entre las dos corridas? Respuesta: la dispersión. No el campo aprobado.",
-    ],
-    sources: [decoding],
-  },
-  {
-    type: "bullets",
-    kicker: "Definición",
-    title: "El schema no valida el campo",
-    items: [
-      "Muestreo por núcleo (top-p) — se queda con el menor conjunto de tokens cuya probabilidad acumula p.",
-      "Salida estructurada — un schema exige forma. En OC-2041, un JSON con monto 225000 puede ser válido y falso.",
-      "Chequeo: ¿forzar el schema prueba que 225000 es el aprobado? Respuesta: no. Pasó el formato, no el contrato.",
-    ],
-    sources: [decoding],
-  },
-  {
-    type: "bullets",
-    kicker: "Ejemplo",
-    title: "Cero no cierra la misma salida",
-    items: [
-      "temperature = 0 elige el pico. El motor, la plantilla y los empates igual pueden mover el texto.",
-      "Ejemplo OC-2041: dos corridas cambian el folio y nadie anotó los controles. Aún no hay causa.",
-      "Paso: registrar temperature, top_p, modelo y plantilla, y repetir.",
-      "Chequeo: ¿basta decir «fue la temperatura» si cambió el folio? Respuesta: no. Primero se fijan los controles.",
-    ],
-    sources: [decoding],
-  },
-  {
-    type: "bullets",
-    kicker: "Diagnóstico",
-    title: "Sin registro no hay atribución",
-    items: [
-      "A) Siempre es el muestreo. B) Sin temperature, top_p, modelo y plantilla no se atribuye. C) Culpa al tamaño.",
-      "Ejemplo OC-2041: el folio cambia entre dos corridas de la misma orden.",
-      "Chequeo: ¿qué haces antes de concluir? Respuesta: B. Fijas la decodificación y repites.",
-    ],
-    sources: [decoding],
+    kicker: "19:25 · C · Cambia un control por vez",
+    title: "¿Qué opción hace cruzar el umbral?",
+    viz: "uai08-nucleus",
+    fallback: "Ordena A, B, C y D con masas 0,60, 0,25, 0,10 y 0,05. Prueba T=1 con p=0,80. Luego divide los logits por 2 con p fijo. Restituye T=1 y eleva p a 0,90. Suma de izquierda a derecha y marca el primer cruce.",
+    caption: "Las barras muestran probabilidades después de aplicar T. Compara cada variante con la primera. ¿Qué masa retiras y cuánto debe sumar la distribución que queda?",
+    sources: [nucleo],
   },
   {
     type: "terminal",
-    kicker: "Lab",
-    title: "Cinco pasadas, un control por vez",
-    lines: [
-      "$ make lab-08-u01",
-      "$ python labs/08/u01/run_decode_probe.py",
-      "# registra temperature, top_p, modelo, plantilla",
+    kicker: "C · Comparación en parejas",
+    title: "Una semilla fija permite revisar el sorteo",
+    lines: ["python3 labs/08/u01/laboratorio.py c"],
+    caption: "Guarda las masas acumuladas, la distribución final y los sorteos con semillas 0, 1 y 2. El simulador elige respuestas enteras para aislar el muestreo. Un modelo real decide por token. ¿Qué repites al fijar la semilla y qué podría variar al cambiar el motor?",
+    sources: [generacion],
+  },
+  {
+    type: "table",
+    kicker: "19:45 · C · Tres controles distintos",
+    title: "Una cifra puede pasar el control de formato",
+    headers: ["Control", "Pregunta", "Ejemplo ante P01"],
+    rows: [
+      ["Sintaxis JSON", "¿Puede leerse como dato?", "Un objeto usa claves entre comillas y valores válidos."],
+      ["Esquema", "¿Son los campos y tipos pedidos?", "Se exigen folio, fecha y monto como texto o null."],
+      ["Fidelidad", "¿La fuente autoriza ese valor?", "Borrador $10.450. Total aprobado $10.540."],
     ],
-    caption:
-      "Lab: labs/08/u01/run_decode_probe.py usa el mismo prefijo de OC-2041 y varía un control. Chequeo: ¿un folio distinto sin registro es la temperatura? Respuesta: no se puede afirmar.",
-    sources: [decoding],
+    caption: "JSON es un formato de datos. Forzar el esquema descarta continuaciones incompatibles. ¿Admite los dos montos como texto?",
+    sources: [json, formato],
+  },
+  {
+    type: "prose",
+    kicker: "C · Auditoría en parejas",
+    title: "¿Autorizarías el pago con esta salida?",
+    paragraphs: [
+      "P01. «Folio F-018. Fecha 07/06/2027. Borrador $10.450. Total aprobado $10.540.»",
+      'Salida simulada · {"folio":"F-018", "fecha":"07/06/2027", "monto":"$10.450"}',
+      "Valida sintaxis, esquema, cada valor y su cita. Si no hay monto aprobado, devuelve null y pide revisión. ¿Qué error sobreviviría a una decodificación perfectamente repetible?",
+    ],
+    sources: [json],
+  },
+  {
+    type: "prose",
+    kicker: "19:55 · Una pregunta de entrenamiento",
+    title: "¿Más parámetros habrían evitado el error?",
+    paragraphs: [
+      "Un parámetro es un número aprendido. Un ejemplo de entrenamiento aporta tokens. Con cómputo limitado, dedicar más operaciones a cada token reduce cuántos tokens puedes procesar.",
+      "La pérdida por token mide la sorpresa ante la pieza observada. Se calcula con el negativo del logaritmo de su probabilidad. Con logaritmo natural la unidad es el nat. Una pieza con probabilidad 0,8 sorprende menos que una con 0,2.",
+    ],
+    reveal: "Compara la media en el mismo conjunto de validación con el mismo tokenizador. ¿Una menor pérdida media garantiza que el modelo distinga un borrador de una aprobación?",
+    sources: [kaplan, chinchilla],
+  },
+  {
+    type: "equation",
+    kicker: "Presupuesto de entrenamiento · Modelo denso",
+    title: "Dos planes pueden costar casi lo mismo",
+    latex: String.raw`C\approx 6ND`,
+    explanation: "N cuenta los parámetros sin la tabla de entrada y D los tokens de entrenamiento. Se estiman seis operaciones de punto flotante (FLOP) por parámetro y token para avance y retropropagación. En miles de millones, A usa 1 de parámetros y 20 de tokens. B usa 2 y 10. Calcula ambos presupuestos. ¿Implican igual pérdida?",
+    sources: [kaplan, chinchilla],
+  },
+  {
+    type: "table",
+    kicker: "23 de enero de 2020 y 29 de marzo de 2022 · Prepublicaciones",
+    title: "¿En qué invertirías cuatro veces más cómputo?",
+    headers: ["Estudio", "Cómo estima la asignación", "Exponentes para N y D"],
+    rows: [
+      ["Kaplan et al.", "Ajustan tendencias de aprendizaje y estudian detener antes de converger.", "0,73 y 0,27"],
+      ["Hoffmann et al.", "Comparan tamaños a igual cómputo y ajustan la duración del entrenamiento.", "0,49 y 0,51 con curvas IsoFLOP"],
+    ],
+    caption: "Eleva cuatro a cada exponente para estimar los dos multiplicadores. Son tendencias ajustadas, no porcentajes del dinero. ¿Por qué cambiar la duración del entrenamiento podría cambiar la recomendación?",
+    sources: [kaplan, chinchilla],
+  },
+  {
+    type: "viz",
+    kicker: "Hasta las 20:15 · Curva reconstruida con el ajuste de 2022",
+    title: "El reparto cambia la pérdida estimada",
+    viz: "uai08-loss",
+    fallback: "Eje horizontal N en miles de millones de parámetros, de 0,5 a 4. Eje vertical en nats por token. A cómputo fijo, para N de 0,5, 0,75, 1, 2 y 4 se estiman 2,580, 2,575, 2,580, 2,621 y 2,701. Valores calculados con la ec. 10.",
+    caption: "Lee ambos planes en la curva. El ajuste usa coeficientes redondeados. Conserva presupuestos e hipótesis durante la pausa de 20:15 a 20:30. ¿Qué medirías antes de decidir?",
+    sources: [ajuste, deepmind],
   },
 
-  // ========== BLOQUE 4 · Kaplan + Hoffmann ==========
+  // 20:30–21:30 · Resolver la decisión y reunir evidencia.
   {
     type: "section",
     title: "Bloque 4",
-    subtitle: "60 min — Escalar no borra el prefijo",
-  },
-  {
-    type: "bullets",
-    kicker: "Definición",
-    title: "La pérdida escala de forma suave",
-    items: [
-      "Ley de escalamiento — relación empírica entre la pérdida y el tamaño N, los datos D o el cómputo C.",
-      "Con cómputo fijo, Kaplan et al. (2020) priorizan un modelo más grande y parar antes de converger.",
-      "Ejemplo OC-2041: esa ley no reescribe un prefijo que ya eligió el subtotal 225000.",
-      "Chequeo: ¿la ley promete que el modelo grande lee el aprobado? Respuesta: no. Predice pérdida de entrenamiento.",
-    ],
-    sources: [scaling],
-  },
-  {
-    type: "viz",
-    kicker: "Mecanismo",
-    title: "Igual cómputo, otro reparto",
-    viz: "uai08-isoflop",
-    caption:
-      "IsoFLOP: con el mismo cómputo de entrenamiento, más parámetros dejan menos tokens. No es la factura de inferencia. OC-2041 conserva su prefijo. Chequeo: ¿este gráfico es el costo de servir? Respuesta: no. Eso es u05.",
-    sources: [isoflop],
-  },
-  {
-    type: "bullets",
-    kicker: "Definición",
-    title: "Modelo y datos escalan juntos",
-    items: [
-      "Compute-óptimo — para un presupuesto de FLOPs, el par de parámetros y tokens de entrenamiento que baja la pérdida.",
-      "Hoffmann et al. (2022) escalan esos dos a la par. Kaplan, con el mismo cómputo, empuja a más parámetros y menos tokens.",
-      "Ejemplo: un modelo mediano bien entrenado puede extraer el monto de OC-2041. Uno enorme y corto de datos no conoce el campo.",
-      "Chequeo: ¿más parámetros con el mismo cómputo siempre gana? Respuesta: no. Sin más tokens de train no es el óptimo de Hoffmann.",
-    ],
-    sources: [scaling, isoflop],
-  },
-  {
-    type: "bullets",
-    kicker: "Ejemplo",
-    title: "El tamaño no absuelve el subtotal",
-    items: [
-      "Consecuencia: hay modelos chicos competentes si el entrenamiento alcanza. La economía del campo no es solo más parámetros.",
-      "Ejemplo OC-2041: copiar 225000 se reproduce en el chico y en el grande si el prefijo ya lo condicionó.",
-      "Chequeo: ¿qué parte del error no cura el tamaño? Respuesta: el prefijo que ya eligió el subtotal impreso.",
-    ],
-    sources: [isoflop, scaling],
-  },
-  {
-    type: "bullets",
-    kicker: "Diagnóstico",
-    title: "Más parámetros no borran el prefijo",
-    items: [
-      "A) Un prefijo que ya empujó a 225000. B) Falta de VRAM. C) Falta de un orquestador.",
-      "Ejemplo OC-2041: el subtotal copiado sigue siendo el subtotal en un modelo más grande.",
-      "Chequeo: ¿qué no cura el escalamiento? Respuesta: A. B y C son de otros cursos.",
-    ],
-    sources: [scaling, isoflop],
+    subtitle: "60 min — ¿Qué evidencia cambiaría tu decisión?",
+    prompt: "20:30 · Recupera los dos presupuestos. Elige individualmente un plan para medir primero. Si te falta un dato, di exactamente cuál y cómo lo obtendrías.",
   },
   {
     type: "terminal",
-    kicker: "Lab",
-    title: "La entrega es la traza, no el ranking",
-    lines: [
-      "$ make lab-08-u01",
-      "# discrepancia etiquetada + monto aprobado con evidencia en el texto",
-    ],
-    caption:
-      "Lab: labs/08/u01/ cierra con la causa (prefijo, token, posición o muestreo) y con 180000 citado en OC-2041. Chequeo: ¿el entregable es un leaderboard? Respuesta: no.",
-    sources: [scaling, isoflop],
+    kicker: "20:30–20:45 · Escalamiento en equipo",
+    title: "Contrasta tu elección con el ajuste publicado",
+    lines: ["python3 labs/08/u01/laboratorio.py escala"],
+    caption: "Compara los FLOP, la pérdida estimada y los multiplicadores para cuatro veces el cómputo. La curva aproxima las condiciones del estudio. Pide pérdidas medidas en el mismo conjunto antes de extrapolar a otra familia de modelos.",
+    sources: [ajuste, chinchilla],
   },
-
-  // —— Cierre ——
+  {
+    type: "prose",
+    kicker: "Decisión · Entrenar una vez y responder muchas veces",
+    title: "Una orden pone a prueba otra parte del costo",
+    paragraphs: [
+      "Entrenar modifica parámetros. Servir un modelo significa usar esos parámetros para responder solicitudes. El costo por orden depende también de la longitud, el equipo y el volumen de solicitudes.",
+      "Supón que dos candidatos superan el mínimo de fidelidad exigido. El pequeño usa menos memoria y responde dentro del plazo. ¿Cuál elegirías si se procesan miles de órdenes diarias?",
+    ],
+    reveal: "Busca un contraejemplo. Si el pequeño obliga a revisar manualmente más documentos, ¿qué costo deberías agregar? Lleva esa pregunta a las unidades 4 y 5.",
+    sources: [chinchilla, cache],
+  },
+  {
+    type: "table",
+    kicker: "20:45 · Laboratorio integrador · 20 minutos en equipo",
+    title: "Vuelve a la orden con tu predicción inicial",
+    headers: ["Decisión", "Qué recuperar", "Qué entregar"],
+    rows: [
+      ["A · Segmentación", "Folio, monto y unidades de cobro", "Costo de entrada y un error de conteo."],
+      ["B · Posición", "Misma pista y mismas frecuencias de IDs", "Acierto y respaldo en las tres posiciones."],
+      ["C · Decodificación", "La referencia y dos variantes", "Una configuración defendida con sus límites."],
+    ],
+    caption: "Compara $180.000, $225.000 y $267.750 en OC-2041. ¿Coincide la continuación que anticipaste con la cifra que autorizarías? Cita el documento.",
+  },
+  {
+    type: "terminal",
+    kicker: "Entregable",
+    title: "La primera tabla del proyecto empieza hoy",
+    lines: [
+      "python3 labs/08/u01/laboratorio.py pilotos --temperatura 1 --top-p 0.8",
+      "python3 labs/08/u01/laboratorio.py pilotos --voraz",
+    ],
+    caption: "Elige una configuración y conserva linea-base.csv y registro.json. Son tres repeticiones por piloto. Anota versión, parámetros, salida, validez, aciertos por campo y citas. Los pilotos sirven para practicar. Reserva otros documentos para evaluar.",
+  },
+  {
+    type: "prose",
+    kicker: "21:05 · Revisión cruzada · 15 minutos",
+    title: "Busca un error que sobreviva al cambio de temperatura",
+    paragraphs: [
+      "El simulador propone A, la primera cifra monetaria, B, la asociada a la aprobación, C, abstenerse, o D, una respuesta en prosa. Puede acertar por casualidad cuando una orden contiene una sola cifra.",
+      "Intercambia tablas. Distingue un fallo por escoger el borrador de un fallo por muestreo. Añade la opción --regla etiqueta para exigir que A verifique la etiqueta. Conserva casos, parámetros y semillas.",
+    ],
+    reveal: "Compara la misma repetición antes y después. ¿Qué hipótesis pierde fuerza? Explica por qué una mejora en este simulador no demuestra que un modelo entrenado use esa regla.",
+  },
+  {
+    type: "prose",
+    kicker: "21:20 · Salida individual · 10 minutos",
+    title: "Una orden nueva exige una decisión propia",
+    paragraphs: [
+      "Abre la tarjeta que entrega el docente. Sin asistente, escribe un JSON con folio, fecha y monto aprobado. Justifica cada valor o su ausencia con el texto.",
+      "Explica por qué un generador podría proponer una cifra plausible. Elige una regla de decodificación y di qué verificarías antes de que alguien use la respuesta.",
+    ],
+    reveal: "Se revisan tres razones por separado. Si falta evidencia, mecanismo o decisión, ensaya otra vez con una tarjeta distinta. Cierra con una conclusión, un límite y la prueba siguiente.",
+  },
+  {
+    type: "prose",
+    kicker: "21:30 · Puente a la clase 2",
+    title: "¿Cuánto pasado necesitamos para predecir el futuro?",
+    paragraphs: [
+      "Para clasificar una letra pudimos contar vecinos. Para elegir la terminación sirvió recuperar el sujeto. Para usar una cifra todavía hay que verificar qué autorizó el documento.",
+      "Marca en tu registro qué calculaste, qué simulaste y qué mediste en un modelo, si lo usaste. ¿Qué observación te obligaría a cambiar de explicación?",
+    ],
+    reveal: "Si un modelo puede producir una cifra convincente, ¿cómo aprende a seguir una instrucción de abstenerse?",
+  },
   {
     type: "bullets",
     kicker: "Lecturas",
-    title: "Cinco papers, cuatro mecanismos",
+    resources: true,
+    title: "Material de referencia",
     items: [
-      "Vaswani et al. (2017) — atención causal y máscara. Bloque 1.",
-      "Jurafsky y Martin — tokens (cap. 2) y decodificación (cap. 7). Liu et al. (2024) — posición.",
-      "Kaplan et al. (2020) — ley de escala. Hoffmann et al. (2022) — óptimo isoFLOP.",
-      "Chequeo: en OC-2041, ¿Karpathy (clases 7–8) es la lectura que explica el 225000? Respuesta: no. Es el referente del lazo; el subtotal se atribuye con estos cinco papers.",
+      "Lectura central · Attention Is All You Need. Redibuja la figura 1, rehace la ecuación 1 y contrasta el orden y el costo en §3.5 y tabla 1.",
+      "Libro · Jurafsky y Martin, capítulos 2 y 7. Revisa subpalabras, atención, caché y muestreo.",
+      "Curso y práctica · Stanford CS336, clases 1 y 11. Adapta la prueba de reconstrucción de la tarea 1 a otro folio. Su software tiene licencia MIT.",
+      "Extensión · Contrasta la ruta corta que describe Google con el número de pares cuando duplicas la longitud.",
     ],
-    sources: [attention, tokens, decoding, position, scaling, isoflop],
-  },
-  {
-    type: "bullets",
-    kicker: "Síntesis",
-    title: "El criterio es el monto con evidencia",
-    items: [
-      "Cuatro mecanismos en OC-2041: prefijo, tokens y posición, muestreo, cómputo de entrenamiento.",
-      "Ejemplo: 225000 puede ser fluido, JSON válido y salir de un modelo grande, y seguir siendo el subtotal.",
-      "La unidad siguiente abre otra pregunta: seguir una instrucción exige otra señal de entrenamiento.",
-      "Chequeo: ¿un truco de decodificación sustituye esa señal? Respuesta: no.",
-    ],
-  },
-  {
-    type: "title",
-    kicker: "Cierre",
-    title: "La línea base es la traza",
-    subtitle: "Siguiente · la instrucción es otra señal",
+    sources: [transformer, tokens, generacion, curso, practica, blog],
   },
 ];

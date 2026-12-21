@@ -1,0 +1,249 @@
+/* Proyección de 08/u01. La alternativa de cada experimento está en el HTML.
+   Se reconstruye al volver a la lámina, sin listeners globales. */
+(function () {
+  "use strict";
+
+  const numero = (x, precision = 2) => x.toFixed(precision).replace(".", ",");
+  const fmtPct = (x) => numero(100 * x, 1) + " %";
+  const ancho = 1080;
+  const alto = 232;
+
+  window.Uai08Lesson = function (host, c, movimiento) {
+    host.replaceChildren();
+    host.dataset.cine = "manual";
+    const raiz = d3.select(host);
+    const botones = raiz.append("div").attr("class", "u01-controles");
+    const svg = raiz.append("svg").attr("viewBox", `0 0 ${ancho} ${alto}`)
+      .attr("role", "img").attr("aria-label", host.getAttribute("aria-label"));
+    const estado = raiz.append("output").attr("aria-live", "polite").attr("aria-atomic", "true");
+    const duracion = movimiento ? 290 : 0;
+    const texto = (padre, x, y, s, tam = 25, peso = 400, ancla = "middle") =>
+      padre.append("text").attr("x", x).attr("y", y).attr("text-anchor", ancla)
+        .attr("font-size", tam).attr("font-weight", peso).attr("fill", c.negro).text(s);
+    function caja(padre, x, y, w, h, fondo = c.soft) {
+      return padre.append("rect").attr("x", x).attr("y", y).attr("width", w)
+        .attr("height", h).attr("rx", 4).attr("fill", fondo);
+    }
+    function estrella(padre, x, y) {
+      padre.append("path").attr("transform", `translate(${x},${y})`)
+        .attr("d", d3.symbol().type(d3.symbolStar).size(330)()).attr("fill", c.negro);
+    }
+    function mover(objeto) {
+      objeto.interrupt();
+      return duracion ? objeto.transition().duration(duracion) : objeto;
+    }
+    // Las teclas de los botones no deben avanzar la presentación.
+    function opciones(etiqueta, nombres, inicial, aplicar) {
+      const grupo = botones.append("div").attr("role", "group").attr("aria-label", etiqueta);
+      const lista = grupo.selectAll("button").data(nombres).join("button")
+        .attr("type", "button").text(d => d);
+      const seleccionar = (i) => lista.attr("aria-pressed", (_, j) => String(j === i));
+      seleccionar(inicial);
+      lista.on("click", (e) => {
+        const i = lista.nodes().indexOf(e.currentTarget);
+        seleccionar(i);
+        aplicar(i);
+      }).on("keydown", (e) => {
+        if ([" ", "Enter"].includes(e.key)) e.stopPropagation();
+        if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const i = lista.nodes().indexOf(e.currentTarget);
+        const otro = lista.nodes()[(i + (e.key === "ArrowRight" ? 1 : -1) + nombres.length) % nombres.length];
+        otro.focus();
+        otro.click();
+      });
+    }
+
+    function ventana() {
+      const frases = ["La orden fue aprobad", "El pago fue aprobad"];
+      const fin = 924, paso = 41;
+      const recuadros = [];
+      const letras = [];
+      frases.forEach((s, i) => {
+        const y = 56 + i * 104;
+        recuadros.push(caja(svg, fin - 2 * paso, y - 37, 2 * paso, 74, c.primary));
+        letras.push(svg.append("g").selectAll("text").data([...s]).join("text")
+          .attr("x", (_, j) => fin - (s.length - j - .5) * paso)
+          .attr("y", y + 11).attr("font-size", 36).attr("text-anchor", "middle")
+          .attr("font-weight", 800).text(d => d));
+        texto(svg, fin + 39, y + 12, "?", 38, 800);
+      });
+      function dibujar(i) {
+        const n = [2, 7, 20][i];
+        recuadros.forEach((r, j) => {
+          const w = Math.min(n, frases[j].length) * paso;
+          mover(r).attr("width", w).attr("x", fin - w);
+          letras[j].text((ch, k) => k >= frases[j].length - n ? ch : "·");
+        });
+        estado.text("Ventana visible · " + frases.map(s => "«" + s.slice(-n) + "»").join(" y "));
+      }
+      opciones("Caracteres visibles", ["2 letras", "7 letras", "Frase completa"], 0, dibujar);
+      dibujar(0);
+    }
+
+    function memoria() {
+      const nombres = ["Aprobación", "Subtotal", "Total con IVA"];
+      const cifras = ["$180.000", "$225.000", "$267.750"];
+      const etapas = nombres.map((nombre, i) => {
+        const g = svg.append("g").attr("transform", `translate(${190 + 350 * i},0)`);
+        texto(g, 0, 30, nombre, 24);
+        texto(g, 0, 69, cifras[i], 31, 800);
+        texto(g, 0, 108, "↓", 31);
+        const r = caja(g, -136, 126, 272, 74);
+        const t = texto(g, 0, 174, "", 30, 800);
+        if (i < 2) texto(g, 175, 177, "→", 40, 800);
+        return { r, t };
+      });
+      let paso = 0, conservar = false;
+      function dibujar() {
+        const valores = [];
+        etapas.forEach(({r, t}, i) => {
+          const valor = i <= paso ? cifras[conservar ? 0 : i] : "pendiente";
+          valores.push(valor);
+          mover(r).attr("fill", paso === i ? c.primary : c.soft);
+          t.text(valor).attr("fill", i <= paso ? c.negro : c.gray);
+        });
+        estado.text("Estados en orden · " + valores.join(" → "));
+      }
+      opciones("Último paso calculado", ["Paso 1", "Paso 2", "Paso 3"], 0, i => { paso = i; dibujar(); });
+      opciones("Actualización", ["Última cifra", "Solo aprobación"], 0, i => { conservar = i === 1; dibujar(); });
+      dibujar();
+    }
+
+    function mascara() {
+      let fila = 1, causal = true;
+      const tabla = [];
+      ["1 · valor 2", "2 · valor 6", "3 · valor 100"].forEach((s, j) => texto(svg, 356 + j * 264, 29, s, 24, 800));
+      for (let i = 0; i < 3; i++) {
+        const y = 44 + i * 62;
+        const rotulo = texto(svg, 132, y + 36, "", 23, 800);
+        const celdas = [0, 1, 2].map(j => {
+          const x = 356 + j * 264;
+          const rect = caja(svg, x - 128, y, 256, 54);
+          const valor = texto(svg, x, y + 36, "", 23, 800);
+          return { rect, valor };
+        });
+        tabla.push({ rotulo, celdas });
+      }
+      function dibujar() {
+        tabla.forEach(({rotulo, celdas}, i) => {
+          rotulo.text((i === fila ? "→ " : "") + "Fila " + (i + 1));
+          celdas.forEach(({rect, valor}, j) => {
+            const visible = !causal || j <= i;
+            mover(rect).attr("fill", i === fila ? (visible ? c.primary : c.negro) : c.soft);
+            valor.text(visible ? "Visible" : "× Bloqueada")
+              .attr("fill", i !== fila ? c.gray : visible ? c.negro : c.white);
+          });
+        });
+        estado.text(`Fila ${fila + 1} · ${causal ? fila + 1 : 3} de 3 posiciones permitidas. Cada celda indica acceso, no intensidad.`);
+      }
+      opciones("Consulta", ["Fila 1", "Fila 2", "Fila 3"], 1, i => { fila = i; dibujar(); });
+      opciones("Acceso", ["Causal", "Sin máscara"], 0, i => { causal = i === 0; dibujar(); });
+      dibujar();
+    }
+
+    function ubicacion() {
+      const bloques = [["Folio", "F-018"], ["Fecha", "07/06/2027"], ["Borrador", "$10.450"],
+                       ["Copia", "de archivo"], ["Aprobado", "$10.540"]];
+      const grupos = bloques.map(([nombre, dato], i) => {
+        const g = svg.append("g");
+        caja(g, -100, 50, 200, 102, i === 4 ? c.primary : c.soft);
+        texto(g, 0, 89, nombre, 23);
+        texto(g, 0, 129, dato, 26, 800);
+        if (i === 4) estrella(g, 0, 26);
+        return { g, etiqueta: texto(g, 0, 196, "", 22, 800) };
+      });
+      let indice = 0, todos = false;
+      function dibujar() {
+        const orden = [0, 1, 2, 3];
+        orden.splice(indice, 0, 4);
+        orden.forEach((j, i) => {
+          const {g, etiqueta} = grupos[j];
+          const lee = todos || i === 0 || i === 4;
+          etiqueta.text(lee ? "Lee" : "Omite").attr("fill", lee ? c.negro : c.gray);
+          const destino = `translate(${108 + i * 216},0)`;
+          (g.attr("transform") ? mover(g) : g).attr("transform", destino);
+        });
+        estado.text(`Pista en bloque ${indice + 1} · ${todos || indice !== 2 ? "El lector cita «Total aprobado $10.540.»" : "El lector se abstiene sin cita"} · Simulación`);
+      }
+      opciones("Posición de la pista", ["Inicio", "Centro", "Final"], 0, i => { indice = i * 2; dibujar(); });
+      opciones("Regla del lector", ["Extremos", "Todos"], 0, i => { todos = i === 1; dibujar(); });
+      dibujar();
+    }
+
+    function muestreo() {
+      const opcionesBase = [.60, .25, .10, .05];
+      const barras = opcionesBase.map((_, i) => {
+        const y = 8 + i * 56;
+        texto(svg, 56, y + 31, "ABCD"[i], 26, 800);
+        caja(svg, 100, y, 495, 43);
+        return {
+          barra: caja(svg, 100, y, 0, 43, c.primary),
+          masa: texto(svg, 665, y + 30, "", 24, 800),
+          suma: texto(svg, 841, y + 30, "", 22),
+          marca: texto(svg, 1015, y + 30, "", 22, 800),
+        };
+      });
+      function dibujar(i) {
+        const t = i === 1 ? 2 : 1, p = i === 2 ? .90 : .80;
+        const masas = opcionesBase.map(v => Math.exp(Math.log(v) / t));
+        const total = d3.sum(masas);
+        let acumulado = 0;
+        const elegidas = [];
+        barras.forEach(({barra, masa, suma, marca}, j) => {
+          const prob = masas[j] / total;
+          const entra = acumulado < p;
+          if (entra) elegidas.push(prob);
+          acumulado += prob;
+          mover(barra).attr("width", 495 * prob / .60).attr("fill", entra ? c.primary : c.gray);
+          masa.text(fmtPct(prob));
+          suma.text("Acum. " + fmtPct(acumulado));
+          marca.text(entra ? "Entra" : "Fuera");
+        });
+        const masaFinal = d3.sum(elegidas);
+        estado.text("Al renormalizar · " + elegidas.map((x, j) => "ABCD"[j] + " " + fmtPct(x / masaFinal)).join("   ·   "));
+      }
+      opciones("Temperatura y top-p", ["T 1 · p 0,80", "T 2 · p 0,80", "T 1 · p 0,90"], 0, dibujar);
+      dibujar(0);
+    }
+
+    function perdida() {
+      // Hoffmann et al. (2022), D.2, ec. 10. Se trazan estimaciones, no puntos medidos.
+      const estimar = n => 1.69 + 406.4 / (n * 1e9) ** .34 + 410.7 / (20e9 / n) ** .28;
+      const x = d3.scaleLinear([.5, 4], [107, 1025]);
+      const y = d3.scaleLinear([2.56, 2.72], [178, 38]);
+      texto(svg, 20, 24, "Pérdida estimada · nats por token", 20, 800, "start");
+      texto(svg, 1038, 225, "N · miles de millones de parámetros", 20, 800, "end");
+      [2.56, 2.60, 2.64, 2.68, 2.72].forEach(v => {
+        texto(svg, 90, y(v) + 7, numero(v), 20, 400, "end");
+        svg.append("line").attr("x1", x(.5)).attr("x2", x(4)).attr("y1", y(v))
+          .attr("y2", y(v)).attr("stroke", c.border).attr("stroke-width", 2);
+      });
+      [.5, 1, 2, 3, 4].forEach(v => texto(svg, x(v), 201, numero(v, v === .5 ? 1 : 0), 21));
+      svg.append("path").datum(d3.range(50, 401).map(i => i / 100))
+        .attr("fill", "none").attr("stroke", c.primaryDark).attr("stroke-width", 5)
+        .attr("d", d3.line().x(x).y(n => y(estimar(n))));
+      [1, 2].forEach((n, j) => {
+        texto(svg, x(n), y(estimar(n)) - 24, j === 0 ? "A" : "B", 23, 800);
+        svg.append("circle").attr("cx", x(n)).attr("cy", y(estimar(n))).attr("r", 6).attr("fill", c.negro);
+      });
+      const puntero = svg.append("circle").attr("fill", "none").attr("stroke", c.negro)
+        .attr("stroke-width", 3).attr("r", 13).attr("cx", x(1)).attr("cy", y(estimar(1)));
+      function dibujar(i) {
+        const n = [1, 2, 4][i];
+        mover(puntero).attr("cx", x(n)).attr("cy", y(estimar(n)));
+        estado.text(`N = ${n} y D = ${20 / n} (miles de millones) · Pérdida estimada ${numero(estimar(n), 3)} nats/token`);
+      }
+      opciones("Mismo cómputo", ["Plan A", "Plan B", "Otro reparto"], 0, dibujar);
+      dibujar(0);
+    }
+
+    const ejemplos = {
+      "uai08-window": ventana, "uai08-state": memoria, "uai08-mask": mascara,
+      "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-loss": perdida,
+    };
+    ejemplos[host.dataset.viz]();
+    host.dataset.listo = "true";
+  };
+})();

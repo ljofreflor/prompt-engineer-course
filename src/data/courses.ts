@@ -34,7 +34,7 @@ export const courses: Course[] = [
         id: "u01",
         title: "Arquitectura y comportamiento del transformer generativo",
         hours: 4,
-        summary: "Atención, tokenización, decodificación y leyes de escalamiento.",
+        summary: "¿Cuánto pasado necesitamos para predecir el futuro? De las letras de Eugenio Oneguin al monto autorizado en una orden de compra.",
         status: "ready",
       },
       {

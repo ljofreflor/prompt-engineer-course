@@ -39,6 +39,7 @@ function assetHash(relPath: string) {
 const vizJsV = assetHash("public/scripts/reveal-viz.js");
 const revealCssV = assetHash("public/styles/reveal-uai.css");
 
+const firstLesson = course.code === "08" && unit.id === "u01";
 const fonts = {
   corp300: asset("fonts/uai-corp-300.otf"),
   corp800: asset("fonts/uai-corp-800.otf"),
@@ -67,6 +68,9 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
     <title>{`Clase · ${unit.title} · Curso ${course.code} UAI`}</title>
     <link rel="stylesheet" href={asset("vendor/reveal/reveal.css")} />
     <link rel="stylesheet" href={`${asset("styles/reveal-uai.css")}?v=${revealCssV}`} />
+    {firstLesson && (
+      <link rel="stylesheet" href={asset("styles/08-u01.css") + "?v=" + assetHash("public/styles/08-u01.css")} />
+    )}
     <style is:global define:vars={fonts}>
       @font-face {
         font-family: "UAI Corporativo";
@@ -94,12 +98,26 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
       }
     </style>
   </head>
-  <body class:list={{ "class-08": course.slug === "08-genai-llms" }}>
+  <body class:list={{ "class-08": course.slug === "08-genai-llms", "u01 u01-lectura": firstLesson }}>
+    {firstLesson && (
+      <script is:inline>
+        // HTML starts in reading mode so the lesson also works without JavaScript.
+        if (!new URLSearchParams(location.search).has("lectura") && !matchMedia("(max-width: 680px)").matches) {
+          document.body.classList.remove("u01-lectura");
+        }
+      </script>
+    )}
     <header class="slide-topbar">
       <div class="slide-topbar__brand">
         <img class="slide-topbar__logo" src={logo} alt="UAI" />
         <span class="slide-topbar__program">Magíster en Inteligencia Artificial</span>
       </div>
+      {firstLesson && (
+        <nav aria-label="Formato de la clase">
+          <a class="u01-leer" href="?lectura">Lectura continua</a>
+          <a class="u01-proyectar" href="?">Presentación</a>
+        </nav>
+      )}
       <a class="slide-topbar__exit" href={exitHref}>Salir de la clase</a>
     </header>
     <div class="slide-chrome" aria-hidden="true">
@@ -111,6 +129,28 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
       <div class="slides">
         {
           slides.map((s) => {
+            if (s.type === "title" && s.illustration) {
+              return (
+                <section class="slide-title u01-portada" data-background-color="#ffffff">
+                  <p class="uai-kicker">{s.kicker}</p>
+                  <hr class="title-rule" />
+                  <h1>{s.title}</h1>
+                  <div class="u01-inicio">
+                    <div class="u01-libro">
+                      <img src={asset(s.illustration.src)} alt={s.illustration.alt} />
+                      <span class="fragment fade-out u01-tapa" data-fragment-index="0" aria-hidden="true">{Array.from({length: 6}, () => <span>?</span>)}</span>
+                    </div>
+                    <div>
+                      <p>{s.subtitle}</p>
+                      <p class="fragment u01-pregunta" data-fragment-index="0">
+                        {s.illustration.reveal}
+                      </p>
+                    </div>
+                  </div>
+                  <SlideSources sources={s.sources} />
+                </section>
+              );
+            }
             if (s.type === "title") {
               return (
                 <section class="slide-title" data-background-color="#ffffff">
@@ -129,6 +169,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                   <div class="slide-section__inner">
                     <p class="uai-kicker">{parts.kicker}</p>
                     <h2>{parts.topic}</h2>
+                    {s.prompt && <p class="u01-pregunta">{s.prompt}</p>}
                     <SlideSources sources={s.sources} />
                   </div>
                 </section>
@@ -144,6 +185,48 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                       <li>{item}</li>
                     ))}
                   </ul>
+                  {s.resources && <nav class="u01-recursos" aria-label="Material de la unidad">
+                    <a href={exitHref + "#lecturas"}>Índice de la unidad</a>
+                    <a href={asset("labs/08/u01.zip")} download>Descargar práctica y cuaderno</a>
+                  </nav>}
+                  <SlideSources sources={s.sources} />
+                </section>
+              );
+            }
+            if (s.type === "table") {
+              return (
+                <section class="slide-content u01-tabla" data-auto-animate={s.animate ? "" : undefined}
+                  data-auto-animate-id={s.animate} data-background-color="#ffffff">
+                  <p class="uai-kicker">{s.kicker}</p>
+                  <h2>{s.title}</h2>
+                  <table aria-label={s.title}>
+                    <thead><tr>{s.headers.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                    <tbody>
+                      {s.rows.map(([label, ...cells], i) => (
+                        <tr>
+                          <th scope="row" data-id={`row-${i}`}>{label}</th>
+                          {cells.map((v, j) => <td data-columna={s.headers[j + 1]} data-id={`cell-${i}-${j}`}>{v}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p class="u01-pregunta">{s.caption}</p>
+                  <SlideSources sources={s.sources} />
+                </section>
+              );
+            }
+            if (s.type === "image" && s.prompt) {
+              return (
+                <section class="slide-content u01-escena" data-background-color="#ffffff">
+                  <p class="uai-kicker">{s.kicker}</p>
+                  <h2>{s.title}</h2>
+                  <div class="u01-inicio">
+                    <img src={asset(s.src)} alt={s.alt} />
+                    <div>
+                      <p>{s.prompt}</p>
+                      <p class="fragment u01-pregunta">{s.caption}</p>
+                    </div>
+                  </div>
                   <SlideSources sources={s.sources} />
                 </section>
               );
@@ -165,6 +248,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
                   <div class="uai-viz" data-viz={s.viz} aria-label={s.title}></div>
+                  {s.fallback && <p class="u01-estatica">{s.fallback}</p>}
                   {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
                   <SlideSources sources={s.sources} />
                 </section>
@@ -212,6 +296,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 {s.paragraphs.map((p) => (
                   <p class={/^Lab\b/i.test(p) ? "uai-lab" : undefined}>{p}</p>
                 ))}
+                {s.reveal && <p class="fragment u01-pregunta">{s.reveal}</p>}
                 <SlideSources sources={s.sources} />
               </section>
             );
@@ -222,11 +307,15 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
     <script is:inline src={asset("vendor/reveal/reveal.js")}></script>
     <script is:inline src={asset("vendor/d3/d3.min.js")}></script>
     <script is:inline src={asset("vendor/gsap/gsap.min.js")}></script>
+    {firstLesson && <script is:inline src={asset("scripts/08-u01.js") + "?v=" + assetHash("public/scripts/08-u01.js")}></script>}
     <script is:inline src={`${asset("scripts/reveal-viz.js")}?v=${vizJsV}`}></script>
     <script is:inline>
       (function bootReveal() {
         function start() {
+          const u01 = document.body.classList.contains("u01");
+          if (document.body.classList.contains("u01-lectura")) return;
           if (!window.Reveal || typeof window.Reveal.initialize !== "function") {
+            if (u01) document.body.classList.add("u01-lectura");
             console.error("Motor de diapositivas no cargó (window.Reveal ausente).");
             return;
           }
@@ -245,6 +334,8 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             backgroundTransition: "fade",
             transitionSpeed: "default",
             ...slideSize(),
+            ...(u01 && matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? { autoAnimate: false, transition: "none", backgroundTransition: "none" } : {}),
             ...(course08 ? { scrollActivationWidth: 600, scrollLayout: "compact" } : {}),
             margin: 0.04,
           })
@@ -257,6 +348,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
               }
             })
             .catch(function (err) {
+              if (u01) document.body.classList.add("u01-lectura");
               console.error("Reveal.initialize falló", err);
             });
         }

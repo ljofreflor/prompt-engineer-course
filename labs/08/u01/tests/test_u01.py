@@ -1,0 +1,155 @@
+"""Controles reproducibles para corrección. No se incluyen en las láminas."""
+from collections import Counter
+import csv
+import json
+import math
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import documentos as doc
+import laboratorio as lab
+import mecanismos as m
+import modelo_local
+
+
+class Secuencia(unittest.TestCase):
+    def test_word_final_sin_sucesora(self):
+        inicio = lab.apertura()
+        self.assertEqual(inicio["oneguin"]["clases"], "CCVCVC")
+        self.assertEqual(inicio["oneguin"]["con_sucesora"], 3)
+        self.assertEqual(inicio["oneguin"]["cv"], 2)
+        self.assertEqual(inicio["orden"], inicio["pago"])
+        self.assertEqual(inicio["orden"]["cv"], 3)
+        self.assertEqual(m.transiciones("Л", "А")["con_sucesora"], 0)
+
+    def test_control_cambia_una_cifra_completa(self):
+        a, b = lab.apertura()["reconstrucciones"]
+        self.assertEqual(a.replace(*m.MONTOS), b)
+        prueba = m.trigrama()
+        self.assertEqual(prueba["pasos"][1]["conteos"], {"180": 2, "225": 1})
+        self.assertEqual(prueba["pasos"][0]["conteos"], {"$": 3})
+        x, y = prueba["prefijos_ids"]
+        self.assertEqual(sum(i != j for i, j in zip(x, y)), 1)
+        self.assertEqual(len(x), len(y))
+        self.assertEqual(x[-2:], y[-2:])
+
+    def test_causal_y_controles(self):
+        casos = m.controles()
+        self.assertEqual(casos["referencia"]["pesos"], [0.25, 0.75, 0])
+        self.assertEqual(casos["referencia"]["salida"], 5)
+        self.assertEqual(casos["solo_valor_futuro"], casos["referencia"])
+        self.assertAlmostEqual(casos["solo_sin_mascara"]["salida"], 99.95312741)
+        self.assertEqual(m.atencion(fila=3), casos["solo_sin_mascara"])
+        for caso in casos.values():
+            self.assertAlmostEqual(sum(caso["pesos"]), 1)
+        with self.assertRaises(ValueError):
+            m.atencion(fila=0)
+
+    def test_posicion_y_visibilidad_son_intervenciones_distintas(self):
+        c = m.controles()
+        self.assertEqual(c["permutada"]["salida"], c["referencia"]["salida"])
+        self.assertAlmostEqual(c["con_posicion"]["salida"], 38/7)
+        self.assertAlmostEqual(c["con_posicion_permutada"]["salida"], 4.4)
+        self.assertNotEqual(c["fila_1"]["salida"], c["fila_1_permutada"]["salida"])
+
+    def test_otra_muestra_y_digitos(self):
+        for tok in (m.BYTE, m.BPE):
+            for texto in ("", "📎\nPrórroga $19.490", "tóner", "И"):
+                self.assertEqual(tok.reconstruir(tok.codificar(texto)), texto)
+        self.assertEqual(m.BPE.codificar("$180.000"), [36, 275, 46, 263])
+        self.assertEqual(doc.segmentar(m.BPE, "$180.000")["error_conteo"], -4)
+        a = doc.prueba_a()
+        self.assertEqual([x["clp_mil_ordenes"] for x in a.values()], [554, 406])
+        self.assertEqual(m.fusionar([1, 1, 1], (1, 1), 2), [2, 1])
+
+    def test_posicion_controlada_y_empate(self):
+        variantes = list(doc.variantes())
+        self.assertEqual(len(variantes), 3)
+        for _, bloques, texto, ids in variantes:
+            self.assertEqual(Counter(ids), Counter(variantes[0][-1]))
+            self.assertEqual([s for s in bloques if s != doc.PISTA], variantes[0][1][1:])
+            self.assertEqual(m.BPE.reconstruir(ids), doc.CONSIGNA + texto)
+        self.assertEqual(len({tuple(v[-1]) for v in variantes}), 3)
+        b = doc.prueba_b()
+        self.assertEqual([v["acierto"] for v in b if v["regla"] == "extremos"], [True, False, True])
+        self.assertTrue(all(v["respaldo"] for v in b if v["regla"] == "todos"))
+
+    def test_temperatura_antes_del_prefijo_minimo(self):
+        casos = lab.prueba_c()
+        self.assertEqual([len(c["seleccion"]) for c in casos], [2, 3, 3])
+        for c in casos:
+            self.assertAlmostEqual(sum(c["final"]), 1)
+            self.assertEqual(c["voraz"], 0)
+            k = len(c["seleccion"])
+            self.assertLess(c["acumuladas"][k-2], c["p"])
+            self.assertGreaterEqual(c["acumuladas"][k-1], c["p"])
+        self.assertAlmostEqual(casos[1]["probabilidades"][0], math.sqrt(.6)/sum(map(math.sqrt, [.6,.25,.10,.05])))
+        self.assertEqual(m.nucleo(1, 0.60)["seleccion"], [0])
+        self.assertEqual(m.nucleo(1, 1)["seleccion"], [0, 1, 2, 3])
+        self.assertEqual(m.nucleo(1, 0.70, [0, 1, 2])["seleccion"], [2, 1])
+        for t, p in ((0, 1), (1, 0), (-1, .9), (1, 1.1)):
+            with self.assertRaises(ValueError):
+                m.nucleo(t, p)
+
+    def test_presupuesto_y_perdida(self):
+        x, y = m.escala()["planes"]
+        self.assertEqual(x["flop"], 12*10**19)
+        self.assertEqual(x["flop"], y["flop"])
+        self.assertAlmostEqual(x["perdida_estimada_nats"], 2.580048, places=5)
+        self.assertAlmostEqual(y["perdida_estimada_nats"], 2.620558, places=5)
+        for muestra in m.escala()["curva"]:
+            self.assertTrue(math.isclose(muestra["flop"], x["flop"]))
+
+
+class Evidencia(unittest.TestCase):
+    def test_formato_campos_y_abstencion(self):
+        p = doc.PILOTOS["P03"]
+        def revisar(s):
+            return doc.evaluar(s, p["texto"], p["esperado"])
+        self.assertFalse(revisar("no JSON")["json_valido"])
+        self.assertFalse(revisar("NaN")["json_valido"])
+        self.assertTrue(revisar("[]")["json_valido"])
+        self.assertFalse(revisar("[]")["esquema"])
+        self.assertFalse(revisar("{}")["abstencion_correcta"])
+        self.assertTrue(revisar(json.dumps(p["esperado"]))["aceptable"])
+        falso = revisar(json.dumps({**p["esperado"], "monto": "$7.940"}))
+        self.assertTrue(falso["esquema"])
+        self.assertFalse(falso["respaldo_monto"])
+        self.assertEqual(falso["cita_monto"], "")
+
+    def test_intervencion_reproducible(self):
+        filas = doc.linea_base()
+        self.assertEqual(filas, doc.linea_base())
+        self.assertEqual(len(filas), 9)
+        control = doc.linea_base(regla="etiqueta")
+        self.assertEqual([f["candidato"] for f in filas], [f["candidato"] for f in control])
+        self.assertEqual(sum(f["aceptable"] for f in filas), 7)
+        self.assertTrue(all(f["aceptable"] for f in control))
+        self.assertTrue(all(f["candidato"] == "A" for f in doc.linea_base(voraz=True)))
+        self.assertNotEqual(filas, doc.linea_base(t=2))
+
+    def test_registro_sin_sobrescritura(self):
+        with TemporaryDirectory() as tmp:
+            carpeta = Path(tmp) / "demo"
+            datos = {"pilotos": {"tipo": "simulación", "resultado": doc.linea_base()}}
+            lab.guardar(datos, carpeta)
+            self.assertEqual(json.loads((carpeta / "registro.json").read_text())["etapas"], datos)
+            with (carpeta / "linea-base.csv").open() as f:
+                self.assertEqual(len(list(csv.DictReader(f))), 9)
+            with self.assertRaises(FileExistsError):
+                lab.guardar(datos, carpeta)
+
+    def test_cliente_con_doble_sin_modelo(self):
+        with patch.object(modelo_local, "consulta", return_value=("", "doble", 8)) as consulta:
+            filas = modelo_local.medir("doble", "test", 3, 1, .8)
+        self.assertEqual(consulta.call_count, 9)
+        self.assertFalse(any(f["aceptable"] for f in filas))
+        self.assertTrue(all(f["tokens_motor"] == 8 for f in filas))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -59,12 +59,17 @@ const shots = [
         }
       </ul>
 
+      <h3>Curso 08 · Primera clase sin conexión</h3>
+      <p>Desde la raíz del repositorio, con Python 3.10 o posterior. La práctica usa datos sintéticos. LM Studio es opcional.</p>
+      <pre><code>make lab-08-u01     # cálculos, simulaciones y línea base
+make test-08-u01    # verificar controles y pilotos</code></pre>
+
       <h3>Arranque rápido LM Studio</h3>
       <pre><code>export OPENAI_BASE_URL=http://localhost:1234/v1
 export OPENAI_API_KEY=lm-studio
 export OPENAI_MODEL=google/gemma-4-e4b
 make smoke          # o: python3 labs/smoke_local.py
-make lab-08-u01     # temperatura y variabilidad con LM Studio
+make lab-08-u01-lm  # opcional · temperatura con LM Studio
 make lab-08-u03     # análisis de salidas LoRA de ejemplo
 make lab-08-u04     # punto de cruce local y API
 make lab-08-u05     # inferencia con datos sintéticos

@@ -2,6 +2,7 @@
 import StudentLayout from "../../../layouts/StudentLayout.astro";
 import { courses, getCourse } from "../../../data/courses";
 import { getUnitContent } from "../../../content/units";
+import { lecturasU01 } from "../../../content/slides/08-genai-llms/u01";
 import { asset } from "../../../lib/base";
 
 export function getStaticPaths() {
@@ -18,6 +19,7 @@ if (!course) throw new Error(`Curso no encontrado: ${slug}`);
 const unitMeta = course.units.find((u) => u.id === unitId);
 if (!unitMeta) throw new Error(`Unidad no encontrada: ${unitId}`);
 const content = getUnitContent(course.slug, unitMeta.id);
+const firstLesson = course.code === "08" && unitMeta.id === "u01";
 ---
 <StudentLayout title={`${unitMeta.title} — ${course.code} UAI`}>
   <section class="section">
@@ -32,6 +34,7 @@ const content = getUnitContent(course.slug, unitMeta.id);
         <a class="btn btn--primary" href={asset(`cursos/${course.slug}/${unitMeta.id}/clase/`)}>
           Abrir clase
         </a>
+        {firstLesson && <a class="btn" href={asset(`cursos/${course.slug}/${unitMeta.id}/clase/?lectura`)}>Lectura continua</a>}
       </p>
 
       {
@@ -44,6 +47,7 @@ const content = getUnitContent(course.slug, unitMeta.id);
               ))}
             </ul>
             <h2>Estructura de la sesión</h2>
+            {firstLesson && <p>240 minutos lectivos, más dos pausas de 15 minutos. Antes de asistir, lee la figura 1 de Vaswani y comprueba el entorno. La entrega de hoy es formativa.</p>}
             {content.blocks.map((b) => (
               <div>
                 <h3>
@@ -52,18 +56,23 @@ const content = getUnitContent(course.slug, unitMeta.id);
                 <p>{b.body}</p>
               </div>
             ))}
-            <h2>Lecturas</h2>
+            <h2 id={firstLesson ? "lecturas" : undefined}>{firstLesson ? "Material de referencia" : "Lecturas"}</h2>
             <ul>
-              {content.readings.map((r) => (
-                <li>{r}</li>
-              ))}
+              {firstLesson
+                ? lecturasU01.map(({url, label, locator}) => (
+                    <li><a href={url}>{label} · {locator}</a></li>
+                  ))
+                : content.readings.map((r) => <li>{r}</li>)}
             </ul>
             {content.lab && (
               <>
                 <h2>{content.lab.title}</h2>
                 <p>{content.lab.body}</p>
+                {firstLesson && <p>
+                  <a class="btn btn--primary" href={asset("labs/08/u01.zip")} download>Descargar laboratorio y cuaderno</a>
+                </p>}
                 <p>
-                  Ver <a href={asset("herramientas/")}>configuración LM Studio / Ollama</a>.
+                  {firstLesson ? "Variante opcional · " : "Ver "}<a href={asset("herramientas/")}>configuración LM Studio / Ollama</a>.
                 </p>
               </>
             )}

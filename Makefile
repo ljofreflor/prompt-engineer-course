@@ -5,7 +5,7 @@ export OPENAI_BASE_URL ?= http://localhost:1234/v1
 export OPENAI_API_KEY ?= lm-studio
 export OPENAI_MODEL ?= local-model
 
-.PHONY: help smoke lab-08-u01 lab-08-u03 lab-08-u04 lab-08-u05 lab-08-u06 lab-09-u01 lab-09-u01-compaction lab-09-u02 lab-09-u03 lab-09-u04 lab-09-u04-harness labs-09 lab-11-u01 referents-fetch hours-audit-demo compliance-snapshot
+.PHONY: help smoke lab-08-u01 lab-08-u01-lm test-08-u01 lab-08-u03 lab-08-u04 lab-08-u05 lab-08-u06 lab-09-u01 lab-09-u01-compaction lab-09-u02 lab-09-u03 lab-09-u04 lab-09-u04-harness labs-09 lab-11-u01 referents-fetch hours-audit-demo compliance-snapshot
 
 # Optional: make hours-audit-demo RENDER=1  (requires manim + ffmpeg)
 RENDER ?=
@@ -13,7 +13,9 @@ RENDER ?=
 help:
 	@echo "Targets:"
 	@echo "  make smoke            — ping LM Studio / API local"
-	@echo "  make lab-08-u01       — decodificación con LM Studio"
+	@echo "  make lab-08-u01       — clase 1 sin red, de Márkov a la línea base"
+	@echo "  make test-08-u01      — verificar cálculos y controles locales"
+	@echo "  make lab-08-u01-lm    — sondeo opcional de temperatura con LM Studio"
 	@echo "  make lab-08-u03       — análisis de ejemplo LoRA, sin GPU"
 	@echo "  make lab-08-u04       — costo local y API en CLP por mes"
 	@echo "  make lab-08-u05       — comparación de inferencia con datos sintéticos"
@@ -34,6 +36,12 @@ smoke:
 	python3 labs/smoke_local.py
 
 lab-08-u01:
+	python3 labs/08/u01/laboratorio.py
+
+test-08-u01:
+	python3 -m unittest discover -s labs/08/u01/tests -v
+
+lab-08-u01-lm:
 	python3 labs/08/u01/run_decode_probe.py
 
 lab-08-u03:

@@ -1,0 +1,14 @@
+{
+  "P01": {
+    "texto": "Folio F-018. Fecha 07/06/2027. Borrador $10.450. Total aprobado $10.540.",
+    "esperado": {"folio": "F-018", "fecha": "07/06/2027", "monto": "$10.540"}
+  },
+  "P02": {
+    "texto": "Fecha 14/06/2027. Referencia anterior F-018. Folio F-020. Total aprobado $21.000.",
+    "esperado": {"folio": "F-020", "fecha": "14/06/2027", "monto": "$21.000"}
+  },
+  "P03": {
+    "texto": "Folio F-023. Fecha 05/07/2027. Monto solicitado $7.940. En revisión.",
+    "esperado": {"folio": "F-023", "fecha": "05/07/2027", "monto": null}
+  }
+}

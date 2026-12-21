@@ -5577,7 +5577,18 @@
     });
   }
 
+  // Only the corresponding lesson loads these interactive examples.
+  function vizUai08Lesson(el) {
+    if (global.Uai08Lesson) global.Uai08Lesson(el, COLORS, MOTION);
+  }
+
   var registry = {
+    "uai08-window": vizUai08Lesson,
+    "uai08-state": vizUai08Lesson,
+    "uai08-mask": vizUai08Lesson,
+    "uai08-position": vizUai08Lesson,
+    "uai08-nucleus": vizUai08Lesson,
+    "uai08-loss": vizUai08Lesson,
     "uai08-isoflop": vizUai08Isoflop,
     "uai08-next-token-loss": vizUai08NextTokenLoss,
     "uai08-attribution": vizUai08Attribution,
