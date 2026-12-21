@@ -17,9 +17,9 @@ Mantén en la pizarra dos columnas, «qué podría seguir» y «qué permite afi
 | 25 → 29 | «Ya podemos consultar varias notas. ¿Hace falta que cada lector espere al anterior para escribir la suya? Marquen el orden antes de dibujar las conexiones.» |
 | 29 → 34 | «Volvamos a la orden. No toquen el documento. Primero les pido la aprobación y después el subtotal. ¿Qué cambió en la mezcla y qué permaneció fijo?» |
 | 42 → 52 | «Acortamos la ruta, pero pagamos por los pares. Contemos las piezas reales. Si el recorte se llevó la aprobación, ya tenemos una causa. Ahora hagamos que quepa entera.» |
-| 55 → 57 | «Puedo ver el borrador y la aprobación a la vez. Al escribir la cifra, ¿sobre qué elementos se reparte ahora la probabilidad?» |
-| 63 → 65 | «El formato pasó todas las pruebas y el valor era del borrador. Antes de pedir un modelo más grande, digan qué mejora realmente al entrenar y con qué dato la medirían.» |
-| 70 → 75 | «Comparen la cifra de las 17:12 con la que usarían ahora. Cambien una sola causa posible del error. Por último, prueben la regla con un documento que nadie ha visto.» |
+| 55 → 58 | «Puedo ver el borrador y la aprobación a la vez. Al escribir la cifra, ¿sobre qué elementos se reparte ahora la probabilidad?» |
+| 67 → 72 | «El formato pasó todas las pruebas y el valor era del borrador. Antes de pedir un modelo más grande, digan qué mejora realmente al entrenar y con qué dato la medirían.» |
+| 78 → 83 | «Comparen la cifra de las 17:12 con la que usarían ahora. Cambien una sola causa posible del error. Por último, prueben la regla con un documento que nadie ha visto.» |
 
 ## Antes de proyectar
 
@@ -77,12 +77,12 @@ El [Word, §7](../../../programs/08_GenAI_y_LLMs.docx) determina los cinco resul
 
 **Individual → parejas → revisión.** Usa las cuatro probabilidades, la hoja y las etapas `c` y `escala`. Entrega los núcleos anticipados, una comparación que aísle T, otra que aísle p y dos estimaciones de cómputo. Logro si se conserva el candidato que cruza el umbral, se distingue el máximo del sorteo y se separa el formato de la evidencia.
 
-- **19:15–19:25 · 10 min · 56–59 · C.** ¿Qué dejarías al azar al copiar y al redactar? Vota antes de ver los puntajes (2). Encuentra la primera pieza distinta de P01. Contrasta máximo y muestreo, define temperatura y núcleo (4). Predice por escrito el prefijo mínimo para las tres configuraciones (4). Si tratan p como número fijo de candidatos, compara una distribución uniforme con otra muy concentrada.
-- **19:25–19:45 · 20 min · 60–61 · C.** ¿Qué candidato cruza el umbral? Calcula masas en pareja (5), contrasta el gráfico y las salidas de Python con semillas emparejadas (8). Reconstruye la distribución final, compara con el máximo y cuenta por separado salidas distintas y aciertos sobre tres intentos (7). Si cambian T y p a la vez, vuelve a la primera configuración como referencia en ambas pruebas.
-- **19:45–19:55 · 10 min · 62–63 · C.** ¿Una salida que cumple el esquema autoriza el pago? Puntúa el ejemplo por sintaxis, esquema y cita (4). Intercambia roles y corrige el campo equivocado (3). Predice qué sucedería con una salida idéntica repetida cien veces (3). Si confunden JSON válido con respaldo, conserva las claves y cambia solo la cifra.
-- **19:55–20:15 · 20 min · 64–67.** ¿Duplicar parámetros compensa leer menos datos? Formula hipótesis y define pérdida (4). Calcula ambos presupuestos y compara exponentes de Kaplan y Hoffmann (8). Lee ejes, identifica la fuente del ajuste y registra una decisión provisional (8). Si interpretan 0,49 como porcentaje de dinero, multiplica C por cuatro y aplica la potencia. Conserva ambos planes y la hipótesis.
+- **19:15–19:25 · 10 min · 56–61 · C.** ¿Qué dejarías al azar al copiar y al redactar? Vota antes de ver los puntajes (2). Encuentra la primera pieza distinta de P01. Contrasta máximo y muestreo, define temperatura y núcleo (4). Predice por escrito el prefijo mínimo para las tres configuraciones (4). Si tratan p como número fijo de candidatos, compara una distribución uniforme con otra muy concentrada.
+- **19:25–19:45 · 20 min · 62–65 · C.** ¿Qué candidato cruza el umbral? Calcula masas en pareja (5), contrasta el gráfico y las salidas de Python con semillas emparejadas (8). Reconstruye la distribución final, compara con el máximo y cuenta por separado salidas distintas y aciertos sobre tres intentos (7). Si cambian T y p a la vez, vuelve a la primera configuración como referencia en ambas pruebas.
+- **19:45–19:55 · 10 min · 66–68 · C.** ¿Una salida que cumple el esquema autoriza el pago? Puntúa el ejemplo por sintaxis, esquema y cita (4). Intercambia roles y corrige el campo equivocado (3). Predice qué sucedería con una salida idéntica repetida cien veces (3). Si confunden JSON válido con respaldo, conserva las claves y cambia solo la cifra.
+- **19:55–20:15 · 20 min · 69–75.** ¿Duplicar parámetros compensa leer menos datos? Formula hipótesis y define pérdida (4). Calcula ambos presupuestos y compara exponentes de Kaplan y Hoffmann (8). Lee ejes, identifica la fuente del ajuste y registra una decisión provisional (8). Si interpretan 0,49 como porcentaje de dinero, multiplica C por cuatro y aplica la potencia. Conserva ambos planes y la hipótesis.
 
-**20:15–20:30 · Pausa.** Deja la curva en pantalla. No solicites trabajo durante el descanso.
+**20:15–20:30 · Pausa.** Deja las dos hipótesis en pantalla. No solicites trabajo durante el descanso.
 
 ## Bloque 4 · 20:30–21:30 · Decisión, revisión y transferencia
 
@@ -90,10 +90,10 @@ El [Word, §7](../../../programs/08_GenAI_y_LLMs.docx) determina los cinco resul
 
 **Individual → equipo → pares → individual.** Usa los dos planes, OC-2041, P01–P03, la etapa `pilotos` y la tarjeta que se entrega al final. Cada equipo entrega el CSV, el registro y el contraste de dos explicaciones. Cada estudiante entrega un JSON y tres justificaciones. Logro si el equipo reproduce una comparación y el alumno puede transferir el criterio a un documento nuevo.
 
-- **20:30–20:45 · 15 min · 68–70.** ¿Cuál medirías primero? Recupera la hipótesis sin mirar al vecino (2), contrasta con el ajuste y los multiplicadores (6), estima el umbral de revisiones humanas por mil órdenes y defiende qué tamaño probar primero (7). Espera una medición de validación y otra de servicio. Si equiparan entrenamiento y servir, añade muchas consultas y pregunta qué gasto se repite. Se cierran los 35 minutos de escalamiento.
-- **20:45–21:05 · 20 min · 71–72.** ¿Qué autoriza usar el monto? Recupera la apuesta inicial y la cita de OC-2041 (3). Elige una configuración y procesa los tres pilotos con tres repeticiones (8). Audita la tabla y separa los casos reservados (9). Si falta la evidencia, marca revisión, aunque el resultado coincida. El CSV y el JSON son la línea base formativa del proyecto.
-- **21:05–21:20 · 15 min · 73.** ¿Qué error sobreviviría a otra temperatura? Intercambia tablas, selecciona un fallo y escribe dos explicaciones (5). Repite cambiando solo una regla (6). Decide cuál hipótesis pierde apoyo y qué queda sin probar (4). Si todos los pilotos aciertan, repite la referencia voraz con la primera cifra o usa la fila de contingencia. No mezcles medición y simulación.
-- **21:20–21:30 · 10 min · 74–76.** ¿Autorizarías una cifra en la tarjeta de salida? Entrega la tarjeta S solo ahora (1). Trabajo individual sin asistente (4), revisión de las tres razones y reintento R si falta una (3). Concluye qué se sabe, su límite y la próxima prueba. Deja abierta la pregunta sobre seguir instrucciones y muestra las lecturas (2). Quien no complete las tres razones entrega otro intento después de la sesión.
+- **20:30–20:45 · 15 min · 76–78.** ¿Cuál medirías primero? Recupera la hipótesis sin mirar al vecino (2), contrasta con el ajuste y los multiplicadores (6), estima el umbral de revisiones humanas por mil órdenes y defiende qué tamaño probar primero (7). Espera una medición de validación y otra de servicio. Si equiparan entrenamiento y servir, añade muchas consultas y pregunta qué gasto se repite. Se cierran los 35 minutos de escalamiento.
+- **20:45–21:05 · 20 min · 79–80.** ¿Qué autoriza usar el monto? Recupera la apuesta inicial y la cita de OC-2041 (3). Elige una configuración y procesa los tres pilotos con tres repeticiones (8). Audita la tabla y separa los casos reservados (9). Si falta la evidencia, marca revisión, aunque el resultado coincida. El CSV y el JSON son la línea base formativa del proyecto.
+- **21:05–21:20 · 15 min · 81.** ¿Qué error sobreviviría a otra temperatura? Intercambia tablas, selecciona un fallo y escribe dos explicaciones (5). Repite cambiando solo una regla (6). Decide cuál hipótesis pierde apoyo y qué queda sin probar (4). Si todos los pilotos aciertan, repite la referencia voraz con la primera cifra o usa la fila de contingencia. No mezcles medición y simulación.
+- **21:20–21:30 · 10 min · 82–84.** ¿Autorizarías una cifra en la tarjeta de salida? Entrega la tarjeta S solo ahora (1). Trabajo individual sin asistente (4), revisión de las tres razones y reintento R si falta una (3). Concluye qué se sabe, su límite y la próxima prueba. Deja abierta la pregunta sobre seguir instrucciones y muestra las lecturas (2). Quien no complete las tres razones entrega otro intento después de la sesión.
 
 ## Cuatro comprobaciones durante la discusión
 
@@ -103,8 +103,8 @@ Usa una pregunta en el cierre ya asignado a cada bloque. Pide una elección indi
 |---|---|---|
 | 1 | ¿Una nota que olvida el subtotal demuestra que toda RNN olvida o describe esa regla particular? | En la lámina 18 cambia la regla y conserva el documento. |
 | 2 | ¿La pista del centro desapareció del texto o dejó de consultarse? | Reconstruye la entrada completa y cambia solo el lector en la lámina 52. |
-| 3 | ¿Tres montos idénticos prueban repetibilidad, fidelidad o las dos? | En la lámina 63 señala la etiqueta literal de la cifra. |
-| 4 | Si dos planes consumen los mismos FLOP, ¿basta ese dato para elegir cuál servir? | Separa pérdida media, acierto en nuevas órdenes y costo de revisión en la lámina 70. |
+| 3 | ¿Tres montos idénticos prueban repetibilidad, fidelidad o las dos? | En la lámina 67 señala la etiqueta literal de la cifra. |
+| 4 | Si dos planes consumen los mismos FLOP, ¿basta ese dato para elegir cuál servir? | Separa pérdida media, acierto en nuevas órdenes y costo de revisión en la lámina 78. |
 
 ## Material de referencia
 

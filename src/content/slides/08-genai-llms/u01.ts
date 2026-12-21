@@ -102,9 +102,11 @@ export type HitoU01 =
   | "bloque3"
   | "salida"
   | "muestreo"
+  | "semillas"
   | "pruebaC"
   | "auditoria"
   | "escala"
+  | "perdida"
   | "curva"
   | "bloque4"
   | "economia"
@@ -795,6 +797,20 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    kicker: "C · Antes de elegir una regla de generación",
+    title: "¿En qué paso empieza el error de P01?",
+    examples: [
+      { label: "Borrador", focus: "$  |  1  |  0  |  .", after: "  |  4  |  5  |  0" },
+      { label: "Aprobado", focus: "$  |  1  |  0  |  .", after: "  |  5  |  4  |  0" },
+    ],
+    paragraphs: [
+      "Estos son los tokens de los dos montos con ambos vocabularios de aula. Ya se escribió «$10.». ¿Qué dos piezas compiten ahora? ¿Qué línea del documento debería inclinar la elección?",
+    ],
+    reveal: "El quinto paso separa «4» de «5». La aprobación respalda «5». ¿Cómo pasa el modelo de las pistas que leyó a elegir un token del vocabulario?",
+    sources: [tokens, generacion],
+  },
+  {
+    type: "prose",
     hito: "salida",
     kicker: "Del vector al vocabulario",
     title: "Los pesos de atención y la probabilidad de salida",
@@ -806,15 +822,29 @@ export const slides: Slide[] = [
       "Tras la última capa, una suma ponderada de las coordenadas del vector final da un puntaje por token. Se llama logit. Softmax convierte esos puntajes en probabilidades.",
       "Decodificar es elegir la siguiente pieza. La regla voraz toma la más probable. El muestreo sortea según las probabilidades.",
     ],
-    reveal: "Ambos montos de P01 empiezan por «$10.». En los tokenizadores de aula, el paso siguiente separa «4» de «5». Si «4» recibe el mayor puntaje, la regla voraz empieza a copiar el borrador.",
+    reveal: "En P01, si «4» tiene un puntaje mayor que todas las demás piezas, la regla voraz lo elige. Para darle a «5» alguna oportunidad, ¿qué podríamos cambiar sin volver a entrenar?",
     sources: [generacion, nucleo],
   },
   {
+    type: "table",
+    kicker: "Simulación de P01 · Cuatro respuestas completas para estudiar un solo sorteo",
+    title: "La opción más probable copia el borrador",
+    headers: ["Opción", "Regla del simulador", "Probabilidad de partida"],
+    rows: [
+      ["A", "Usa la primera cifra monetaria, $10.450.", "0,60"],
+      ["B", "Busca «Total aprobado» y copia $10.540.", "0,25"],
+      ["C", "Deja el campo sin valor, null.", "0,10"],
+      ["D", "Contesta en prosa con la primera cifra.", "0,05"],
+    ],
+    caption: "Aquí sorteamos respuestas enteras. Un modelo de lenguaje normalmente sortea un token cada vez. ¿Cómo repartirías la probabilidad entre las cuatro opciones para dar más variedad al sorteo?",
+    sources: [generacion],
+  },
+  {
     type: "equation",
-    kicker: "Del puntaje a la probabilidad · Cuatro alternativas de aula",
+    kicker: "Temperatura T · Reutiliza las probabilidades de A, B, C y D",
     title: "La temperatura regula cuánto domina una opción",
     latex: String.raw`P_T(i)=\frac{\exp(z_i/T)}{\sum_{j=1}^{4}\exp(z_j/T)},\quad T>0`,
-    explanation: "Los puntajes z son los logaritmos naturales de 0,60, 0,25, 0,10 y 0,05. Con T igual a 1 recuperas esas probabilidades. Con T igual a 2 se acercan los puntajes y el sorteo se reparte más. El máximo sigue siendo el mismo. Algunas interfaces llaman T igual a 0 a elegir el máximo. Es una convención, pues dividir por cero es indefinido.",
+    explanation: "Tomamos como puntajes z los logaritmos naturales de 0,60, 0,25, 0,10 y 0,05. La temperatura divide cada puntaje antes de aplicar softmax. Con T = 1 recuperamos el reparto inicial. Con T = 2 las diferencias se reducen y A sigue en primer lugar. ¿Aumentar T puede convertir a B en la favorita?",
     sources: [generacion, nucleo],
   },
   {
@@ -831,11 +861,35 @@ export const slides: Slide[] = [
   {
     type: "viz",
     hito: "muestreo",
-    kicker: "19:25 · C · Simulación de cuatro respuestas completas",
-    title: "En P01, el borrador parte como favorito",
+    kicker: "19:25 · C · Comprobación en parejas",
+    title: "¿Qué opción cruza el umbral del núcleo?",
     viz: "uai08-nucleus",
     fallback: "En P01, A copia la primera cifra monetaria, B busca la aprobación, C se abstiene y D responde en prosa. Sus probabilidades iniciales son 0,60, 0,25, 0,10 y 0,05. Comienza con T = 1 y p = 0,80. Cambia solo T a 2. Vuelve al inicio y sube solo p a 0,90. Marca el primer cruce y renormaliza.",
-    caption: "En un modelo se elige un token por paso. Para aislar el sorteo usamos cuatro respuestas enteras. A copia la primera cifra monetaria y B busca «Total aprobado». ¿En qué casos puede salir el borrador? ¿Qué cambia al subir T o p?",
+    caption: "Compara el núcleo con tu apuesta. En el primer reparto, A acumula 0,60 y A con B suma 0,85. Para p = 0,80, ¿por qué se incluye B? Cambia una sola variable y vuelve a dividir por la masa retenida.",
+    sources: [nucleo],
+  },
+  {
+    type: "prose",
+    kicker: "C · De las probabilidades a un resultado",
+    title: "¿Cómo se sortea una opción dentro del núcleo?",
+    examples: [
+      { label: "A · Borrador", before: "0,60 ÷ 0,85 ≈ ", focus: "0,706", after: " del intervalo" },
+      { label: "B · Aprobación", before: "0,25 ÷ 0,85 ≈ ", focus: "0,294", after: " del intervalo" },
+    ],
+    paragraphs: [
+      "En una recta de 0 a 1, reserva el primer tramo para A y el resto para B. Sortea un número uniforme entre 0 y 1. Si sale 0,844, ¿qué opción le corresponde?",
+    ],
+    reveal: "Cae en B. La semilla fija el punto de partida del generador de números pseudoaleatorios. Podemos repetir el mismo sorteo y cambiar solo el tamaño de los tramos.",
+    sources: [nucleo],
+  },
+  {
+    type: "viz",
+    hito: "semillas",
+    kicker: "C · P01 · Tres sorteos reproducibles del laboratorio",
+    title: "La misma semilla puede llevar a otra respuesta",
+    viz: "uai08-draw",
+    fallback: "En Python, el primer número de las semillas 0, 1 y 2 es aproximadamente 0,844, 0,134 y 0,956. Divide la recta según la distribución final de cada configuración. Marca los tres puntos y lee qué opción corresponde a cada uno.",
+    caption: "Mantén la semilla 0 y cambia la temperatura. Después vuelve al primer reparto y cambia solo la semilla. Explica cuándo se mueve el punto y cuándo se mueve el límite. ¿Qué candidato recupera la aprobación?",
     sources: [nucleo],
   },
   {
@@ -844,7 +898,7 @@ export const slides: Slide[] = [
     kicker: "C · Comparación en parejas",
     title: "¿Repetir la respuesta significa acertar?",
     lines: ["python3 labs/08/u01/laboratorio.py c"],
-    caption: "Guarda las masas acumuladas y la distribución final. En P01 cuenta salidas distintas y aciertos sobre tres intentos. Las semillas 0, 1 y 2 permiten repetir los sorteos en el mismo entorno. Un cambio de motor, versión o plantilla puede cambiar el resultado. ¿Qué verificarías aunque las tres salidas coincidieran?",
+    caption: "Guarda probabilidades, masas acumuladas y tres salidas por configuración. Cuenta por separado respuestas distintas y montos correctos. Algunas interfaces llaman T = 0 a la selección voraz. Un empate, un cambio de motor o una plantilla distinta pueden cambiar la salida. ¿Por qué registrarías la versión?",
     sources: [generacion],
   },
   {
@@ -872,8 +926,22 @@ export const slides: Slide[] = [
     paragraphs: [
       "En parejas, revisen sintaxis, esquema y respaldo de cada valor. Localicen la frase que decide el caso. Si falta la aprobación, el campo debe quedar en null y pasar a revisión.",
     ],
-    reveal: "La cifra del borrador sí aparece en el documento. Lo que falla es la relación entre la cifra y la etiqueta. Si cambiar el sorteo no enseña esa relación, ¿qué se aprende al entrenar?",
+    reveal: "El JSON se puede leer y cumple el esquema. El número pertenece al borrador. ¿Qué cambio mínimo en el contenido repararía el campo sin tocar el formato?",
     sources: [json],
+  },
+  {
+    type: "prose",
+    kicker: "C · Corrección cruzada · Mismos campos, distinta evidencia",
+    title: "¿Cuándo es correcto dejar el monto en null?",
+    examples: [
+      { label: "P01", before: "Borrador $10.450. ", focus: "Total aprobado $10.540." },
+      { label: "P03", before: "Monto solicitado $7.940. ", focus: "En revisión." },
+    ],
+    paragraphs: [
+      "Con el mismo esquema y la misma regla de extracción, escribe el valor de cada campo monto. ¿Qué evidencia exigirías para aceptar una cifra?",
+    ],
+    reveal: "P01 exige «$10.540». En P03, una solicitud pendiente deja el monto en null y requiere revisión. Si el modelo confundiera ambas etiquetas, ¿ayudaría hacerlo más grande?",
+    sources: [json, formato],
   },
   {
     type: "prose",
@@ -884,7 +952,28 @@ export const slides: Slide[] = [
       "Durante el entrenamiento se ajustan números llamados parámetros. Se busca que el modelo dé más probabilidad al token observado. Si le asignó 0,2, la sorpresa es mayor que si le asignó 0,8.",
       "Esa sorpresa se mide con la pérdida, el negativo del logaritmo natural de la probabilidad, en nats. Las leyes de escalamiento describen cómo cambia la pérdida media con el tamaño, los datos y el cómputo.",
     ],
-    reveal: "Con un presupuesto fijo, usar más parámetros por token deja menos operaciones para leer datos. ¿En qué conviene gastar la siguiente operación?",
+    reveal: "Si solo entrenáramos para que P01 saliera bien, ¿cómo sabríamos si el modelo aprendió a leer otras órdenes? Necesitamos medir la pérdida en texto reservado.",
+    sources: [kaplan, chinchilla],
+  },
+  {
+    type: "equation",
+    hito: "perdida",
+    kicker: "Entrenamiento y evaluación · Sorpresa media por token",
+    title: "¿Cuánto cuesta equivocarse con mucha confianza?",
+    latex: String.raw`L=-\frac{1}{m}\sum_{t=1}^{m}\ln P(y_t\mid y_{<t})`,
+    explanation: "En m posiciones, yₜ es el token observado y la condición a la derecha de la barra es el prefijo observado. Si el modelo asigna 0,2 al primer token observado y 0,8 al segundo, las sorpresas son 1,609 y 0,223 nats. La media es 0,916 nats por token. Si baja la pérdida en un texto de prueba, ¿qué sigue sin saberse sobre el monto aprobado en P01?",
+    sources: [kaplan, chinchilla],
+  },
+  {
+    type: "table",
+    kicker: "Entrenamiento · Una decisión antes de hacer las cuentas",
+    title: "El doble de parámetros o el doble de texto",
+    headers: ["Plan", "Parámetros del modelo (N)", "Tokens leídos al entrenar (D)"],
+    rows: [
+      ["A", "1.000 millones", "20.000 millones"],
+      ["B", "2.000 millones", "10.000 millones"],
+    ],
+    caption: "Supón que cada parámetro activo requiere unas seis operaciones de punto flotante (FLOP) por token entre el cálculo de la predicción y el de los gradientes. ¿Qué plan cuesta más? Apuesta también por cuál tendrá menor pérdida.",
     sources: [kaplan, chinchilla],
   },
   {
@@ -892,7 +981,7 @@ export const slides: Slide[] = [
     kicker: "Presupuesto de entrenamiento · Modelo denso",
     title: "Dos maneras de gastar el mismo presupuesto",
     latex: String.raw`C\approx 6ND`,
-    explanation: "En un modelo denso, N cuenta parámetros sin la tabla de entrada y D cuenta tokens de entrenamiento. Estimamos seis operaciones de punto flotante (FLOP) por parámetro y token entre el avance y el cálculo de gradientes. A usa 1.000 millones de parámetros y 20.000 millones de tokens. B duplica N y reduce D a la mitad. Calcula el costo de ambos. ¿Será igual su pérdida?",
+    explanation: "Para un Transformer denso, aproximamos el trabajo de entrenamiento C con N parámetros sin contar la tabla de entrada y D tokens. En A, 6 × 1.000 millones × 20.000 millones da 1,2 × 10²⁰ FLOP. En B, duplicar N y reducir D a la mitad da el mismo producto. Esto estima el entrenamiento. ¿Qué reparto aprovechará mejor esas operaciones?",
     sources: [kaplan, chinchilla],
   },
   {
@@ -904,18 +993,32 @@ export const slides: Slide[] = [
       ["Kaplan et al.", "Favorecen aumentar más el tamaño y detener antes el entrenamiento.", "0,73 y 0,27"],
       ["Hoffmann et al.", "Ajustan la duración a cada tamaño. Ambos crecen casi a la par.", "0,49 y 0,51"],
     ],
-    caption: "Una curva IsoFLOP compara tamaños a igual cómputo. El mínimo señala el reparto con menor pérdida estimada. Eleva cuatro a cada exponente para obtener los multiplicadores de N y D.",
+    caption: "Los autores ensayaron tamaños y duraciones distintos. Una curva IsoFLOP compara repartos con igual cómputo. Para cada presupuesto se busca el mínimo de pérdida. Si el cómputo crece por un factor de cuatro, eleva cuatro a cada exponente. ¿En qué difieren las dos recetas?",
     sources: [kaplan, chinchilla],
   },
   {
     type: "viz",
     hito: "curva",
-    kicker: "Hasta las 20:15 · Curva reconstruida con el ajuste de 2022",
+    kicker: "Hoffmann et al. · 2022 · Curva reconstruida con el ajuste de la ecuación 10",
     title: "Más grande puede significar menos entrenado",
     viz: "uai08-loss",
     fallback: "Eje horizontal N en miles de millones de parámetros, de 0,5 a 4. Eje vertical en nats por token. A cómputo fijo, para N de 0,5, 0,75, 1, 2 y 4 se estiman 2,580, 2,575, 2,580, 2,621 y 2,701. Valores calculados con la ec. 10.",
-    caption: "Elige A y B. Al moverte a la derecha, ¿qué pasa con los datos que puedes pagar? La curva reconstruye un ajuste publicado con coeficientes redondeados. Guarda tus dos presupuestos e hipótesis durante la pausa de 20:15 a 20:30.",
+    caption: "Elige A y B. Al moverte a la derecha, ¿cuántos datos puedes pagar? Ubica el mínimo aproximado. La curva es una estimación con coeficientes redondeados. ¿Por qué podría aumentar la pérdida al agregar parámetros?",
     sources: [ajuste, deepmind],
+  },
+  {
+    type: "prose",
+    kicker: "Hasta las 20:15 · Decisión provisional",
+    title: "Dos hipótesis para poner a prueba",
+    examples: [
+      { label: "Sobre el texto", before: "El plan ___ tendrá ", focus: "menor pérdida", after: " porque ___." },
+      { label: "Sobre el pago", before: "El plan ___ cometerá ", focus: "menos errores", after: " de aprobación porque ___." },
+    ],
+    paragraphs: [
+      "Anota el valor de N y de D de cada plan. ¿Qué medirías en órdenes nuevas antes de confiar en tu segunda hipótesis?",
+    ],
+    reveal: "Conserva tu elección. A las 20:30 la contrastaremos con el laboratorio. Pausa de 20:15 a 20:30.",
+    sources: [ajuste, chinchilla],
   },
 
   // 20:30–21:30 · Economía, línea base y transferencia.

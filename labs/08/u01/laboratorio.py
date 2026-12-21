@@ -69,7 +69,7 @@ def resumen(etapa, datos):
         print(*datos["reconstrucciones"], sep="\n")
         print("Piezas", datos["trigrama"]["respuestas"])
         print(*datos["trigrama"]["pasos"], sep="\n")
-        print("Láminas 20 y 21 · Las tres consultas se guardan en el campo consulta_oc de registro.json.")
+        print("Láminas 32 y 33 · Las tres consultas se guardan en el campo consulta_oc de registro.json.")
     elif etapa == "a":
         for nombre, informe in datos.items():
             print(nombre, "· tarifa CLP por mil tokens", informe["tarifa_clp_por_mil"])

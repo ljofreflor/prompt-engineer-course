@@ -5594,6 +5594,7 @@
     "uai08-mask": vizUai08Lesson,
     "uai08-position": vizUai08Lesson,
     "uai08-nucleus": vizUai08Lesson,
+    "uai08-draw": vizUai08Lesson,
     "uai08-loss": vizUai08Lesson,
     "uai08-isoflop": vizUai08Isoflop,
     "uai08-next-token-loss": vizUai08NextTokenLoss,

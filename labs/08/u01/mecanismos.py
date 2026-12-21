@@ -128,7 +128,7 @@ def atencion(fila=2, claves=CLAVES, valores=VALORES, causal=True, posicion=False
 
 
 def consultar_orden(q):
-    """Láminas 20 y 21. Cada pista aporta una señal interna, no una cantidad en CLP."""
+    """Láminas 32 y 33. Cada pista aporta una señal interna, no una cantidad en CLP."""
     return atencion(claves=(0, log(2)), valores=(4, 10), q=q)
 
 

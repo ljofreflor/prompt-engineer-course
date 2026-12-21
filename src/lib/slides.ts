@@ -63,6 +63,7 @@ export type VizId =
   | "uai08-mask"
   | "uai08-position"
   | "uai08-nucleus"
+  | "uai08-draw"
   | "uai08-loss"
   | "uai08-isoflop"
   | "uai08-next-token-loss"

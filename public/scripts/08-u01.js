@@ -368,8 +368,21 @@
       dibujar();
     }
 
+    // Con T positiva el orden de estos cuatro candidatos se conserva.
+    const opcionesBase = [.60, .25, .10, .05];
+    const configuraciones = ["T 1 · p 0,80", "T 2 · p 0,80", "T 1 · p 0,90"];
+    function distribucion(i) {
+      const t = i === 1 ? 2 : 1, p = i === 2 ? .90 : .80;
+      const pesos = opcionesBase.map(v => Math.exp(Math.log(v) / t));
+      const total = d3.sum(pesos);
+      const probabilidades = pesos.map(v => v / total);
+      const acumuladas = Array.from(d3.cumsum(probabilidades));
+      const corte = acumuladas.findIndex(x => x >= p);
+      const final = probabilidades.slice(0, corte + 1).map(v => v / acumuladas[corte]);
+      return { probabilidades, acumuladas, final };
+    }
+
     function muestreo() {
-      const opcionesBase = [.60, .25, .10, .05];
       const candidatos = ["A · Primera cifra", "B · Aprobación", "C · Abstención", "D · Prosa"];
       const anchoBarra = 372;
       const barras = opcionesBase.map((_, i) => {
@@ -384,26 +397,56 @@
         };
       });
       function dibujar(i) {
-        const t = i === 1 ? 2 : 1, p = i === 2 ? .90 : .80;
-        const masas = opcionesBase.map(v => Math.exp(Math.log(v) / t));
-        const total = d3.sum(masas);
-        let acumulado = 0;
-        const elegidas = [];
+        const { probabilidades, acumuladas, final } = distribucion(i);
         barras.forEach(({barra, masa, suma, marca}, j) => {
-          const prob = masas[j] / total;
-          const entra = acumulado < p;
-          if (entra) elegidas.push(prob);
-          acumulado += prob;
-          mover(barra).attr("width", anchoBarra * prob / .60).attr("fill", entra ? c.primary : c.gray);
-          masa.text(fmtPct(prob));
-          suma.text("Acum. " + fmtPct(acumulado));
+          const entra = j < final.length;
+          mover(barra).attr("width", anchoBarra * probabilidades[j] / .60).attr("fill", entra ? c.primary : c.gray);
+          masa.text(fmtPct(probabilidades[j]));
+          suma.text("Acum. " + fmtPct(acumuladas[j]));
           marca.text(entra ? "Entra" : "Fuera");
         });
-        const masaFinal = d3.sum(elegidas);
-        estado.text("Al renormalizar · " + elegidas.map((x, j) => "ABCD"[j] + " " + fmtPct(x / masaFinal)).join("   ·   "));
+        estado.text("Al renormalizar · " + final.map((x, j) => "ABCD"[j] + " " + fmtPct(x)).join("   ·   "));
       }
-      opciones("Temperatura y top-p", ["T 1 · p 0,80", "T 2 · p 0,80", "T 1 · p 0,90"], 0, dibujar);
+      opciones("Temperatura y top-p", configuraciones, 0, dibujar);
       dibujar(0);
+    }
+
+    function sorteo() {
+      // Primer random.Random(semilla).random() de Python para las tres filas de P01.
+      const puntos = [.8444218515250481, .13436424411240122, .9560342718892494];
+      const respuestas = ["Borrador · $10.450", "Aprobación · $10.540", "Abstención · null"];
+      const x = d3.scaleLinear([0, 1], [42, 1038]);
+      const tramos = svg.append("g");
+      const indicador = svg.append("g");
+      indicador.append("line").attr("y1", 49).attr("y2", 80)
+        .attr("stroke", c.negro).attr("stroke-width", 4);
+      indicador.append("path").attr("d", "M-10 70L10 70L0 83Z").attr("fill", c.negro);
+      const valor = texto(indicador, 0, 33, "", 26, 800);
+      let prueba = 0, semilla = 0;
+      function dibujar() {
+        const u = puntos[semilla];
+        const { final } = distribucion(prueba);
+        const extremos = [0, ...d3.cumsum(final)];
+        const elegido = d3.bisectRight(extremos, u) - 1;
+        tramos.selectAll("*").remove();
+        final.forEach((p, j) => {
+          const izq = x(extremos[j]), longitud = x(p) - x(0);
+          caja(tramos, izq + 2, 88, longitud - 4, 76, j === elegido ? c.primary : c.soft);
+          texto(tramos, izq + longitud / 2, 119, "ABCD"[j], 27, 800);
+          texto(tramos, izq + longitud / 2, 150, fmtPct(p), 22);
+        });
+        extremos.forEach((v, i) => {
+          texto(tramos, x(v), 202, i === 0 || i === final.length ? numero(v, 0) : numero(v, 3), 23, 700);
+        });
+        mover(indicador).attr("transform", "translate(" + x(u) + ",0)");
+        valor.text("u = " + numero(u, 4)).attr("text-anchor", u > .90 ? "end" : "middle");
+        estado.text("Semilla " + semilla + " · " + numero(extremos[elegido], 3) + " ≤ u < "
+          + numero(extremos[elegido + 1], 3) + " · " + "ABC"[elegido] + " · " + respuestas[elegido]);
+      }
+      indicador.attr("transform", "translate(" + x(puntos[semilla]) + ",0)");
+      opciones("Temperatura y top-p", configuraciones, 0, i => { prueba = i; dibujar(); });
+      opciones("Semilla de Python", ["Semilla 0", "1", "2"], 0, i => { semilla = i; dibujar(); });
+      dibujar();
     }
 
     function perdida() {
@@ -442,7 +485,8 @@
       "uai08-pares-costo": costo, "uai08-bpe": fusiones,
       "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria,
       "uai08-query": consulta, "uai08-mask": mascara,
-      "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-loss": perdida,
+      "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-draw": sorteo,
+      "uai08-loss": perdida,
     };
     ejemplos[host.dataset.viz]();
     host.dataset.listo = "true";

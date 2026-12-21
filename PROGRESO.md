@@ -12,6 +12,8 @@ El guion y el programa mantienen 240 minutos lectivos. Se conserva la pregunta d
 
 **Segunda entrega · 76 láminas.** El segundo bloque llega hasta la 55. La demostración de pares contrapone la longitud de una ruta a las celdas de la matriz. La de BPE coincide con `Tokenizador(n)` para 0, 1, 8, 15 y 64 fusiones en los dos importes de OC-2041. La hoja separa las cuatro condiciones de copia y las seis de posición. La clase conserva los contrastes de tiempo e IDs incluso cuando los lectores empatan.
 
+**Tercera entrega · 84 láminas.** En las láminas 56–75 se pasa de la primera pieza que distingue dos montos a un sorteo de cuatro respuestas. Los nueve resultados de P01 con semillas 0, 1 y 2 coinciden con el simulador de Python. Los equipos separan sintaxis, esquema y respaldo. Antes de la pausa, distinguen dos hipótesis sobre pérdida media y errores de aprobación. Pasaron las 18 pruebas y las 11 celdas de código del cuaderno desde el ZIP.
+
 ## Registro anterior · Preparación de las 57 láminas
 
 ### 1 · Diagnóstico
