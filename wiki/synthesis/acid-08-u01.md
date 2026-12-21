@@ -23,12 +23,15 @@ Las cifras de esta revisión corresponden a etapas distintas. Para preparar la c
 | 16 de diciembre | ≈50 | La [bitácora](https://github.com/ljofreflor/prompt-engineer-course/blob/e1d1bd46bb12584072e6782553787cc09ebb0aa8/wiki/log.md#L21-L25) registra después una reescritura que abre con la orden de compra y abrevia el mapa del curso. |
 | 21 de diciembre | 48 | En [e1d1bd4](https://github.com/ljofreflor/prompt-engineer-course/blob/e1d1bd46bb12584072e6782553787cc09ebb0aa8/src/content/slides/08-genai-llms/u01.ts) coinciden el código, el [paquete publicado por GitHub Pages](https://github.com/ljofreflor/prompt-engineer-course/actions/runs/50780814357), el contador y la impresión. Abre «El contrato y la orden no coinciden» y cierra «La línea base es la traza». |
 | 21 de diciembre | 57 | La [revisión 667533f](https://github.com/ljofreflor/prompt-engineer-course/blob/667533f2622e29fa0e7affdf489e9d42c507152f/src/content/slides/08-genai-llms/u01.ts) parte con Márkov, retoma la orden en la lámina 6 y presenta *Attention Is All You Need* en la 17. |
+| 21 de diciembre | 90 | La [edición ampliada](https://github.com/ljofreflor/prompt-engineer-course/blob/66e41e4176d090d7130a1f1303f72771e73c1a67/src/content/slides/08-genai-llms/u01.ts) reúne el contraste de las láminas 8 y 9, la secuencia histórica de la 1 a la 30, el laboratorio y la transferencia. Se publicó en cuatro entregas de 69, 76, 84 y 90 láminas. El [despliegue de las 90](https://github.com/ljofreflor/prompt-engineer-course/actions/runs/50874934281) permite identificar esta reconstrucción por separado. |
 
 El paquete de e1d1bd4 contiene, además, 94 archivos HTML entre **todas** las páginas del sitio, de los cuales 25 son presentaciones. La cifra que aparece en la nota del 16 se refiere expresamente a las láminas de `u01.ts`.
 
 Hasta 667533f se reconstruyeron las 149 revisiones distintas asociadas a 150 ejecuciones del flujo de Pages. De estas, 138 finalizaron con éxito y 12 se cancelaron. El máximo observado en la ruta de 08/U1 fue 57. Entre las publicaciones del 14 y el 21 de diciembre no aparece otra revisión. Sigue sin localizarse el archivo de unas 94 láminas. La mención en la bitácora permite acotar la búsqueda al historial local del editor del día 16.
 
-## Qué recuperar para el ensayo
+## Qué recuperar de e1d1bd4 para el ensayo
+
+La numeración de esta sección corresponde a la versión de 48 láminas. Para dirigir la edición de 90, usa el [guion de 20 tramos](../../labs/hours/guiones/08-genai-llms-u01.md).
 
 En e1d1bd4, 40 de las 48 láminas presentan juntos el chequeo y su respuesta. La orden hace visible la diferencia entre una cifra plausible y un gasto autorizado. Para discutirla en sala, registrar primero la predicción y la línea que justifica el pago. Mostrar la resolución después del intercambio en parejas.
 

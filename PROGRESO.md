@@ -16,6 +16,8 @@ El guion y el programa mantienen 240 minutos lectivos. Se conserva la pregunta d
 
 **Cuarta entrega · 90 láminas.** En el último bloque se comparan Gopher y Chinchilla con las tablas 1 y 6 de Hoffmann et al. (2022). El umbral de costo distingue revisiones comunes y adicionales. El equipo recupera su apuesta sobre OC-2041, deja nueve filas reproducibles, cambia una regla y busca un ejemplo que discrimine las causas. Cada alumno resuelve una orden nueva, justifica tres decisiones y plantea una prueba para U2. El guion conserva 20 tramos, cuatro horas de clase y las dos pausas aparte.
 
+**Índice y comprobaciones.** La [página de la unidad](https://ljofreflor.github.io/prompt-engineer-course/cursos/08-genai-llms/u01/#indice) y la [presentación](https://ljofreflor.github.io/prompt-engineer-course/cursos/08-genai-llms/u01/clase/) permiten buscar por número, título, autor o año. Se comprobaron los 90 destinos en móvil y proyección, cinco ecuaciones centradas, 35 láminas con revelado y 69 combinaciones con teclado en 14 experimentos. Se verificó la lectura con y sin JavaScript. Los resultados del programa se contrastaron con el Word. El ensayo en la sala, la medición en un modelo real y el tiempo que requiere cada grupo siguen pendientes.
+
 ## Registro anterior · Preparación de las 57 láminas
 
 ### 1 · Diagnóstico

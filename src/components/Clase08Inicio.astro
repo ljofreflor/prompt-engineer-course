@@ -1,9 +1,10 @@
 ---
 import Cronologia08 from "./Cronologia08.astro";
+import IndiceClase08 from "./IndiceClase08.astro";
 import type { UnitContent } from "../content/units";
 import type { Unit } from "../data/courses";
 import { getProgram } from "../data/programs";
-import { lecturasU01, numeroU01, slides } from "../content/slides/08-genai-llms/u01";
+import { bloquesU01 as bloques, lecturasU01, numeroU01, slides } from "../content/slides/08-genai-llms/u01";
 import { asset } from "../lib/base";
 
 interface Props {
@@ -42,18 +43,15 @@ const entregas = [
   },
 ];
 if (!resultados || resultados.length !== entregas.length) throw new Error("Revisar los resultados del programa 08/U1 y sus evidencias");
-const bloques = [numeroU01("inicio"), numeroU01("bloque2"), numeroU01("bloque3"), numeroU01("bloque4")];
 const atajos = [
   { n: numeroU01("pares"), texto: "Márkov" },
-  { n: numeroU01("ventana"), texto: "Ventana" }, { n: numeroU01("orden"), texto: "OC-2041" }, { n: numeroU01("prefijo"), texto: "Prefijo" }, { n: numeroU01("memoria"), texto: "Memoria" },
-  { n: numeroU01("lstm"), texto: "LSTM" }, { n: numeroU01("cho"), texto: "Cho" },
-  { n: numeroU01("bahdanau"), texto: "Bahdanau" },
-  { n: numeroU01("transformer"), texto: "Attention Is All You Need" }, { n: numeroU01("consulta"), texto: "Consulta, clave y valor" },
-  { n: numeroU01("mascara"), texto: "Máscara" },
-  { n: numeroU01("costo"), texto: "Costo de atención" }, { n: numeroU01("fusiones"), texto: "BPE" },
-  { n: numeroU01("posicion"), texto: "Posición" }, { n: numeroU01("muestreo"), texto: "Muestreo" },
+  { n: numeroU01("orden"), texto: "OC-2041" },
+  { n: numeroU01("lstm"), texto: "LSTM" },
+  { n: numeroU01("cho"), texto: "Cho" },
+  { n: numeroU01("transformer"), texto: "Attention Is All You Need" },
+  { n: numeroU01("fusiones"), texto: "BPE" },
   { n: numeroU01("semillas"), texto: "Semillas" },
-  { n: numeroU01("curva"), texto: "Escalamiento" }, { n: numeroU01("revision"), texto: "Costos" },
+  { n: numeroU01("curva"), texto: "Escalamiento" },
   { n: numeroU01("laboratorio"), texto: "Laboratorio" },
 ];
 const lamina = (n: number) => `${clase}#lamina-${n}`;
@@ -64,6 +62,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     <a href={curso}>← Curso 08</a>
     <span>Clase 1 de 7 · {slides.length} láminas</span>
     <span>17:00–21:30</span>
+    <a href="#indice">Índice</a>
     <a href="#resultados">Resultados y entregas</a>
     <a href="#historia">Línea de tiempo</a>
     <a href="#lecturas">Material de referencia</a>
@@ -89,6 +88,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     ))}
   </nav>
 
+  <IndiceClase08 clase={clase} />
   <div class="contenido">
     <section aria-labelledby="sesion">
       <h2 id="sesion">Actividades del alumno</h2>

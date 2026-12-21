@@ -1,8 +1,19 @@
 @import "./08-u01-fonts.css";
 
-.u01 .slide-topbar nav { margin-left: auto; margin-right: 1.4rem; }
+.u01 .slide-topbar nav { display: flex; gap: 1.25rem; margin-left: auto; margin-right: 1.4rem; }
 .u01 .slide-topbar nav a { color: white; font: 400 15px Roboto, sans-serif; text-underline-offset: 4px; }
 .u01 .slide-topbar__exit { color: var(--uai-negro); }
+.u01 #u01-navegar {
+  padding: 0;
+  border: 0;
+  border-top: 5px solid var(--uai-primary);
+  margin: auto;
+  width: min(52rem, 94vw);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+}
+.u01 #u01-navegar::backdrop { background: rgb(0 0 0 / .58); }
+.u01:has(#u01-navegar[open]) { overflow: hidden; }
 .u01:not(.u01-lectura) .u01-proyectar,
 .u01-lectura .u01-leer { display: none; }
 .u01 .reveal { font-family: var(--r-main-font); }
@@ -297,7 +308,10 @@ html:has(.u01-lectura), .u01-lectura {
     padding: .7rem .8rem;
   }
   .u01-lectura .u01-pasajes > div + div dt { margin-top: .55em; }
-  .u01-lectura .slide-topbar__program, .u01-lectura .slide-topbar nav { display: none; }
+  .u01-lectura .slide-topbar__program, .u01-lectura .slide-topbar .u01-proyectar { display: none; }
+  .u01-lectura .slide-topbar { padding-inline: .65rem; }
+  .u01-lectura .slide-topbar nav { margin-inline: auto; }
+  .u01-lectura .slide-topbar__exit { padding-inline: .65rem; }
   .u01-lectura .reveal .u01-inicio { display: block; }
   .u01-lectura .reveal .u01-inicio img { margin-bottom: 1rem; }
   .u01-lectura .reveal .slides section { padding: 1.5rem 1rem; }

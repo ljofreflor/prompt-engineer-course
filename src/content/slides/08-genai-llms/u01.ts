@@ -1213,3 +1213,5 @@ export function numeroU01(hito: HitoU01): number {
   }
   return i + 1;
 }
+
+export const bloquesU01 = (["inicio", "bloque2", "bloque3", "bloque4"] as const).map(numeroU01);

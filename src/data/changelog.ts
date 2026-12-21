@@ -23,9 +23,9 @@ export const changelogQuarters: ChangelogQuarter[] = [
     items: [
       {
         date: "2026-12-21",
-        title: "Curso 08 · De una letra de Oneguin al monto autorizado",
+        title: "Curso 08 · De una letra de Oneguin al monto aprobado en 90 láminas",
         detail:
-          "La clase 1 enlaza a Márkov, la memoria recurrente y la atención con una orden de compra. Incluye ocho experimentos, lectura continua y un laboratorio sin conexión para trabajar los cinco resultados de la unidad.",
+          "La clase 1 sigue una orden de compra desde la predicción de una letra hasta la revisión de un pago. Permite buscar una lámina por número, título, autor o año. Los cinco resultados del programa se trabajan con 14 experimentos interactivos, un laboratorio sin conexión y una decisión individual.",
         tags: ["08", "clase 1", "laboratorio"],
       },
       {

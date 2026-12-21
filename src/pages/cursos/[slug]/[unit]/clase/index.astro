@@ -5,6 +5,7 @@ import { join } from "node:path";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import SlideSources from "../../../../../components/SlideSources.astro";
+import IndiceClase08 from "../../../../../components/IndiceClase08.astro";
 import { courses, getCourse } from "../../../../../data/courses";
 import { getProgram } from "../../../../../data/programs";
 import { slidesFromUnit, type Slide } from "../../../../../lib/slides";
@@ -113,13 +114,19 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
         <span class="slide-topbar__program">Magíster en Inteligencia Artificial</span>
       </div>
       {firstLesson && (
-        <nav aria-label="Formato de la clase">
+        <nav aria-label="Navegación de la clase">
+          <a class="u01-abrir-indice" href={exitHref + "#indice"}>Índice</a>
           <a class="u01-leer" href="?lectura">Lectura continua</a>
           <a class="u01-proyectar" href="?">Presentación</a>
         </nav>
       )}
       <a class="slide-topbar__exit" href={exitHref}>Salir de la clase</a>
     </header>
+    {firstLesson && (
+      <dialog id="u01-navegar" aria-labelledby="u01-titulo-indice">
+        <IndiceClase08 />
+      </dialog>
+    )}
     <div class="slide-chrome" aria-hidden="true">
       <span class="slide-chrome__accent"></span>
       <span class="slide-chrome__meta slide-chrome__meta--unit"><strong>{chromeMeta}</strong> · {unit.title}</span>

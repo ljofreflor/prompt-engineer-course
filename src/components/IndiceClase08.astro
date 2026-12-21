@@ -1,0 +1,139 @@
+---
+import { bloquesU01, slides } from "../content/slides/08-genai-llms/u01";
+import { getUnitContent } from "../content/units";
+
+// La página de la unidad enlaza a la clase. En la proyección basta el ancla local.
+interface Props { clase?: string }
+const { clase = "" } = Astro.props;
+const bloques = getUnitContent("08-genai-llms", "u01")!.blocks;
+if (bloquesU01.length !== bloques.length) throw new Error("Revisar los bloques de la clase 08/U1");
+const entradas = slides.map((s, i) => ({
+  n: i + 1,
+  titulo: s.type === "section" ? s.subtitle?.split("— ").pop() ?? s.title : s.title,
+  temas: [s.hito, "kicker" in s && s.kicker, ...(s.sources ?? []).map(f => f.label)].filter(Boolean).join(" "),
+}));
+---
+<div id="indice" role="navigation" aria-labelledby="u01-titulo-indice">
+  <div class="herramientas">
+    <h2 id="u01-titulo-indice">Índice de la clase</h2>
+    {!clase && <button type="button">Cerrar</button>}
+    <div class="buscar" hidden>
+      <input type="search" aria-label="Buscar lámina por número, título, autor o año"
+        placeholder="Número, título, autor o año" autocomplete="off" />
+      <output aria-live="polite">{slides.length} láminas</output>
+    </div>
+  </div>
+  {bloques.map(({ title }, i) => {
+    const desde = bloquesU01[i], hasta = (bloquesU01[i+1] ?? slides.length + 1) - 1;
+    return (
+      <details>
+        <summary><strong>{desde}–{hasta}</strong> {title}</summary>
+        <ol start={desde}>
+          {entradas.slice(desde - 1, hasta).map(({ n, titulo, temas }) => (
+            <li value={n} data-temas={temas}>
+              <a href={clase + "#lamina-" + n}><span>{n}</span>{titulo}</a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    );
+  })}
+</div>
+<script is:inline>
+  (() => {
+    const raiz = document.getElementById("indice");
+    const modal = raiz.closest("dialog");
+    const campo = raiz.querySelector("input");
+    const estado = raiz.querySelector("output");
+    const grupos = Array.from(raiz.querySelectorAll("details"));
+    const normal = texto => texto.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    const filas = Array.from(raiz.querySelectorAll("li"), fila => ({
+      fila, clave: normal(fila.textContent + " " + fila.dataset.temas),
+    }));
+    let abiertos;
+    function filtrar() {
+      const termino = normal(campo.value.trim());
+      // Cuatro cifras buscan el año en el encabezado y las fuentes.
+      const numero = /^#?\d{1,3}$/.test(termino) ? Number(termino.replace("#", "")) : null;
+      if (termino && !abiertos) abiertos = grupos.map(g => g.open);
+      let total = 0;
+      for (const { fila, clave } of filas) {
+        fila.hidden = numero === null ? !clave.includes(termino) : fila.value !== numero;
+        if (!fila.hidden) total++;
+      }
+      grupos.forEach((grupo, i) => {
+        grupo.hidden = !grupo.querySelector("li:not([hidden])");
+        grupo.open = termino ? !grupo.hidden : abiertos?.[i] ?? grupo.open;
+      });
+      if (!termino) abiertos = undefined;
+      estado.textContent = total ? total + (total === 1 ? " lámina" : " láminas") : "Sin resultados";
+      if (modal) modal.scrollTop = 0;
+    }
+    raiz.querySelector(".buscar").hidden = false;
+    campo.addEventListener("input", filtrar);
+    campo.addEventListener("keydown", e => {
+      if (e.key === "Enter" && campo.value.trim()) {
+        e.preventDefault();
+        raiz.querySelector("li:not([hidden]) a")?.click();
+      }
+    });
+    if (!modal || !modal.showModal) return;
+    const abrir = document.querySelector(".u01-abrir-indice");
+    abrir.setAttribute("aria-haspopup", "dialog");
+    abrir.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const actual = document.querySelector(".slides > .present") ||
+        Array.from(document.querySelectorAll(".slides > section")).find(s => s.getBoundingClientRect().bottom > 80);
+      campo.value = "";
+      filtrar();
+      grupos.forEach(g => g.open = false);
+      raiz.querySelector("[aria-current]")?.removeAttribute("aria-current");
+      const activo = raiz.querySelector('a[href="#' + actual?.id + '"]');
+      if (activo) {
+        activo.setAttribute("aria-current", "step");
+        activo.closest("details").open = true;
+      }
+      modal.showModal();
+      campo.focus({ preventScroll: true });
+      activo?.scrollIntoView({ block: "center" });
+    });
+    // La barra espaciadora y las flechas pertenecen al índice mientras esté abierto.
+    modal.addEventListener("keydown", e => e.stopPropagation());
+    modal.querySelector("button").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", e => {
+      const enlace = e.target.closest("li a");
+      if (!enlace || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      modal.close();
+      if (document.body.classList.contains("u01-lectura")) return;
+      e.preventDefault();
+      window.Reveal.slide(enlace.parentElement.value - 1, 0, -1);
+    });
+  })();
+</script>
+<style>
+  #indice {
+    color: #161616;
+    background: white;
+    font: 400 1rem/1.45 "Roboto", sans-serif;
+    scroll-margin-top: calc(var(--header-h, 56px) + 12px);
+  }
+  .herramientas { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; background: white; padding-block: 1.25rem; }
+  :global(dialog) #indice { padding: 0 clamp(.8rem, 3vw, 2rem) 1.6rem; }
+  :global(dialog) .herramientas { position: sticky; top: 0; z-index: 1; }
+  #indice h2 { margin: 0 auto 0 0; font: 800 clamp(1.45rem, 3vw, 2rem)/1.15 "UAI Corporativo", sans-serif; }
+  #indice button { padding: .5rem .9rem; border: none; background: #151515; color: white; cursor: pointer; font: inherit; }
+  .buscar:not([hidden]) { flex-basis: 100%; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+  .buscar input { flex: 1; min-width: min(13rem, 100%); font: inherit; padding: .5rem .7rem; border: 1px solid #62676b; }
+  .buscar output { color: #484a4e; font-size: .94rem; font-variant-numeric: tabular-nums; }
+  #indice summary { cursor: pointer; padding: .9rem .25rem; font-weight: 800; border-top: 1px solid #ccd2d6; }
+  #indice summary strong { display: inline-block; min-width: 3.85rem; margin-left: .3rem; color: #00658b; }
+  #indice summary::marker { color: #00658b; }
+  #indice ol { margin: 0 0 1rem; padding: 0; list-style: none; }
+  #indice li { margin: 0; }
+  #indice li a { display: flex; padding: .55rem .65rem; text-decoration: none; color: #17181b; gap: .95rem; }
+  #indice li span { color: #00658b; width: 2ch; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  #indice summary:hover, #indice a:hover, #indice a:focus-visible { background: #edf6fa; }
+  #indice a[aria-current] { font-weight: 800; background: #d6f3fc; box-shadow: inset 4px 0 #00acd6; }
+  #indice :focus-visible { outline: 2px solid #00658b; outline-offset: 1px; }
+</style>
