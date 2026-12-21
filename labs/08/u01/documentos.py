@@ -17,6 +17,10 @@ CONSIGNA = ("Extrae el folio, la fecha y el total aprobado del documento.\n"
             "Copia los valores textuales. Para un campo ausente, devuelve null.\n"
             "Documento:\n")
 TARIFA = 2  # CLP por 1.000 tokens de entrada. Escenario de aula, no precio de un proveedor.
+ORDENES_BREVES = {
+    "es": "La orden de compra incluyó tóner y papel. Total aprobado $10.540.",
+    "en": "The purchase order included toner and paper. Approved total $10.540.",
+}
 
 
 def segmentar(tokenizador, texto):
@@ -31,6 +35,25 @@ def segmentar(tokenizador, texto):
                 error_conteo=ingenuo - digitos)
 
 
+def copiar_total(tokenizador, idioma, limite=48):
+    """El lector solo copia un importe íntegro. La ventana aquí retiene el inicio."""
+    if limite < 0:
+        raise ValueError("El límite debe ser no negativo")
+    muestra = segmentar(tokenizador, ORDENES_BREVES[idioma])
+    ids = muestra["ids"][:limite]
+    # El último token visible podría contener solo parte de una letra con tilde.
+    visible = b"".join(tokenizador.vocab[i] for i in ids).decode("utf-8", errors="ignore")
+
+    def leer(texto):
+        cita = re.search(r"(?:Total aprobado|Approved total) (\$\d+\.\d{3})\.$", texto)
+        return cita[1] if cita else None
+
+    monto, control = leer(visible), leer(muestra["texto"])
+    return dict(**muestra, idioma=idioma, limite=limite, visible=visible,
+                monto=monto, acierto=monto == "$10.540", sin_recorte=control,
+                acierto_sin_recorte=control == "$10.540")
+
+
 def prueba_a():
     textos = ["F-018", "07/06/2027", "$10.540", *MONTOS, "180000",
               "La orden de compra incluyó tóner y papel.", "caché KV y autoatención",
@@ -39,6 +62,7 @@ def prueba_a():
     for tok in (BYTE, BPE):
         filas = [segmentar(tok, s) for s in textos]
         informes[tok.nombre] = dict(muestras=filas, tarifa_clp_por_mil=TARIFA,
+                                    copia=[copiar_total(tok, idioma) for idioma in ORDENES_BREVES],
                                     clp_mil_ordenes=filas[-1]["tokens"] * 1000 / 1000 * TARIFA)
     return informes
 
@@ -102,7 +126,10 @@ def evaluar(salida, texto, esperado):
             fila["cita_" + campo] = ""
     fila["abstencion_correcta"] = esperado["monto"] is None and fila["ok_monto"]
     fila["respaldo_monto"] = fila["ok_monto"] and (fila["abstencion_correcta"] or bool(fila["cita_monto"]))
-    fila["aceptable"] = esquema and all(fila["ok_" + k] for k in esperado) and fila["respaldo_monto"]
+    fila["aceptable"] = esquema and all(
+        fila["ok_" + k] and (v is None or bool(fila["cita_" + k]))
+        for k, v in esperado.items()
+    )
     return fila
 
 

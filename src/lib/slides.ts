@@ -53,6 +53,7 @@ export type VizId =
   | "decode-controls"
   | "align-tax"
   | "uai08-window"
+  | "uai08-prefix"
   | "uai08-state"
   | "uai08-mask"
   | "uai08-position"
@@ -85,7 +86,15 @@ export type SlideSource = {
 export type Slide = { sources?: SlideSource[] } & (
   | { type: "title"; kicker: string; title: string; subtitle?: string; illustration?: { src: string; alt: string; reveal: string } }
   | { type: "bullets"; kicker?: string; title: string; items: string[]; resources?: boolean }
-  | { type: "prose"; kicker?: string; title: string; paragraphs: string[]; reveal?: string }
+  | {
+      type: "prose";
+      kicker?: string;
+      title: string;
+      /** Breves pasajes que se comparan antes de explicar la diferencia. */
+      examples?: { label: string; before?: string; focus: string; after?: string }[];
+      paragraphs: string[];
+      reveal?: string;
+    }
   | { type: "equation"; kicker?: string; title: string; latex: string; explanation?: string }
   | { type: "section"; title: string; subtitle?: string; prompt?: string }
   | {

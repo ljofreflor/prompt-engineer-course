@@ -8,7 +8,7 @@ Anota primero tu hipótesis. En pareja, una persona ejecuta y la otra verifica. 
 
 1. Individual. Escribe las clases de ПРАВИЛ y APROBADA. Pares CV ___ / consonantes con sucesora ___. ¿Qué perderías al sustituir A por O?
 2. En pareja. Con «ad» apuesto por ___ porque ___. Al recuperar el sujeto cambio ___. Construye dos contextos donde aún prefieras el trigrama.
-3. OC-2041. Monto defendible ___ y cita literal ___. Continuación probable ___. Marca qué información falta en el sufijo. ¿Cuántos pasos consume el monto bajo cada tokenizador?
+3. OC-2041. Monto defendible ___ y cita literal ___. Continuación probable ___. Marca qué información falta en el sufijo. ¿Cuántos pasos consume cada monto con cada tokenizador? Marca la primera pieza que separa ambas rutas y explica cómo condiciona la siguiente predicción.
 4. Dibuja un estado recurrente que conserve la pista y otro que la pierda. Dibuja el acceso a los estados en traducción. Propón una forma de prescindir de la recurrencia e indica cómo distinguir el orden.
 5. Individual antes de la pausa. En fila 2 predigo que al multiplicar por diez el valor futuro ocurrirá ___ porque ___. Dibuja las posiciones permitidas. Deja esta fila visible.
 
@@ -24,13 +24,19 @@ Antes de ejecutar, calcula a mano los tres pesos, su suma y la salida. Adjunta c
 | Pares permutados | | | | |
 | Posición añadida y permutación | | | | |
 
-A. Folio, fecha, dos montos, frase con tilde y término técnico. Adjunta la tabla de IDs, piezas y reconstrucciones. Tarifa ___ y costo de mil órdenes ___. Error de conteo ___ y un contraejemplo ___. ¿Qué otra tarea medirías antes de hablar de desempeño en español?
+A. Folio, fecha, dos montos, frase con tilde y término técnico. Adjunta la tabla de IDs, piezas y reconstrucciones. Tarifa ___ y costo de mil órdenes ___. Error de conteo ___ y un contraejemplo ___. Para las versiones breves registra por tokenizador e idioma qué pasó con 48 tokens y al retirar el límite. ¿Qué otra tarea medirías antes de hablar de desempeño en español?
+
+| Tokenizador e idioma | Tokens de la orden breve | Final que alcanzas a leer | Copia con límite | Copia completa |
+|---|---|---|---|---|
+| | | | | |
 
 B. Predicción antes de mover la pista ___. Longitud ___ y comprobación de frecuencias ___. Completa una fila por lector y posición.
 
 | Lector | Posición | Monto | Acierto | Cita literal | Respaldo | Límite |
 |---|---|---|---|---|---|---|
 | | | | | | | |
+
+¿Dónde situarías la aprobación según tus resultados? Justifica tu decisión si el centro falla y si hay empate. ¿Qué dato te haría cambiar de diseño?
 
 ## 3 · Del puntaje al presupuesto · 19:15–20:15
 
@@ -40,13 +46,13 @@ B. Predicción antes de mover la pista ___. Longitud ___ y comprobación de frec
 | 2 y 0,80 | | | | | |
 | 1 y 0,90 | | | | | |
 
-Guarda tres intentos por configuración. ¿Qué dos filas puedes contrastar para aislar T? ¿Qué controla la semilla? Anota una salida con sintaxis válida, los campos que concuerdan y su evidencia.
+Guarda tres intentos de P01 por configuración. Salidas distintas ___ y aciertos de monto ___/3. Elige cómo copiar un monto y cómo proponer titulares. Justifica la diferencia. ¿Qué dos filas puedes contrastar para aislar T? ¿Qué controla la semilla? Anota una salida con sintaxis válida, los campos que concuerdan y su evidencia.
 
 Antes de la pausa. Plan A ___ FLOP. Plan B ___ FLOP. Ubica ejes y unidades de la curva. Sin verla, mi hipótesis de pérdida era ___. Deja visibles los presupuestos.
 
 ## 4 · Decidir y revisar · 20:30–21:30
 
-- Individual. ¿Qué plan medirías primero? ¿Qué cambiaría con cuatro veces el cómputo? Distingue parámetros, datos, costo de servir y calidad observada.
+- Individual. ¿Qué plan medirías primero? ¿Qué cambiaría con cuatro veces el cómputo? Distingue parámetros, datos, costo de servir y calidad observada. ¿En qué condiciones sería viable un modelo menor? ¿Qué medición cambiaría tu elección?
 - En equipo. Adjunta el CSV de nueve filas y el registro de ejecución. Marca cálculo, simulación o medición. Regresa a tu predicción para OC-2041. ¿Qué respalda tu decisión?
 - Revisión cruzada. Error ___ / dos explicaciones ___ / único cambio ___ / resultado ___ / prueba que refutaría mi explicación ___. Conserva ambas corridas.
 - Salida individual en documento nuevo. Usa la tarjeta que entrega el docente o el [caso autónomo](prelectura.md#salida-para-quien-estudia-sin-docente). Entrega el JSON. Justifica por separado la evidencia o su ausencia, el mecanismo que puede producir una cifra plausible y tu decisión de decodificación. Añade una conclusión, su límite y la próxima prueba.

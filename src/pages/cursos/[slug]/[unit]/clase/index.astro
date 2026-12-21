@@ -294,6 +294,16 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
               <section id={slideId} class="slide-content slide-prose" data-background-color="#ffffff">
                 {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                 <h2>{s.title}</h2>
+                {s.examples && (
+                  <dl class="u01-pasajes">
+                    {s.examples.map(({ label, before, focus, after }) => (
+                      <div>
+                        <dt>{label}</dt>
+                        <dd>{before}<mark>{focus}</mark>{after}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
                 {s.paragraphs.map((p) => (
                   <p class={/^Lab\b/i.test(p) ? "uai-lab" : undefined}>{p}</p>
                 ))}

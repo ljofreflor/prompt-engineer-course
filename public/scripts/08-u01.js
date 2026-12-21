@@ -82,6 +82,33 @@
       dibujar(0);
     }
 
+    function prefijo() {
+      // Segmentaciones comprobadas por los tokenizadores de mecanismos.py.
+      const montos = ["180", "225"];
+      let fusionar = false, paso = 0;
+      function dibujar() {
+        svg.selectAll("*").remove();
+        const longitud = fusionar ? 4 : 8;
+        const n = [1, 2, 3, longitud][paso];
+        const w = 720 / longitud;
+        const prefijos = montos.map((trio, fila) => {
+          const partes = fusionar ? ["$", trio, ".", "000"] : [...("$" + trio + ".000")];
+          const y = 16 + 111 * fila;
+          texto(svg, 186, y + 52, fila ? "Ruta B" : "Ruta A", 28, 700, "end");
+          partes.forEach((token, j) => {
+            const x = 229 + j * w;
+            caja(svg, x, y, w - 8, 82, j === n - 1 ? c.primary : c.soft);
+            texto(svg, x + w / 2 - 4, y + 53, j < n ? token : "·", 34, j < n ? 800 : 400);
+          });
+          return partes.slice(0, n).join("");
+        });
+        estado.text(`Paso ${n} de ${longitud} · Prefijo A «${prefijos[0]}» · Prefijo B «${prefijos[1]}»`);
+      }
+      opciones("Tokenizador", ["Un ID por byte", "64 fusiones"], 0, i => { fusionar = i === 1; dibujar(); });
+      opciones("Piezas generadas", ["Paso 1", "Paso 2", "Paso 3", "Completar"], 0, i => { paso = i; dibujar(); });
+      dibujar();
+    }
+
     function memoria() {
       const nombres = ["Aprobación", "Subtotal", "Total con IVA"];
       const cifras = ["$180.000", "$225.000", "$267.750"];
@@ -240,7 +267,7 @@
     }
 
     const ejemplos = {
-      "uai08-window": ventana, "uai08-state": memoria, "uai08-mask": mascara,
+      "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria, "uai08-mask": mascara,
       "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-loss": perdida,
     };
     ejemplos[host.dataset.viz]();

@@ -19,13 +19,17 @@ La demostración completa se reproduce con `python3 labs/08/u01/laboratorio.py`.
 |---|---|---|
 | 17:00–17:20 | `inicio` | Cuenta pares, compara las terminaciones y conserva la predicción inicial. |
 | 17:20–18:00 y 18:15–18:35 | `atencion` | Dibuja la máscara, entrega la fila calculada a mano y contrasta tres ejecuciones. |
-| 18:35–18:50 | `a` | Compara segmentos, reconstrucción, errores y costo por mil órdenes. |
-| 18:50–19:15 | `b` | Mueve la misma pista y compara exactitud y respaldo por posición. |
+| 18:35–18:50 | `a` | Cuenta dígitos, calcula el costo y prueba una copia con y sin recorte. |
+| 18:50–19:15 | `b` | Mueve la misma pista y elige un orden según los aciertos y citas. |
 | 19:15–19:55 | `c` | Calcula el núcleo, evalúa tres configuraciones y audita el JSON. |
 | 19:55–20:15 y 20:30–20:45 | `escala` | Compara dos planes y justifica una medición para decidir. |
 | 20:45–21:30 | `pilotos` | Aplica tu configuración a los tres documentos, intercambia tablas y resuelve un caso individual. |
 
 Son **240 minutos lectivos**. Las pausas van de 18:00 a 18:15 y de 20:15 a 20:30. En modalidad híbrida, cada pareja comparte la hoja y alterna quién ejecuta y quién cuestiona la conclusión. Trabajo formativo.
+
+## ¿Qué hizo perder la pista?
+
+Empieza con «La orden fue aprobad_» y «El pago fue aprobad_». Las dos terminaciones son vocales y las dos vienen detrás de «ad». Para decidir la letra tuviste que volver al sujeto. En la orden de compra la pista que importa cambia. Ahora necesitas distinguir «autorizada» de «subtotal». Anota tu predicción antes de mirar cada resultado y conserva el primer intento.
 
 ## Dos predicciones para una orden
 
@@ -49,17 +53,23 @@ Usa [mecanismos.py](mecanismos.py). Tapa lo que queda a la derecha de la segunda
 
 Contrasta folio, fecha, $10.540, $180.000, $225.000, 180000, español y términos técnicos. Registra IDs, piezas y el caso en que contar piezas numéricas falle al contar dígitos. Busca también un empate. Para mil copias del campo `texto` de OC-2041 usa una tarifa ficticia de 2 CLP por mil tokens de entrada. Excluye la consigna, la respuesta y cualquier descuento. Un costo menor en este ejemplo no permite inferir calidad de un modelo ni una tarifa para todo el español.
 
+**Prueba de copia.** Con los mismos tokenizadores, lee dos órdenes breves equivalentes en español e inglés. En ambas el total aprobado va al final, con la misma cifra y puntuación. Un lector literal copia una cifra solo si ve la etiqueta, el importe y el punto final. Conserva los primeros 48 tokens y repite sin recorte. Para cada versión registra longitud, último fragmento visible y acierto. ¿Cambió el costo, se perdió el dato o se leyó mal un número visible?
+
+El límite de 48 es una condición elegida para el ejercicio. El corpus de las fusiones está en español. Dos frases y una regla de copia permiten estudiar este recorte. Para hablar del desempeño de un modelo en un idioma harían falta muchas órdenes comparables y respuestas del modelo.
+
 ## B · ¿Qué cambia al mover la pista?
 
-En [documentos.py](documentos.py), P01 ampliado tiene cinco bloques. Se mueve solo «Total aprobado $10.540.» al primero, tercero y quinto. Folio, fecha, borrador y copia de archivo mantienen su orden relativo. Se antepone la misma consigna. Antes de comparar, verifica con `Counter` el multiconjunto de IDs de la entrada completa. La igualdad de longitudes o de conjuntos sin multiplicidad sería insuficiente.
+En A el recorte podía eliminar la prueba. Ahora toda la entrada cabe. Usamos otra orden, P01, para comprobar si la ubicación de la aprobación importa aun cuando esté disponible. En [documentos.py](documentos.py), P01 ampliado tiene cinco bloques. Se mueve solo «Total aprobado $10.540.» al primero, tercero y quinto. Folio, fecha, borrador y copia de archivo mantienen su orden relativo. Se antepone la misma consigna. Antes de comparar, verifica con `Counter` el multiconjunto de IDs de la entrada completa. La igualdad de longitudes o de conjuntos sin multiplicidad sería insuficiente.
 
-Compara un lector que solo consulta los extremos con otro que recorre los cinco bloques. Ambos buscan la etiqueta literal. Registra por posición el monto exacto, si la cita lo respalda y los casos sin respuesta. Un empate también cuenta. Discute qué parte del efecto programaste tú y qué falta medir en un modelo.
+Compara un lector que solo consulta los extremos con otro que recorre los cinco bloques. Ambos buscan la etiqueta literal. Registra por posición el monto exacto, si la cita lo respalda y los casos sin respuesta. Un empate también cuenta. Explica qué parte del efecto estaba programada. Propón dónde pondrías la aprobación, qué harías si las posiciones empatan y qué prueba te haría cambiar el diseño.
 
 ## C · ¿Qué puede cambiar el muestreo?
 
 Los cuatro puntajes de partida son logaritmos naturales de 0,60, 0,25, 0,10 y 0,05. Para (T, p) igual a (1, 0,80), (2, 0,80) y (1, 0,90), anticipa primero los candidatos. Compara cada variante con la primera. Divide los puntajes por T, normaliza con softmax, ordena, conserva el prefijo mínimo que alcance p y vuelve a normalizar. Comprueba la suma y contrasta con escoger el máximo.
 
 En el simulador cada candidato representa una **continuación completa** para aislar el muestreo. Un generador real decide token a token. A toma la primera cifra monetaria, B busca «Total aprobado», C se abstiene y D contesta en prosa. A y B pueden producir el mismo texto. `--regla etiqueta` hace que A también verifique la etiqueta. No cambia los puntajes. En cada configuración se reutilizan las semillas 0, 1 y 2. Fijar la semilla controla esta secuencia pseudoaleatoria en el mismo entorno. En un servidor pueden cambiar el modelo, el orden de operaciones o el muestreador.
+
+Cuenta por separado las salidas distintas y los aciertos exactos de monto sobre tres intentos en P01. Una respuesta idéntica tres veces podría repetir el borrador tres veces. Elige una configuración para copiar y otra para proponer titulares. Justifica qué riesgo aceptas en cada tarea.
 
 ## Escalamiento
 
@@ -74,6 +84,16 @@ Etiquetas compartidas **para calibrar**. Mantén aparte los documentos reservado
 | P01 | Folio F-018. Fecha 07/06/2027. Borrador $10.450. Total aprobado $10.540. | F-018 | 07/06/2027 | $10.540 |
 | P02 | Fecha 14/06/2027. Referencia anterior F-018. Folio F-020. Total aprobado $21.000. | F-020 | 14/06/2027 | $21.000 |
 | P03 | Folio F-023. Fecha 05/07/2027. Monto solicitado $7.940. En revisión. | F-023 | 05/07/2027 | `null` |
+
+### Si no puedes ejecutar la demo
+
+Audita estas tres salidas de aula sin conexión. Corresponden a P01, P02 y P03, en ese orden. Anota por separado sintaxis, esquema, valores y respaldo. Para una ausencia comprueba el documento entero. Es una práctica manual de corrección. Registra las repeticiones del laboratorio cuando puedas ejecutarlo.
+
+```text
+{"folio":"F-018","fecha":"07/06/2027","monto":"$10.450"}
+El folio es F-020, la fecha es 14/06/2027 y el total es $21.000.
+{"folio":"F-023","fecha":"05/07/2027","monto":null}
+```
 
 ### Consigna común
 

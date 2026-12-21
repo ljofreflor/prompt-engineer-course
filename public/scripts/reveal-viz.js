@@ -5584,6 +5584,7 @@
 
   var registry = {
     "uai08-window": vizUai08Lesson,
+    "uai08-prefix": vizUai08Lesson,
     "uai08-state": vizUai08Lesson,
     "uai08-mask": vizUai08Lesson,
     "uai08-position": vizUai08Lesson,

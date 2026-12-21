@@ -1,6 +1,8 @@
 """Controles reproducibles para corrección. No se incluyen en las láminas."""
 from collections import Counter
+from contextlib import redirect_stdout
 import csv
+import io
 import json
 import math
 from pathlib import Path
@@ -66,6 +68,24 @@ class Secuencia(unittest.TestCase):
         self.assertEqual([x["clp_mil_ordenes"] for x in a.values()], [554, 406])
         self.assertEqual(m.fusionar([1, 1, 1], (1, 1), 2), [2, 1])
 
+    def test_copia_mismo_monto_con_y_sin_recorte(self):
+        for tok, cantidades, aciertos in ((m.BYTE, [67, 68], [False, False]),
+                                          (m.BPE, [43, 55], [True, False])):
+            casos = doc.prueba_a()[tok.nombre]["copia"]
+            self.assertEqual([c["tokens"] for c in casos], cantidades)
+            self.assertEqual([c["acierto"] for c in casos], aciertos)
+            for c in casos:
+                self.assertEqual(c["sin_recorte"], "$10.540")
+                self.assertTrue(c["acierto_sin_recorte"])
+                self.assertTrue(c["texto"].startswith(c["visible"]))
+                self.assertTrue(doc.copiar_total(tok, c["idioma"], c["tokens"])["acierto"])
+                self.assertFalse(doc.copiar_total(tok, c["idioma"], 0)["acierto"])
+        # Un corte a la mitad de la ó no puede inventar caracteres.
+        n = doc.ORDENES_BREVES["es"].index("ó") + 1
+        self.assertEqual(doc.copiar_total(m.BYTE, "es", n)["visible"], doc.ORDENES_BREVES["es"][:n-1])
+        with self.assertRaises(ValueError):
+            doc.copiar_total(m.BPE, "es", -1)
+
     def test_posicion_controlada_y_empate(self):
         variantes = list(doc.variantes())
         self.assertEqual(len(variantes), 3)
@@ -121,6 +141,20 @@ class Evidencia(unittest.TestCase):
         self.assertFalse(falso["respaldo_monto"])
         self.assertEqual(falso["cita_monto"], "")
 
+    def test_valores_acertados_sin_evidencia(self):
+        ficha = doc.PILOTOS["P01"]
+        for campo, etiqueta in zip(("folio", "fecha", "monto"), ("Folio", "Fecha", "Total aprobado")):
+            texto = ficha["texto"].replace(etiqueta, "Referencia")
+            f = doc.evaluar(json.dumps(ficha["esperado"]), texto, ficha["esperado"])
+            self.assertTrue(f["ok_" + campo])
+            self.assertFalse(f["cita_" + campo])
+            self.assertFalse(f["aceptable"])
+
+    def test_variabilidad_y_acierto_son_medidas_distintas(self):
+        resultados = [f["simulacion_P01"] for f in lab.prueba_c()]
+        self.assertEqual([len({m["salida"] for m in r}) for r in resultados], [2, 2, 3])
+        self.assertEqual([sum(m["ok_monto"] for m in r) for r in resultados], [2, 0, 1])
+
     def test_intervencion_reproducible(self):
         filas = doc.linea_base()
         self.assertEqual(filas, doc.linea_base())
@@ -149,6 +183,23 @@ class Evidencia(unittest.TestCase):
         self.assertEqual(consulta.call_count, 9)
         self.assertFalse(any(f["aceptable"] for f in filas))
         self.assertTrue(all(f["tokens_motor"] == 8 for f in filas))
+
+    def test_etiquetas_de_etapa_con_doble_sin_modelo(self):
+        for etapa, configuraciones in (("b", 1), ("c", 3), ("pilotos", 1)):
+            argumentos = ["modelo_local", "--modelo", "doble", "--etapa", etapa, "--version", "test"]
+            with TemporaryDirectory() as tmp, patch.object(modelo_local, "RAIZ", Path(tmp)), \
+                    patch.object(modelo_local, "consulta", return_value=("", "doble", 8)), \
+                    patch.object(sys, "argv", argumentos), redirect_stdout(io.StringIO()):
+                modelo_local.main()
+                registros = list(Path(tmp).glob("sandbox/*/registro.json"))
+                self.assertEqual(len(registros), configuraciones)
+                for registro in registros:
+                    datos = json.loads(registro.read_text(encoding="utf-8"))["etapas"]
+                    self.assertEqual(list(datos), [etapa])
+                    filas = datos[etapa]["resultado"]
+                    self.assertEqual(len(filas), 9)
+                    self.assertTrue(all(f["tipo"] == datos[etapa]["tipo"] for f in filas))
+                    self.assertEqual(registro.with_name("linea-base.csv").exists(), etapa == "pilotos")
 
 
 if __name__ == "__main__":

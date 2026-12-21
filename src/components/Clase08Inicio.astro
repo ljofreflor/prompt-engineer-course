@@ -2,6 +2,7 @@
 import Cronologia08 from "./Cronologia08.astro";
 import type { UnitContent } from "../content/units";
 import type { Unit } from "../data/courses";
+import { getProgram } from "../data/programs";
 import { lecturasU01, slides } from "../content/slides/08-genai-llms/u01";
 import { asset } from "../lib/base";
 
@@ -12,9 +13,38 @@ interface Props {
 const { content, unit } = Astro.props;
 const curso = asset(`cursos/${content.courseSlug}/`);
 const clase = `${curso}${unit.id}/clase/`;
+const resultados = getProgram(content.courseSlug)?.unidades.find(u => u.id === unit.id)?.outcomes;
+const entregas = [
+  {
+    tema: "Generación autorregresiva", n: 7,
+    tarea: "Reconstruye dos continuaciones de OC-2041 y marca cuándo se separan.",
+    criterio: "Explicas cómo cada pieza cambia el prefijo y por qué una cifra probable puede carecer de respaldo.",
+  },
+  {
+    tema: "Tokenización y costo", n: 30,
+    tarea: "En A, entrega el costo de mil órdenes, el conteo de dígitos y una prueba de copia en español e inglés.",
+    criterio: "Reconstruyes el texto y distingues el costo, la pérdida de la pista por recorte y el acierto al copiar.",
+  },
+  {
+    tema: "Posición de la evidencia", n: 34,
+    tarea: "En B, registra aciertos y citas en tres posiciones. Propón un orden para el documento.",
+    criterio: "Controlas la longitud y las frecuencias de cada ID. Justificas el diseño incluso si hay empate.",
+  },
+  {
+    tema: "Decodificación", n: 38,
+    tarea: "En C, compara tres configuraciones y elige una para extraer montos. Adjunta tres intentos por configuración.",
+    criterio: "Mides variación y aciertos por separado. Explicas qué asegura la semilla y qué exige comprobar la fuente.",
+  },
+  {
+    tema: "Escalamiento", n: 45,
+    tarea: "Entrega dos presupuestos de entrenamiento y elige qué tamaño probar para atender miles de órdenes.",
+    criterio: "Usas la curva de pérdida y explicas qué medición de calidad o costo de uso cambiaría tu elección.",
+  },
+];
+if (!resultados || resultados.length !== entregas.length) throw new Error("Revisar los resultados del programa 08/U1 y sus evidencias");
 const bloques = [1, 25, 37, 49];
 const atajos = [
-  { n: 4, texto: "Ventana" }, { n: 12, texto: "Memoria" },
+  { n: 4, texto: "Ventana" }, { n: 7, texto: "Prefijo" }, { n: 12, texto: "Memoria" },
   { n: 17, texto: "Attention Is All You Need" }, { n: 26, texto: "Máscara" },
   { n: 34, texto: "Posición" }, { n: 41, texto: "Muestreo" },
   { n: 48, texto: "Escalamiento" }, { n: 52, texto: "Laboratorio" },
@@ -27,6 +57,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     <a href={curso}>← Curso 08</a>
     <span>Clase 1 de 7</span>
     <span>17:00–21:30</span>
+    <a href="#resultados">Resultados y entregas</a>
     <a href="#historia">Línea de tiempo</a>
     <a href="#lecturas">Material de referencia</a>
   </nav>
@@ -83,9 +114,21 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
       <p>Completa la hoja de trabajo. Adjunta el código, el CSV y el registro de decisiones. Resuelve la última orden de forma individual. Esta práctica es formativa.</p>
     </aside>
   </div>
-  <section>
-    <h2>Resultados de aprendizaje</h2>
-    <ul>{content.learningOutcomes.map((r) => <li>{r}</li>)}</ul>
+  <section id="resultados" aria-labelledby="titulo-resultados">
+    <h2 id="titulo-resultados">Resultados de aprendizaje del programa</h2>
+    <p>Usa estos cinco criterios para revisar tu hoja de trabajo antes de entregarla.</p>
+    {entregas.map(({ tema, n, tarea, criterio }, i) => (
+      <div class="lectura resultado">
+        <div>
+          <h3><a href={lamina(n)}>{i+1} · {tema} →</a></h3>
+          <p>{resultados[i]}</p>
+        </div>
+        <div>
+          <p><strong>Qué entregar</strong> · {tarea}</p>
+          <p><strong>Criterio de logro</strong> · {criterio}</p>
+        </div>
+      </div>
+    ))}
   </section>
   <Cronologia08 clase={clase} />
   <section id="lecturas">
@@ -135,6 +178,8 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
   ul li + li { margin-top: .35rem; }
   .lectura { padding: 1.3rem 0; border-top: 1px solid var(--uai-border); align-items: start; }
   .lectura p { margin: 0; max-width: 60ch; }
+  .resultado p + p { margin-top: .8rem; }
+  .resultado h3 { margin-top: 0; }
   footer { justify-content: space-between; border-top: 1px solid var(--uai-border); padding-top: 1.25rem; }
   @media(max-width: 900px) {
     header, .contenido, .lectura { grid-template-columns: 1fr; gap: 1.25rem; }

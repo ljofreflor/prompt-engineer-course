@@ -47,7 +47,7 @@ def guardar(datos, carpeta):
     """Escribe en un directorio nuevo por corrida. Conserva la evidencia anterior."""
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=False)
-    informe = {"python": platform.python_version(), "version_lab": "1.0",
+    informe = {"python": platform.python_version(), "version_lab": "1.1",
                "consigna": CONSIGNA, "etapas": datos}
     (carpeta / "registro.json").write_text(
         json.dumps(informe, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -76,6 +76,10 @@ def resumen(etapa, datos):
                 if m["tokens"] < 50:
                     print(m["ids"], m["piezas"])
             print("CLP por mil órdenes (solo entrada)", informe["clp_mil_ordenes"])
+            for m in informe["copia"]:
+                print(m["idioma"], "· tokens", m["tokens"], "· límite", m["limite"],
+                      "· visible", repr(m["visible"]), "· copia", m["monto"],
+                      "· sin recorte", m["sin_recorte"])
     elif etapa == "b":
         for fila in datos:
             print(fila["posicion"], fila["regla"], fila["tokens"], fila["monto"],
@@ -83,7 +87,10 @@ def resumen(etapa, datos):
     elif etapa == "c":
         for fila in datos:
             print({k: v for k, v in fila.items() if k != "simulacion_P01"})
-            print("Simulación P01", [(m["semilla"], m["candidato"]) for m in fila["simulacion_P01"]])
+            intentos = fila["simulacion_P01"]
+            print("Simulación P01", [(m["semilla"], m["candidato"], m["salida"]) for m in intentos])
+            print("Salidas distintas", len({m["salida"] for m in intentos}),
+                  "· aciertos de monto", sum(m["ok_monto"] for m in intentos), "/", len(intentos))
     elif etapa == "pilotos":
         for fila in datos:
             print(fila["caso"], fila["repeticion"], fila["salida"],

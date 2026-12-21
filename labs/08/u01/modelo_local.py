@@ -59,7 +59,8 @@ def main():
                 for posicion, _, texto, ids in variantes():
                     for r in range(args.repeticiones):
                         salida, motor, longitud = consulta(args.modelo, texto, t, p)
-                        filas.append(dict(modelo=args.modelo, version=args.version, motor=motor,
+                        filas.append(dict(tipo="medición de modelo local", modelo=args.modelo,
+                                          version=args.version, modelo_reportado=motor,
                                           T_solicitada=t, top_p_solicitado=p, max_tokens=160,
                                           posicion=posicion, repeticion=r+1, texto=texto, salida=salida,
                                           tokens_motor=longitud, ids_control=ids, control=BPE.nombre,
@@ -70,8 +71,7 @@ def main():
                     print("Longitud sin controlar en el motor. Tratar la comparación como exploratoria.")
             else:
                 filas = medir(args.modelo, args.version, args.repeticiones, t, p)
-            etiqueta = "b" if args.etapa == "b" else "pilotos"
-            datos = {etiqueta: {"tipo": "medición de modelo local", "resultado": filas}}
+            datos = {args.etapa: {"tipo": "medición de modelo local", "resultado": filas}}
             carpeta = RAIZ / "sandbox" / datetime.now().strftime("lm-%Y%m%d-%H%M%S-%f")
             guardar(datos, carpeta)
             print(f"T={t}, p={p} · {carpeta}")
