@@ -91,3 +91,12 @@ Detectar → localizar láminas y evidencia → formular diagnóstico → contra
 - **Método:** selección y deduplicación → matriz de comparación por objetivo oficial → identificación de consensos, divergencias, vacíos y sobrecargas → propuesta de reestructuración con tiempos y guion docente → revisión humana antes de editar diapositivas.
 - **Criterio de suficiencia:** 10–15 fuentes diversas y sustantivas, no quince páginas promocionales. Priorizar sílabos, planes de clase, notebooks y repositorios con actividades.
 - **Estado:** búsqueda ampliada pendiente; conservar hallazgos iniciales DeepLearning.AI y Vanderbilt como punto de partida. No declarar contrastado el corpus completo hasta verificar los documentos.
+
+## Benchmark audiovisual de docencia: YouTube y clases grabadas (2026-12-21)
+- **Acuerdo:** complementar los 10–15 programas/documentos con clases grabadas sobre GenAI, LLM y prompt engineering; evaluar tanto qué enseñan como cómo lo enseñan.
+- **Selección:** priorizar clases completas, seminarios universitarios y tutoriales técnicos con demostraciones, no solo videos promocionales o virales. Registrar autor, institución, URL, fecha, duración, público, nivel, licencia y pertinencia curricular.
+- **Matriz audiovisual:** minuto/segmento | concepto | motivación inicial | ejemplo o visualización | transición | actividad/pregunta | ritmo | error o confusión potencial | utilidad para unidad del programa.
+- **Observación didáctica:** detectar cómo definen términos antes de usarlos, explican atención y generación, dosifican matemáticas, enlazan teoría y práctica, usan preguntas, humor e imágenes, y recuperan la atención en clases largas.
+- **Uso en agentes:** el editor puede inspirarse en estrategias verificadas; el alumno sintético debe criticar la comprensión sin conocer láminas futuras. No copiar guiones, imágenes ni segmentos protegidos; citar y respetar licencias.
+- **Validación:** distinguir evaluación de video editado frente a clase presencial real; medir tiempo de demostraciones, participación y pausas. Conservar el sello artístico de los pollitos y la narrativa propia.
+- **Estado:** criterio incorporado; inventario de videos y análisis con marcas de tiempo aún pendiente. No modificar diapositivas antes de aprobación docente.
