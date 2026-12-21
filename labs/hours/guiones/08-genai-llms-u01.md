@@ -1,65 +1,111 @@
-# Guion 08/u01 · Arquitectura y comportamiento del transformer
+# Guion 08/U1 · ¿Cuánto pasado necesitamos para predecir el futuro?
 
-Corpus: `labs/08/ordenes/oc-2041.json` (Andes Insumos, sintético, Ley 21.719). El guion dicta lo que ya está en la lámina. No agrega mecanismo, cifra ni respuesta que la presentación no muestre. La respuesta del chequeo se lee de la lámina; en vivo se puede pausar antes de esa línea.
+**Uso docente · 17:00–21:30, hora de Santiago.** Cuatro bloques de 60 minutos lectivos y dos descansos de 15 minutos fuera de clase. Los tiempos de sala son **estimaciones para ensayar**. Las pruebas de software miden ejecución, no aprendizaje. Los números de lámina empiezan en 1.
 
-Papers del syllabus, en este orden de bloque: Vaswani et al. 2017 (bloque 1); Jurafsky y Martin cap. 2 y Liu et al. 2024 (bloque 2); Jurafsky y Martin cap. 7 (bloque 3); Kaplan et al. 2020 y Hoffmann et al. 2022 (bloque 4). Referente del bloque 3, no paper: Karpathy, nn-zero-to-hero, clases 7–8 (https://github.com/karpathy/nn-zero-to-hero).
+[Guía autónoma](../../08/u01/prelectura.md) · [Hoja de trabajo](../../08/u01/hoja.md) · [Práctica](../../08/u01/README.md) · [Matriz y continuidad](../../../wiki/synthesis/teach-08-u01.md)
 
-## Apertura — la escena antes de la cifra
+## Un relato para ensayar en voz alta
 
-Aún no se dice 225000. Primera lámina: «El contrato y la orden no coinciden» (Andes Insumos, OC-2041 sintética). Segunda: «OC-2041 opone el aprobado al subtotal impreso». Hay dos campos: el monto aprobado (solo resmas) y el subtotal impreso (suma el tóner no pedido). Finanzas firmó un extracto. Chequeo en lámina: el pago lo autoriza el monto aprobado.
+Mantén en la pizarra dos columnas, «qué podría seguir» y «qué permite afirmar el documento». Sitúa la primera apuesta en cada columna y vuelve a ellas después de la prueba C. Estas transiciones forman parte de los tiempos de abajo.
 
-- Apertura 5 min — escena y dos campos, sin la cifra.
+| Momento | Palabras para pasar al problema siguiente |
+|---|---|
+| 2 → 3 | «Acertamos la clase de letra. Ahora escríbanla. ¿Por qué dos lectores que dijeron “vocal” pueden escribir letras distintas?» |
+| 5 → 6 | «A ustedes les bastó volver a “orden” y “pago”. Ahora taparé la última línea de una orden. ¿A qué parte del texto volverían para completarla?» |
+| 8 → 11 | «La respuesta cambió al principio del documento, y nuestra tabla sigue apostando igual. Pueden enviarse una sola nota de un paso al siguiente. ¿Qué guardan?» |
+| 13 → 15 | «Conserven la aprobación. Ahora les pido el subtotal. Para entender el problema de una nota única, traduzcan “orden aprobada”. ¿Qué parte del original necesitan en cada paso?» |
+| 16 → 19 | «Ya podemos consultar varias notas. ¿Hace falta que cada lector espere al anterior para escribir la suya? Marquen el orden antes de dibujar las conexiones.» |
+| 19 → 22 | «Volvamos a la orden. No toquen el documento. Primero les pido la aprobación y después el subtotal. ¿Qué cambió en la mezcla y qué permaneció fijo?» |
+| 29 → 34 | «Acortamos la ruta, pero pagamos por los pares. Contemos las piezas reales. Si el recorte se llevó la aprobación, ya tenemos una causa. Ahora hagamos que quepa entera.» |
+| 36 → 38 | «Puedo ver el borrador y la aprobación a la vez. Al escribir la cifra, ¿sobre qué elementos se reparte ahora la probabilidad?» |
+| 44 → 46 | «El formato pasó todas las pruebas y el valor era del borrador. Antes de pedir un modelo más grande, digan qué mejora realmente al entrenar y con qué dato la medirían.» |
+| 51 → 56 | «Comparen la cifra de las 17:12 con la que usarían ahora. Cambien una sola causa posible del error. Por último, prueben la regla con un documento que nadie ha visto.» |
 
-Recién en «La línea no pedida arma el subtotal» aparecen las cifras del corpus: resmas 180000, tóner no pedido 45000, subtotal impreso 225000, total con IVA 267750. Chequeo: 225000 es el subtotal impreso; el contrato sigue en 180000.
+## Antes de proyectar
 
-## El mapa del curso (15 min)
+Envía a lectura autónoma la orientación del programa, el diagnóstico y la puesta a punto. Prepara la presentación en la lámina 1, la orden sintética, el cuaderno sin resultados y la hoja común. Verifica que cada pareja pueda abrirlos. Mantén la copia docente de la pauta y las dos tarjetas finales fuera de la ventana compartida. Se distribuyen por separado. Para el estudio autónomo hay un ejemplo diferente en la prelectura. Para la sala híbrida, acepta un dibujo compartido o una foto de la hoja. Haz rotar ejecución, registro y revisión. Si una mayoría falla, usa el último tramo de discusión para la recuperación indicada y vuelve a preguntar con otro ejemplo.
 
-Sección: «El mapa del curso».
+**Ancla del docente.** «Este lector azul quiere anticipar algo muy pequeño. ¿Le basta la letra anterior? Al final de la tarde tendrá que decidir si se puede usar una cifra para pagar. ¿Qué tendría que conservar para justificarla?». La estrella es una pista útil, primero el sujeto y luego la aprobación. Revela cada imagen después de recoger la apuesta correspondiente. Vuelve a la misma entrada al cambiar el mecanismo.
 
-- Créditos 5 min — «Estudiamos el modelo, no la plataforma»: 28 h lectivas, 92 autónomas, 4 créditos. Pipelines → AI.Ops; agentes → Prompt Engineering; topología → Diseño de Sistemas. OC-2041 se explica aquí. Chequeo: hoy no se elige nube ni proveedor.
-- Evaluación 5 min — «El proyecto grupal pesa el 40%»: talleres 30% (Eval 1 = u03, Eval 2 = u05, Eval 3 = u06), escrito 25%, proyecto 40%, participación 5%. Asistencia 75% / 60% híbrida; atraso >15 min = inasistencia. Chequeo: pesa más el proyecto. Pide evidencia por campo, como en OC-2041.
-- Puente 5 min — «Hoy la traza; el peso chileno vuelve después»: CLP, soberanía y abierto/cerrado en u04–u05. El lab es la traza del subtotal, no una cotización. Chequeo: un ranking no cierra la unidad.
+**Controles.** En la presentación, flecha derecha para avanzar y revelar, izquierda para volver. Tab lleva a un selector. Dentro de un grupo, flechas laterales, espacio o Intro. Sal con Tab. La versión «Lectura continua» reúne el texto, los estados intermedios y los controles de papel. Si falla el proyector, usa las tablas del solucionario y entrega las preguntas oralmente. Si falla Python, dos estudiantes ejecutan la regla a mano y un tercero lee el registro de contingencia. Evita sustituir una medición con un resultado inventado.
 
-## Unidad
+### Correspondencia con los cuatro bloques del programa
 
-Portada: «Cada token nuevo solo ve lo ya escrito».
+El [Word, §7](../../../programs/08_GenAI_y_LLMs.docx) determina los cinco resultados. La [planificación](../../../programs/08_GenAI_y_LLMs_planificacion.md) aporta los horarios, los pilotos y la modalidad. La redistribución del [índice histórico](../../../wiki/synthesis/teach-08-u01.md#secuencia-de-la-clase-1) conserva las cuatro horas. La máscara iniciada en B1 permite separar acceso y uso en B2. La decisión de B3 sobre cuánto cómputo asignar se resuelve en B4 antes de integrar los resultados.
 
-- Tesis — «Sonar bien no prueba el campo». 225000 puede sonar a total y no ser el aprobado. Chequeo: la gramática no autoriza la firma.
-- Al finalizar — «Al terminar nombras la causa»: autorregresión, tokenización y posición, decodificación (variabilidad y reproducibilidad), escalamiento. Chequeo: más parámetros no borran el prefijo.
-- Contrato — «JSON válido puede mentir el monto». Un JSON con 225000 parsea y es el subtotal. Si no hay evidencia, null. Chequeo: el schema no absuelve el monto.
+| Tramo lectivo | B1 | B2 | B3 | B4 | Total |
+|---|---:|---:|---:|---:|---:|
+| Letra, ventana y OC-2041 | 20 | | | | 20 |
+| Attention Is All You Need y antecedentes | 40 | 20 | | | 60 |
+| A y B · Tokenización, caché y posición | | 40 | | | 40 |
+| C · Decodificación y formato | | | 40 | | 40 |
+| Escalamiento | | | 20 | 15 | 35 |
+| Laboratorio integrador | | | | 45 | 45 |
+| **Minutos sin contar dos veces las pruebas** | **60** | **60** | **60** | **60** | **240** |
 
-## Bloque 1 — El prefijo miente primero (60 min)
+## Bloque 1 · 17:00–18:00 · De una letra a una máscara
 
-Fuente en lámina: Vaswani et al. 2017 (atención causal y máscara).
+### Actividades del alumno
 
-- Exposición 20 min — Dictar «El modelo solo continúa el prefijo» (autorregresión: un token, se añade, se repite; no es un índice). «El token emitido vuelve al contexto». «El decodificador no mira el futuro»: atención causal; el generativo es sólo decodificador; el encoder de NLP ve la secuencia entera. «La máscara apaga el futuro»: M pone −∞ en el futuro. «Alargar la orden no es lineal»: costo cuadrático. Chequeos ya escritos: el paso 2 no ve la orden completa; la temperatura no borra el «2»; atender al futuro no corrige lo emitido; M no muestra el dígito que falta; alargar no es gratis.
-- Ejemplo 15 min — «Dos continuaciones, un solo prefijo»: A hacia 180000, B hacia 225000. Si sale «1» no cierra 225000; si sale «2» no cierra 180000. «Un «2» cierra en el subtotal»: el prefijo «El total aprobado es 2» ya no admite 180000. Chequeo: más VRAM no abre el futuro.
-- Trabajo 20 min — «Lo ya emitido no se reescribe». Opciones A/B/C en la lámina. Respuesta: B. Lab «Anota el token que cambió el paso»: si el primer token es «2», la cifra condicionada es 225000.
-- Cierre 5 min — Una frase que ya está en la lámina: regenerar o verificar fuera del lazo. La máscara no se corrige con memoria.
+**Individual → parejas → pizarra.** Con las láminas 1–24 y la primera parte de la hoja, entrega dos predicciones, una cita y tres rutas dibujadas. Logro si justificas el denominador, localizas la pista que un sufijo pierde y distingues el acceso a estados del cálculo en serie. Sin asistente durante la apuesta.
 
-## Bloque 2 — La misma cifra, distinto costo (60 min)
+- **17:00–17:05 · 5 min · 1–2.** ¿Cuántas C podrían anunciar una vocal? Pide una clasificación individual (1), revela las etiquetas y cuenta en parejas (2), contrasta con la escala del estudio de Márkov y corrige (2). Espera que cuenten solo pares completos. Si incluyen la Л final, desplaza una tira de dos casillas y añade una vocal. ¿Qué cambió en el denominador?
+- **17:05–17:12 · 7 min · 3–5.** ¿Se puede elegir entre A y O? Defiende el conteo de clases y recoge dos apuestas (2). Compara dos, siete y todas las letras del prefijo (3). Separa generación de muestras en 1948 y predicción humana en 1951 (2). Si confunden clase con letra, haz que codifiquen APROBADA y APROBADO. Pide una situación en que usar dos letras ahorre trabajo.
+- **17:12–17:20 · 8 min · 6–10.** ¿Qué aprobarías y qué continuaría el texto? Registra ambas respuestas con la cita (2). Avanza una pieza a la vez en la lámina 7. Señala la primera separación y repite con el otro tokenizador. En la lámina 8 cambia solo el primer monto y cuenta sucesoras (4). Reconstruye el producto de probabilidades y el objetivo de la jornada (2). Si confunden el primer token con un dígito, tapa todo salvo el signo de pesos. ¿Qué rutas siguen abiertas?
+- **17:20–17:30 · 10 min · 11–13.** ¿Qué transportarías en una nota? Predice dónde se perdería la estrella (2), ensaya los tres pasos con dos reglas de actualización (4), define la LSTM y representa sus compuertas con dos tarjetas, «escribir» y «mostrar». Pide ahora un dato distinto de la misma orden (4). Espera un ejemplo de conservación y otro de pérdida. Si dicen que la RNN siempre olvida, programa una nota que solo se actualiza con «se aprobaron». ¿Qué sigue obligando a esperar?
+- **17:30–17:40 · 10 min · 14–16.** ¿Para qué entradas sirve resumir en un vector? Una persona recorre «orden aprobada» como el codificador y entrega una sola nota c. La otra traduce con c y su propia salida anterior. Repite con el insumo y el monto de la orden (3). Permite consultas distintas por paso y compara con invertir la entrada (4). Recoge un dibujo que elimine la recurrencia antes de mostrar el artículo de 2017 (3). Si llaman autoatención a toda consulta, colorea origen y destino y pide que marquen quién pregunta. Si confunden los estados, pide que rodeen en la lámina 14 las dos flechas que nacen en la misma c.
+- **17:40–17:50 · 10 min · 17–19.** ¿Cómo expresar el orden sin una cadena de estados? Compara la propuesta de la sala con la figura 1 de Vaswani (4). Reconstruye las tres rutas en «orden aprobada» (3). Tapa el futuro para GPT y permite ambos lados del hueco para BERT (3). Si afirman que la generación se paraleliza igual que el entrenamiento, retira el token anterior y pregunta quién lo suministra.
+- **17:50–18:00 · 10 min · 20–24.** ¿Cómo repartirías peso entre pistas? Mantén las dos pistas y pide primero la aprobación y luego el subtotal. Identifica consulta, claves y valores (3). Recupera los dos pesos de aprobación a partir de las exponenciales, calcula la mezcla y generaliza a la ecuación (4). Pasa de la tabla libre a la causal y guarda la predicción sobre 100 y 1.000 (3). Si tapan el presente, marca qué salida debe predecir la posición 2. Deja la lámina 24 visible.
 
-Fuentes en lámina: Jurafsky y Martin cap. 2 (tokens); Liu et al. 2024 (posición). La caché reutiliza K y V; no es una sexta lectura.
+**18:00–18:15 · Pausa.** No avanzar el cálculo. Mantener los tres pares y la hipótesis.
 
-- Exposición 20 min — «El modelo ve subpalabras, no el monto»: «$180.000» y «180000» son secuencias distintas; el conteo lo mide el lab, no se inventa. «El punto de miles parte la cifra»: el costo es en tokens. «La caché acelera y no resegmenta»: ventana llena no significa uso uniforme. «El centro del contexto rinde peor» y «La ventana larga no se usa pareja». Chequeos: no es temperatura; no se afirma «4 tokens más» sin tokenizador; vaciar la caché no elige el aprobado; el aprobado no va al centro; ventana larga no es uso uniforme.
-- Ejemplo 15 min — «El aprobado no va al medio»: abrir con 225000 y esconder 180000 al medio invita a copiar el impreso. Tres posiciones, misma decodificación: inicio, centro, final. Si falla solo al centro, la causa es la posición.
-- Trabajo 20 min — «La escritura cambió la secuencia». Respuesta: B, la tokenización. Lab «Cuenta tokens y mueve el aprobado»: al mover solo el aprobado cambia el acierto, no el vocabulario.
-- Cierre 5 min — Segmentación y posición se registran por separado. Ninguna de las dos es temperatura.
+## Bloque 2 · 18:15–19:15 · De la fila al documento
 
-## Bloque 3 — Temperatura no reescribe (60 min)
+### Actividades del alumno
 
-Fuente en lámina: Jurafsky y Martin cap. 7. Referente, dicho en la lámina y no como paper: Karpathy, clases 7–8, temperatura dentro del lazo.
+**Individual → parejas → puesta en común.** Usa la segunda parte de la hoja, el cuaderno o las etapas `atencion`, `a` y `b`. Entrega código, pesos, tres salidas, una tabla de recuentos y otra de exactitud y citas. Logro si la fila se normaliza, la tarifa tiene unidades y se distingue una pista recortada de una pista desplazada. Pide el orden elegido y un dato que lo haría cambiar.
 
-- Exposición 20 min — «La temperatura reescala los logits»: alta aplana, baja concentra. «Más temperatura, más cola»: diversidad no es fidelidad al aprobado. «El schema no valida el campo»: top-p recorta la cola; un JSON con 225000 puede ser válido y falso. Chequeos: subir la temperatura no recupera 180000 si ya salió «2»; la cola no corrige el subtotal; el schema no prueba el campo.
-- Ejemplo 15 min — «Dos temperaturas, el mismo prefijo»: desde «El total aprobado es 2» las dos corridas siguen desde «2». Cambia la dispersión, no el campo. «Cero no cierra la misma salida»: temperature = 0 no fija motor, plantilla ni empates. Si el folio cambia y no hay registro, todavía no hay causa.
-- Trabajo 20 min — «Sin registro no hay atribución». Respuesta: B. Lab «Cinco pasadas, un control por vez»: anotar temperature, top_p, modelo y plantilla. Un folio distinto sin ese registro no se atribuye a la temperatura.
-- Cierre 5 min — La temperatura no reescribe el monto aprobado ni cambia la tokenización.
+- **18:15–18:20 · 5 min · 25.** ¿Cambiarías tu predicción? Recupera la fila, calcula masas y pesos a mano (3), contrasta el resultado con la pareja y explica el ancho de salida (2). Si una columna enmascarada conserva masa, distingue poner el puntaje en cero de anular su exponencial. Junto con los diez minutos previos son quince de cálculo guiado.
+- **18:20–18:30 · 10 min · 26–28.** ¿Qué intervención permite entrar al tercer valor? Selecciona la fila causal (2), ejecuta la referencia y dos controles con Python (4). Permuta pares, añade posición, vuelve a permutar y cambia de fila (4). Espera una explicación que separe acceso, posición y peso. Si intercambian solo claves, ata cada clave a su valor y repite. La tercera ejecución restaura 100.
+- **18:30–18:35 · 5 min · 29.** ¿Una ruta de un paso implica tiempo constante? Cuenta rutas y celdas para cuatro y ocho posiciones (3). Revisa la afirmación de Google y pide una conclusión, un límite y una prueba alternativa (2). Si infieren causalidad de un peso, pregunta qué ocurriría al cambiar un valor o una cabeza. Se completan los 60 minutos del artículo y sus antecedentes.
+- **18:35–18:50 · 15 min · 30–32 · A.** ¿Cuántos tokens ocupa una cifra? Anticipa y contrasta el vocabulario de Bengio con las subpalabras (3). Compara reconstrucción, conteo de dígitos y costo por mil órdenes (6). Revisa las dos órdenes breves con 48 tokens y sin recorte. Busca también un empate (6). Si generalizan al español completo, exige una muestra equivalente y un control de dominio. Registra el error, incluso si la reconstrucción fue exacta.
+- **18:50–19:15 · 25 min · 33–36 · B.** ¿La caché garantiza que la pista se use? Separa ventana, reutilización y recuperación (4). Predice, cambia roles y comprueba frecuencias de IDs (5). Mueve la pista entre tres lugares y registra monto y cita con dos lectores (9). Contrasta con la figura de Liu y justifica un orden incluso si hay empate. Pide una observación que refutaría el rediseño (7). Si usan un conjunto sin recuentos, compara «A A B» y «A B B». Un empate es un resultado admisible.
 
-## Bloque 4 — Escalar no borra el prefijo (60 min)
+## Bloque 3 · 19:15–20:15 · De una distribución a dos presupuestos
 
-Fuentes en lámina: Kaplan et al. 2020 y Hoffmann et al. 2022. IsoFLOP de entrenamiento no es el costo de servir (u05).
+### Actividades del alumno
 
-- Exposición 20 min — «La pérdida escala de forma suave»: con cómputo fijo, Kaplan prioriza más parámetros y parar antes de converger. Esa ley no reescribe el prefijo de OC-2041. «Igual cómputo, otro reparto»: más parámetros dejan menos tokens de train; no es la factura de inferencia. «Modelo y datos escalan juntos»: Hoffmann escala parámetros y tokens a la par. Chequeos: la ley no promete leer el aprobado; el gráfico no es u05; más parámetros con el mismo cómputo no ganan si no crecen los tokens.
-- Ejemplo 15 min — «El tamaño no absuelve el subtotal»: un modelo chico bien entrenado puede extraer el monto; copiar 225000 se reproduce en el chico y en el grande si el prefijo ya lo dijo. Chequeo: lo que no cura el tamaño es ese prefijo.
-- Trabajo 20 min — «Más parámetros no borran el prefijo». Respuesta: A. Lab «La entrega es la traza, no el ranking»: causa etiquetada y 180000 con evidencia en el texto.
-- Cierre 5 min — Lecturas: «Cinco papers, cuatro mecanismos». Karpathy no es la sexta lectura. Síntesis: «El criterio es el monto con evidencia». Cierre: «La línea base es la traza». Lo que sigue es otra señal de entrenamiento, no un truco de decodificación.
+**Individual → parejas → revisión.** Usa las cuatro probabilidades, la hoja y las etapas `c` y `escala`. Entrega los núcleos anticipados, una comparación que aísle T, otra que aísle p y dos estimaciones de cómputo. Logro si se conserva el candidato que cruza el umbral, se distingue el máximo del sorteo y se separa el formato de la evidencia.
+
+- **19:15–19:25 · 10 min · 37–40 · C.** ¿Qué dejarías al azar al copiar y al redactar? Vota antes de ver los puntajes (2). Encuentra la primera pieza distinta de P01. Contrasta máximo y muestreo, define temperatura y núcleo (4). Predice por escrito el prefijo mínimo para las tres configuraciones (4). Si tratan p como número fijo de candidatos, compara una distribución uniforme con otra muy concentrada.
+- **19:25–19:45 · 20 min · 41–42 · C.** ¿Qué candidato cruza el umbral? Calcula masas en pareja (5), contrasta el gráfico y las salidas de Python con semillas emparejadas (8). Reconstruye la distribución final, compara con el máximo y cuenta por separado salidas distintas y aciertos sobre tres intentos (7). Si cambian T y p a la vez, vuelve a la primera configuración como referencia en ambas pruebas.
+- **19:45–19:55 · 10 min · 43–44 · C.** ¿Una salida que cumple el esquema autoriza el pago? Puntúa el ejemplo por sintaxis, esquema y cita (4). Intercambia roles y corrige el campo equivocado (3). Predice qué sucedería con una salida idéntica repetida cien veces (3). Si confunden JSON válido con respaldo, conserva las claves y cambia solo la cifra.
+- **19:55–20:15 · 20 min · 45–48.** ¿Duplicar parámetros compensa leer menos datos? Formula hipótesis y define pérdida (4). Calcula ambos presupuestos y compara exponentes de Kaplan y Hoffmann (8). Lee ejes, identifica la fuente del ajuste y registra una decisión provisional (8). Si interpretan 0,49 como porcentaje de dinero, multiplica C por cuatro y aplica la potencia. Conserva ambos planes y la hipótesis.
+
+**20:15–20:30 · Pausa.** Deja la curva en pantalla. No solicites trabajo durante el descanso.
+
+## Bloque 4 · 20:30–21:30 · Decisión, revisión y transferencia
+
+### Actividades del alumno
+
+**Individual → equipo → pares → individual.** Usa los dos planes, OC-2041, P01–P03, la etapa `pilotos` y la tarjeta que se entrega al final. Cada equipo entrega el CSV, el registro y el contraste de dos explicaciones. Cada estudiante entrega un JSON y tres justificaciones. Logro si el equipo reproduce una comparación y el alumno puede transferir el criterio a un documento nuevo.
+
+- **20:30–20:45 · 15 min · 49–51.** ¿Cuál medirías primero? Recupera la hipótesis sin mirar al vecino (2), contrasta con el ajuste y los multiplicadores (6), estima el umbral de revisiones humanas por mil órdenes y defiende qué tamaño probar primero (7). Espera una medición de validación y otra de servicio. Si equiparan entrenamiento y servir, añade muchas consultas y pregunta qué gasto se repite. Se cierran los 35 minutos de escalamiento.
+- **20:45–21:05 · 20 min · 52–53.** ¿Qué autoriza usar el monto? Recupera la apuesta inicial y la cita de OC-2041 (3). Elige una configuración y procesa los tres pilotos con tres repeticiones (8). Audita la tabla y separa los casos reservados (9). Si falta la evidencia, marca revisión, aunque el resultado coincida. El CSV y el JSON son la línea base formativa del proyecto.
+- **21:05–21:20 · 15 min · 54.** ¿Qué error sobreviviría a otra temperatura? Intercambia tablas, selecciona un fallo y escribe dos explicaciones (5). Repite cambiando solo una regla (6). Decide cuál hipótesis pierde apoyo y qué queda sin probar (4). Si todos los pilotos aciertan, repite la referencia voraz con la primera cifra o usa la fila de contingencia. No mezcles medición y simulación.
+- **21:20–21:30 · 10 min · 55–57.** ¿Autorizarías una cifra en la tarjeta de salida? Entrega la tarjeta S solo ahora (1). Trabajo individual sin asistente (4), revisión de las tres razones y reintento R si falta una (3). Concluye qué se sabe, su límite y la próxima prueba. Deja abierta la pregunta sobre seguir instrucciones y muestra las lecturas (2). Quien no complete las tres razones entrega otro intento después de la sesión.
+
+## Cuatro comprobaciones durante la discusión
+
+Usa una pregunta en el cierre ya asignado a cada bloque. Pide una elección individual y una razón. Si la mayoría duda, vuelve al caso indicado antes de avanzar.
+
+| Bloque | Alternativas | Prueba para resolver el desacuerdo |
+|---|---|---|
+| 1 | ¿Una nota que olvida el subtotal demuestra que toda RNN olvida o describe esa regla particular? | En la lámina 12 cambia la regla y conserva el documento. |
+| 2 | ¿La pista del centro desapareció del texto o dejó de consultarse? | Reconstruye la entrada completa y cambia solo el lector en la lámina 34. |
+| 3 | ¿Tres montos idénticos prueban repetibilidad, fidelidad o las dos? | En la lámina 44 señala la etiqueta literal de la cifra. |
+| 4 | Si dos planes consumen los mismos FLOP, ¿basta ese dato para elegir cuál servir? | Separa pérdida media, acierto en nuevas órdenes y costo de revisión en la lámina 51. |
+
+## Material de referencia
+
+La [guía de lectura](../../08/u01/prelectura.md#material-de-referencia) separa el artículo central, CS336, su tarea MIT, documentación y blogs. La [matriz](../../../wiki/synthesis/teach-08-u01.md) enlaza cada resultado al índice y al instrumento. Transformer Explainer, la derivación de los ajustes y la medición en LM Studio son extensiones fuera de los 240 minutos.

@@ -1,7 +1,7 @@
 ---
 type: index
 course: cross
-updated: 2026-12-16
+updated: 2026-12-21
 ---
 
 # Wiki — índice
@@ -60,8 +60,9 @@ Catálogo de páginas. Una línea por entrada. Operaciones: ver schema en `AGENT
 
 | Página | Categoría | Una línea |
 |--------|-----------|-----------|
-| [synthesis/teach-08-u01.md](synthesis/teach-08-u01.md) | synthesis | Plantilla mecánica u01 — beats → presentación |
-| [synthesis/acid-08-u01.md](synthesis/acid-08-u01.md) | synthesis | Acto 0, Camila, OC-2041, fixes sesión 1 |
+| [synthesis/teach-08-u01.md](synthesis/teach-08-u01.md) | synthesis | Secuencia de 240 min, preguntas y matriz de cinco resultados |
+| [synthesis/mapa-08-u02-u07.md](synthesis/mapa-08-u02-u07.md) | synthesis | Continuidad de U2–U7, fechas, artículos y evidencias del proyecto |
+| [synthesis/acid-08-u01.md](synthesis/acid-08-u01.md) | synthesis | Historia de U1 y evidencia sobre las versiones de 49, unas 94, 48 y 57 láminas |
 
 ## Meta
 

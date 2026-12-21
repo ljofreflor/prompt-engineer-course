@@ -2,6 +2,7 @@
 import StudentLayout from "../../../../layouts/StudentLayout.astro";
 import TeacherGate from "../../../../components/TeacherGate.astro";
 import { courses, getCourse } from "../../../../data/courses";
+import { asset } from "../../../../lib/base";
 import { getUnitContent } from "../../../../content/units";
 
 export function getStaticPaths() {
@@ -15,20 +16,55 @@ if (!course) throw new Error("curso");
 const unitMeta = course.units.find((u) => u.id === Astro.params.unit);
 if (!unitMeta) throw new Error("unit");
 const content = getUnitContent(course.slug, unitMeta.id);
-const base = import.meta.env.BASE_URL;
+const primeraClase08 = course.code === "08" && unitMeta.id === "u01";
+const guion08 =
+  "https://github.com/ljofreflor/prompt-engineer-course/blob/main/labs/hours/guiones/08-genai-llms-u01.md";
+const pasos08 = [
+  {
+    n: 7,
+    accion: "Descubre las piezas de los dos montos una a una. Recupera la pista que se perdía al mirar solo «ad».",
+    pregunta: "¿Qué escribirías si pudieras enviar una sola nota al siguiente paso?",
+    papel: "Cubre el monto con una hoja y desplázala una pieza por vez.",
+  },
+  {
+    n: 20,
+    accion: "Mantén la orden y cambia solo la consulta. Reconstruye los pesos antes de pasar a la máscara.",
+    pregunta: "¿Qué diferencia hay entre una pista bloqueada y una con poco peso?",
+    papel: "Pon las claves en tarjetas y conserva cada una junto a su valor.",
+  },
+  {
+    n: 38,
+    accion: "Ubica el primer paso que separa las dos cifras de P01. Compara la selección voraz y los sorteos.",
+    pregunta: "Si dos salidas son idénticas, ¿qué dato de la orden sigue siendo necesario?",
+    papel: "Reparte las salidas sintéticas de la guía. Revisa formato y evidencia por separado.",
+  },
+  {
+    n: 51,
+    accion: "Cuenta el costo de revisar mil órdenes y vuelve a la primera predicción. Cada equipo justifica un único cambio.",
+    pregunta: "¿Qué resultado obligaría al equipo a abandonar su explicación?",
+    papel: "Usa la tabla de contingencia y entrega una sola tarjeta de salida por estudiante.",
+  },
+];
 ---
 <StudentLayout title={`Guion · ${unitMeta.title}`} current="profesor">
   <TeacherGate>
     <section class="section">
       <div class="container prose">
         <p>
-          <a href={`${base}profesor/cursos/${course.slug}/`}>← Material docente curso {course.code}</a>
+          <a href={asset(`profesor/cursos/${course.slug}/`)}>← Material docente curso {course.code}</a>
         </p>
         <span class="badge">Guion profesor · {unitMeta.id.toUpperCase()}</span>
         <h1>{unitMeta.title}</h1>
 
         <h2>Objetivo de la sesión</h2>
         <p>{unitMeta.summary}</p>
+        {primeraClase08 && (
+          <p>
+            <a href={guion08}>Guion minutado y diez transiciones</a> ·
+            {" "}<a href={asset("cursos/08-genai-llms/u01/#resultados")}>Resultados y entregas</a> ·
+            {" "}<a href={asset("labs/08/u01.zip")}>Práctica sin conexión</a>
+          </p>
+        )}
 
         <h2>Guion por bloques</h2>
         {
@@ -39,20 +75,32 @@ const base = import.meta.env.BASE_URL;
                   Bloque {i + 1} — {b.title} ({b.minutes} min)
                 </h3>
                 <p>{b.body}</p>
-                <ul>
-                  <li>
-                    <strong>Demo viva:</strong> proyectar un caso corto; pedir predicción de la
-                    falla antes de correr el modelo.
-                  </li>
-                  <li>
-                    <strong>Pregunta disparadora:</strong> “¿Qué evidencia descartaría tu
-                    intuición sobre este prompt/agente?”
-                  </li>
-                  <li>
-                    <strong>Contingencia:</strong> si cae el proveedor cloud, usar LM Studio /
-                    Ollama; comparar calidad es contenido, no fracaso.
-                  </li>
-                </ul>
+                {primeraClase08 && pasos08[i] ? (
+                  <ul>
+                    <li>
+                      <a href={asset(`cursos/08-genai-llms/u01/clase/#lamina-${pasos08[i].n}`)}>
+                        Lámina {pasos08[i].n}
+                      </a> · {pasos08[i].accion}
+                    </li>
+                    <li>{pasos08[i].pregunta}</li>
+                    <li><strong>En papel</strong> · {pasos08[i].papel}</li>
+                  </ul>
+                ) : (
+                  <ul>
+                    <li>
+                      <strong>Demo viva:</strong> proyectar un caso corto; pedir predicción de la
+                      falla antes de correr el modelo.
+                    </li>
+                    <li>
+                      <strong>Pregunta disparadora:</strong> “¿Qué evidencia descartaría tu
+                      intuición sobre este prompt/agente?”
+                    </li>
+                    <li>
+                      <strong>Contingencia:</strong> si cae el proveedor cloud, usar LM Studio /
+                      Ollama; comparar calidad es contenido, no fracaso.
+                    </li>
+                  </ul>
+                )}
               </div>
             ))
           ) : (
@@ -61,7 +109,13 @@ const base = import.meta.env.BASE_URL;
         }
 
         {
-          content?.lab && (
+          primeraClase08 ? (
+            <>
+              <h2>Cierre individual</h2>
+              <p>Recoge por separado el respaldo documental, la explicación del mecanismo y la decisión de decodificación. Si falta una razón, ofrece otro caso. Conserva la primera respuesta.</p>
+              <p>Deja abierta la pregunta para la segunda clase. Si falta evidencia, ¿cómo aprende un modelo a seguir la instrucción de abstenerse?</p>
+            </>
+          ) : content?.lab && (
             <>
               <h2>Claves del taller (no proyectar)</h2>
               <p>{content.lab.body}</p>
@@ -74,12 +128,16 @@ const base = import.meta.env.BASE_URL;
           )
         }
 
-        <h2>Checklist cierre</h2>
-        <ul>
-          <li>Articulación con la unidad siguiente / curso vecino.</li>
-          <li>Recordar lectura previa de la próxima sesión.</li>
-          <li>Recoger dudas sobre lab autónomo.</li>
-        </ul>
+        {!primeraClase08 && (
+          <>
+            <h2>Checklist cierre</h2>
+            <ul>
+              <li>Articulación con la unidad siguiente / curso vecino.</li>
+              <li>Recordar lectura previa de la próxima sesión.</li>
+              <li>Recoger dudas sobre lab autónomo.</li>
+            </ul>
+          </>
+        )}
       </div>
     </section>
   </TeacherGate>

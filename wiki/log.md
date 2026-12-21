@@ -27,3 +27,7 @@ Append-only. Formato: `## [YYYY-MM-DD] ingest|query|lint | resumen`
 ## [2026-12-16] query | Prompt editor clase ← PlexorMedia + SAGE + Winkel → wiki/pedagogy/prompt-editor-clase.md
 
 ## [2026-12-16] query | u01 copy grabación: headline test + assertion titles; teach-08-u01 spine (bloque 3 sin «dado»); L3 intacto
+
+## [2026-12-21] query | 08/U1 · De Márkov a OC-2041. Guion de 240 minutos lectivos, dos pausas aparte, matriz de los cinco resultados y mapa de continuidad de U2 a U7 en [la guía de preparación](synthesis/teach-08-u01.md).
+
+## [2026-12-21] lint | 08/U1 · [Historia de las versiones](synthesis/acid-08-u01.md). La nota de unas 94 láminas del día 16 precede a la reescritura. El paquete de GitHub Pages de e1d1bd4 contiene 48 y la presentación de 667533f tiene 57.

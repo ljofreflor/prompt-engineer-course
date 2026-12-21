@@ -2,93 +2,69 @@
 type: synthesis
 course: 08
 sources:
-  - wiki/sources/programa-08.md
-  - wiki/sources/vaswani2017attention.md
-  - wiki/sources/jurafskymartin2026slp.md
-  - wiki/sources/liu2024lostmiddle.md
-  - wiki/sources/kaplan2020scaling.md
-  - wiki/sources/hoffmann2022chinchilla.md
-  - wiki/synthesis/acid-08-u01.md
+  - programs/08_GenAI_y_LLMs.docx
+  - programs/08_GenAI_y_LLMs_planificacion.md
+  - src/data/programs/08-genai-llms.json
+  - references/bibliography.bib
+  - wiki/entities/08-u01.md
   - wiki/pedagogy/authoring-08.md
-updated: 2026-12-16
+updated: 2026-12-21
 ---
 
-# Enseñar — 08/u01 (mínimo razonamiento → presentación)
+# 08/U1 · ¿Cuánto pasado necesitamos para predecir el futuro?
 
-Abrir esta página + [08-u01](../entities/08-u01.md). Traducir filas a láminas assertion-evidence. No re-leer el Word.
+[Programa, §7](../../programs/08_GenAI_y_LLMs.docx) · [Planificación](../../programs/08_GenAI_y_LLMs_planificacion.md) · [Resultados textuales](../entities/08-u01.md) · [Clase](../../src/content/slides/08-genai-llms/u01.ts) · [Guion](../../labs/hours/guiones/08-genai-llms-u01.md) · [Hoja](../../labs/08/u01/hoja.md) · [Laboratorio](../../labs/08/u01/README.md)
 
-**Artefacto:** `src/content/slides/08-genai-llms/u01.ts` (**48** láminas) · **Guion:** `labs/hours/guiones/08-genai-llms-u01.md` · **UI:** Clase.
+Una persona puede adivinar una letra mirando el sujeto. Autorizar un gasto exige además localizar una aprobación. Conserva durante toda la jornada las dos apuestas sobre [OC-2041](../../labs/08/ordenes/oc-2041.json), la continuación probable y la cifra que admite la fuente. En las ilustraciones, el aprendiz azul muestra el problema y la estrella indica una pista. El conteo, la intervención o el registro ponen a prueba cada analogía.
 
-## Espina (orden en deck) — 2026-12-16, lámina = libro
+## Secuencia de la clase 1
 
-1. **Apertura, escena antes de la cifra** (3 láminas): portada «El contrato y la orden no coinciden» (Andes Insumos, OC-2041) → «OC-2041 opone el aprobado al subtotal impreso» (dos campos, sin dígito) → «La línea no pedida arma el subtotal» (recién aquí 180000 / 225000).
-2. **Mapa** (kicker `Mapa · 15 min`, héroe «El mapa del curso»): créditos 28/92/4, eval 30/25/40/5, puente u04–u05. No se duplica al cierre.
-3. **Unidad**: portada «Cada token nuevo solo ve lo ya escrito», tesis, Al finalizar, contrato JSON/evidencia.
-4. **Cuatro bloques.** Kicker `Bloque N · 60 min`; héroe = la afirmación corta. Cada lámina de contenido lleva concepto, ejemplo OC-2041 y «Chequeo: … Respuesta: …» en la misma lámina. El guion solo dicta eso.
-5. **Cierre**: lecturas (cinco papers; Karpathy clases 7–8 es referente del bloque 3, no sexta lectura) + síntesis + portada.
+**Lunes 7 de junio de 2027, hora de Santiago.** Cuatro bloques de 60 minutos. Las láminas cuentan desde 1. La lectura, el diagnóstico y la instalación son autónomos. Las duraciones son estimaciones para ensayo.
 
-No catálogo en serie Teoría/Definición/Implicancia. Detalle acid: [acid-08-u01](acid-08-u01.md).
+| Hora | Láminas | Problema, intervención y producto |
+|---|---|---|
+| 17:00–17:20 | 1–10 | Márkov, Shannon y un trigrama de aula. Cambiar el primer importe conservando el sufijo. Guardar conteos, predicción y cita. |
+| 17:20–18:00 | 11–24 | RNN, LSTM y dos redes recurrentes de traducción. Dibujar qué llega al decodificador y por qué un resumen puede perder la pista. Proponer una alternativa antes de la lámina 17. Dejar la segunda fila enmascarada y registrar una apuesta. |
+| 18:00–18:15 | 24 | Pausa. Conservar el estado de la pizarra. |
+| 18:15–18:35 | 25–29 | Completar la fila, cambiar el valor futuro, restaurarlo y quitar la máscara. Distinguir peso, acceso y posición. Entregar el cálculo, el código y una conclusión limitada a la cabeza estudiada. |
+| 18:35–19:15 | 30–36 | A, 15 min. Segmentar y estimar costo. B, 25 min. Mover la pista con el multiconjunto de IDs fijo. Conservar el error y un posible empate. |
+| 19:15–19:55 | 37–44 | C, 40 min. Apuesta individual, contraste por parejas y auditoría conjunta. Registrar tres núcleos y separar sintaxis, esquema y respaldo. |
+| 19:55–20:15 | 45–48 | Presupuestar dos entrenamientos, leer la curva y guardar una hipótesis de pérdida. |
+| 20:15–20:30 | 48 | Pausa. Dejar ambos planes visibles. |
+| 20:30–20:45 | 49–51 | Recuperar la hipótesis y defender una medición antes de decidir qué modelo servir. |
+| 20:45–21:30 | 52–57 | Pilotos y línea base de equipo, 20 min. Explicaciones rivales y repetición por pares, 15 min. Documento nuevo, justificación individual y cierre, 10 min. |
 
-## Mapa bloque → concepto → source → viz
+El [programa](../../src/data/programs/08-genai-llms.json) agrupa arquitectura, tokenización y contexto, decodificación y escalamiento. La práctica que abre B2 concluye un problema de B1. La decisión que abre B4 concluye el de B3. La hora de *Attention Is All You Need* incluye 10 min de recurrencia, 10 de traducción, 10 de arquitectura, 15 de cálculo, 10 de Python y 5 de crítica. Los 15 de cálculo se reparten en 10 y 5 alrededor de la pausa. Escalamiento se reparte en 20 y 15. Suma lectiva 20 + 60 + 40 + 40 + 35 + 45 = 240. Reloj 270.
 
-| Héroe section (deck) | Conceptos | Sources | Viz |
-|----------------------|-----------|---------|-----|
-| El prefijo miente primero | [autorregresion](../concepts/autorregresion.md), [atencion-causal](../concepts/atencion-causal.md) | [vaswani](../sources/vaswani2017attention.md) | `autoregressive` |
-| La misma cifra, distinto costo | [token](../concepts/token.md), [lost-middle](../concepts/lost-middle.md) | [jurafsky](../sources/jurafskymartin2026slp.md) cap. 2, [liu](../sources/liu2024lostmiddle.md) | `lost-middle` |
-| Temperatura no reescribe | [temperatura](../concepts/temperatura.md) | Jurafsky cap. 7; Karpathy clases 7–8 (referente, no paper) | `decode-controls` |
-| Escalar no borra el prefijo | [escalamiento](../concepts/escalamiento.md) | [kaplan](../sources/kaplan2020scaling.md), [hoffmann](../sources/hoffmann2022chinchilla.md) | `uai08-isoflop` |
+## Matriz de los cinco resultados oficiales
 
-## Beats por bloque (ideas; ya no son láminas sueltas)
+| Resultado y explicación | Actividades del alumno | Evidencia | Corrección y recuperación |
+|---|---|---|---|
+| 1 · Generación autorregresiva. Láminas 6–10 y 11–29. [Vaswani](../sources/vaswani2017attention.md), figura 1, ecuación 1 y tabla 1. | Construir el mismo sufijo, comparar dos rutas de acceso, calcular y perturbar una fila causal. | Dos apuestas, producto de probabilidades, dibujo, fila calculada, código y tres salidas. | Justifica qué se puede ver y qué se debe generar. Separa una intervención de su control y limita la afirmación causal. Si hay fuga futura, rehacer la máscara antes de normalizar. |
+| 2 · Tokenización, español, costo y cifras. Láminas 7 y 30–32. [Jurafsky y Martin](../sources/jurafskymartin2026slp.md), §2.4. | Prueba A. Contar dígitos y presupuestar mil órdenes con dos vocabularios. Copiar el total en español e inglés, con un límite de 48 tokens y sin recorte. | Versión, IDs, segmentos, reconstrucción, discrepancia de conteo, tarifa en CLP y acierto de copia por texto y condición. | Reconstrucción exacta, unidades de precio coherentes y un error de conteo. Delimita el efecto del recorte a estas dos frases. Si infiere calidad a partir del costo, pedir una tarea y una métrica independientes. |
+| 3 · Posición y uso de evidencia. Láminas 26–28 y 33–36. [Liu](../sources/liu2024lostmiddle.md), figura 1 y §2. | Prueba B. Mover una oración entre tres posiciones y anticipar los resultados de dos políticas de acceso. | Frecuencias de IDs, acierto y cita por ubicación, propuesta de rediseño. | Longitud y multiplicidad constantes. Admite empates e identifica qué impone el simulador. Si atribuye el efecto al modelo, pedir los IDs del motor y comprobar truncamiento. |
+| 4 · Decodificación, variación y reproducibilidad. Láminas 37–44 y 52–55. [Holtzman](https://arxiv.org/abs/1904.09751), §§3.1 y 3.3. | Prueba C. Cambiar T y p por separado, contrastar con la opción voraz y evaluar contenido y formato. | Logits, masas, núcleo, probabilidades finales, respuestas distintas y aciertos sobre tres intentos por configuración. | Aplica temperatura primero, incluye la opción que alcanza o supera p, renormaliza y justifica la configuración y el límite de la semilla. Si confunde validez y verdad, dejar las claves y cambiar el importe. |
+| 5 · Escalamiento y elección de tamaño. Láminas 45–51. [Kaplan](../sources/kaplan2020scaling.md), §2, y [Hoffmann](../sources/hoffmann2022chinchilla.md), tabla 2 y apéndice D.2. | Calcular ambos planes, contrastar la hipótesis con el ajuste e identificar una condición que cambiaría la decisión. | Dos presupuestos, ejes y unidades, umbral de revisiones humanas para mil órdenes y medición pendiente. | Separa igualdad de FLOP, pérdida estimada y costo de uso. Condiciona la decisión al mínimo de calidad y plazo. Si lee exponentes como porcentajes, pedir los factores al cuadruplicar el presupuesto. |
 
-Cada idea de abajo vive en la lámina que la define, con ejemplo OC-2041 y chequeo con respuesta. No reabrir un catálogo Teoría / Definición / Implicancia. Meta de densidad: [authoring-08](../pedagogy/authoring-08.md).
+### Antes, durante y después
 
-### Bloque 1 — El prefijo miente primero
+- **Antes.** La [guía autónoma](../../labs/08/u01/prelectura.md) propone una primera pasada de 35 minutos incluida en las 11 horas autónomas de U1. La planificación distribuye 2 h de lectura, 3 h de práctica, 4 h de proyecto y 2 h de preparación individual.
+- **En la sesión.** Cada bloque empieza con una apuesta individual. Las parejas alternan ejecución y revisión. La puesta en común conserva también los empates y los casos que contradicen la hipótesis. Quien participa a distancia usa la misma hoja y puede entregar el dibujo en una foto.
+- **Salida formativa.** Resolver una orden inédita sin ayuda. Exigir tres razones independientes, una por evidencia, otra por mecanismo y otra por la decisión de decodificación. Si falta alguna, devolver una observación específica y entregar otra orden. Las tarjetas y la pauta de respuestas permanecen en la copia del docente. La guía ofrece un caso autónomo distinto.
+- **Después.** Repetir con otro folio, registrar la variable modificada y conservar ambas corridas. La tabla de nueve filas de P01–P03 y el JSON abren el registro del proyecto. Son pilotos conocidos. Guardar aparte los documentos de evaluación, incluso si falla la demostración.
 
-| Beat | Tesis (h2 ≤2 líneas) | Definición en lámina | `sources` |
-|------|----------------------|---------------------|-----------|
-| Setup | La OC-2041 falla por cómo el modelo **genera**, no por el hosting | — | — |
-| Punch AR | El modelo predice **solo el siguiente token** dado el prefijo | Autorregresión — … | vaswani2017attention |
-| Punch attn | La máscara causal **prohíbe** mirar el futuro; el costo crece fuerte con la longitud | Atención causal — … | vaswani2017attention |
-| Callback | Un token malo temprano contamina el resto del “monto” | — | — |
-| Lab | Contar tokens / traza greedy vs sample | — | Lab: path local |
+## Qué cambia en cada transición
 
-### Bloque 2 — La misma cifra, distinto costo
+| Hipótesis previa | Prueba que la tensiona | Aporte y límite |
+|---|---|---|
+| Una clase de letra o una terminación basta. | Comparar APROBADA y APROBADO, luego dos prefijos con «ad». | Márkov (1913) y Shannon (1948, 1951) permiten plantear preguntas distintas. Un conteo local sigue siendo útil con repertorios pequeños y estables. |
+| La recurrencia siempre pierde el primer dato. | Contrastar una nota que reemplaza toda cifra con otra que protege una aprobación. | El estado de Elman (1990) y las compuertas de LSTM (1997) permiten conservar señales. Representar palabras con vectores en una ventana fija, como Bengio (2003), aborda la generalización. |
+| Una única nota sirve para toda la traducción. | Traducir «orden aprobada» a partir de una nota y luego con acceso a cada pista. | En 2014 Cho usa un resumen fijo, Bahdanau pondera posiciones por salida y Sutskever invierte la entrada. Volver a consultar cuesta espacio. El resumen puede bastar para una frase corta. |
+| Toda consulta necesita un recorrido en serie. | Proponer una ruta antes de ver la figura 1. Marcar acceso futuro y contar pares para cuatro y ocho posiciones. | Vaswani (2017) paraleliza el trabajo por capa al entrenar. Generar mantiene la dependencia del prefijo. BERT y GPT (2018) disponen de información diferente. |
+| Más contexto, mejor formato o más parámetros garantizan fidelidad. | Pedir una cita al mover la autorización, validar una cifra falsa y comparar pérdida a cómputo fijo. | El costo de la memoria, la precisión documental y el presupuesto de entrenamiento son magnitudes distintas. La elección exige una medida de la tarea. |
 
-| Beat | Tesis | Definición | `sources` |
-|------|-------|------------|-----------|
-| Punch tok | El modelo no ve palabras: ve **subpalabras**; el español suele costar más | Token — … | jurafskymartin2026slp |
-| Punch mid | La ventana larga **no** usa el medio igual que los extremos | Lost in the middle — … | liu2024lostmiddle |
-| Tensión OC | ¿Dónde pongo “monto aprobado”? | — | — |
-| Lab | Mismo prompt, hecho crítico al medio vs al final | — | — |
+## Continuidad y material de referencia
 
-### Bloque 3 — Temperatura no reescribe
+[Mapa de cobertura de U2 a U7](mapa-08-u02-u07.md) · [Bibliografía con claves](../../references/bibliography.bib) · [Pasajes, curso, práctica con licencia y blogs](../../labs/08/u01/prelectura.md#material-de-referencia) · [Cronología en el sitio](../../src/components/Cronologia08.astro).
 
-| Beat | Tesis | Definición | `sources` |
-|------|-------|------------|-----------|
-| Punch T | Temperatura reescala logits: alta = más diversidad/riesgo | Temperatura — … | (programa) |
-| Punch repro | temperature=0 **no** garantiza reproducibilidad total | — | — |
-| Lab | Fijar decode params; repetir runs; registrar variabilidad | — | terminal |
-
-### Bloque 4 — Escalar no borra el prefijo
-
-| Beat | Tesis | Definición | `sources` |
-|------|-------|------------|-----------|
-| Punch Kaplan | Escala (\(N,D,C\)) manda; forma del net importa poco | Ley de escalamiento — … | kaplan2020scaling |
-| Punch Chin | Compute-óptimo: escalar **parámetros y tokens a la par** | Compute-óptimo — … | hoffmann2022chinchilla |
-| Diagnóstico | ¿Más parámetros siempre gana con el mismo cómputo? | — | contraste Kaplan↔Hoffmann |
-| Puente | Modelos pequeños competentes existen si el train es adecuado → u04/u05 | — | — |
-
-## Checklist prelectura (editor)
-
-- [ ] Ningún h2 rótulo («Tokenización»)
-- [ ] Cada término nuevo definido en esa lámina o antes
-- [ ] Viz/ecuación acompañada de prosa
-- [ ] Claims con `sources` / cite
-- [ ] Path solo en `Lab:` o terminal, nunca como título
-- [ ] Cold open + Acto 0 únicos al inicio (sesión 1)
-- [x] (Compliance) kicker `Teoría` en la ecuación de atención — L3 tras sweep grabación (2026-12-16)
-
-## No hacer
-
-- Inflar glosario multi-paper en la presentación (vive en `wiki/concepts` + `sources`).
-- Sustituir este archivo por notas de orador como único contenido.
+La prueba de la afirmación de Google sobre rutas cortas distingue pasos en serie de operaciones por pares. Cronometrar hardware y lotes sería otra prueba. La curva de DeepMind se contrasta con el ajuste publicado y requiere validación fuera del ejemplo. La tarea 1 de Stanford CS336 permite adaptar código conservando el aviso MIT. Los diagramas de Cho y Vaswani se dibujaron aquí para la orden. Los artículos y recursos de terceros se enlazan.

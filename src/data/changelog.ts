@@ -22,6 +22,13 @@ export const changelogQuarters: ChangelogQuarter[] = [
       "Compliance L3 en 08–11, ilustraciones D3/GSAP en clase, rúbrica eval-first, casos Chile y scaffold de capstone transversal.",
     items: [
       {
+        date: "2026-12-21",
+        title: "Curso 08 · De una letra de Oneguin al monto autorizado",
+        detail:
+          "La clase 1 enlaza a Márkov, la memoria recurrente y la atención con una orden de compra. Incluye ocho experimentos, lectura continua y un laboratorio sin conexión para trabajar los cinco resultados de la unidad.",
+        tags: ["08", "clase 1", "laboratorio"],
+      },
+      {
         date: "2026-10-30",
         title: "Piso 3 viz + eval-first 11 + referentes",
         detail:
