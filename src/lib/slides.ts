@@ -52,6 +52,8 @@ export type VizId =
   | "portability-edge"
   | "decode-controls"
   | "align-tax"
+  | "uai08-pairs"
+  | "uai08-align"
   | "uai08-window"
   | "uai08-prefix"
   | "uai08-state"

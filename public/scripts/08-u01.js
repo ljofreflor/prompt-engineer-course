@@ -55,6 +55,70 @@
       });
     }
 
+    function pares() {
+      const series = ["ПРАВИЛ", "АИПРВЛ", "ПРАВИЛА"];
+      texto(svg, 28, 51, "Letra", 25, 700, "start");
+      texto(svg, 28, 123, "Clase", 25, 700, "start");
+      texto(svg, 28, 203, "Pares", 25, 700, "start");
+      const capa = svg.append("g");
+      function dibujar(i) {
+        const letras = [...series[i]];
+        const clases = letras.map(ch => "АИ".includes(ch) ? "V" : "C");
+        const pares = clases.slice(1).map((s, j) => clases[j] + s);
+        capa.selectAll("*").remove();
+        const x = j => 188 + j * 135;
+        letras.forEach((letra, j) => {
+          texto(capa, x(j), 54, letra, 43, 800);
+          caja(capa, x(j) - 43, 78, 86, 64, clases[j] === "V" ? c.primary : c.soft);
+          texto(capa, x(j), 122, clases[j], 34, 800);
+        });
+        pares.forEach((par, j) => {
+          const medio = x(j + .5);
+          const cv = par === "CV";
+          capa.append("path").attr("d", "M" + x(j) + ",147 L" + medio + ",171 L" + x(j+1) + ",147")
+            .attr("stroke", cv ? c.primaryDark : c.border).attr("stroke-width", cv ? 4 : 2).attr("fill", "none");
+          texto(capa, medio, 207, par, 28, cv ? 800 : 400);
+        });
+        const oportunidades = pares.filter(p => p[0] === "C").length;
+        const aciertos = pares.filter(p => p === "CV").length;
+        estado.text(series[i] + " · " + oportunidades + " consonantes con sucesora · " + aciertos + " pares CV · Frecuencia " + aciertos + "/" + oportunidades);
+      }
+      opciones("Muestra de aula", ["Texto de inicio", "Reordenar letras", "Añadir А al original"], 0, dibujar);
+      dibujar(0);
+    }
+
+    function alineacion() {
+      const capa = svg.append("g");
+      const xs = [207, 873];
+      function dibujar(i) {
+        capa.selectAll("*").remove();
+        const pesos = i === 1 ? [.20, .80] : [.90, .10];
+        xs.forEach((x, j) => {
+          caja(capa, x - 147, 5, 294, 61);
+          texto(capa, x, 46, j ? "aprobada" : "orden", 31, 800);
+          const ruta = i ? "M" + x + ",70 C" + x + ",144 540,70 540,151"
+            : j ? "M873,70 V187 H792" : "M357,35 H712";
+          const trazo = capa.append("path").attr("d", ruta)
+            .attr("stroke", i ? c.primaryDark : c.negro).attr("fill", "none").attr("stroke-width", 2);
+          mover(trazo).attr("stroke-width", i ? 3 + pesos[j] * 14 : 5);
+          if (i) texto(capa, x, 146, fmtPct(pesos[j]), 25, 800);
+        });
+        if (!i) {
+          capa.append("path").attr("d", "M726,35 l-20,-11 v22 Z M781,187 l20,-11 v22 Z").attr("fill", c.negro);
+          texto(capa, 540, 24, "Estado anterior", 22, 700);
+        }
+        caja(capa, 300, 154, 480, 67, c.primary);
+        texto(capa, 540, 197, ["Resumen fijo c", "1 · approved", "2 · order"][i], 31, 800);
+        estado.text([
+          "Cho · Primero se lee toda la frase. El último estado c llega a ambos pasos de la traducción.",
+          "Bahdanau · Para «approved», el 80 % del peso recae en el estado de «aprobada».",
+          "Bahdanau · Para «order», el 90 % del peso recae en el estado de «orden».",
+        ][i]);
+      }
+      opciones("Información que llega al decodificador", ["Cho · Resumen", "Bahdanau · approved", "Bahdanau · order"], 0, dibujar);
+      dibujar(0);
+    }
+
     function ventana() {
       const frases = ["La orden fue aprobad", "El pago fue aprobad"];
       const fin = 924, paso = 41;
@@ -309,6 +373,7 @@
     }
 
     const ejemplos = {
+      "uai08-pairs": pares, "uai08-align": alineacion,
       "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria,
       "uai08-query": consulta, "uai08-mask": mascara,
       "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-loss": perdida,

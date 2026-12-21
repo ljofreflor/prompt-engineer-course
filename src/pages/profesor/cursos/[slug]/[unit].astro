@@ -1,4 +1,5 @@
 ---
+import { numeroU01 } from "../../../../content/slides/08-genai-llms/u01";
 import StudentLayout from "../../../../layouts/StudentLayout.astro";
 import TeacherGate from "../../../../components/TeacherGate.astro";
 import { courses, getCourse } from "../../../../data/courses";
@@ -21,25 +22,25 @@ const guion08 =
   "https://github.com/ljofreflor/prompt-engineer-course/blob/main/labs/hours/guiones/08-genai-llms-u01.md";
 const pasos08 = [
   {
-    n: 7,
+    n: numeroU01("prefijo"),
     accion: "Descubre las piezas de los dos montos una a una. Recupera la pista que se perdía al mirar solo «ad».",
     pregunta: "¿Qué escribirías si pudieras enviar una sola nota al siguiente paso?",
     papel: "Cubre el monto con una hoja y desplázala una pieza por vez.",
   },
   {
-    n: 20,
+    n: numeroU01("consulta"),
     accion: "Mantén la orden y cambia solo la consulta. Reconstruye los pesos antes de pasar a la máscara.",
     pregunta: "¿Qué diferencia hay entre una pista bloqueada y una con poco peso?",
     papel: "Pon las claves en tarjetas y conserva cada una junto a su valor.",
   },
   {
-    n: 38,
+    n: numeroU01("salida"),
     accion: "Ubica el primer paso que separa las dos cifras de P01. Compara la selección voraz y los sorteos.",
     pregunta: "Si dos salidas son idénticas, ¿qué dato de la orden sigue siendo necesario?",
     papel: "Reparte las salidas sintéticas de la guía. Revisa formato y evidencia por separado.",
   },
   {
-    n: 51,
+    n: numeroU01("economia"),
     accion: "Cuenta el costo de revisar mil órdenes y vuelve a la primera predicción. Cada equipo justifica un único cambio.",
     pregunta: "¿Qué resultado obligaría al equipo a abandonar su explicación?",
     papel: "Usa la tabla de contingencia y entrega una sola tarjeta de salida por estudiante.",

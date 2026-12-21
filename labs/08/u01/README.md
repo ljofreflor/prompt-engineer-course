@@ -41,7 +41,7 @@ Sustituye solo el primer monto por $225.000. Un trigrama predice la pieza siguie
 
 ## De la consulta a la combinación
 
-En las láminas 20 y 21 vuelves a OC-2041. Cada pista se representa con una clave y un valor. El subtotal tiene clave 0 y valor 4. La aprobación tiene clave ln 2 y valor 10. Son números inventados para representar una señal interna de la red. El resultado de la mezcla tampoco es un precio.
+En las láminas 32 y 33 vuelves a OC-2041. Cada pista se representa con una clave y un valor. El subtotal tiene clave 0 y valor 4. La aprobación tiene clave ln 2 y valor 10. Son números inventados para representar una señal interna de la red. El resultado de la mezcla tampoco es un precio.
 
 Conserva las pistas y cambia la consulta. Con 1 buscas la aprobación, con −1 el subtotal y con 0 no favoreces a ninguno. Multiplica la consulta por cada clave, toma las dos exponenciales, divide cada una por la suma y combina los valores con esos pesos. ¿Cómo cambia la mezcla? Comprueba tu explicación en `consulta_oc` del registro de `inicio`. Después pasa al problema nuevo de tres posiciones.
 

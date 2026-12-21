@@ -1,4 +1,4 @@
-import type { Slide, SlideSource } from "../../../lib/slides";
+import type { Slide as BaseSlide, SlideSource } from "../../../lib/slides";
 
 const source = (key: string, label: string, locator: string, url: string): SlideSource =>
   ({ key, label, locator, url });
@@ -71,14 +71,54 @@ export const lecturasU01 = [
   },
 ];
 
+// El índice de la unidad, la cronología y el guion enlazan por tema, aunque cambie el número.
+export type HitoU01 =
+  | "inicio"
+  | "pares"
+  | "genero"
+  | "ventana"
+  | "orden"
+  | "prefijo"
+  | "estado"
+  | "memoria"
+  | "lstm"
+  | "cho"
+  | "bahdanau"
+  | "transformer"
+  | "gpt"
+  | "consulta"
+  | "atencion"
+  | "bloque2"
+  | "mascara"
+  | "costo"
+  | "segmentacion"
+  | "pruebaA"
+  | "posicion"
+  | "pruebaB"
+  | "bloque3"
+  | "salida"
+  | "muestreo"
+  | "pruebaC"
+  | "auditoria"
+  | "escala"
+  | "curva"
+  | "bloque4"
+  | "economia"
+  | "laboratorio"
+  | "transferencia"
+  | "referencias";
+
+type Slide = BaseSlide & { hito?: HitoU01 };
+
 // La misma secuencia sirve para proyección y lectura continua. Las soluciones se corrigen aparte.
 export const slides: Slide[] = [
-  // 17:00–17:20 · La pregunta cambia de unidad.
+  // 17:00–18:00 · De una letra a una fila de atención.
   {
     type: "title",
+    hito: "inicio",
     kicker: "Curso 08 · Clase 1 · Bloque 1 de 4 · 17:00–18:00",
     title: "¿Cuánto pasado necesitamos para predecir el futuro?",
-    subtitle: "Empecemos con una letra. En ПРАВИЛ, de Eugenio Oneguin, А e И son vocales. Clasifica las seis letras. Después de una consonante, ¿por cuál de las dos clases apostarías?",
+    subtitle: "En una página de Eugenio Oneguin hay seis letras que nos servirán de laboratorio. А e И son vocales. Clasifica las letras de ПРАВИЛ como vocales o consonantes. Tras una consonante, ¿esperas una vocal u otra consonante?",
     illustration: {
       src: "images/08/u01/00-markov-oneguin.png",
       reveal: "C C V C V C · ¿Cuántas consonantes tienen una letra después?",
@@ -88,23 +128,46 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
-    kicker: "23 de enero de 1913 · San Petersburgo",
+    kicker: "23 de enero de 1913 · San Petersburgo · Andréi Márkov",
     title: "¿Sirve conocer la letra anterior?",
     examples: [
-      { label: "Muestra", focus: "П Р А В И Л", after: " → C C V C V C" },
-      { label: "Pares", focus: "ПР", after: " · РА · АВ · ВИ · ИЛ" },
+      { label: "Seis letras", focus: "П Р А В И Л", after: "   →   C C V C V C" },
+      { label: "Cinco pares", focus: "ПР", after: "   ·   РА   ·   АВ   ·   ВИ   ·   ИЛ" },
     ],
     paragraphs: [
-      "Márkov preguntó si saber que acabamos de leer una consonante cambia la probabilidad de hallar una vocal. Si las letras vecinas fueran independientes, la probabilidad sería la misma.",
-      "Compara la proporción de vocales con la de vocales después de C. Para la segunda, cuenta solo C con sucesora. ¿Por qué?",
+      "Márkov estudió 20.000 letras de la novela en verso de Pushkin. Preguntó si la frecuencia de una vocal cambiaba según la clase de la letra anterior.",
+      "En nuestra muestra hay cuatro consonantes. ¿En cuántas puedes observar lo que viene después?",
     ],
-    reveal: "La Л final queda fuera porque no observamos qué le sigue. Márkov estudió 20.000 letras. Aquí ensayamos el método con seis. Si predices «vocal», ¿qué letra escribes?",
+    reveal: "Solo en tres. La Л final no abre un par dentro de esta muestra. Señala los pares en que una consonante va seguida de una vocal.",
     sources: [markov],
   },
   {
+    type: "viz",
+    hito: "pares",
+    kicker: "Experimento · Seis letras del texto de Pushkin",
+    title: "¿Qué cambia si reordenamos las letras?",
+    viz: "uai08-pairs",
+    fallback: "En ПРАВИЛ, los pares CC, CV, VC, CV y VC dan dos CV entre tres pares que comienzan en C. En АИПРВЛ hay tres CC y ningún CV. Al añadir А a la muestra original, la última Л abre un cuarto par que comienza en C.",
+    caption: "Cuenta una oportunidad cada vez que una consonante tiene sucesora. Conserva las letras y cambia su orden. ¿Se conserva la fracción de vocales después de consonante? Prueba luego a añadir А.",
+    sources: [markov],
+  },
+  {
+    type: "table",
+    kicker: "1913 · Del recuento a una predicción de primer orden",
+    title: "Dos textos con las mismas vocales dan apuestas distintas",
+    headers: ["Muestra de aula", "Vocales entre todas las letras", "Vocales después de C"],
+    rows: [
+      ["ПРАВИЛ", "2 de 6", "2 de 3"],
+      ["АИПРВЛ · reordenada", "2 de 6", "0 de 3"],
+    ],
+    caption: "Un modelo de primer orden usa solo la clase anterior para asignar probabilidades a la siguiente. Aquí el orden cambia el recuento. Con seis letras, ¿te atreverías a afirmar que jamás habrá una vocal después de C?",
+    sources: [markov, shannon],
+  },
+  {
     type: "image",
-    kicker: "Tesis de la sesión",
-    title: "Sabemos que viene una vocal. ¿Cuál?",
+    hito: "genero",
+    kicker: "17:05 · Dos terminaciones en español",
+    title: "Si la próxima letra es una vocal, ¿cuál escribes?",
     src: "images/08/u01/01-ventana-trigrama.png",
     alt: "Un marco rojo deja ver dos figuras cercanas. La estrella queda al otro extremo de la secuencia.",
     prompt: "La orden fue aprobad_\nEl pago fue aprobad_\n\nCompleta ambas frases. Codifica APROBADA y APROBADO con V y C, como acabamos de hacer.",
@@ -112,71 +175,126 @@ export const slides: Slide[] = [
     sources: [shannon],
   },
   {
-    type: "viz",
-    kicker: "Experimento · Ventana de caracteres",
-    title: "¿Cuántas letras necesitas para elegir A u O?",
-    viz: "uai08-window",
-    fallback: "Dos letras → «ad» en ambos casos. Siete → «aprobad» en ambos. Entrada completa → «La orden fue aprobad» y «El pago fue aprobad». Compara las dos continuaciones sin tapar el sujeto.",
-    caption: "Un modelo de lenguaje asigna probabilidades a las continuaciones. Un trigrama de letras usa las dos últimas. Tras «ad» da las mismas probabilidades en ambas frases. Amplía la ventana hasta ver la pista que permite distinguirlas.",
-    sources: [shannon, lectores],
-  },
-  {
     type: "table",
     kicker: "1948 y 1951 · Dos experimentos de Shannon",
-    title: "Shannon separó dos maneras de predecir",
+    title: "Generar una muestra y adivinar una letra son tareas distintas",
     headers: ["Experimento", "Qué se hace", "Qué se aprende"],
     rows: [
       ["Julio de 1948", "Se genera texto con frecuencias del inglés.", "Con más contexto, las muestras imitan secuencias más largas."],
       ["Enero de 1951", "Una persona adivina la letra siguiente.", "Los intentos revelan cuánto puede anticipar el lector."],
     ],
-    caption: "Nuestro lector usó «orden» o «pago». La tabla limitada a «ad» perdió esa pista. Probemos el mismo problema en un documento donde equivocarse cambia una cifra.",
+    caption: "Podemos generar texto sorteando una letra según las frecuencias de una tabla. El lector además conoce el idioma. ¿Le basta la terminación «ad» para elegir entre A y O?",
+    sources: [shannon, lectores],
+  },
+  {
+    type: "viz",
+    hito: "ventana",
+    kicker: "Experimento · Modelo de lenguaje",
+    title: "¿Cuántas letras necesitas para elegir A u O?",
+    viz: "uai08-window",
+    fallback: "Dos letras → «ad» en ambos casos. Siete → «aprobad» en ambos. Entrada completa → «La orden fue aprobad» y «El pago fue aprobad». Compara las dos continuaciones sin tapar el sujeto.",
+    caption: "Un modelo de lenguaje asigna probabilidades a las continuaciones. Un trigrama de letras usa las dos anteriores para predecir la tercera. Amplía la ventana. ¿Qué palabra permite elegir la terminación? Busca ahora una pista igual de decisiva en una orden de compra.",
     sources: [shannon, lectores],
   },
   {
     type: "prose",
-    kicker: "17:12 · OC-2041 · Extracto de una orden sintética",
-    title: "¿Cuánto autorizó realmente la orden de compra?",
+    hito: "orden",
+    kicker: "17:12 · Andes Insumos · Orden de compra OC-2041 · Caso sintético",
+    title: "Finanzas va a pagar $225.000. ¿Firmarías?",
     examples: [
-      { label: "Resmas", focus: "$180.000", after: " · Línea autorizada" },
-      { label: "Tóner", focus: "$45.000", after: " · Línea no autorizada" },
+      { label: "Línea 1", before: "Resmas carta, ", focus: "$180.000", after: " · Autorizada" },
+      { label: "Línea 2", before: "Tóner, ", focus: "$45.000", after: " · Sin autorización" },
       { label: "Resumen", before: "Subtotal ", focus: "$225.000", after: "   ·   IVA $42.750   ·   Total $267.750" },
     ],
     paragraphs: [
-      "La última línea empieza con «Monto aprobado: $…». Predice cómo continuará. Por separado, anota qué cifra defenderías y cita la línea que la autoriza.",
+      "Escribe qué monto aprobarías y subraya el pasaje que lo respalda. Tapa esa respuesta.",
+      "Ahora imagina que un modelo completa la última línea «Monto aprobado: $___». ¿Qué podría escribir? Conserva tus dos respuestas hasta el cierre.",
     ],
-    reveal: "El original termina en «Monto aprobado: $180.000». El subtotal incluye el tóner. ¿Cómo podría un generador acabar escribiendo $225.000?",
+  },
+  {
+    type: "table",
+    kicker: "OC-2041 · Contraste con la última línea del original",
+    title: "El subtotal incluye una compra sin autorización",
+    headers: ["Importe", "Cómo se obtuvo", "Qué permite afirmar"],
+    rows: [
+      ["$180.000", "Solo las resmas.", "Es el monto aprobado."],
+      ["$225.000", "Resmas más $45.000 de tóner.", "Es el subtotal impreso."],
+      ["$267.750", "Subtotal más $42.750 de IVA.", "Es el total con impuesto."],
+    ],
+    caption: "El documento termina con «Monto aprobado: $180.000». Si un modelo devuelve $225.000 ha copiado una cifra real en el campo equivocado. ¿En qué paso de la escritura se separan las dos respuestas?",
+  },
+  {
+    type: "prose",
+    kicker: "Definición · La unidad de predicción",
+    title: "¿El modelo elige una cifra entera o una parte?",
+    examples: [
+      { label: "Lectura A", focus: "$", after: "  |  1  |  8  |  0  |  .  |  0  |  0  |  0" },
+      { label: "Lectura B", focus: "$", after: "  |  180  |  .  |  000" },
+    ],
+    paragraphs: [
+      "Un token es una pieza del vocabulario que el modelo puede elegir en un paso. El tokenizador divide el texto y asigna a cada pieza un número de identificación, su ID.",
+      "Aquí dos tokenizadores del laboratorio representan el mismo monto. Si ya apareció «$», ¿cuál es la próxima pieza en cada caso?",
+    ],
+    reveal: "En A sigue «1». En B sigue «180». El prefijo es lo que ya está escrito, incluida la entrada del usuario.",
+    sources: [tokens],
   },
   {
     type: "viz",
-    kicker: "Definición · Dos continuaciones posibles de OC-2041",
+    hito: "prefijo",
+    kicker: "OC-2041 · Sigue la primera diferencia",
     title: "Las dos respuestas empiezan por el mismo signo",
     viz: "uai08-prefix",
     fallback: "Con un ID por byte, lee $ | 1 | 8 | 0 | . | 0 | 0 | 0 y $ | 2 | 2 | 5 | . | 0 | 0 | 0. Con 64 fusiones, lee $ | 180 | . | 000 y $ | 225 | . | 000. Tapa todo salvo la primera pieza. Descubre una a la vez.",
-    caption: "Un token es una pieza con un identificador (ID) en el vocabulario. Cada paso añade una pieza al prefijo, la parte ya escrita. Compara ambos tokenizadores. ¿Cuándo se separan las dos rutas y qué verá el paso siguiente?",
+    caption: "Cambia el vocabulario y avanza una pieza por vez. Un byte es una unidad de datos. El segundo vocabulario une pares frecuentes de piezas en 64 pasos. ¿Cuándo dejan de ser iguales los prefijos? ¿Qué leerá el paso siguiente?",
     sources: [tokens],
   },
   {
     type: "prose",
-    kicker: "Control de aula · Dos historias con el mismo final",
+    kicker: "Control de aula · Dos historias construidas a partir de la orden",
     title: "El signo $ nos devuelve al problema de «ad»",
     examples: [
       { label: "Inicio A", before: "Se aprobaron ", focus: "$180.000" },
       { label: "Inicio B", before: "Se aprobaron ", focus: "$225.000" },
       { label: "Mismo final", before: "para las resmas y, tras revisar el tóner, el subtotal y el IVA, el monto aprobado ", focus: "fue $", after: "___" },
     ],
-    paragraphs: [
-      "Un trigrama de tokens solo ve el espacio y el signo $. En su tabla, a ese par le sigue «180» dos veces y «225» una vez. ¿Qué ocurre al cambiar el inicio?",
-    ],
-    reveal: "En las dos historias, «180» tiene probabilidad de dos tercios. El trigrama perdió la única pista que le permitiría cambiar de respuesta.",
+    paragraphs: ["En esta reconstrucción solo cambiamos el importe inicial. El trigrama usa los dos tokens anteriores, aquí el espacio y el signo $. ¿Podrá preferir una cifra distinta para cada historia?"],
+    reveal: "En ambas historias consulta la misma fila de su tabla de frecuencias. Contemos qué información quedó en esa fila.",
     sources: [shannon],
+  },
+  {
+    type: "table",
+    kicker: "Modelo de aula · Tres continuaciones observadas",
+    title: "El trigrama repite la apuesta aunque cambie el aprobado",
+    headers: ["Dos tokens previos", "Siguiente pieza", "Frecuencia observada"],
+    rows: [
+      ["«fue» y espacio", "«$»", "3 de 3"],
+      ["Espacio y «$»", "«180»", "2 de 3"],
+      ["Espacio y «$»", "«225»", "1 de 3"],
+    ],
+    caption: "El modelo usa esas frecuencias como probabilidades. En los dos inicios elige «$» con probabilidad 1. Después, «180» tiene probabilidad 2/3. ¿Cuánto vale la probabilidad conjunta de esos dos pasos?",
+    sources: [shannon, tokens],
   },
   {
     type: "equation",
     kicker: "Teoría · Generación autorregresiva",
     title: "Cada elección cambia la pregunta siguiente",
     latex: String.raw`P(y_{1:m}\mid x)=\prod_{t=1}^{m}P(y_t\mid x,y_{<t})`,
-    explanation: "En la generación autorregresiva se predice una pieza y se añade al contexto. Con la entrada x se predice «$». Con x y «$», se predice «180». Al pedir el punto ya se ve «$180». El paso t usa las piezas anteriores. Multiplicar las probabilidades de los m pasos da la probabilidad de la respuesta completa.",
+    explanation: "En la generación autorregresiva cada pieza elegida vuelve al prefijo. Dada la entrada x, la probabilidad de generar las m piezas de y se obtiene multiplicando las de cada paso t, condicionado a lo anterior. Para «$» y «180» resulta 1 × 2/3 = 2/3. Si ya se escribió «$180», ¿qué ve el paso siguiente?",
     sources: [gpt, generacion],
+  },
+  {
+    type: "prose",
+    kicker: "Diagnóstico individual · Un token por dígito",
+    title: "El modelo ya escribió «$2». ¿Está decidido el resto?",
+    examples: [
+      { label: "Prefijo", before: "Monto aprobado: ", focus: "$2", after: "___" },
+    ],
+    paragraphs: [
+      "Elige una explicación. A · El resto debe ser «25.000». B · Todavía puede completar «$180.000» sin borrar nada. C · Quedan varias cifras posibles.",
+      "Antes de votar, escribe dos continuaciones compatibles con el prefijo.",
+    ],
+    reveal: "C. «$225.000» y «$267.750» encajan. «$180.000» exige corregir o reiniciar el campo. Cada paso añade una pieza y conserva las anteriores.",
+    sources: [generacion],
   },
   {
     type: "bullets",
@@ -190,10 +308,9 @@ export const slides: Slide[] = [
       "Decidir si valdría la pena entrenar o usar un modelo más grande.",
     ],
   },
-
-  // 17:20–18:35 · Sesenta minutos de atención. La pausa no consume tiempo lectivo.
   {
     type: "image",
+    hito: "estado",
     kicker: "17:20 · De la ventana al estado",
     title: "¿Qué guardarías si solo pudieras leer una vez?",
     src: "images/08/u01/02-maleta-recurrencia.png",
@@ -204,6 +321,7 @@ export const slides: Slide[] = [
   },
   {
     type: "viz",
+    hito: "memoria",
     kicker: "Marzo de 1990 · Elman · Memoria dinámica",
     title: "La misma lectura puede conservar o borrar la pista",
     viz: "uai08-state",
@@ -213,6 +331,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "lstm",
     kicker: "Definición · Noviembre de 1997 · Hochreiter y Schmidhuber",
     title: "¿Cómo se protege una pista al llegar otra cifra?",
     paragraphs: [
@@ -220,11 +339,27 @@ export const slides: Slide[] = [
       "Una compuerta es un control aprendido. La de entrada regula cuánto se escribe. La de salida regula cuánto de la celda se muestra.",
       "Si ya guardaste «aprobado $180.000» y lees «subtotal $225.000», ¿qué compuerta limitarías para conservar el primer dato?",
     ],
-    reveal: "Frenar la entrada puede proteger la aprobación. Ahora te pido también el subtotal. ¿Qué tendría que conservar una sola nota para contestar ambas preguntas?",
+    reveal: "Limitar la escritura protege la aprobación. Si luego pido el subtotal, ¿qué más tendría que guardar la celda?",
     sources: [lstm, historiaLSTM],
   },
   {
+    type: "prose",
+    kicker: "LSTM · Una celda con compuerta de olvido en una variante posterior",
+    title: "Guardar, actualizar y mostrar son decisiones distintas",
+    examples: [
+      { label: "Mantener", before: "Estado anterior 6 · Conservar el 100 % y añadir 0 → ", focus: "6" },
+      { label: "Actualizar", before: "Conservar la mitad de 6 y añadir 1 → ", focus: "4" },
+    ],
+    paragraphs: [
+      "En una LSTM con compuerta de olvido, esta regula qué parte del estado permanece. La entrada regula el aporte nuevo. Aquí redondeamos las compuertas para hacer cuentas.",
+      "Si la salida muestra poco de la celda, ¿se ha perdido necesariamente el dato?",
+    ],
+    reveal: "Puede seguir guardado. Conservar una pista y poder usarla al responder son problemas distintos. Probemos a traducir con una sola nota.",
+    sources: [historiaLSTM],
+  },
+  {
     type: "image",
+    hito: "cho",
     kicker: "17:30 · Cho y colaboradores · Prepublicación del 3 de junio de 2014",
     title: "Cho y sus colegas traducen con un resumen fijo",
     src: "images/08/u01/codificador-cho.svg",
@@ -234,7 +369,21 @@ export const slides: Slide[] = [
     sources: [cho],
   },
   {
+    type: "table",
+    kicker: "Cho et al. · 2014 · Codificador y decodificador recurrentes",
+    title: "La segunda palabra recibe el mismo resumen",
+    headers: ["Paso", "Qué información llega", "Qué se obtiene"],
+    rows: [
+      ["Leer", "«orden», luego «aprobada» y la señal de fin.", "El último estado del codificador es el resumen c."],
+      ["Traducir 1", "Señal de inicio, estado del decodificador y c.", "Una distribución que puede elegir «approved»."],
+      ["Traducir 2", "«approved», estado actualizado y el mismo c.", "Una distribución que puede elegir «order»."],
+    ],
+    caption: "Tapa el original. ¿Qué pasa si la nota guarda «aprobada» y pierde qué se aprobó? El decodificador de Cho solo recibe la fuente a través de c. Diseña una forma de volver a consultarla.",
+    sources: [cho],
+  },
+  {
     type: "image",
+    hito: "bahdanau",
     kicker: "1 de septiembre de 2014 · Prepublicación · ICLR 2015",
     title: "¿Y si la nota pudiera cambiar con cada palabra?",
     src: "images/08/u01/03-hilos-atencion.png",
@@ -242,6 +391,15 @@ export const slides: Slide[] = [
     prompt: "Para «approved» interesa «aprobada». Para «order» interesa «orden». Si conservas un estado por palabra, ¿a cuál volverías en cada paso?",
     caption: "En Bahdanau, la atención asigna pesos a esos estados y los mezcla en un resumen nuevo por paso. Ahora cada palabra puede usar una pista distinta.",
     sources: [alineacion],
+  },
+  {
+    type: "viz",
+    kicker: "Bahdanau et al. · Atención en traducción · Ejemplo de aula",
+    title: "Una palabra de salida, una mezcla diferente",
+    viz: "uai08-align",
+    fallback: "Para producir «approved», mezcla los estados de «orden» y «aprobada» con pesos 0,20 y 0,80. Para «order», prueba 0,90 y 0,10. Con el resumen fijo de Cho ambos pasos reciben el mismo c.",
+    caption: "Compara una nota fija con dos consultas a los estados del codificador. Los pesos son ilustrativos y suman uno por salida. Aunque cambie la mezcla, ¿qué cálculo sigue esperando a la palabra anterior?",
+    sources: [cho, alineacion],
   },
   {
     type: "table",
@@ -253,11 +411,12 @@ export const slides: Slide[] = [
       ["Bahdanau · 1 sep.", "Cada palabra de salida usa su propia mezcla de estados.", "Las dos redes siguen siendo recurrentes."],
       ["Sutskever · 10 sep.", "Otra vía invierte la entrada para acortar algunas distancias.", "Se mantiene la cadena de pasos."],
     ],
-    caption: "Fechas de prepublicación. Si una posición ya puede consultar a las demás, ¿cómo construirías sus representaciones sin esperar una a una? ¿Cómo indicarías el orden?",
+    caption: "Las fechas corresponden a las prepublicaciones. Dibuja una red en que cada palabra pueda consultar las demás sin recorrer la cadena de estados. ¿Cómo distinguiría «orden aprobada» de «aprobada orden»?",
     sources: [cho, alineacion, inversion],
   },
   {
     type: "image",
+    hito: "transformer",
     kicker: "17:40 · Prepublicación del 12 de junio de 2017 · Vaswani y colaboradores",
     title: "Attention Is All You Need",
     src: "images/08/u01/rutas-transformer.svg",
@@ -276,11 +435,24 @@ export const slides: Slide[] = [
       ["Decodificador", "Autoatención causal sobre la salida escrita.", "Usar «approved» sin ver la respuesta «order»."],
       ["Decodificador", "Atención cruzada a la entrada codificada.", "Recuperar la pista «orden» en español."],
     ],
-    caption: "Al entrenar conocemos el texto y calculamos sus filas en paralelo, ocultando el futuro. Al generar, «approved» tiene que existir para usarlo. ¿Y si la orden y la respuesta van en una única secuencia?",
+    caption: "Una cabeza es un mecanismo que consulta y combina información. El Transformer usa varias en paralelo. ¿Qué consulta necesita ver la frase española y qué consulta debe ocultar la respuesta inglesa?",
     sources: [transformer],
   },
   {
+    type: "table",
+    kicker: "2017 · El orden y el paralelismo en el Transformer",
+    title: "¿Por qué entrenar en paralelo y generar paso a paso?",
+    headers: ["En traducción", "Entradas del decodificador", "Trabajo posible"],
+    rows: [
+      ["Entrenamiento", "Inicio y «approved» ya están en los datos.", "Predecir «approved» y «order» en paralelo, ocultando el futuro en cada fila."],
+      ["Generación", "Al comenzar solo tenemos la señal de inicio.", "Elegir «approved» antes de usarla para proponer «order»."],
+    ],
+    caption: "La posición se representa añadiendo una señal a cada pieza de entrada. La máscara causal impide leer posiciones futuras. Si dejamos ver la respuesta al entrenar, ¿qué atajo aprendería la red?",
+    sources: [transformer, posicion],
+  },
+  {
     type: "prose",
+    hito: "gpt",
     kicker: "2018 · GPT, anuncio del 11 de junio · BERT, prepublicación del 11 de octubre",
     title: "¿Y si la orden y la respuesta van juntas?",
     examples: [
@@ -291,16 +463,44 @@ export const slides: Slide[] = [
       "GPT usa un decodificador causal. Cada posición ve el prefijo hasta ella misma. La orden ya está allí y se consulta sin atención cruzada.",
       "BERT es un codificador bidireccional. Para recuperar una pieza oculta puede usar ambos lados, incluso la cifra de la derecha.",
     ],
-    reveal: "Regresemos a GPT. Al llegar a «$», tanto la autorización como el subtotal son visibles. ¿Cómo se reparte la atención?",
+    reveal: "Si el texto de la orden cabe completo en el prefijo de GPT, todas sus posiciones anteriores son accesibles. ¿Eso garantiza que use la autorización?",
     sources: [gpt, bert],
   },
   {
+    type: "prose",
+    kicker: "Tesis de la sesión",
+    title: "Que la cifra esté a la vista no garantiza que se use",
+    examples: [
+      { label: "Entrada", before: "Resmas autorizadas ", focus: "$180.000", after: " · Subtotal $225.000" },
+      { label: "Consulta", before: "Monto ", focus: "aprobado", after: " $___" },
+    ],
+    paragraphs: [
+      "En un Transformer de solo decodificador, la pregunta y la orden forman un único prefijo. Hay acceso a las dos cifras. Si cambiaras «aprobado» por «subtotal», ¿qué debería cambiar dentro de la red?",
+    ],
+    reveal: "Queremos que al cambiar la pregunta cambien los pesos de las pistas. ¿Qué habría que guardar junto a cada cifra?",
+    sources: [gpt, cabeza],
+  },
+  {
+    type: "table",
+    kicker: "17:50 · De una pregunta de Finanzas a una cabeza de atención",
+    title: "Cada pista ofrece una clave y un valor",
+    headers: ["Función", "En la orden de compra", "En la operación de atención"],
+    rows: [
+      ["Consulta Q", "¿Cuánto se aprobó?", "Un vector que expresa qué se busca."],
+      ["Clave K", "¿Es un subtotal o una aprobación?", "El vector con que se compara la consulta."],
+      ["Valor V", "Información asociada a esa línea.", "El vector que aporta esa posición a la mezcla."],
+    ],
+    caption: "La red aprende transformaciones que producen los tres vectores. Una cabeza compara la consulta con las claves y mezcla los valores. Si solo cambio la pregunta y mantengo dos pistas, ¿qué espero que cambie?",
+    sources: [cabeza],
+  },
+  {
     type: "viz",
-    kicker: "17:50 · Una cabeza de atención · Ejemplo de aula",
+    hito: "consulta",
+    kicker: "Una cabeza con vectores de una coordenada · Ejemplo de aula",
     title: "Cambia la pregunta y conserva la misma orden",
     viz: "uai08-query",
     fallback: "Subtotal $225.000 y aprobación $180.000. Sus claves son 0 y ln 2. Sus valores son 4 y 10. Para consultar la aprobación usamos Q igual a 1. El reparto es un tercio y dos tercios. Con Q igual a −1 los pesos se invierten. Con Q igual a 0 hay empate. Reconstruye cada mezcla.",
-    caption: "La cabeza compara una consulta Q con la clave K de cada pista. Esa comparación determina cuánto pesa el valor V en la mezcla. La red calcula esos vectores. Aquí cada uno tiene una sola coordenada, elegida para el ejemplo. ¿Qué cambia al pedir el subtotal?",
+    caption: "Para la aprobación, la consulta vale 1. Cada comparación multiplica la consulta por la clave de la pista. Son números de aula. Cambia la consulta a −1 y luego a 0. ¿Cuándo pesa más el subtotal? ¿Cuándo hay empate?",
     sources: [cabeza],
   },
   {
@@ -320,10 +520,11 @@ export const slides: Slide[] = [
   },
   {
     type: "equation",
+    hito: "atencion",
     kicker: "Teoría",
     title: "La máscara excluye el futuro antes de calcular los pesos",
     latex: String.raw`\operatorname{softmax}_{\rm fila}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}+M\right)V`,
-    explanation: "El producto escalar suma los productos de coordenadas correspondientes. QKᵀ lo calcula para cada consulta y cada clave. Si hay n posiciones, Q y K tienen n filas de ancho dₖ. La raíz de dₖ modera los puntajes. La máscara M suma 0 para permitir o −∞ para bloquear. Softmax da una tabla de n por n pesos. Cada fila mezcla los n valores y conserva su ancho dᵥ.",
+    explanation: "Hay n posiciones. Q y K tienen n filas de ancho dₖ. El producto escalar suma productos de coordenadas y la raíz de dₖ modera el puntaje. La máscara M añade 0 o −∞. Softmax da n × n pesos por filas. V tiene n filas de ancho dᵥ. La salida conserva esa forma. ¿Por qué sumar cero no bloquearía una pista?",
     sources: [cabeza],
   },
   {
@@ -355,15 +556,17 @@ export const slides: Slide[] = [
     sources: [cabeza],
   },
 
-  // 18:15–19:15 · La fila, el costo y la posición.
+  // 18:15–19:15 · Atención, tokenización y uso de la ventana.
   {
     type: "section",
+    hito: "bloque2",
     title: "Bloque 2",
     subtitle: "60 min — ¿Puede influir un dato que quedó fuera?",
     prompt: "18:15 · Recupera tu predicción. En la fila 2, la consulta vale 1 y las claves son 0, ln 3 y 9. Aplica la máscara, calcula las tres exponenciales y normaliza. Combina los valores 2, 6 y 100. Guarda los pesos y su suma antes de ejecutar Python.",
   },
   {
     type: "viz",
+    hito: "mascara",
     kicker: "18:20 · En parejas · Visibilidad",
     title: "¿Qué se vuelve visible al cambiar de fila?",
     viz: "uai08-mask",
@@ -402,6 +605,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "costo",
     kicker: "18:30 · ¿Qué demuestra el ejemplo?",
     title: "Una pista llega en un paso. ¿Cuánto cuesta?",
     paragraphs: [
@@ -413,6 +617,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "segmentacion",
     kicker: "Volvamos al vocabulario · De 2003 a 2015",
     title: "¿Cuántos tokens ocupa una palabra nueva?",
     paragraphs: [
@@ -436,6 +641,7 @@ export const slides: Slide[] = [
   },
   {
     type: "terminal",
+    hito: "pruebaA",
     kicker: "A · 15 minutos en pareja, incluida la explicación",
     title: "¿La orden cuesta menos? ¿Todavía se lee completa?",
     lines: ["python3 labs/08/u01/laboratorio.py a"],
@@ -455,6 +661,7 @@ export const slides: Slide[] = [
   },
   {
     type: "viz",
+    hito: "posicion",
     kicker: "B · Una segunda orden, P01 · Simulación",
     title: "¿Importa dónde ponemos la aprobación?",
     viz: "uai08-position",
@@ -470,6 +677,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "pruebaB",
     kicker: "6 de julio de 2023 · Prepublicación · TACL 2024",
     title: "¿El fallo estaba en la regla o en el modelo?",
     paragraphs: [
@@ -480,15 +688,17 @@ export const slides: Slide[] = [
     sources: [liu],
   },
 
-  // 19:15–20:15 · Decodificar durante 40 min y comenzar escalamiento.
+  // 19:15–20:15 · Elegir una salida y repartir el cómputo.
   {
     type: "section",
+    hito: "bloque3",
     title: "Bloque 3",
     subtitle: "60 min — Si leyó la aprobación, ¿por qué copió el borrador?",
     prompt: "19:15 · P01 contiene «Borrador $10.450. Total aprobado $10.540.». Decide por tu cuenta si conviene tomar siempre la continuación más probable o sortear entre varias. ¿Elegirías lo mismo para proponer tres títulos?",
   },
   {
     type: "prose",
+    hito: "salida",
     kicker: "Del vector al vocabulario",
     title: "Los pesos de atención y la probabilidad de salida",
     examples: [
@@ -523,6 +733,7 @@ export const slides: Slide[] = [
   },
   {
     type: "viz",
+    hito: "muestreo",
     kicker: "19:25 · C · Simulación de cuatro respuestas completas",
     title: "En P01, el borrador parte como favorito",
     viz: "uai08-nucleus",
@@ -532,6 +743,7 @@ export const slides: Slide[] = [
   },
   {
     type: "terminal",
+    hito: "pruebaC",
     kicker: "C · Comparación en parejas",
     title: "¿Repetir la respuesta significa acertar?",
     lines: ["python3 labs/08/u01/laboratorio.py c"],
@@ -553,6 +765,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "auditoria",
     kicker: "C · Auditoría en parejas",
     title: "¿Pasaría esta respuesta los tres controles?",
     examples: [
@@ -567,6 +780,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "escala",
     kicker: "19:55 · Del error en una orden a la pérdida media",
     title: "¿Entrenar un modelo mayor resolvería ese error?",
     paragraphs: [
@@ -598,6 +812,7 @@ export const slides: Slide[] = [
   },
   {
     type: "viz",
+    hito: "curva",
     kicker: "Hasta las 20:15 · Curva reconstruida con el ajuste de 2022",
     title: "Más grande puede significar menos entrenado",
     viz: "uai08-loss",
@@ -606,9 +821,10 @@ export const slides: Slide[] = [
     sources: [ajuste, deepmind],
   },
 
-  // 20:30–21:30 · Resolver la decisión y reunir evidencia.
+  // 20:30–21:30 · Economía, línea base y transferencia.
   {
     type: "section",
+    hito: "bloque4",
     title: "Bloque 4",
     subtitle: "60 min — ¿Qué modelo probarías con las órdenes?",
     prompt: "20:30 · Recupera tu elección y defiéndela individualmente. La curva estima pérdida media. ¿Qué necesitas medir para saber si un modelo más pequeño distingue una aprobación de un borrador?",
@@ -623,6 +839,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "economia",
     kicker: "Decisión · Ejemplo hipotético para mil órdenes",
     title: "¿Cuánto cuesta usar el modelo cada día?",
     examples: [
@@ -638,6 +855,7 @@ export const slides: Slide[] = [
   },
   {
     type: "table",
+    hito: "laboratorio",
     kicker: "20:45 · Laboratorio integrador · 20 minutos en equipo",
     title: "Volvamos al primer monto que anotaste",
     headers: ["Decisión", "Qué recuperar", "Qué entregar"],
@@ -670,6 +888,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
+    hito: "transferencia",
     kicker: "21:20 · Salida individual · 10 minutos",
     title: "Una orden nueva exige una decisión propia",
     paragraphs: [
@@ -694,6 +913,7 @@ export const slides: Slide[] = [
   },
   {
     type: "bullets",
+    hito: "referencias",
     kicker: "Lecturas",
     resources: true,
     title: "Material de referencia",
@@ -706,3 +926,11 @@ export const slides: Slide[] = [
     sources: [transformer, tokens, generacion, curso, practica, blog],
   },
 ];
+
+export function numeroU01(hito: HitoU01): number {
+  const i = slides.findIndex(slide => slide.hito === hito);
+  if (i < 0 || slides.some((slide, j) => j !== i && slide.hito === hito)) {
+    throw new Error("Revisar la referencia de la clase 08/U1 a " + hito);
+  }
+  return i + 1;
+}

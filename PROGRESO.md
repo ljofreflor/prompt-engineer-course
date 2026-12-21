@@ -4,7 +4,15 @@
 
 [Programa](programs/08_GenAI_y_LLMs.docx) · [Planificación](programs/08_GenAI_y_LLMs_planificacion.md) · [Guion de clase](labs/hours/guiones/08-genai-llms-u01.md) · [Cinco resultados y corrección](wiki/synthesis/teach-08-u01.md) · [Mapa de U2 a U7](wiki/synthesis/mapa-08-u02-u07.md)
 
-## 1 · Diagnóstico
+## Revisión ampliada · Partida en 8bd27fb
+
+El guion y el programa mantienen 240 minutos lectivos. Se conserva la pregunta de Márkov y la orden OC-2041. La versión de 49 láminas aporta la separación entre apuesta y resolución, la de 48 aporta el conflicto de pago y la de 57 aporta la reconstrucción histórica y las pruebas de aula. La nueva edición se construye sobre esas tres fuentes.
+
+**Primera entrega · 69 láminas.** Se rehizo el primer bloque, láminas 1–36. Antes de combinar los valores de atención se distinguen las notas de Cho, las consultas de Bahdanau y las tres rutas del Transformer. Se añadió una comparación de recuentos con las mismas letras en distinto orden. El índice resuelve sus enlaces por tema. Se verificaron el programa, la compilación, los 20 tramos del guion, la proyección y la lectura continua. Siguen tokenización, posición, decodificación, escalamiento y transferencia.
+
+## Registro anterior · Preparación de las 57 láminas
+
+### 1 · Diagnóstico
 
 La revisión inicial `3fb5dd40901846c1b8329cb402357815ee1477ae` conserva el código de la presentación de `e1d1bd4` y añade cuatro ilustraciones. Se conservaron las imágenes, el caso OC-2041, las órdenes piloto y el sondeo histórico de temperatura. El control automático ya daba L3. La página de unidad declaraba cuatro de los cinco resultados del programa. Faltaba explicitar el efecto de la posición de la información.
 
@@ -12,14 +20,14 @@ El principal obstáculo para el aprendizaje era atribuir el error al mecanismo c
 
 La [historia de la presentación](wiki/synthesis/acid-08-u01.md) separa la versión intermedia de unas 94 láminas anotada el 16 de diciembre, las 48 publicadas con `e1d1bd4` y las 57 de `667533f`. El archivo de la versión intermedia sigue sin localizarse.
 
-## 2 · Laboratorio y primera secuencia
+### 2 · Laboratorio y primera secuencia
 
 - [Práctica](labs/08/u01/README.md) y [cuaderno](labs/08/u01/clase1.ipynb). La preparación del entorno es autónoma. Python ejecuta los cálculos de la sesión sin conexión. Se separan los resultados calculados, la simulación, la estimación con un ajuste publicado y la medición opcional en un servidor.
 - [Presentación](src/content/slides/08-genai-llms/u01.ts) y [guía de lectura](labs/08/u01/prelectura.md). La primera versión de 57 láminas incluyó seis experimentos. Al revisar los cambios de estado se corrigieron textos de fuentes recortados y una ecuación que desbordaba en el teléfono. La lectura continua ofrece la explicación y el respaldo estático de cada prueba.
 - [Iteración de la apertura](https://github.com/ljofreflor/prompt-engineer-course/commit/3b09b9d). El alumno clasifica letras en Oneguin, compara «orden» y «pago», toma dos decisiones sobre OC-2041 y pregunta qué información debe conservar. Se declara por separado la evidencia de los cinco resultados.
 - [Iteración de atención](https://github.com/ljofreflor/prompt-engineer-course/commit/7f06bf1). Con una misma orden se cambia la consulta y se construye una fila de atención antes de aplicar la máscara. La [última iteración de las láminas](https://github.com/ljofreflor/prompt-engineer-course/commit/667533f) retoma el primer token distinto de P01, separa formato y fidelidad y estima el costo de revisar errores. La clase cuenta ahora con ocho experimentos.
 
-## 3 · Seis saltos conceptuales revisados
+### 3 · Seis saltos conceptuales revisados
 
 Se siguieron los mismos seis problemas desde la apertura hasta el ensayo técnico. La numeración corresponde a `667533f`. Para los seis hay ahora un ejemplo o intervención antes de pedir la explicación. Falta comprobar con alumnos si pueden transferirla.
 
@@ -32,7 +40,7 @@ Se siguieron los mismos seis problemas desde la apertura hasta el ensayo técnic
 | Usar un logit antes de explicar qué puntúa | 37–42. Distinguir las posiciones de entrada de las piezas del vocabulario y ensayar la selección con cuatro alternativas explícitas. |
 | Interpretar una pérdida sin unidades ni decisión | 45–51. Comparar nats por token al mismo costo de entrenamiento y revisar por separado el costo de servir las solicitudes. |
 
-## 4 · Verificación técnica
+### 4 · Verificación técnica
 
 | Prueba reproducible | Resultado |
 |---|---|
@@ -45,7 +53,7 @@ Se siguieron los mismos seis problemas desde la apertura hasta el ensayo técnic
 | Abrir la lectura y los accesos directos | Lectura a 390 y 1100 píxeles con y sin JavaScript. Se revisaron los 26 enlaces, el cambio de formato en la lámina 17 y el centrado de las cuatro ecuaciones. |
 | Sumar los intervalos del guion | 20 tramos consecutivos. 20 + 60 + 40 + 40 + 35 + 45 = 240 minutos lectivos. Descansos de 18:00 a 18:15 y de 20:15 a 20:30. Jornada de 17:00 a 21:30 en Santiago. |
 
-## 5 · Preparación del material
+### 5 · Preparación del material
 
 Autoevaluación editorial. La nota ponderada suma el peso de cada dimensión multiplicado por su puntaje y dividido por tres. Se considera preparada para ensayo desde 85 puntos y un mínimo de 2 en cada dimensión.
 
@@ -62,7 +70,7 @@ Autoevaluación editorial. La nota ponderada suma el peso de cada dimensión mul
 
 **Resultado estimado para ensayo · 91,7/100.** No se midió la eficacia en aula. Las duraciones lectivas son estimaciones. La corrección detallada y las tarjetas de evaluación se mantienen fuera del sitio y del ZIP estudiantil.
 
-## 6 · Tres comprobaciones para el ensayo
+### 6 · Tres comprobaciones para el ensayo
 
 1. Cronometrar el paso de la letra al monto. Antes de la lámina 11, pedir dos respuestas distintas y una cita que autorice el pago.
 2. Retomar la fila tras la primera pausa. Verificar la salida a mano y en el Mac del docente. Confirmar que se puede seguir en papel y, si se usa LM Studio, registrar modelo, plantilla y configuración.
