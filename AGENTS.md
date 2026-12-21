@@ -105,7 +105,37 @@ Default path: **D3 draws → GSAP timelines the enter/exit**. Do not add librari
 - Screenshots/evidence: `public/labs/screenshots/` and `public/labs/runs/` when attaching to slides or `/herramientas`
 - **Teoría en clase:** cada deck Reveal debe enseñar conceptos con base bibliográfica. Usar `sources` (clave, autor/año, localizador y URL primaria) en la diapositiva que usa la evidencia. Fuente de verdad: `references/bibliography.bib` + `units.readings`. Si falta un paper OA, descargarlo a `references/papers/<key>/` vía skill `papers-download-mathpix` (solo OA; no versionar PDFs).
 - **Definiciones (es un curso):** todo concepto que se introduce en clase lleva **definición explícita** (1–2 líneas) antes de tips, labs o viz. Formas válidas: kicker `Definición` / `Definiciones` / `Concepto` / `Glosario`, o bullets `Término — definición…` / `X es un/una…`. No asumir léxico previo; no dejar solo jerga + paper. Chequeo auto: `definitions_present` (L2).
-- **Prelectura (se estudia sin el docente):** el deck es material de estudio. Quien lo lea en silencio tiene que poder decir qué se afirma, qué significa cada término nuevo y qué va a practicar. La hora de clase vive en el guion (`labs/hours/guiones/`); un bullet telegráfico no la reemplaza. Compliance pedagógico de la presentación: `COMPLIANCE.md` §4.4. El editor lee el deck sin narrarlo y falla un título que solo nombra el tema, un término sin definición en esa diapositiva o antes, un viz o una ecuación sin la idea en prosa, o una nota de orador como único contenido. No gatea L2.
+- **Prelectura (se estudia sin el docente):** manda «La lámina es el libro» (mismo rango que la jerarquía): cada lámina es autosuficiente (concepto + ejemplo + chequeo) y nada del contenido queda solo en el guion hablado. Quien lo lee en silencio dice qué se afirma, qué significa cada término nuevo y qué va a practicar. Un bullet telegráfico no reemplaza esa lámina. Compliance pedagógico de la presentación: `COMPLIANCE.md` §4.4. El editor lee el deck sin narrarlo y falla un título que solo nombra el tema, un término sin definición en esa diapositiva o antes, un viz o una ecuación sin la idea en prosa, o una nota de orador como único contenido. No gatea L2.
+
+### Jerarquía al armar la presentación
+
+Orden fijo. Sin el 1 no se escribe; la capa pedagógica sola es humo.
+
+1. **Inventario del programa (prerrequisito).** Papers, páginas, cursos en línea y el resto del raw ya existente, reordenado de forma sistemática hasta cubrir el programa de punta a punta. Sin ese inventario completo, no hay guion ni láminas.
+2. **Capa pedagógica (después).** El ancla del docente — escena, personaje y momento de tensión que abren la clase — dicha en voz alta antes de armar láminas. El agente no empieza la presentación hasta que el docente declara esa ancla.
+3. **La lámina, de arriba hacia abajo.** Primero esa ancla; después el contenido que la sirve. Nunca al revés.
+
+El raw se puede reordenar para cumplir el programa de forma exhaustiva. Todo queda explícito en la presentación: un gancho sin sustancia no vale.
+
+### La lámina es el libro
+
+Mismo rango que la jerarquía. La presentación es el libro de estudio: muchos alumnos están fuera de Santiago, no asisten a la clase y a veces no pueden ver la grabación; queda solo la lámina. Nada del contenido se parte entre voz y pantalla. Cada lámina es autosuficiente — concepto, ejemplo y chequeo en la misma — para estudiarla como libro y cumplir la prelectura. El guion (`labs/hours/guiones/`) es el dictado, no el único lugar de la idea.
+
+### La ecuación se gana
+
+Mismo rango que la jerarquía y el libro. Vale para toda presentación del repo (08–11), no solo el curso 08. Toda ecuación, fórmula o notación técnica va precedida del andamiaje conceptual que la hace necesaria. Nunca una ecuación de la nada. Antes de Q, K, V, softmax o cualquier fórmula, la secuencia de láminas establece por qué un token —o el objeto de ese curso— necesita preguntar, buscar y combinar información. La fórmula es la culminación de esa cadena, no su punto de partida.
+
+### Transcripción ordenada
+
+Mismo rango que la jerarquía, el libro y la ecuación. Vale para toda presentación del repo (08–11), no solo el curso 08. La presentación es una transcripción de los documentos fuente (el programa Word, los papers, las lecturas asignadas), reordenada para servir el objetivo pedagógico del curso. El contenido sale de los documentos. El orden lo fija ese objetivo, no la secuencia propia del documento.
+
+### Salto conceptual
+
+Mismo rango que la jerarquía, el libro, la ecuación y la transcripción. Vale para toda presentación del repo (08–11), no solo el curso 08. Un salto conceptual es un término, una ecuación o una afirmación que no se rastrea a una lámina previa que lo introdujo con un ejemplo. Cuenta los saltos antes y después de cada reescritura. Es métrica de calidad de la presentación; no la conviertas en gate de `COMPLIANCE.md`.
+
+### Patrones interactivos
+
+Mismo rango. Vale para toda presentación del repo (08–11), no solo el curso 08. Pon en Reveal controles, filtros y selectores que ofrezcan versiones o ejemplos distintos del mismo concepto, construidos desde un molde de referencia compartido. Si el control no cambia la versión ni el ejemplo, no va.
 
 ## Program compliance (coverage × quality)
 
@@ -148,117 +178,30 @@ Notación: ecuaciones en LaTeX = **manual** hoy (`equations_latex` TODO en `COMP
 
 **Peor caso primero (regla permanente):** cada tick mejora el peor eslabón, no el más fácil ni el más reciente. Orden: (1) menor L / más ✗ en compliance → (2) **curso 08 hasta cubrir sus 28 h lectivas** (7×4; Word `programs/08_GenAI_y_LLMs.docx` + `src/data/programs/08-genai-llms.json`) → (3) peor densidad viz → (4) crítica pedagógica/brand → (5) market. Dentro del mismo nivel y ya cubiertas esas horas, 08→11. No inventar readings para “pasar” L2 — solo OA / licensed; books (Huyen, etc.) pueden citarse sin PDF local. Al subir L2: **definiciones** y **señales pedagógicas** antes que más tips. Barrido completo por dimensiones: `COMPLIANCE.md`.
 
-**Curso 08 (prioridad hasta llenar las 28 h):** el Word (`programs/08_GenAI_y_LLMs.docx`) y el JSON (`src/data/programs/08-genai-llms.json`) dicen qué enseñar; no se agregan temas fuera del programa. El texto de abajo es ese programa. Cada tick busca en la web a quien ya dictó ese bloque, archiva outline propio en `references/referents/` (URL, fecha, licencia) y adapta solo la última capa: español, órdenes de compra sintéticas (`labs/08/ordenes/`), Reveal. Guía docente: `references/referents/curso-08-practicas.md`. Guion de sesión: `labs/hours/guiones/` (lo cuenta `hours_fill.py`). Si un referente no cubre los 60 min, se busca otro público antes de escribir de cero. Notebooks y vídeos de pago no se bajan. 09–11 esperan, salvo un hueco que impida dictar el 08.
+**Curso 08 (prioridad hasta llenar las 28 h):** raw = Word `programs/08_GenAI_y_LLMs.docx` + JSON `src/data/programs/08-genai-llms.json` (no inventar temas). Compilado: `wiki/sources/programa-08.md` + `wiki/entities/08-u0N.md`. Referentes → `references/referents/`; práctica → `references/referents/curso-08-practicas.md`; órdenes → `labs/08/ordenes/`; guiones → `labs/hours/guiones/`. Ritmo y chrome: `wiki/pedagogy/authoring-08.md` (su «historia antes que inventario» queda retirado; manda **Jerarquía al armar la presentación**). 09–11 esperan salvo bloqueo de dictado del 08.
 
-#### Programa 08 — qué enseñar
+### Knowledge — Wiki LLM (Karpathy)
 
-**Generative AI y Large Language Models** (28 hrs lectivas, 92 hrs autónomas, 4 créditos). Octavo curso del programa.
+Capas: **raw** (`programs/`, `src/data/programs/`, `references/papers|referents/`; los archivos no se reescriben; el inventario de la presentación sí puede reordenarlos) → **wiki/** markdown que el agente mantiene → **delivery** (presentaciones / guiones). Schema abajo. **No** re-pegar syllabus ni ensayos en este archivo. COMPLIANCE no absorbe el wiki (solo pointer si hace falta, add⇒merge). Léxico: UI = **Clase**; artefacto = **presentación** (no «mazo»); Reveal solo en docs — ver `wiki/overview.md`.
 
-Objetivo general: desarrollar en el/la estudiante la capacidad de comprender el funcionamiento de los modelos generativos de gran escala, seleccionar el modelo y la vía de adaptación apropiados a un problema concreto, implementar esa adaptación con técnicas eficientes, y evaluar el resultado con instrumentos construidos para el dominio de aplicación.
+#### Wiki schema
 
-Tesis del curso: el objeto de estudio es el modelo, no la plataforma. Un profesional debe poder responder cuatro preguntas, y ninguna es de infraestructura: qué explica el comportamiento observado de un modelo dado; qué vía de adaptación corresponde a un problema concreto y bajo qué criterio; qué modelo elegir y con qué compromiso de costo, latencia y control; y cómo saber si el resultado es suficientemente bueno para el dominio en que se usará.
+| Path | Rol |
+|------|-----|
+| `wiki/index.md` | Catálogo (link + 1 línea + categoría) |
+| `wiki/log.md` | Append-only `## [YYYY-MM-DD] ingest\|query\|lint \| …` |
+| `wiki/overview.md` | Mapa; regla **presentación ≠ wiki** + léxico |
+| `wiki/concepts/` | Glosario profundo (presentación = 1–2 líneas) |
+| `wiki/entities/` | Unidades, labs, papers, viz |
+| `wiki/sources/` | Resumen por fuente ingerida |
+| `wiki/synthesis/` | Cómo enseñar, acid-tests, contradicciones |
+| `wiki/pedagogy/` | Assertion-evidence, beats, chrome de clase |
 
-**u01 · Arquitectura y comportamiento del transformer generativo** (4 h). La unidad establece la base mecánica del curso. Aunque la arquitectura transformer se estudia en Deep Learning, este curso la retoma desde un ángulo distinto: no cómo se construye, sino qué de su construcción explica el comportamiento que el usuario observa. Los modos de falla más frecuentes en aplicación —sensibilidad al orden de la información en el contexto, degradación con longitud, entradas mal tokenizadas, costo cuadrático en la longitud— son consecuencias directas de decisiones arquitectónicas. La tokenización (el modelo no opera sobre caracteres ni palabras) afecta conteo, números, idiomas distintos del inglés y el costo. Cierra con las leyes de escalamiento y la asignación óptima de cómputo entre tamaño del modelo y volumen de datos.
+Frontmatter: `type`, `course`, `sources`, `updated`. Enlaces relativos / `[[wiki/…]]`. Páginas cortas; citas al raw.
 
-- Bloque 1 (60 min) — Del modelo de lenguaje al transformer generativo. Modelado autorregresivo. Atención y su costo. Arquitectura de sólo decodificador. Diferencia con los modelos de tipo codificador estudiados en NLP.
-- Bloque 2 (60 min) — Tokenización y ventana de contexto. Subpalabras y sus consecuencias. Efectos en español y en dominios especializados. Ventana de contexto, caché de claves y valores, y degradación del uso de la información según su posición.
-- Bloque 3 (60 min) — Generación y control de la salida. Decodificación, temperatura, muestreo por núcleo. Salida estructurada y su forzamiento. Determinismo y reproducibilidad: por qué no están garantizados y qué implica para la evaluación.
-- Bloque 4 (60 min) — Escalamiento. Leyes de escalamiento. Asignación óptima de cómputo entre parámetros y datos. Consecuencias sobre la disponibilidad de modelos pequeños competentes y sobre la economía del campo.
-- Resultados: explicar el mecanismo de generación autorregresiva y atribuir a él comportamientos observados del modelo. Determinar el efecto de la tokenización sobre el costo, sobre el desempeño en español y sobre tareas que involucran conteo o manipulación de números. Explicar la degradación del uso de la información según su posición en el contexto y sus consecuencias para el diseño de la entrada. Configurar los parámetros de decodificación de manera justificada según la tarea, y explicar sus efectos sobre variabilidad y reproducibilidad. Interpretar las leyes de escalamiento y su consecuencia sobre la disponibilidad de modelos de distinto tamaño.
-- Lectura: Vaswani et al. (2017); Jurafsky y Martin (borrador), capítulos sobre transformers y modelos de lenguaje grandes. Complementaria: Kaplan et al. (2020); Hoffmann et al. (2022); Liu et al. (2024).
+**Operaciones:** **ingest** (1 raw → discuss → `sources/` → concepts/entities → index → log) · **query** (index → páginas → citar; archivar durable en `synthesis/`) · **lint** (huérfanos, gaps vs programa, claims vs raw nuevo → `wiki/lint.md`).
 
-**u02 · El pipeline de post-entrenamiento** (4 h). Un modelo pre-entrenado sobre texto crudo predice continuaciones plausibles; no sigue instrucciones, no rechaza solicitudes y no adopta un registro conversacional. Eso proviene de etapas posteriores. El pipeline es pre-entrenamiento auto-supervisado, ajuste supervisado por instrucciones y alineación por preferencias. Cada etapa aporta y cuesta, incluido el impuesto de alineación y el sesgo hacia respuestas extensas y complacientes. También cubre datos sintéticos para instrucción y destilación, con sus implicancias técnicas y de licenciamiento.
-
-- Bloque 1 (60 min) — Pre-entrenamiento. Objetivo auto-supervisado. Composición y filtrado de los corpus. Contaminación de conjuntos de evaluación y sus consecuencias sobre la comparación de modelos.
-- Bloque 2 (60 min) — Ajuste por instrucciones. De la continuación de texto al seguimiento de instrucciones. Construcción de conjuntos de instrucción. Datos sintéticos y destilación.
-- Bloque 3 (60 min) — Alineación por preferencias. Modelo de recompensa y optimización de política. Optimización directa de preferencias. Qué se gana y qué se pierde: impuesto de alineación, sesgo de longitud, complacencia. Enfoques basados en principios declarados.
-- Bloque 4 (60 min) — Razonamiento y taller de atribución. Modelos entrenados para razonamiento extendido y su compromiso de latencia y costo. Taller: dado un conjunto de comportamientos observados de un modelo, atribuir cada uno a una etapa del pipeline.
-- Resultados: describir las etapas del pipeline de entrenamiento de un modelo de instrucción y el aporte específico de cada una. Atribuir un comportamiento observado del modelo a una etapa determinada del pipeline. Explicar el compromiso entre capacidad y alineación, y reconocer sus manifestaciones en la salida. Evaluar la pertinencia de datos sintéticos y de destilación para producir un modelo especializado, considerando sus restricciones de licenciamiento. Reconocer el problema de contaminación de conjuntos de evaluación y su efecto sobre las comparaciones publicadas.
-- Lectura: Ouyang et al. (2022); Brown et al. (2020), secciones 1 a 3. Complementaria: Rafailov et al. (2023); Bai et al. (2022).
-
-**u03 · Vías de adaptación y criterio de decisión** (4 h). Dado un problema, qué vía de adaptación corresponde. Instrucción, recuperación aumentada y ajuste fino no son intercambiables ni ordenables por sofisticación. La instrucción modifica el comportamiento inmediato sin alterar el conocimiento. La recuperación incorpora conocimiento sin alterar el comportamiento ni el modelo. El ajuste fino altera el modelo, y sirve mejor para formato, estilo, registro o comportamiento sistemático que para inyectar conocimiento factual. El árbol de decisión usa: naturaleza de lo que falta (conocimiento, comportamiento o formato), volumen y calidad de datos, frecuencia de actualización, trazabilidad de la fuente, presupuesto y control. La combinación de vías es el caso habitual. El diseño arquitectónico de la recuperación (indexación, segmentación, reordenamiento) no se duplica: corresponde a Diseño de Sistemas.
-
-- Bloque 1 (60 min) — Qué modifica cada vía. Instrucción, recuperación y ajuste fino: qué altera cada una y qué no. El error frecuente de usar ajuste fino para incorporar conocimiento factual. Casos donde cada vía es la única adecuada.
-- Bloque 2 (60 min) — El árbol de decisión. Criterios: naturaleza de lo que falta, datos disponibles, frecuencia de actualización, trazabilidad de la fuente, presupuesto, control. Construcción del árbol y aplicación a casos.
-- Bloque 3 (60 min) — Ajuste fino eficiente en parámetros. Adaptación de bajo rango: fundamento y efecto sobre memoria y tiempo. Variantes cuantizadas. Preparación del conjunto de entrenamiento: volumen mínimo, calidad, formato. Evaluación del resultado y olvido catastrófico.
-- Bloque 4 (60 min) — Taller (Evaluación 1). Los estudiantes ajustan un modelo abierto de tamaño moderado sobre una tarea específica y comparan el resultado contra la misma tarea resuelta por instrucción.
-- Resultados: determinar cuál de las tres vías de adaptación corresponde a un problema dado y justificar la elección frente a las alternativas. Reconocer los casos en que el ajuste fino es la vía inadecuada pese a ser la propuesta con más frecuencia. Preparar un conjunto de datos de ajuste fino con formato, volumen y calidad apropiados a la tarea. Implementar ajuste fino eficiente en parámetros y evaluar su efecto sobre calidad, memoria y tiempo de entrenamiento. Detectar degradación de capacidades generales tras un ajuste fino y proponer medidas de mitigación. Diseñar combinaciones de vías para problemas que requieren simultáneamente conocimiento específico y comportamiento específico.
-- Lectura: Hu et al. (2022); Lewis et al. (2020). Complementaria: Dettmers et al. (2023); Gao et al. (2024), secciones 1 a 3.
-
-**u04 · Modelos abiertos y cerrados — la decisión de aprovisionamiento** (4 h). “Abierto” abarca situaciones distintas: pesos publicados con licencia permisiva, pesos con restricciones de uso, arquitectura y datos publicados. La diferencia importa para el uso comercial. Las dimensiones que deciden son costo total según volumen y su punto de cruce, latencia y control, capacidad de especialización, soberanía y ubicación del dato, estabilidad de versiones, y riesgo de discontinuidad o de modificación unilateral de condiciones. A volúmenes bajos el acceso por consumo suele ser más barato; a volúmenes altos y con carga estable, un modelo propio puede serlo. El número es perecible. Cierra con dependencia y mitigación: abstracción del proveedor, alternativa evaluada, y cláusulas contractuales (esta última se retoma en Estrategia de Productos y Presupuestos).
-
-- Bloque 1 (60 min) — Qué significa abierto. Grados de apertura y licencias. Restricciones de uso comercial. Consecuencias para una organización que despliega en Chile.
-- Bloque 2 (60 min) — Comparación en las dimensiones que deciden. Costo total y punto de cruce por volumen. Latencia y control. Capacidad de especialización. Soberanía del dato. Estabilidad de versiones.
-- Bloque 3 (60 min) — Ejercicio cuantitativo. Cálculo del punto de cruce para un caso con volumen declarado. Sensibilidad del resultado a los supuestos de volumen, de precio y de utilización.
-- Bloque 4 (60 min) — Dependencia y mitigación. Riesgo de discontinuidad de versión y de cambio de condiciones. Abstracción de la capa de acceso. Alternativa evaluada y mantenida. Articulación con la decisión contractual.
-- Resultados: distinguir los grados de apertura de un modelo y evaluar las restricciones de licencia aplicables a un uso comercial. Comparar aprovisionamiento abierto y cerrado en las dimensiones de costo, latencia, control, soberanía del dato y estabilidad. Calcular el punto de cruce de costo entre ambas vías para un volumen dado y evaluar su sensibilidad a los supuestos. Identificar el riesgo de dependencia de proveedor y proponer mitigaciones arquitectónicas concretas.
-- Lectura: Bommasani et al. (2021), secciones sobre acceso y ecosistema. Documentación de licencias de los modelos abiertos del curso, verificada al momento del dictado.
-
-**u05 · Inferencia — costo, latencia y contexto** (4 h). La inferencia se trata como propiedad del modelo y de su configuración, no como tarea de plataforma. Costo y latencia se deciden al elegir modelo, tamaño, cuantización, longitud de contexto y estrategia de generación, antes de la infraestructura. Latencia: tiempo hasta el primer token frente a tiempo entre tokens, según la interfaz. Costo: tokens de entrada y de salida. Mecanismos: cuantización, agrupación de solicitudes, caché de prefijo y generación en flujo. El contexto extenso es alternativa parcial a la recuperación, con mayor costo por operación y degradación según la posición de la información, a cambio de menor complejidad arquitectónica.
-
-- Bloque 1 (60 min) — Anatomía de la latencia. Fase de prellenado y fase de generación. Tiempo hasta el primer token y tiempo entre tokens. Cuál importa según la interfaz. Efecto de la longitud de entrada y de salida.
-- Bloque 2 (60 min) — Anatomía del costo. Tokens de entrada y de salida. Costo del contexto repetido. Caché de prefijo. Estimación del costo unitario de una operación y su agregación a volumen mensual.
-- Bloque 3 (60 min) — Mecanismos de optimización. Cuantización y su efecto medible sobre calidad. Agrupación y su compromiso con latencia individual. Tamaño de modelo como variable de diseño. Cuándo un modelo pequeño especializado supera a uno grande general.
-- Bloque 4 (60 min) — Contexto extenso (Evaluación 2). Compromiso entre contexto extenso y recuperación. Degradación por posición. Taller: medición de latencia, costo y calidad sobre configuraciones alternativas de un mismo caso.
-- Resultados: descomponer la latencia de una operación generativa y determinar qué componente es crítico según la interfaz de uso. Estimar el costo unitario de una operación y proyectarlo a volumen, distinguiendo entrada y salida. Evaluar el efecto de la cuantización sobre calidad, memoria y velocidad mediante medición propia. Justificar la elección de tamaño de modelo a partir de los requisitos de latencia, costo y calidad de la aplicación. Comparar la vía de contexto extenso con la de recuperación para un caso concreto, declarando el compromiso adoptado.
-- Lectura: Kwon et al. (2023); Liu et al. (2024). Complementaria: Frantar et al. (2023). Documentación de precios y límites de los proveedores, verificada al momento del dictado.
-
-**u06 · Evaluación de modelos generativos** (4 h). Las evaluaciones públicas generalistas no permiten decidir si un modelo sirve para un caso de uso concreto. Sus límites: contaminación, saturación, distancia entre la tarea evaluada y la tarea real, y sensibilidad a detalles de formato del prompt que no se reportan. El núcleo es el conjunto propio: tarea, muestreo incluidos los casos difíciles, criterios de corrección, tamaño mínimo para detectar diferencias, y variabilidad entre ejecuciones. Los modelos jueces se usan con sus sesgos (respuestas extensas, el propio estilo, efecto de posición) y con mitigación. Cierra con fidelidad a la fuente, alucinación, y sensibilidad al formato de la entrada.
-
-- Bloque 1 (60 min) — Evaluaciones públicas y sus límites. Agregados de tareas, arenas de preferencia, marcos holísticos. Contaminación, saturación y validez externa. Por qué el liderazgo en una tabla no predice el desempeño en un dominio.
-- Bloque 2 (60 min) — Construcción de un conjunto propio. Definición de la tarea y de los criterios de corrección. Muestreo de casos, incluidos los difíciles y los adversarios. Tamaño y potencia. Control de variabilidad entre ejecuciones.
-- Bloque 3 (60 min) — Modelos jueces y evaluación humana. Condiciones de uso de un modelo juez. Sesgos documentados y su mitigación. Evaluación humana estructurada y concordancia entre evaluadores. Cuándo cada instrumento es apropiado.
-- Bloque 4 (60 min) — Propiedades específicas (Evaluación 3). Fidelidad a la fuente y detección de alucinación. Sensibilidad al formato de la entrada. Taller: construcción y aplicación de un conjunto de evaluación de dominio.
-- Resultados: interpretar críticamente los resultados de evaluaciones públicas y explicar por qué no bastan para una decisión de dominio. Construir un conjunto de evaluación específico de un dominio, con criterios de corrección declarados y tamaño justificado. Emplear un modelo juez reconociendo sus sesgos y aplicando medidas de mitigación. Diseñar una evaluación humana estructurada y medir la concordancia entre evaluadores. Evaluar fidelidad a la fuente en un sistema con recuperación y detectar alucinación de manera sistemática. Medir la sensibilidad de un modelo al formato de la entrada y valorar su consecuencia para la robustez de la aplicación.
-- Lectura: Zheng et al. (2023); Liang et al. (2023), secciones 1 a 3. Complementaria: Ji et al. (2023).
-
-**u07 · Multimodalidad, riesgos del modelo e integración** (4 h). Modelos de más de una modalidad: cómo se integran representaciones distintas, qué habilitan y cuáles son sus límites. Cubre generación de imagen por difusión y procesamiento de imagen y documento, con la extracción desde documentos como el caso de mayor demanda. Los riesgos del modelo se distinguen de los riesgos del sistema (esos van en Diseño de Sistemas): memorización y extracción, con consecuencias para el ajuste fino con datos internos sensibles; alucinación y sus determinantes; y que la instrucción no es un mecanismo de control robusto. Cierra con los proyectos finales y la articulación hacia las asignaturas siguientes.
-
-- Bloque 1 (60 min) — Modelos multimodales. Integración de modalidades en un espacio común. Capacidades y límites actuales. Extracción de información desde documentos como caso de mayor demanda.
-- Bloque 2 (60 min) — Generación de imagen y sus decisiones. Modelos de difusión: mecanismo y control. Costos y latencias características. Consideraciones de licenciamiento y de procedencia de los datos de entrenamiento.
-- Bloque 3 (60 min) — Riesgos propios del modelo. Memorización y extracción; consecuencias para el ajuste fino con datos sensibles. Determinantes de la alucinación. Límites de la instrucción como mecanismo de control.
-- Bloque 4 (60 min) — Presentación de proyectos y cierre. Exposición de resultados. Síntesis del curso. Articulación con Prompt Engineering, Diseño de Sistemas, AI.Ops y Ética de la IA.
-- Resultados: explicar el mecanismo de integración de modalidades y evaluar la aplicabilidad de un modelo multimodal a un caso concreto. Describir el funcionamiento de los modelos de difusión y sus decisiones de control, costo y licenciamiento. Evaluar el riesgo de memorización y extracción al ajustar un modelo con datos internos sensibles. Distinguir los riesgos propios del modelo de los riesgos del sistema que lo incorpora. Presentar y defender una decisión de selección y adaptación de modelo con evidencia propia.
-- Lectura: Carlini et al. (2021). Complementaria: Bommasani et al. (2021), secciones sobre modalidades.
-
-En la interfaz que ve el alumno o el profesor el chrome sigue diciendo Clase, no Reveal; lo que sigue es cómo se autoran los mazos del curso 08.
-
-# Directivas de Diseño Pedagógico y Técnico — Curso 08 (GenAI y LLMs)
-
-## 1. Principios Pedagógicos y Tesis del Curso
-* **El modelo como artefacto:** Toda explicación debe centrarse en los mecanismos internos del modelo (atención, tokenización, gradientes, cuantización, economía de inferencia, modos de falla). Nunca derivar hacia MLOps, infraestructura cloud, orquestación de agentes ni diseño de sistemas distribuidos (pertenecen a otros cursos de la malla).
-* **Formato Assertion-Evidence (Obligatorio):** Ninguna diapositiva puede tener títulos temáticos genéricos (ej. ❌ *"Tokenización"*). Todo encabezado (`<h2>` o `<h3>`) debe ser una **tesis declarativa completa** de máximo 2 líneas que resuma el mecanismo o trade-off de la lámina (ej. ✅ *"Los subwords penalizan el costo y la ventana efectiva en español frente al inglés"*).
-* **Ritmo TED / stand-up (no catálogo):** cada bloque es un arco — **setup** (apuesta / caso con números) → **tensión** (el alumno se compromete) → **punch** (mecanismo o viz que cierra) → **callback** → **un** diagnóstico → puente Lab. Fallan: tres “Implicancia/Evidencia/Modo de falla” seguidas, glosario en serie, o densificar a ~100 prosa. Prelectura = beats que aterrizan solos, no manual anotado. Meta por bloque: ~8–14 láminas que enseñan, no ~25 relleno.
-* **Trazabilidad bibliográfica:** Citar explícitamente en el pie de página (`<footer class="cite">`) los papers del syllabus que respaldan la afirmación (ej. *Vaswani et al., 2017; Liu et al., 2024; Hu et al., 2022*).
-
-## 2. Arquitectura y Uso Avanzado de Reveal.js
-* **Navegación 2D (Horizontal = Bloques / Vertical = Profundidad):**
-  * Utilizar `<section>` horizontales para los 4 bloques de la sesión (60 min c/u) y el encuadre/cierre.
-  * Utilizar `<section>` verticales anidados para secuencias paso a paso, demostraciones matemáticas, trazas de ejecución y láminas de autoevaluación.
-* **Layout Grid Asimétrico (Prohibido el muro de texto):**
-  * Configurar resolución base `width: 1280, height: 720` con `margin: 0.04`.
-  * Preferir una idea visual dominante por lámina (diagrama, traza, ecuación). Si hay panel de texto, es el punch del beat — no tres columnas fijas “Mecanismo / Implicancia / Modo de falla” que convierten el mazo en ficha técnica.
-* **Visualizaciones Nativas y SVG:**
-  * Preferir diagramas **SVG inline limpios** o bloques **Mermaid.js** estilizados con la paleta institucional sobre imágenes externas rotas o texto plano.
-  * Para curvas de escalamiento, distribuciones de logits o degradación posicional (*Lost in the Middle*), generar gráficos vectoriales precisos (D3.js o SVG calculado).
-* **Reveal.js Plugins y Controles de Estudio:**
-  * Activar `slideNumber: 'c/t'` (ej. `24/100`) y `progress: true` para que el estudiante mida su avance en las 92 horas autónomas.
-  * Usar `data-auto-animate` en transiciones de matrices, flujo tensorial o comparaciones de prompts/tokens para mostrar cambios de estado sin recargar visualmente la lámina.
-  * Incluir notas del relator (`<aside class="notes">`) en todas las láminas, detallando qué discutir en los bloques síncronos de Zoom y qué preguntas hacer al curso.
-
-## 3. Beats obligatorios por bloque (~60 min)
-* **Setup:** caso con números (OC) + la apuesta falsable del bloque.
-* **Tensión:** el alumno escribe, elige o predice *antes* de ver el mecanismo.
-* **Punch de mecanismo:** viz D3 y/o ecuación mínima — una sola idea.
-* **Callback:** el mismo caso con el modo de falla nombrado (no otra “Implicancia” genérica).
-* **Un diagnóstico** (A/B/C + respuesta), no una batería.
-* **Puente Lab:** path, hiperparámetro a tocar, métrica a registrar.
-
-## 4. Restricciones de Calidad y Estilo Visual
-* **Densidad máxima:** Máximo 90–110 palabras por diapositiva (excluyendo bloques de código). Si un concepto requiere más extensión, dividirlo en una secuencia vertical (`<section>` anidado).
-* **Terminal se ve terminal:** todo lo que el alumno escribe o ve en consola — `make …`, curl, python, salidas JSON de labs, trazas LM Studio/Ollama — usa `type: "terminal"` con `lines` (panel `.uai-terminal`). Paths breves pueden quedar en prosa `Lab:` → `.uai-lab`. Prohibido disfrazar comandos de bullet Roboto. El título sigue assertion-evidence; el cuerpo es chrome de terminal.
-* **Bloques de código legibles:** Usar `highlight.js` con números de línea (`data-line-numbers`) resaltando progresivamente las líneas clave (`data-line-numbers="1-3|5-8|10"`).
-* **Consistencia de Stack:** Los ejemplos de código deben alternar explícitamente entre pesos abiertos (`transformers`, `vLLM`, `Ollama`) y APIs cerradas (`OpenAI`, `Anthropic`, `Gemini`), reflejando la dualidad metodológica de la Unidad 4 y respetando las restricciones de privacidad de datos (solo datos públicos o sintéticos, Ley N° 21.719).
+**Reglas:** no modificar raw desde el wiki; no usar presentaciones como almacén de programa/glosario (la lámina igual deja la sustancia explícita; el archivo raw sigue siendo la fuente); hallazgos acid-test → `wiki/synthesis/` o `pedagogy/`, no bullets eternos aquí. v1 sin RAG/embeddings. Audiencia: agentes course-build + humano (Obsidian/git); no `/profesor/wiki/` aún.
 
 ### Pedagogy editor agent
 

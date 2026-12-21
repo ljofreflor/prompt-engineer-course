@@ -13,7 +13,7 @@ Documento vivo. Actualizar cuando el editor pedagógico valide una tendencia con
 6. **Proceso + producto** — versionar prompts, golden sets, design docs, defensa; no solo demos.
 7. **Carga cognitiva sobria** — 1 idea / viz; motion D3 que aclara, no ornamenta.
 8. **Prelectura Reveal** — el deck se estudia en silencio (tesis, definición del término en la diapositiva, título que afirma, viz/ecuación con la idea en prosa). La sesión viva es el guion, no la narración de un bullet. Marco: `COMPLIANCE.md` §4.4. Métricas agregadas: §8.
-9. **Ritmo TED / stand-up** — setup (apuesta) → tensión (compromiso del alumno) → punch (mecanismo) → callback. Assertion-evidence en el título no basta si el mazo es un catálogo de “Implicancia”. Fallo típico: densificar a ~100 prosa. Barra: beats que aterrizan, no ficha técnica.
+9. **Ritmo TED / stand-up** — setup (apuesta) → tensión (compromiso del alumno) → punch (mecanismo) → callback. Assertion-evidence en el título no basta si la presentación es un catálogo de “Implicancia”. Fallo típico: densificar a ~100 prosa. Barra: beats que aterrizan, no ficha técnica.
 
 ## Fuentes (orientativas)
 
