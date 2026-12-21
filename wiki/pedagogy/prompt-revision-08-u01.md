@@ -55,3 +55,22 @@ Detectar → localizar láminas y evidencia → formular diagnóstico → contra
 - **Cautela interpretativa**: pesos de atención no constituyen por sí solos una explicación causal de la predicción.
 - **Bibliografía a incorporar**: Bahdanau, Cho & Bengio (2015), *Neural Machine Translation by Jointly Learning to Align and Translate* (arXiv:1409.0473); Luong, Pham & Manning (2015), *Effective Approaches to Attention-based Neural Machine Translation* (arXiv:1508.04025). Verificar citas y agregar a bibliografía del repositorio al implementar.
 - **Estado**: propuestas de revisión documentadas, diapositivas sin modificar; continuar el barrido oral de una lámina a la vez.
+
+## Benchmark externo de programas y diseño de cuatro horas (2026-12-21)
+**Solicitud docente:** contrastar sistemáticamente el curso nuevo con programas reales de terceros; usar experiencia comparada como referencia, no copiar literalmente materiales protegidos. Verificar alineación con programa oficial, objetivos, público, carga de cuatro horas y práctica; distinguir curiosidades de investigación del contenido curricular.
+
+### Fuentes iniciales verificadas
+- DeepLearning.AI / OpenAI, *ChatGPT Prompt Engineering for Developers* (Isa Fulford, Andrew Ng), https://www.deeplearning.ai/courses/chatgpt-prompt-eng — curso breve ~1 h 30 min, 9 lecciones, 7 ejemplos de código; guías, iteración, resumen, inferencia, transformación, expansión, chatbot. Enseñanza práctica con notebooks.
+- Vanderbilt University / Jules White, *Prompt Engineering for ChatGPT*, https://www.coursera.org/learn/prompt-engineering — 6 módulos, ejemplos de motivación, patrones de prompt, persona, refinamiento de preguntas, few-shot y tareas aplicadas. Dedicación total mayor que una sesión de cuatro horas.
+- Vanderbilt, especialización de tres cursos, https://www.coursera.org/specializations/prompt-engineering — tareas prácticas progresivas de escritura, extracción, planificación y automatización.
+- Coursera, *Prompt Engineering for ChatGPT* (curso de cuatro horas), https://www.coursera.org/learn/chatgpt-prompt-engineering — referencia adicional de formato compacto: estructura de prompts, encadenamiento y flujos de trabajo. Verificar instructor, alcance y calidad antes de darle el mismo peso que a programas universitarios.
+
+### Hallazgos preliminares (no equivalencia curricular demostrada)
+- Los programas comparables priorizan práctica guiada, iteración, patrones y tareas concretas; dedican menos protagonismo explícito a una historia extensa de arquitecturas.
+- No inferir que faltan contenidos solo porque hay cuatro horas: la duración debe incluir demostraciones, ejercicios, discusión, feedback, descansos y evaluación.
+- El bloque histórico/transformer (aprox. láminas 1–43 en la secuencia auditada) requiere justificar su peso frente a objetivos de ingeniería de prompts. No recortar sin comprobar programa oficial.
+- Propuesta de **presupuesto provisional de 240 minutos** para una sesión, sujeto a objetivos oficiales: apertura/diagnóstico 20; conceptos técnicos necesarios 40; demostración guiada 35; taller de prompts e iteración 65; casos de uso y evaluación de resultados 50; cierre/retroalimentación 30. No aplicar automáticamente a todas las unidades.
+- Matriz obligatoria por unidad: objetivo oficial | contenido actual | referencia externa comparable | tiempo estimado | actividad verificable | brecha/exceso | decisión y justificación.
+- Mantener inventario bibliográfico de programas, fecha de consulta, enlaces, duración, prerrequisitos, ejercicios, evaluación y licencia de reutilización; no reproducir diapositivas o materiales de terceros sin permiso/licencia.
+- Separar claramente **auditoría curricular** de curiosidades surgidas en conversación (Sparse GPT, series temporales, cripto, EMD), que no deben incorporarse al curso por inercia.
+- Estado: benchmarking inicial documentado; falta cotejo exhaustivo contra programa oficial y cronograma de cada una de las siete unidades. No se modificaron diapositivas.
