@@ -83,3 +83,11 @@ Detectar → localizar láminas y evidencia → formular diagnóstico → contra
 - **Ensayo presencial:** realizar ensayo cronometrado, idealmente con preguntas simuladas, validando ritmo, cambios de actividad, interacción, herramientas y duración. Revisar sobrecarga cognitiva, bloques demasiado teóricos y tiempo muerto.
 - **Identidad visual:** preservar dibujos propios y estilo artístico del curso, sin sacrificar claridad de títulos, conceptos y ejemplos. Benchmark de cursos externos como comparación, no como molde ni material para copiar.
 - **Criterio de aprobación:** contenido correcto + narrativa convincente + actividades funcionales + viabilidad temporal + continuidad entre sesiones. No modificar aún diapositivas: mantener como requisitos del prompt evolutivo para revisión posterior.
+
+## Corpus comparativo de 10–15 programas externos (2026-12-21)
+- **Acuerdo docente:** recopilar entre diez y quince documentos públicos de cursos que enseñen objetivos comparables al programa oficial de siete sesiones presenciales de cuatro horas; usarlos como base para digerir, contrastar y reestructurar, no como materiales para copiar literalmente.
+- **Cobertura:** cursos universitarios, talleres de prompt engineering, introducción aplicada a LLM, evaluación de resultados, automatización y laboratorios; diversidad de duración, profundidad, público y enfoque.
+- **Por documento:** URL y entidad responsable, fecha, objetivos, temario, orden, prerrequisitos, duración, proporción teoría/práctica, ejercicios, evaluación, recursos, licencia, evidencia y pertinencia respecto a cada unidad oficial.
+- **Método:** selección y deduplicación → matriz de comparación por objetivo oficial → identificación de consensos, divergencias, vacíos y sobrecargas → propuesta de reestructuración con tiempos y guion docente → revisión humana antes de editar diapositivas.
+- **Criterio de suficiencia:** 10–15 fuentes diversas y sustantivas, no quince páginas promocionales. Priorizar sílabos, planes de clase, notebooks y repositorios con actividades.
+- **Estado:** búsqueda ampliada pendiente; conservar hallazgos iniciales DeepLearning.AI y Vanderbilt como punto de partida. No declarar contrastado el corpus completo hasta verificar los documentos.
