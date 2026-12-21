@@ -1,0 +1,33 @@
+# Prompt evolutivo de revisión pedagógica — Curso 08, Unidad 1
+
+Estado: hallazgos de discusión, pendientes de implementación. Fecha: 2026-12-21.
+Fuente de verdad: programa oficial, planificación docente, diapositivas y guion de la clase. No modificar materiales de clase hasta aprobar la pasada.
+
+## Instrucciones acumulativas para próximas pasadas
+1. Comenzar la primera clase presentando y motivando el curso completo: propósito, objetivos, siete unidades, metodología, evaluación, productos y relación con cursos previos. Verificar que esté en las diapositivas proyectadas, no solo en la página de la unidad.
+2. Mantener trazabilidad entre cada objetivo oficial, prerrequisitos, explicación, actividad, evidencia de aprendizaje y criterio de logro. No introducir un concepto técnico sustantivo antes de definirlo o comprobarlo como prerrequisito.
+3. Revisar secuencia conceptual y cambios de nivel de abstracción; cada transición debe responder «por qué necesitamos ahora este concepto». Evitar cambios simultáneos de objeto, tarea y criterio sin puente.
+4. Dar a la historia un papel motivador y proporcionado: antecedente → limitación concreta → necesidad de la siguiente técnica. No dedicar media hora a Márkov; preservar su alto impacto histórico sin convertirlo en el centro de la clase.
+5. Precisar que el ejemplo de Márkov trata dependencias entre letras o categorías vocal/consonante. No atribuir las limitaciones de n-gramas de conteo a todos los procesos markovianos, ni exigir estacionariedad para toda formulación markoviana.
+6. Al pasar de caracteres a tokens, definir carácter, tokenizador, token y predicción autorregresiva; distinguir el mecanismo probabilístico de generación del criterio de corrección de una tarea documental.
+7. Revisar específicamente el salto de lámina 7 a 8 (predicción de letras → aprobación de orden de compra). Construir puente explícito antes de Finanzas; no mover el caso sin evaluar alternativas. La definición de token está hoy en lámina 10, después del caso de lámina 8.
+8. Presentar límites de modelos de lenguaje de orden finito: horizonte contextual restringido; crecimiento de contextos potenciales |V|^(n-1); dispersión de conteos; escasa generalización entre contextos en modelos de tablas. Matizar supuestos de estabilidad/distribución; no tratarlos como defectos universales de Márkov.
+9. Explicar las soluciones históricas con sus límites: suavizado/backoff en n-gramas; representaciones distribuidas para compartir fuerza estadística; recurrencia y LSTM para dependencias largas; atención y transformer para otras rutas de acceso y paralelismo. No narrar progreso como solución total.
+10. Acompañar cada afirmación histórica o técnica relevante de fuente primaria verificable y conservar referencias en bibliografía del repositorio, con citas en el material.
+11. Auditar 90 láminas por tres pasadas: (a) estructura, motivación, progresión y transiciones; (b) rigor, definiciones y ejemplos; (c) tiempos, ejercicios, carga cognitiva y evaluación. No confundir número de láminas con duración real.
+12. Registrar hallazgos y decisiones abiertas antes de editar; preservar elementos efectivos y no reescribir indiscriminadamente.
+
+## Decisiones abiertas
+- Abrir con definición general de modelo de lenguaje o construirla desde el experimento de Márkov.
+- Duración de presentación del curso y diagnóstico de prerrequisitos.
+- Puente exacto y posición del caso Finanzas, conservando su valor como caso transversal.
+
+## Referencias para fundamentar
+- Markov (1913), experimento sobre letras de *Eugenio Oneguin* (ver bibliografía actual).
+- Kneser & Ney (1995), *Improved Backing-Off for M-gram Language Modeling*.
+- Bengio et al. (2003), *A Neural Probabilistic Language Model*, https://www.jmlr.org/papers/v3/bengio03a.html.
+- Hochreiter & Schmidhuber (1997), *Long Short-Term Memory*, https://doi.org/10.1162/neco.1997.9.8.1735.
+- Vaswani et al. (2017), *Attention Is All You Need*.
+
+## Protocolo de cada pasada
+Detectar → localizar láminas y evidencia → formular diagnóstico → contrastar programa y bibliografía → proponer corrección mínima → comprobar secuencia y tiempos → registrar decisión. Actualizar este prompt antes de cualquier nueva pasada.
