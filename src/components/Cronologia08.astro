@@ -13,7 +13,7 @@ const volver = (n: number) => `${clase}#lamina-${n}`;
   </details>
   <details>
     <summary><span>1990–2003</span>¿Qué tendría que conservar una memoria?</summary>
-    <p><a href="https://doi.org/10.1207/s15516709cog1402_1">Elman (1990)</a> reutiliza el estado anterior. <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter y Schmidhuber (1997)</a> proponen LSTM para mantener información a lo largo de muchos pasos. <a href="https://www.jmlr.org/papers/v3/bengio03a.html">Bengio y colaboradores (2003)</a> atacan otro límite. Representar palabras como vectores permite generalizar con una ventana fija.</p>
+    <p><a href="https://doi.org/10.1207/s15516709cog1402_1">Elman (1990)</a> reutiliza el estado anterior. <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter y Schmidhuber (1997)</a> proponen LSTM (<em>Long Short-Term Memory</em>), una red recurrente con una celda que aprende a guardar información. Sus compuertas regulan qué se escribe y qué se muestra. <a href="https://www.jmlr.org/papers/v3/bengio03a.html">Bengio y colaboradores (2003)</a> atacan otro límite. Representar palabras como vectores permite generalizar con una ventana fija.</p>
     <p><a href={volver(12)}>Cambia la regla de la maleta</a>. ¿Cuándo sigue siendo suficiente una ventana breve?</p>
   </details>
   <details>
@@ -23,7 +23,7 @@ const volver = (n: number) => `${clase}#lamina-${n}`;
   </details>
   <details>
     <summary><span>2014–2015</span>¿Conviene resumir, reordenar o volver a consultar?</summary>
-    <p><a href="https://arxiv.org/abs/1406.1078">Cho et al. (03/06/2014)</a> resumen una secuencia en un vector. <a href="https://arxiv.org/abs/1409.0473">Bahdanau et al. (01/09/2014)</a> permiten consultar varios estados. <a href="https://arxiv.org/abs/1409.3215">Sutskever et al. (10/09/2014)</a> invierten el orden de entrada para acercar algunas dependencias. En otra línea, <a href="https://arxiv.org/abs/1508.07909">Sennrich et al. (31/08/2015)</a> trabajan con subpalabras para traducir términos infrecuentes.</p>
+    <p><a href="https://arxiv.org/abs/1406.1078">Cho et al. (03/06/2014)</a> usan dos redes recurrentes. La primera lee la entrada y entrega su último estado a la segunda. La segunda se apoya en ese mismo resumen para generar cada salida. <a href="https://arxiv.org/abs/1409.0473">Bahdanau et al. (01/09/2014)</a> permiten consultar varios estados. <a href="https://arxiv.org/abs/1409.3215">Sutskever et al. (10/09/2014)</a> invierten el orden de entrada para acercar algunas dependencias. En otra línea, <a href="https://arxiv.org/abs/1508.07909">Sennrich et al. (31/08/2015)</a> trabajan con subpalabras para traducir términos infrecuentes.</p>
     <p><a href={volver(15)}>Sigue los hilos</a>. ¿Qué trabajo queda en serie cuando ya puedes consultar la entrada?</p>
   </details>
   <details>

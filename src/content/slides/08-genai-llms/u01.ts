@@ -7,8 +7,9 @@ const shannon = source("shannon1948communication", "Shannon (1948)", "§3", "htt
 const lectores = source("shannon1951prediction", "Shannon (1951)", "§3", "https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf");
 const elman = source("elman1990time", "Elman (1990)", "resumen", "https://doi.org/10.1207/s15516709cog1402_1");
 const lstm = source("hochreiter1997lstm", "Hochreiter y Schmidhuber (1997)", "resumen", "https://doi.org/10.1162/neco.1997.9.8.1735");
+const historiaLSTM = source("greff2017lstm", "Greff et al. (2017)", "§III", "https://arxiv.org/pdf/1503.04069");
 const bengio = source("bengio2003neural", "Bengio et al. (2003)", "§2", "https://www.jmlr.org/papers/v3/bengio03a.html");
-const cho = source("cho2014learning", "Cho et al. (2014)", "§2.2", "https://arxiv.org/abs/1406.1078");
+const cho = source("cho2014learning", "Cho et al. (2014)", "fig. 1 y §§2.1–2.3", "https://arxiv.org/abs/1406.1078");
 const inversion = source("sutskever2014sequence", "Sutskever et al. (2014)", "§3.3", "https://arxiv.org/abs/1409.3215");
 const alineacion = source("bahdanau2015align", "Bahdanau et al. (2014/15)", "§3, fig. 1", "https://arxiv.org/abs/1409.0473");
 const transformer = source("vaswani2017attention", "Vaswani et al. (2017)", "fig. 1 y §3.2.3", "https://arxiv.org/pdf/1706.03762");
@@ -41,7 +42,7 @@ export const lecturasU01 = [
   {
     title: "De la letra al estado",
     prompt: "Compara el recuento de letras con la generación de muestras y las predicciones de lectores. ¿Qué podría conservar un estado recurrente?",
-    links: [markov, shannon, lectores, elman, lstm, bengio],
+    links: [markov, shannon, lectores, elman, lstm, historiaLSTM, bengio],
   },
   {
     title: "Dos secuencias, tres consultas",
@@ -188,7 +189,7 @@ export const slides: Slide[] = [
     src: "images/08/u01/02-maleta-recurrencia.png",
     alt: "El aprendiz azul lleva una maleta que primero muestra una estrella y después otras figuras.",
     prompt: "Lee una sola vez «Se aprobaron $180.000… subtotal $225.000». Si solo puedes pasar una nota al siguiente lector, ¿qué guardas?",
-    caption: "Una red recurrente (RNN) actualiza un estado con cada entrada. La maleta representa un vector aprendido. Puede conservar la pista aunque el dibujo la pierda.",
+    caption: "Una red neuronal recurrente (RNN) combina la entrada nueva con su estado anterior. La maleta representa ese estado, una lista de números que puede conservar la pista.",
     sources: [elman],
   },
   {
@@ -201,26 +202,25 @@ export const slides: Slide[] = [
     sources: [elman],
   },
   {
-    type: "table",
-    kicker: "1997 y 2003 · Dos problemas distintos",
-    title: "Conservar una pista y generalizar son logros distintos",
-    headers: ["Problema", "Mecanismo", "Prueba con la orden"],
-    rows: [
-      ["Memoria · 1997", "La LSTM regula mediante compuertas qué información entra o sale de una memoria.", "Añade distractores. ¿Puede conservar el aprobado?"],
-      ["Generalización · 2003", "Bengio et al. representan palabras como vectores y comparten regularidades en una ventana fija.", "Cambia «resmas» por «papel». ¿Y si la cifra cae fuera?"],
+    type: "prose",
+    kicker: "Definición · Noviembre de 1997 · Hochreiter y Schmidhuber",
+    title: "Una LSTM aprende qué guardar y qué mostrar",
+    paragraphs: [
+      "LSTM significa Long Short-Term Memory. Es una red recurrente con una celda de memoria que puede conservar información durante muchos pasos.",
+      "Una compuerta es un control aprendido. La de entrada regula cuánto se escribe en la celda. La de salida regula cuánto de la memoria se muestra en ese paso.",
+      "Imagina que la celda conserva la señal «aprobado $180.000». Al leer «subtotal $225.000», ¿qué compuerta limitarías para evitar que la nueva cifra altere la pista?",
     ],
-    caption: "Una compuerta es un control aprendido del flujo de información. ¿En qué tarea corta seguirías usando el trigrama?",
-    sources: [lstm, bengio],
+    reveal: "Restringir la entrada puede proteger el dato. Bengio et al. (2003) aprenden vectores de palabras en una ventana fija. ¿Qué pasa si la pista queda fuera?",
+    sources: [lstm, historiaLSTM, bengio],
   },
   {
-    type: "prose",
-    kicker: "17:30 · Traducción · 3 de junio de 2014",
-    title: "Un único resumen debe servir para toda la frase",
-    paragraphs: [
-      "Traduce una orden con dos montos. El codificador de Cho et al. lee la entrada y la resume en un vector fijo. El decodificador produce la salida a partir del resumen y los pasos anteriores.",
-      "Una persona anota el resumen y otra traduce sin mirar el original. Pregunta primero por «resmas» y luego por el monto. ¿Qué dato quedó fuera?",
-    ],
-    reveal: "Defiende este método para una frase corta. Si la entrada crece, ¿preferirías comprimir mejor, acercar las palabras o permitir nuevas consultas?",
+    type: "image",
+    kicker: "17:30 · Cho y colaboradores · Prepublicación del 3 de junio de 2014",
+    title: "¿Qué le entrega el codificador al decodificador?",
+    src: "images/08/u01/codificador-cho.svg",
+    alt: "El codificador lee «orden», «aprobada» y fin. Su último estado c llega a cada paso del decodificador. El segundo paso usa también el estado previo y la salida «approved» para proponer «order».",
+    prompt: "El codificador es una RNN. Combina cada símbolo con el estado anterior. Al leer «fin», entrega su estado final c, un vector de tamaño fijo.",
+    caption: "El decodificador es otra RNN. Predice cada pieza con c, su estado y la pieza anterior. Si c pierde la pista «orden», ¿cómo volverías a buscarla?",
     sources: [cho],
   },
   {
@@ -229,20 +229,21 @@ export const slides: Slide[] = [
     title: "Cada salida puede volver a consultar la entrada",
     src: "images/08/u01/03-hilos-atencion.png",
     alt: "El aprendiz conecta una posición a varias pistas con hilos. Uno de ellos llega a la estrella lejana.",
-    prompt: "Bahdanau y colaboradores ponderan estados del codificador en cada paso. ¿Cambiarían tus consultas al traducir «resmas» y al traducir el monto?",
-    caption: "La atención combina información de varias posiciones. Los hilos dibujan rutas posibles. Su grosor aquí no mide influencia. Construir los estados todavía requiere recurrencia.",
+    prompt: "Conserva un vector por posición de entrada. Para traducir «orden aprobada», ¿mirarías las mismas pistas al generar «approved» y «order»?",
+    caption: "En Bahdanau, la atención asigna pesos y mezcla esos vectores en un resumen nuevo por paso. Los hilos son rutas posibles. Su grosor aquí no mide influencia.",
     sources: [alineacion],
   },
   {
     type: "table",
-    kicker: "Septiembre de 2014 · Dos rutas para recuperar la pista",
-    title: "Acercar la pista o abrir otra ruta",
+    kicker: "Junio a septiembre de 2014 · Comparación",
+    title: "Tres formas de transportar una pista",
     headers: ["Propuesta", "Qué cambia", "Qué queda en serie"],
     rows: [
+      ["3 de junio · Cho", "Un vector resume la entrada completa.", "Lectura y generación recurrentes."],
       ["1 de septiembre · Bahdanau", "Cada salida consulta varios estados de la entrada.", "La construcción recurrente de los estados y la generación."],
       ["10 de septiembre · Sutskever", "Invertir la entrada acorta algunas dependencias entre origen y destino.", "La cadena que produce el resumen y la salida."],
     ],
-    caption: "Son fechas de prepublicación. Dibuja cómo consultarías todas las posiciones sin recurrencia. Si las consultas se hacen a la vez, ¿dónde guardarías el orden?",
+    caption: "Fechas de prepublicación. Si ya consultas cada posición, ¿aún necesitas la recurrencia? Dibuja otra ruta y explica cómo representarías el orden.",
     sources: [alineacion, inversion],
   },
   {

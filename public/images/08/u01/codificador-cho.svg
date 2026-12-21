@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="392" viewBox="0 0 660 392" role="img" aria-labelledby="title desc">
+  <title id="title">Cómo fluye la información en el codificador y decodificador recurrentes de Cho</title>
+  <desc id="desc">El codificador incorpora una palabra a la vez y entrega un único vector final, llamado c. La segunda red recibe ese mismo vector en todos sus pasos. Comienza con la señal de inicio, produce approved y usa esa salida para proponer order. Es un ejemplo didáctico.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#15171a"/>
+    </marker>
+    <marker id="info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#00658b"/>
+    </marker>
+  </defs>
+  <style>
+    text { text-anchor: middle; fill: #15171a; font: 24px Arial, sans-serif; }
+    .head { text-anchor: start; font-weight: bold; font-size: 25px; }
+    .cell { fill: #f3f5f7; stroke: #616365; stroke-width: 1.5; }
+    .flow { fill: none; stroke: #15171a; stroke-width: 3; marker-end: url(#arrow); }
+    .context { fill: none; stroke: #00658b; stroke-width: 3.5; marker-end: url(#info); }
+    .key { font-weight: bold; fill: #00658b; }
+  </style>
+  <text class="head" x="4" y="28">1 · El codificador lee de izquierda a derecha</text>
+  <text x="93" y="73">orden</text>
+  <text x="323" y="73">aprobada</text>
+  <text x="561" y="73">fin</text>
+  <path class="flow" d="M93 83 V105"/>
+  <path class="flow" d="M323 83 V105"/>
+  <path class="flow" d="M561 83 V105"/>
+  <rect x="6" y="109" width="174" height="51" rx="5" class="cell"/>
+  <rect x="236" y="109" width="174" height="51" rx="5" class="cell"/>
+  <rect x="468" y="109" width="186" height="51" rx="5" fill="#00afd8"/>
+  <text x="93" y="143">Estado 1</text>
+  <text x="323" y="143">Estado 2</text>
+  <text x="561" y="143" font-weight="bold">Resumen c</text>
+  <path class="flow" d="M181 134 H232"/>
+  <path class="flow" d="M411 134 H464"/>
+  <text class="head" x="4" y="206">2 · El decodificador genera</text>
+  <path class="context" d="M561 160 V232 H237 V272"/>
+  <path class="context" d="M541 232 V272"/>
+  <text class="key" x="383" y="261">Mismo vector</text>
+  <text x="45" y="309">inicio</text>
+  <path class="flow" d="M89 300 H132"/>
+  <rect x="136" y="276" width="202" height="50" rx="5" class="cell"/>
+  <rect x="440" y="276" width="202" height="50" rx="5" class="cell"/>
+  <text x="237" y="309">Paso 1</text>
+  <text x="541" y="309">Paso 2</text>
+  <path class="flow" d="M339 301 H436"/>
+  <path class="flow" d="M237 327 V353"/>
+  <path class="flow" d="M541 327 V353"/>
+  <text x="237" y="382">approved</text>
+  <path class="flow" d="M305 375 H386 V317 H436"/>
+  <text x="541" y="382">order</text>
+</svg>
