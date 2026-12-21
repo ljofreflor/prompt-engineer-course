@@ -5596,6 +5596,7 @@
     "uai08-nucleus": vizUai08Lesson,
     "uai08-draw": vizUai08Lesson,
     "uai08-loss": vizUai08Lesson,
+    "uai08-revision": vizUai08Lesson,
     "uai08-isoflop": vizUai08Isoflop,
     "uai08-next-token-loss": vizUai08NextTokenLoss,
     "uai08-attribution": vizUai08Attribution,

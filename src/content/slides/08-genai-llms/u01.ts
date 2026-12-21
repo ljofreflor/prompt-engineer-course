@@ -109,9 +109,15 @@ export type HitoU01 =
   | "perdida"
   | "curva"
   | "bloque4"
+  | "chinchilla"
   | "economia"
+  | "revision"
   | "laboratorio"
+  | "pilotos"
+  | "registro"
+  | "contraste"
   | "transferencia"
+  | "criterio"
   | "referencias";
 
 type Slide = BaseSlide & { hito?: HitoU01 };
@@ -1030,11 +1036,24 @@ export const slides: Slide[] = [
     prompt: "20:30 · Recupera tu elección y defiéndela individualmente. La curva estima pérdida media. ¿Qué necesitas medir para saber si un modelo más pequeño distingue una aprobación de un borrador?",
   },
   {
+    type: "table",
+    hito: "chinchilla",
+    kicker: "2021–2022 · Un contraste publicado con cómputo de entrenamiento comparable",
+    title: "Chinchilla leyó más con menos parámetros",
+    headers: ["Modelo", "Parámetros", "Tokens de entrenamiento", "Aciertos en MMLU"],
+    rows: [
+      ["Gopher", "280 mil millones", "300 mil millones", "60,0 %"],
+      ["Chinchilla", "70 mil millones", "1,4 billones", "67,6 %"],
+    ],
+    caption: "La tabla 6 promedia 57 tareas de opción múltiple con cinco ejemplos por tarea. También cambiaron los datos y el entrenamiento. ¿Qué conclusión permite esta comparación? ¿Cómo pondrías a prueba si el modelo pequeño reconoce mejor una aprobación?",
+    sources: [{ ...chinchilla, locator: "tablas 1 y 6, §4.2.2" }, deepmind],
+  },
+  {
     type: "terminal",
     kicker: "20:30–20:45 · Escalamiento en equipo",
     title: "La curva orienta qué medir primero",
     lines: ["python3 labs/08/u01/laboratorio.py escala"],
-    caption: "Contrasta los FLOP, las pérdidas estimadas y los multiplicadores al cuadruplicar el cómputo. Para validar la curva compara pérdidas observadas con el mismo texto y tokenizador. Para decidir sobre pagos, mide errores de aprobación en órdenes nuevas.",
+    caption: "Compara A y B. Con cuatro veces el presupuesto, ¿cuánto crecen parámetros y tokens según Kaplan y según Hoffmann? Contrasta tus predicciones con el cálculo. Para probar la curva, mide pérdida en el mismo texto con el mismo tokenizador. Para decidir sobre pagos, mide errores en órdenes nuevas.",
     sources: [ajuste, chinchilla],
   },
   {
@@ -1050,7 +1069,17 @@ export const slides: Slide[] = [
       "Un modelo pequeño con suficiente entrenamiento puede competir con uno mayor. Servirlo es usarlo para responder. Supón que ambos cumplen el mínimo de calidad y plazo.",
       "El pequeño ahorra 3.000 CLP por mil órdenes. Si revisar una duda cuesta 500 CLP, ¿cuántas revisiones adicionales agotarían ese ahorro?",
     ],
-    reveal: "Para decidir, suma la revisión humana al costo de servir y comprueba qué errores pasarían inadvertidos. Volveremos a estos costos en las unidades 4 y 5.",
+    reveal: "Calcula primero el punto de equilibrio. Después prueba una revisión más y explica qué dato haría que descartaras de inmediato uno de los modelos.",
+    sources: [chinchilla, cache],
+  },
+  {
+    type: "viz",
+    hito: "revision",
+    kicker: "Hasta las 20:45 · Costo de uso en pesos chilenos · Ejemplo hipotético",
+    title: "¿Cuánto pesa la revisión humana?",
+    viz: "uai08-revision",
+    fallback: "Dibuja dos barras. La primera vale 2.000 CLP más 500 por cada revisión adicional que necesita el modelo pequeño. La segunda vale 5.000 CLP. Compara 0, 5, 6, 7 y 10 revisiones por cada mil órdenes. Omite costos comunes.",
+    caption: "Cambia el número de revisiones adicionales por mil órdenes. Las revisiones comunes se cancelan al comparar. ¿En qué punto cambia tu decisión? ¿Qué ocurriría si un pago incorrecto pasara inadvertido?",
     sources: [chinchilla, cache],
   },
   {
@@ -1064,7 +1093,20 @@ export const slides: Slide[] = [
       ["B · ¿Dónde estaba la pista?", "Comprueba longitud y frecuencias de IDs.", "Aciertos, citas y orden propuesto."],
       ["C · ¿Qué se eligió?", "Contrasta máximo y muestreo.", "Configuración y variación entre intentos."],
     ],
-    caption: "En OC-2041, distingue la línea autorizada del subtotal y del total con IVA. Vuelve a tu predicción de las 17:12. ¿Qué hipótesis podrías poner a prueba con las tres órdenes piloto?",
+    caption: "Regresa a OC-2041. ¿Mantuviste tu decisión sobre los $225.000? Señala la línea autorizada y distingue subtotal, IVA y total. Compara tu justificación de las 17:12 con la que darías ahora. Elige una explicación para contrastarla con tres órdenes piloto.",
+  },
+  {
+    type: "table",
+    hito: "pilotos",
+    kicker: "Proyecto · Tres documentos sintéticos · Antes de ejecutar",
+    title: "¿Qué fragmento autoriza cada valor?",
+    headers: ["Caso", "Documento completo", "Riesgo que anticipas"],
+    rows: [
+      ["P01", "Folio F-018. Fecha 07/06/2027. Borrador $10.450. Total aprobado $10.540.", "Dos importes casi iguales."],
+      ["P02", "Fecha 14/06/2027. Referencia anterior F-018. Folio F-020. Total aprobado $21.000.", "Un folio de otra orden."],
+      ["P03", "Folio F-023. Fecha 05/07/2027. Monto solicitado $7.940. En revisión.", "Una cifra pendiente."],
+    ],
+    caption: "Extrae folio, fecha y monto aprobado. Copia el texto exacto. Usa null cuando falte un campo. En pareja, anoten la cita que permitirá comprobar cada respuesta. ¿Qué error pasaría una revisión que solo comprobara el formato?",
   },
   {
     type: "terminal",
@@ -1074,17 +1116,41 @@ export const slides: Slide[] = [
       "python3 labs/08/u01/laboratorio.py pilotos --temperatura 1 --top-p 0.8",
       "python3 labs/08/u01/laboratorio.py pilotos --voraz",
     ],
-    caption: "La línea base es el resultado con el que compararás un cambio. P01 tiene un borrador, P02 otro folio y P03 una solicitud. Guarda linea-base.csv y registro.json con tres intentos por caso, versión, parámetros, salidas, aciertos y citas. Reserva documentos distintos para evaluar.",
+    caption: "La línea base es el resultado con el que compararás un cambio. Elige un comando para empezar. El primero usa muestreo y el segundo toma el máximo. Cada ejecución guarda linea-base.csv y registro.json en su propia carpeta. ¿Qué diferencias esperas al repetir tres veces una orden?",
+  },
+  {
+    type: "table",
+    hito: "registro",
+    kicker: "Hasta las 21:05 · Auditoría de la línea base",
+    title: "¿Puede otro equipo reproducir estas nueve filas?",
+    headers: ["Archivo", "Qué dejar registrado", "Qué revisar"],
+    rows: [
+      ["registro.json", "Consigna, versión del laboratorio y de Python, regla y parámetros.", "¿Se puede repetir la ejecución?"],
+      ["linea-base.csv", "Tres casos por tres intentos. Semilla, candidato y salida.", "¿Varió la respuesta? ¿Mejoró el monto?"],
+      ["Hoja de trabajo", "Comprueba formato, acierto y cita por campo. Identifica una duda.", "¿Qué tendría que mirar una persona?"],
+    ],
+    caption: "Etiqueta los resultados de UAI-extractor como simulaciones. Separa los documentos que reservarás para evaluar. Si corriges la regla mirando estos tres casos, ¿qué podrías concluir al volver a probarla en ellos?",
   },
   {
     type: "prose",
     kicker: "21:05 · Revisión cruzada · 15 minutos",
-    title: "¿Fue el sorteo o fue la regla para buscar el monto?",
-    paragraphs: [
-      "En la simulación, A copia la primera cifra monetaria. Con P01 encuentra el borrador. Compara el mismo intento al exigir a A que busque «Total aprobado».",
-      "Intercambia tablas con otro equipo. Propón dos explicaciones y cambia solo la regla. Añade la opción --regla etiqueta. Mantén los documentos, la configuración y las semillas.",
+    title: "¿Cambió el sorteo o la lectura del documento?",
+    paragraphs: ["Dos hipótesis para P01. Una atribuye el error al candidato sorteado y otra a la manera en que A busca el monto. ¿Qué observarías si cambias solo la segunda?", "Intercambia tablas. Repite el mismo comando de pilotos añadiendo --regla etiqueta. Así se exige a A que busque «Total aprobado». Mantén los documentos, los parámetros y las semillas."],
+    reveal: "Busca dos filas del mismo caso e intento. ¿Se conserva la letra elegida? ¿Cambia el monto? ¿En qué fila habría sido imposible distinguir las dos explicaciones?",
+  },
+  {
+    type: "prose",
+    hito: "contraste",
+    kicker: "Revisión cruzada · Después de repetir el experimento",
+    title: "¿Qué demuestra una respuesta que no cambia?",
+    examples: [
+      { label: "P01", before: "A puede copiar ", focus: "el borrador", after: " o buscar la aprobación." },
+      { label: "P02", before: "Para A, el primer monto ", focus: "ya es el aprobado", after: "." },
     ],
-    reveal: "Si se sorteó la misma letra y cambió el monto, cambió el modo de leerlo. Esa prueba explica el simulador. ¿Qué prueba necesitarías para atribuir el error de un modelo real?",
+    paragraphs: [
+      "En P02, las dos reglas dan la misma cifra. Elige una fila que sí distinga las reglas. Explica qué causa apoyan tus datos y qué seguiría abierto al probar un modelo real.",
+    ],
+    reveal: "Una hipótesis útil predice cuándo cambiará la salida y cuándo se mantendrá. Entrega las dos ejecuciones y una prueba con un documento distinto que podría refutar tu explicación.",
   },
   {
     type: "prose",
@@ -1095,11 +1161,24 @@ export const slides: Slide[] = [
       "Usa la tarjeta del docente o el caso de la guía autónoma. Sin asistente, escribe un JSON con folio, fecha y monto aprobado. Justifica cada valor o su ausencia con el texto.",
       "Explica por qué un generador podría proponer una cifra plausible. Elige una regla de decodificación y di qué verificarías antes de que alguien use la respuesta.",
     ],
-    reveal: "Se revisan tres razones por separado. Si falta evidencia, mecanismo o decisión, ensaya otra vez con una tarjeta distinta. Cierra con una conclusión, un límite y la prueba siguiente.",
+    reveal: "Entrega primero tu respuesta y las tres justificaciones. Después compara tu razonamiento con el criterio de revisión.",
+  },
+  {
+    type: "table",
+    hito: "criterio",
+    kicker: "Después de entregar · Revisión individual",
+    title: "Tres razones para defender tu decisión",
+    headers: ["Razón", "Qué debería poder señalar otra persona", "Si falta una razón"],
+    rows: [
+      ["Evidencia", "Qué texto respalda cada campo o por qué falta un valor.", "Busca la etiqueta y comprueba el documento completo."],
+      ["Mecanismo", "Cómo una cifra plausible podría ganar al generar el siguiente token.", "Separa el acceso a la pista de la elección de salida."],
+      ["Decisión", "Qué regla usarías y qué comprobarías antes de aceptar el resultado.", "Indica un caso que enviarías a revisión."],
+    ],
+    caption: "Revisa cada razón por separado. Si falta alguna, vuelve a intentarlo con otra tarjeta. ¿Qué límite de tu propuesta investigarías primero?",
   },
   {
     type: "prose",
-    kicker: "21:30 · Puente a la clase 2",
+    kicker: "Cierre · De Márkov al modelo que sigue instrucciones",
     title: "¿Cuánto pasado necesitamos para predecir el futuro?",
     examples: [
       { label: "Una clase de letra", before: "Miramos ", focus: "la letra anterior", after: " y contamos transiciones." },
@@ -1109,7 +1188,7 @@ export const slides: Slide[] = [
     paragraphs: [
       "La atención abre una ruta a la pista. La decodificación elige la continuación. La decisión de usarla exige comprobar la evidencia. ¿Qué parte de tu explicación calculaste y cuál solo simulaste?",
     ],
-    reveal: "Próxima clase · Si la aprobación falta, ¿cómo aprende un modelo a seguir la instrucción de abstenerse?",
+    reveal: "Próxima clase · Cuando falta la aprobación, ¿qué señal de entrenamiento puede enseñar al modelo a seguir la instrucción de abstenerse?",
   },
   {
     type: "bullets",

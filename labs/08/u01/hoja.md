@@ -58,11 +58,18 @@ P01. Recupera de A las piezas de $10.450 y $10.540. Último prefijo común ___ /
 
 Guarda tres intentos de P01 por configuración. Salidas distintas ___ y aciertos de monto ___/3. Elige cómo copiar un monto y cómo proponer titulares. Justifica la diferencia. ¿Qué dos filas puedes contrastar para aislar T? ¿Qué controla la semilla? Anota una salida con sintaxis válida, los campos que concuerdan y su evidencia.
 
-Antes de la pausa. Plan A ___ FLOP. Plan B ___ FLOP. Ubica ejes y unidades de la curva. Sin verla, mi hipótesis de pérdida era ___. Deja visibles los presupuestos.
+Antes de la pausa. Anota tu predicción antes de abrir la curva. Identifica sus ejes y unidades. Guarda las dos hipótesis aunque discrepen.
+
+| Plan | Parámetros N | Tokens D | FLOP | Pérdida estimada en nats por token |
+|---|---|---|---|---|
+| A | | | | |
+| B | | | | |
+
+Espero menor pérdida en ___ porque ___. Espero menos errores de aprobación en ___ porque ___. Mediría ___ para comprobarlo.
 
 ## 4 · Decidir y revisar · 20:30–21:30
 
-- Individual. ¿Qué plan medirías primero? ¿Qué cambiaría con cuatro veces el cómputo? Distingue parámetros, datos, costo de servir y calidad observada. ¿En qué condiciones sería viable un modelo menor? ¿Qué medición cambiaría tu elección?
+- Individual. Para mil órdenes, el modelo pequeño cuesta ___ CLP y el mayor ___ CLP. El ahorro se agota con ___ revisiones adicionales. ¿Qué plan medirías primero? ¿Qué cambiaría con cuatro veces el cómputo? Distingue parámetros, datos, costo de servir y calidad observada. ¿En qué condiciones sería viable un modelo menor? ¿Qué medición cambiaría tu elección?
 - En equipo. Adjunta el CSV de nueve filas y el registro de ejecución. Marca cálculo, simulación o medición. Regresa a tu predicción para OC-2041. ¿Qué respalda tu decisión?
 - Revisión cruzada. Error ___ / dos explicaciones ___ / único cambio ___ / resultado ___ / prueba que refutaría mi explicación ___. Conserva ambas corridas.
 - Salida individual en documento nuevo. Usa la tarjeta que entrega el docente o el [caso autónomo](prelectura.md#salida-para-quien-estudia-sin-docente). Entrega el JSON. Justifica por separado la evidencia o su ausencia, el mecanismo que puede producir una cifra plausible y tu decisión de decodificación. Añade una conclusión, su límite y la próxima prueba.

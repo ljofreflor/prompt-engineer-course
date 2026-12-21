@@ -19,7 +19,7 @@ Mantén en la pizarra dos columnas, «qué podría seguir» y «qué permite afi
 | 42 → 52 | «Acortamos la ruta, pero pagamos por los pares. Contemos las piezas reales. Si el recorte se llevó la aprobación, ya tenemos una causa. Ahora hagamos que quepa entera.» |
 | 55 → 58 | «Puedo ver el borrador y la aprobación a la vez. Al escribir la cifra, ¿sobre qué elementos se reparte ahora la probabilidad?» |
 | 67 → 72 | «El formato pasó todas las pruebas y el valor era del borrador. Antes de pedir un modelo más grande, digan qué mejora realmente al entrenar y con qué dato la medirían.» |
-| 78 → 83 | «Comparen la cifra de las 17:12 con la que usarían ahora. Cambien una sola causa posible del error. Por último, prueben la regla con un documento que nadie ha visto.» |
+| 79 → 89 | «Comparen la cifra de las 17:12 con la que usarían ahora. Cambien una sola causa posible del error. Por último, prueben la regla con un documento que nadie ha visto.» |
 
 ## Antes de proyectar
 
@@ -90,10 +90,10 @@ El [Word, §7](../../../programs/08_GenAI_y_LLMs.docx) determina los cinco resul
 
 **Individual → equipo → pares → individual.** Usa los dos planes, OC-2041, P01–P03, la etapa `pilotos` y la tarjeta que se entrega al final. Cada equipo entrega el CSV, el registro y el contraste de dos explicaciones. Cada estudiante entrega un JSON y tres justificaciones. Logro si el equipo reproduce una comparación y el alumno puede transferir el criterio a un documento nuevo.
 
-- **20:30–20:45 · 15 min · 76–78.** ¿Cuál medirías primero? Recupera la hipótesis sin mirar al vecino (2), contrasta con el ajuste y los multiplicadores (6), estima el umbral de revisiones humanas por mil órdenes y defiende qué tamaño probar primero (7). Espera una medición de validación y otra de servicio. Si equiparan entrenamiento y servir, añade muchas consultas y pregunta qué gasto se repite. Se cierran los 35 minutos de escalamiento.
-- **20:45–21:05 · 20 min · 79–80.** ¿Qué autoriza usar el monto? Recupera la apuesta inicial y la cita de OC-2041 (3). Elige una configuración y procesa los tres pilotos con tres repeticiones (8). Audita la tabla y separa los casos reservados (9). Si falta la evidencia, marca revisión, aunque el resultado coincida. El CSV y el JSON son la línea base formativa del proyecto.
-- **21:05–21:20 · 15 min · 81.** ¿Qué error sobreviviría a otra temperatura? Intercambia tablas, selecciona un fallo y escribe dos explicaciones (5). Repite cambiando solo una regla (6). Decide cuál hipótesis pierde apoyo y qué queda sin probar (4). Si todos los pilotos aciertan, repite la referencia voraz con la primera cifra o usa la fila de contingencia. No mezcles medición y simulación.
-- **21:20–21:30 · 10 min · 82–84.** ¿Autorizarías una cifra en la tarjeta de salida? Entrega la tarjeta S solo ahora (1). Trabajo individual sin asistente (4), revisión de las tres razones y reintento R si falta una (3). Concluye qué se sabe, su límite y la próxima prueba. Deja abierta la pregunta sobre seguir instrucciones y muestra las lecturas (2). Quien no complete las tres razones entrega otro intento después de la sesión.
+- **20:30–20:45 · 15 min · 76–80.** ¿Cuál medirías primero? Recupera la hipótesis sin mirar al vecino (2), contrasta con el ajuste y los multiplicadores (6), estima el umbral de revisiones humanas por mil órdenes y defiende qué tamaño probar primero (7). Espera una medición de validación y otra de servicio. Si equiparan entrenamiento y servir, añade muchas consultas y pregunta qué gasto se repite. Se cierran los 35 minutos de escalamiento.
+- **20:45–21:05 · 20 min · 81–84.** ¿Qué autoriza usar el monto? Recupera la apuesta inicial y la cita de OC-2041 (3). Elige una configuración y procesa los tres pilotos con tres repeticiones (8). Audita la tabla y separa los casos reservados (9). Si falta la evidencia, marca revisión, aunque el resultado coincida. El CSV y el JSON son la línea base formativa del proyecto.
+- **21:05–21:20 · 15 min · 85–86.** ¿Qué error sobreviviría a otra temperatura? Intercambia tablas, selecciona un fallo y escribe dos explicaciones (5). Repite cambiando solo una regla (6). Decide cuál hipótesis pierde apoyo y qué queda sin probar (4). Si todos los pilotos aciertan, repite la referencia voraz con la primera cifra o usa la fila de contingencia. No mezcles medición y simulación.
+- **21:20–21:30 · 10 min · 87–90.** ¿Autorizarías una cifra en la tarjeta de salida? Entrega la tarjeta S solo ahora (1). Trabajo individual sin asistente (4), revisión de las tres razones y reintento R si falta una (3). Concluye qué se sabe, su límite y la próxima prueba. Deja abierta la pregunta sobre seguir instrucciones y muestra las lecturas (2). Quien no complete las tres razones entrega otro intento después de la sesión.
 
 ## Cuatro comprobaciones durante la discusión
 
@@ -104,7 +104,7 @@ Usa una pregunta en el cierre ya asignado a cada bloque. Pide una elección indi
 | 1 | ¿Una nota que olvida el subtotal demuestra que toda RNN olvida o describe esa regla particular? | En la lámina 18 cambia la regla y conserva el documento. |
 | 2 | ¿La pista del centro desapareció del texto o dejó de consultarse? | Reconstruye la entrada completa y cambia solo el lector en la lámina 52. |
 | 3 | ¿Tres montos idénticos prueban repetibilidad, fidelidad o las dos? | En la lámina 67 señala la etiqueta literal de la cifra. |
-| 4 | Si dos planes consumen los mismos FLOP, ¿basta ese dato para elegir cuál servir? | Separa pérdida media, acierto en nuevas órdenes y costo de revisión en la lámina 78. |
+| 4 | Si dos planes consumen los mismos FLOP, ¿basta ese dato para elegir cuál servir? | Compara la tabla de MMLU con lo que mide el equipo en los pilotos. Separa pérdida media, acierto en órdenes y costo de revisión en las láminas 76–80. |
 
 ## Material de referencia
 

@@ -14,6 +14,8 @@ El guion y el programa mantienen 240 minutos lectivos. Se conserva la pregunta d
 
 **Tercera entrega · 84 láminas.** En las láminas 56–75 se pasa de la primera pieza que distingue dos montos a un sorteo de cuatro respuestas. Los nueve resultados de P01 con semillas 0, 1 y 2 coinciden con el simulador de Python. Los equipos separan sintaxis, esquema y respaldo. Antes de la pausa, distinguen dos hipótesis sobre pérdida media y errores de aprobación. Pasaron las 18 pruebas y las 11 celdas de código del cuaderno desde el ZIP.
 
+**Cuarta entrega · 90 láminas.** En el último bloque se comparan Gopher y Chinchilla con las tablas 1 y 6 de Hoffmann et al. (2022). El umbral de costo distingue revisiones comunes y adicionales. El equipo recupera su apuesta sobre OC-2041, deja nueve filas reproducibles, cambia una regla y busca un ejemplo que discrimine las causas. Cada alumno resuelve una orden nueva, justifica tres decisiones y plantea una prueba para U2. El guion conserva 20 tramos, cuatro horas de clase y las dos pausas aparte.
+
 ## Registro anterior · Preparación de las 57 láminas
 
 ### 1 · Diagnóstico

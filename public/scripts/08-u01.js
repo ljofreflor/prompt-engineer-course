@@ -480,13 +480,48 @@
       dibujar(0);
     }
 
+    function revision() {
+      const revisiones = [0, 5, 6, 7, 10];
+      const pesos = valor => valor.toLocaleString("es-CL") + " CLP";
+      const mil = 1000;
+      const pequeno = 2 * mil, mayor = 5 * mil;
+      const x = d3.scaleLinear([0, 7000], [188, 895]);
+      caja(svg, 189, 10, 27, 24, c.primary);
+      texto(svg, 228, 31, "Uso del modelo", 23, 700, "start");
+      caja(svg, 477, 10, 27, 24, c.negro);
+      texto(svg, 519, 31, "Revisiones adicionales", 23, 700, "start");
+      [pequeno, mayor].forEach((total, j) => {
+        const y = 60 + 82 * j;
+        texto(svg, 164, y + 39, j ? "Mayor" : "Pequeño", 26, 800, "end");
+        caja(svg, x(0), y, x(7000) - x(0), 58);
+        caja(svg, x(0), y, x(total) - x(0), 58, c.primary);
+      });
+      const costo = caja(svg, x(pequeno), 60, 0, 58, c.negro);
+      svg.append("line").attr("x1", x(mayor)).attr("x2", x(mayor))
+        .attr("y1", 47).attr("y2", 214).attr("stroke-dasharray", "6 4")
+        .attr("stroke", c.gray).attr("stroke-width", 3);
+      const total = texto(svg, 1062, 99, "", 25, 800, "end");
+      texto(svg, 1062, 181, pesos(mayor), 25, 800, "end");
+      function dibujar(i) {
+        const extra = 500 * revisiones[i];
+        const ahorro = mayor - pequeno - extra;
+        mover(costo).attr("width", x(pequeno + extra) - x(pequeno));
+        total.text(pesos(pequeno + extra));
+        const diferencia = ahorro === 0 ? "Mismo costo" :
+          "El pequeño cuesta " + pesos(Math.abs(ahorro)) + (ahorro > 0 ? " menos" : " más");
+        estado.text(revisiones[i] + " × 500 CLP = " + pesos(extra) + " en revisión · " + diferencia);
+      }
+      opciones("Revisiones adicionales por cada mil órdenes", ["0 revisiones", "5", "6", "7", "10"], 0, dibujar);
+      dibujar(0);
+    }
+
     const ejemplos = {
       "uai08-pairs": pares, "uai08-align": alineacion,
       "uai08-pares-costo": costo, "uai08-bpe": fusiones,
       "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria,
       "uai08-query": consulta, "uai08-mask": mascara,
       "uai08-position": ubicacion, "uai08-nucleus": muestreo, "uai08-draw": sorteo,
-      "uai08-loss": perdida,
+      "uai08-loss": perdida, "uai08-revision": revision,
     };
     ejemplos[host.dataset.viz]();
     host.dataset.listo = "true";

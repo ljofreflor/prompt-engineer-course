@@ -65,6 +65,7 @@ export type VizId =
   | "uai08-nucleus"
   | "uai08-draw"
   | "uai08-loss"
+  | "uai08-revision"
   | "uai08-isoflop"
   | "uai08-next-token-loss"
   | "uai08-attribution"
