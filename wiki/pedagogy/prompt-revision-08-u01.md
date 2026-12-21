@@ -100,3 +100,14 @@ Detectar → localizar láminas y evidencia → formular diagnóstico → contra
 - **Uso en agentes:** el editor puede inspirarse en estrategias verificadas; el alumno sintético debe criticar la comprensión sin conocer láminas futuras. No copiar guiones, imágenes ni segmentos protegidos; citar y respetar licencias.
 - **Validación:** distinguir evaluación de video editado frente a clase presencial real; medir tiempo de demostraciones, participación y pausas. Conservar el sello artístico de los pollitos y la narrativa propia.
 - **Estado:** criterio incorporado; inventario de videos y análisis con marcas de tiempo aún pendiente. No modificar diapositivas antes de aprobación docente.
+
+## Rúbrica medible de debilidades pedagógicas (2026-12-21)
+**Objetivo:** construir métricas por diapositiva, bloque y sesión presencial, para que el alumno sintético entregue críticas justificadas y el editor corrija problemas verificables, no solo preferencias estilísticas.
+- Escala provisional 0–4 por dimensión, con anclajes observables: 0 = falla grave o ausencia; 1 = confuso; 2 = parcialmente suficiente; 3 = claro y adecuado; 4 = excelente con evidencia de comprensión. No atribuir precisión estadística a puntajes subjetivos.
+- Dimensiones: (C) claridad y autosuficiencia conceptual; (P) prerrequisitos y progresión; (M) motivación y conexión con objetivo; (R) rigor técnico y citas; (V) utilidad de recursos visuales y accesibilidad; (A) actividad, interacción y evaluación; (T) factibilidad temporal y ritmo; (N) narrativa y transición.
+- Cada juicio debe incluir: diapositiva exacta, evidencia observable, concepto no definido o transición ausente, gravedad, recomendación mínima y confianza del evaluador. Separar fallas críticas (errores técnicos, fuga de futuro, prerrequisitos ausentes) de mejoras opcionales.
+- Reportes: mapa de calor de puntajes por diapositiva/dimensión; lista priorizada de problemas; agregados por bloque y unidad, porcentaje de láminas bajo umbral; tiempo planificado frente a tiempo ensayado; cobertura de objetivos y actividades.
+- Evitar que promedio alto esconda una falla crítica. Calibrar con docentes humanos y, cuando sea posible, estudiantes reales; repetir evaluación con distintas simulaciones de estudiante y medir desacuerdos.
+- Medir mejora antes/después con misma rúbrica, más pruebas de comprensión y ensayo cronometrado. Un alumno sintético no prueba aprendizaje real ni garantiza calidad de aula.
+- Conservar títulos informativos, frases enigmáticas como subtítulos cuando aporten, y estética artística de pollitos. No penalizar originalidad por no parecerse a cursos externos.
+- Estado: propuesta de rúbrica documentada; puntuaciones de las 90 láminas aún no calculadas ni validadas.
