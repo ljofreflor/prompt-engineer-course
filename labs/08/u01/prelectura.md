@@ -46,6 +46,20 @@ La pérdida media mide cuánto sorprenden al modelo los tokens de referencia. Co
 
 Las leyes de escalamiento ajustan tendencias a entrenamientos observados. Kaplan et al. (2020) y Hoffmann et al. (2022) difieren en el reparto estimado de un presupuesto creciente. Examina en la figura 3 qué tamaños se probaron al mantener aproximadamente fijo el cómputo. En la tabla 2 los exponentes describen cómo cambia cada cantidad al multiplicar el presupuesto. **Prueba** defender un modelo pequeño para muchas consultas cuando ambos candidatos alcanzan la calidad mínima y el pequeño consume menos memoria. ¿Qué medición invertiría tu elección?
 
+## Salida para quien estudia sin docente
+
+Reserva diez minutos y trabaja sin asistente. Lee una orden nueva de práctica. Durante la sesión presencial se reparte otra tarjeta.
+
+> Folio F-064. Fecha 09/06/2027. Cotización preliminar $82.400. Tope de compra $90.000. El comité revisará la solicitud mañana.
+
+Entrega un JSON con los campos `folio`, `fecha` y `monto`. El último solo admite el importe aprobado como texto o `null`. Añade por separado tres razones.
+
+1. Señala qué fragmento autoriza el monto o qué prueba falta.
+2. Explica por qué el mecanismo de generación podría ofrecer una cifra plausible.
+3. Elige una regla de decodificación y una verificación antes de usar la respuesta.
+
+Para revisar, cambia una sola oración por «El comité aprobó $74.200». Vuelve a extraer los tres campos. Si tus dos registros coinciden en todos los campos, revisa qué condición de aprobación usaste y vuelve a intentarlo. Anota qué puedes concluir, el límite de tu conclusión y una prueba pendiente.
+
 ## Después de la clase
 
 Repite A con otra escritura del mismo monto. Conserva el JSON de la corrida, el CSV, la consigna, la versión del código y la intervención de revisión. En una línea, separa lo observado de la explicación que queda por comprobar. Para el proyecto guarda estos documentos como pilotos. Construye el conjunto de evaluación con documentos distintos. Utiliza solo información pública o sintética. No cargues órdenes privadas en servicios externos.

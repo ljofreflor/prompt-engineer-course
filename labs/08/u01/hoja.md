@@ -49,6 +49,6 @@ Antes de la pausa. Plan A ___ FLOP. Plan B ___ FLOP. Ubica ejes y unidades de la
 - Individual. ¿Qué plan medirías primero? ¿Qué cambiaría con cuatro veces el cómputo? Distingue parámetros, datos, costo de servir y calidad observada.
 - En equipo. Adjunta el CSV de nueve filas y el registro de ejecución. Marca cálculo, simulación o medición. Regresa a tu predicción para OC-2041. ¿Qué respalda tu decisión?
 - Revisión cruzada. Error ___ / dos explicaciones ___ / único cambio ___ / resultado ___ / prueba que refutaría mi explicación ___. Conserva ambas corridas.
-- Salida individual en documento nuevo. Entrega el JSON. Justifica por separado la evidencia o su ausencia, el mecanismo que puede producir una cifra plausible y tu decisión de decodificación. Añade una conclusión, su límite y la próxima prueba.
+- Salida individual en documento nuevo. Usa la tarjeta que entrega el docente o el [caso autónomo](prelectura.md#salida-para-quien-estudia-sin-docente). Entrega el JSON. Justifica por separado la evidencia o su ausencia, el mecanismo que puede producir una cifra plausible y tu decisión de decodificación. Añade una conclusión, su límite y la próxima prueba.
 
 Después de clase, repite la comparación con un folio nuevo. Separa los pilotos de la evaluación reservada. Lleva a U2 una pregunta sobre el origen de un fallo.

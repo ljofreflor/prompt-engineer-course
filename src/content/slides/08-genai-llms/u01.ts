@@ -32,7 +32,43 @@ const deepmind = source("deepmind2022compute", "DeepMind (2022)", "Chinchilla", 
 const curso = source("stanford2025cs336", "Stanford CS336 (2025)", "clases 1 y 11", "https://stanford-cs336.github.io/spring2025/");
 const practica = source("stanford2025basics", "Tarea 1", "licencia MIT", "https://github.com/stanford-cs336/assignment1-basics/blob/main/LICENSE");
 
-export const lecturasU01 = [transformer, tokens, generacion, liu, kaplan, chinchilla, curso, practica];
+export const lecturasU01 = [
+  {
+    title: "Artículo central",
+    prompt: "Reconstruye la figura 1 de Attention Is All You Need. Calcula una fila con la ecuación 1 y usa la tabla 1 para discutir su costo.",
+    links: [transformer, cabeza, posicion],
+  },
+  {
+    title: "De la letra al estado",
+    prompt: "Compara el recuento de letras con la generación de muestras y las predicciones de lectores. ¿Qué podría conservar un estado recurrente?",
+    links: [markov, shannon, lectores, elman, lstm, bengio],
+  },
+  {
+    title: "Dos secuencias, tres consultas",
+    prompt: "Dibuja qué posiciones puede consultar cada modelo al traducir, completar un hueco o generar el siguiente token.",
+    links: [cho, alineacion, inversion, gpt, bert],
+  },
+  {
+    title: "Pruebas A, B y C",
+    prompt: "Cambia la segmentación, la posición o la distribución. Contrasta el formato exigido con el respaldo de cada campo.",
+    links: [bpe, tokens, generacion, liu, nucleo, json, formato],
+  },
+  {
+    title: "Decisión de escalamiento",
+    prompt: "Contrasta las condiciones de entrenamiento y las curvas a igual cómputo. ¿Qué dato te haría cambiar de plan?",
+    links: [kaplan, chinchilla, ajuste],
+  },
+  {
+    title: "Curso y práctica reutilizable",
+    prompt: "Adapta la prueba de reconstrucción de la tarea 1 de CS336. Conserva el aviso y la licencia MIT si redistribuyes el software. Los demás materiales se consultan por enlace.",
+    links: [curso, { ...practica, label: "Tarea 1", locator: "código", url: "https://github.com/stanford-cs336/assignment1-basics" }, practica],
+  },
+  {
+    title: "Afirmaciones de la industria",
+    prompt: "Google destaca las rutas cortas del Transformer. Dibuja 4 y 8 posiciones, cuenta los pasos en serie y los pares. ¿Qué tendrías que medir para hablar de latencia?",
+    links: [blog, deepmind],
+  },
+];
 
 // La misma secuencia sirve para proyección y lectura continua. Las soluciones se corrigen aparte.
 export const slides: Slide[] = [
@@ -41,7 +77,7 @@ export const slides: Slide[] = [
     type: "title",
     kicker: "Curso 08 · Clase 1 · Bloque 1 de 4 · 17:00–18:00",
     title: "¿Cuánto pasado necesitamos para predecir el futuro?",
-    subtitle: "En ПРАВИЛ, de Eugenio Oneguin, А e И son vocales. Marca cada letra con V o C. ¿Cuál viene después de Р?",
+    subtitle: "En ПРАВИЛ, de Eugenio Oneguin, А e И son vocales. Clasifica las seis letras. Tras una consonante, ¿apostarías por vocal o consonante?",
     illustration: {
       src: "images/08/u01/00-markov-oneguin.png",
       reveal: "C C V C V C · ¿Cuántas consonantes tienen una letra después?",
@@ -62,7 +98,7 @@ export const slides: Slide[] = [
   },
   {
     type: "image",
-    kicker: "Tesis",
+    kicker: "Tesis de la sesión",
     title: "La pista decisiva puede quedar fuera del marco",
     src: "images/08/u01/01-ventana-trigrama.png",
     alt: "Un marco rojo deja ver dos figuras cercanas. La estrella queda al otro extremo de la secuencia.",
@@ -612,7 +648,7 @@ export const slides: Slide[] = [
     kicker: "21:20 · Salida individual · 10 minutos",
     title: "Una orden nueva exige una decisión propia",
     paragraphs: [
-      "Abre la tarjeta que entrega el docente. Sin asistente, escribe un JSON con folio, fecha y monto aprobado. Justifica cada valor o su ausencia con el texto.",
+      "Usa la tarjeta del docente o el caso de la guía autónoma. Sin asistente, escribe un JSON con folio, fecha y monto aprobado. Justifica cada valor o su ausencia con el texto.",
       "Explica por qué un generador podría proponer una cifra plausible. Elige una regla de decodificación y di qué verificarías antes de que alguien use la respuesta.",
     ],
     reveal: "Se revisan tres razones por separado. Si falta evidencia, mecanismo o decisión, ensaya otra vez con una tarjeta distinta. Cierra con una conclusión, un límite y la prueba siguiente.",

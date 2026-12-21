@@ -128,10 +128,11 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
     <div class="reveal">
       <div class="slides">
         {
-          slides.map((s) => {
+          slides.map((s, i) => {
+            const slideId = firstLesson ? `lamina-${i + 1}` : undefined;
             if (s.type === "title" && s.illustration) {
               return (
-                <section class="slide-title u01-portada" data-background-color="#ffffff">
+                <section id={slideId} class="slide-title u01-portada" data-background-color="#ffffff">
                   <p class="uai-kicker">{s.kicker}</p>
                   <hr class="title-rule" />
                   <h1>{s.title}</h1>
@@ -153,7 +154,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "title") {
               return (
-                <section class="slide-title" data-background-color="#ffffff">
+                <section id={slideId} class="slide-title" data-background-color="#ffffff">
                   <p class="uai-kicker">{s.kicker}</p>
                   <hr class="title-rule" />
                   <h1>{s.title}</h1>
@@ -165,7 +166,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             if (s.type === "section") {
               const parts = sectionParts(s);
               return (
-                <section class="slide-section" data-background-color="#f3f5f7">
+                <section id={slideId} class="slide-section" data-background-color="#f3f5f7">
                   <div class="slide-section__inner">
                     <p class="uai-kicker">{parts.kicker}</p>
                     <h2>{parts.topic}</h2>
@@ -177,7 +178,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "bullets") {
               return (
-                <section class="slide-content" data-background-color="#ffffff">
+                <section id={slideId} class="slide-content" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
                   <ul>
@@ -195,7 +196,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "table") {
               return (
-                <section class="slide-content u01-tabla" data-auto-animate={s.animate ? "" : undefined}
+                <section id={slideId} class="slide-content u01-tabla" data-auto-animate={s.animate ? "" : undefined}
                   data-auto-animate-id={s.animate} data-background-color="#ffffff">
                   <p class="uai-kicker">{s.kicker}</p>
                   <h2>{s.title}</h2>
@@ -217,7 +218,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "image" && s.prompt) {
               return (
-                <section class="slide-content u01-escena" data-background-color="#ffffff">
+                <section id={slideId} class="slide-content u01-escena" data-background-color="#ffffff">
                   <p class="uai-kicker">{s.kicker}</p>
                   <h2>{s.title}</h2>
                   <div class="u01-inicio">
@@ -233,7 +234,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "image") {
               return (
-                <section class="slide-content slide-image" data-background-color="#ffffff">
+                <section id={slideId} class="slide-content slide-image" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
                   <img class="slide-shot" src={asset(s.src)} alt={s.alt} />
@@ -244,7 +245,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "viz") {
               return (
-                <section class:list={["slide-content", "slide-viz", { "slide-viz--sourced": s.sources?.length }]} data-background-color="#ffffff">
+                <section id={slideId} class:list={["slide-content", "slide-viz", { "slide-viz--sourced": s.sources?.length }]} data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
                   <div class="uai-viz" data-viz={s.viz} aria-label={s.title}></div>
@@ -256,7 +257,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "equation") {
               return (
-                <section class="slide-content slide-equation" data-background-color="#ffffff">
+                <section id={slideId} class="slide-content slide-equation" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
                   <div class="slide-equation__math" set:html={katex.renderToString(s.latex, {
@@ -272,7 +273,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             }
             if (s.type === "terminal") {
               return (
-                <section class="slide-content slide-terminal" data-background-color="#ffffff">
+                <section id={slideId} class="slide-content slide-terminal" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
                   <div class="uai-terminal" role="region" aria-label="Terminal">
@@ -290,7 +291,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
               );
             }
             return (
-              <section class="slide-content slide-prose" data-background-color="#ffffff">
+              <section id={slideId} class="slide-content slide-prose" data-background-color="#ffffff">
                 {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                 <h2>{s.title}</h2>
                 {s.paragraphs.map((p) => (
@@ -313,7 +314,17 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
       (function bootReveal() {
         function start() {
           const u01 = document.body.classList.contains("u01");
-          if (document.body.classList.contains("u01-lectura")) return;
+          if (document.body.classList.contains("u01-lectura")) {
+            // Un enlace compartido desde la proyección también abre el pasaje en móvil.
+            const id = location.hash.replace(/^#\/?/, "");
+            if (/^lamina-\d+$/.test(id)) document.getElementById(id)?.scrollIntoView();
+            document.querySelector(".u01-proyectar")?.addEventListener("click", (event) => {
+              const actual = Array.from(document.querySelectorAll(".slides > section"))
+                .find(s => s.getBoundingClientRect().bottom > 80);
+              if (actual) event.currentTarget.href = "?#" + actual.id;
+            });
+            return;
+          }
           if (!window.Reveal || typeof window.Reveal.initialize !== "function") {
             if (u01) document.body.classList.add("u01-lectura");
             console.error("Motor de diapositivas no cargó (window.Reveal ausente).");
@@ -340,6 +351,12 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
             margin: 0.04,
           })
             .then(function () {
+              if (u01) {
+                const leer = document.querySelector(".u01-leer");
+                const sincronizar = () => { leer.href = "?lectura#" + window.Reveal.getCurrentSlide().id; };
+                sincronizar();
+                window.Reveal.on("slidechanged", sincronizar);
+              }
               if (course08) {
                 narrowScreen.addEventListener("change", () => window.Reveal.configure(slideSize()));
               }
