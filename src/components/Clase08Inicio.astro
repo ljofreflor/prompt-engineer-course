@@ -1,4 +1,5 @@
 ---
+import Cronologia08 from "./Cronologia08.astro";
 import type { UnitContent } from "../content/units";
 import type { Unit } from "../data/courses";
 import { lecturasU01, slides } from "../content/slides/08-genai-llms/u01";
@@ -26,6 +27,8 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     <a href={curso}>← Curso 08</a>
     <span>Clase 1 de 7</span>
     <span>17:00–21:30</span>
+    <a href="#historia">Línea de tiempo</a>
+    <a href="#lecturas">Material de referencia</a>
   </nav>
   <header>
     <div>
@@ -84,6 +87,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     <h2>Resultados de aprendizaje</h2>
     <ul>{content.learningOutcomes.map((r) => <li>{r}</li>)}</ul>
   </section>
+  <Cronologia08 clase={clase} />
   <section id="lecturas">
     <h2>Material de referencia</h2>
     {lecturasU01.map(({ title, prompt, links }) => (

@@ -1,0 +1,64 @@
+---
+interface Props { clase: string }
+const { clase } = Astro.props;
+const volver = (n: number) => `${clase}#lamina-${n}`;
+---
+<section id="historia">
+  <h2>Línea de tiempo · Lenguaje e imágenes</h2>
+  <p>Abre cada pregunta después de proponer una solución. Las fechas de arXiv corresponden a la primera versión. La cercanía entre fechas permite comparar propuestas, pero por sí sola no prueba influencia.</p>
+  <details>
+    <summary><span>1913–1951</span>¿Se puede anticipar una letra sin leer la frase?</summary>
+    <p>El 23 de enero de 1913, <a href="https://doi.org/10.1017/S0269889706001074">Márkov</a> comunica su estudio de vocales y consonantes en <em>Eugenio Oneguin</em>. El enlace lleva a la traducción de 2006. En <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">julio de 1948</a>, Shannon genera texto con estadísticas de distinto orden. En <a href="https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf">enero de 1951</a> estudia las apuestas de lectores.</p>
+    <p><a href={volver(4)}>Prueba la ventana</a>. Con «ad» a la vista, ¿puedes distinguir «orden» de «pago»?</p>
+  </details>
+  <details>
+    <summary><span>1990–2003</span>¿Qué tendría que conservar una memoria?</summary>
+    <p><a href="https://doi.org/10.1207/s15516709cog1402_1">Elman (1990)</a> reutiliza el estado anterior. <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter y Schmidhuber (1997)</a> proponen LSTM para mantener información a lo largo de muchos pasos. <a href="https://www.jmlr.org/papers/v3/bengio03a.html">Bengio y colaboradores (2003)</a> atacan otro límite. Representar palabras como vectores permite generalizar con una ventana fija.</p>
+    <p><a href={volver(12)}>Cambia la regla de la maleta</a>. ¿Cuándo sigue siendo suficiente una ventana breve?</p>
+  </details>
+  <details>
+    <summary><span>2013–2014</span>Imágenes · ¿Qué significa aprender a generar una muestra?</summary>
+    <p>Una rama paralela empieza a tomar forma. <a href="https://arxiv.org/abs/1312.6114">Kingma y Welling (20/12/2013)</a> aprenden a representar datos mediante variables ocultas y a generar observaciones a partir de ellas. <a href="https://arxiv.org/abs/1406.2661">Goodfellow y colaboradores (10/06/2014)</a> enfrentan un generador y un discriminador.</p>
+    <p>Pregunta para U7. Si una imagen parece una orden auténtica, ¿qué evidencia permitiría afirmar que reproduce el documento original?</p>
+  </details>
+  <details>
+    <summary><span>2014–2015</span>¿Conviene resumir, reordenar o volver a consultar?</summary>
+    <p><a href="https://arxiv.org/abs/1406.1078">Cho et al. (03/06/2014)</a> resumen una secuencia en un vector. <a href="https://arxiv.org/abs/1409.0473">Bahdanau et al. (01/09/2014)</a> permiten consultar varios estados. <a href="https://arxiv.org/abs/1409.3215">Sutskever et al. (10/09/2014)</a> invierten el orden de entrada para acercar algunas dependencias. En otra línea, <a href="https://arxiv.org/abs/1508.07909">Sennrich et al. (31/08/2015)</a> trabajan con subpalabras para traducir términos infrecuentes.</p>
+    <p><a href={volver(15)}>Sigue los hilos</a>. ¿Qué trabajo queda en serie cuando ya puedes consultar la entrada?</p>
+  </details>
+  <details>
+    <summary><span>2017–2019</span>¿Qué cambia si quitamos la recurrencia?</summary>
+    <p><a href="https://arxiv.org/abs/1706.03762">Vaswani y colaboradores (12/06/2017)</a> presentan el Transformer de traducción. El <a href="https://openai.com/index/language-unsupervised/">anuncio de GPT del 11/06/2018</a> y la <a href="https://arxiv.org/abs/1810.04805">prepublicación de BERT del 11/10/2018</a> plantean objetivos diferentes. BERT se publicó en NAACL 2019. <a href="https://arxiv.org/abs/1904.09751">Holtzman y colaboradores (22/04/2019)</a> estudian cómo elegir la continuación en texto abierto.</p>
+    <p><a href={volver(17)}>Reconstruye las tres rutas</a>. Distingue la información permitida al generar de la disponible al completar un hueco.</p>
+  </details>
+  <details>
+    <summary><span>2020–2022</span>¿Entrenar un modelo más grande o mostrarle más datos?</summary>
+    <p>Con cómputo fijo, <a href="https://arxiv.org/abs/2001.08361">Kaplan et al. (23/01/2020)</a> y <a href="https://arxiv.org/abs/2203.15556">Hoffmann et al. (29/03/2022)</a> obtienen repartos diferentes entre parámetros y datos. Compara los tamaños ensayados y la duración del entrenamiento.</p>
+    <p><a href={volver(48)}>Lee la curva</a>. ¿Cómo contrastarías su pronóstico con pérdidas observadas?</p>
+  </details>
+  <details>
+    <summary><span>2020–2021</span>Imágenes · ¿Generar una imagen equivale a describirla?</summary>
+    <p>Volvemos a 2020 para seguir la otra rama. <a href="https://arxiv.org/abs/2006.11239">Ho et al. (19/06/2020)</a> entrenan un modelo para deshacer ruido. <a href="https://arxiv.org/abs/2103.00020">CLIP (26/02/2021)</a> aprende a asociar imágenes y textos. <a href="https://arxiv.org/abs/2112.10752">Rombach et al. (20/12/2021)</a> aplican difusión en una representación comprimida.</p>
+    <p>En U7 compararemos el escaneo y su transcripción. ¿Basta una descripción plausible para respaldar una cifra?</p>
+  </details>
+  <details>
+    <summary><span>2023–2024</span>¿Tener la pista y respetar el formato garantiza el monto?</summary>
+    <p><a href="https://arxiv.org/abs/2307.03172">Liu et al. (06/07/2023)</a> estudian cómo cambia la recuperación según la posición de la evidencia. El artículo apareció en TACL 2024. El <a href="https://openai.com/index/introducing-structured-outputs-in-the-api/">anuncio de salidas estructuradas de OpenAI de 2024</a> describe cómo limitar continuaciones a un esquema.</p>
+    <p><a href={volver(34)}>Mueve la pista</a> y <a href={volver(44)}>audita el JSON</a>. ¿Qué error puede superar ambos controles?</p>
+  </details>
+</section>
+<style>
+  section { scroll-margin-top: calc(var(--header-h) + 1rem); margin-block: 2.75rem; }
+  section > p { max-width: 78ch; }
+  details { border-top: 1px solid var(--uai-border); }
+  details:last-child { border-bottom: 1px solid var(--uai-border); }
+  summary { scroll-margin-top: calc(var(--header-h) + 1rem); font-weight: 700; padding: 1rem 0; cursor: pointer; }
+  summary::marker, span, a { color: #00658b; }
+  summary:hover, a:hover { color: var(--uai-negro); text-decoration: underline; }
+  span { display: inline-block; width: 8rem; }
+  details p { max-width: 74ch; margin-left: 9rem; line-height: 1.6; }
+  @media(max-width: 680px) {
+    span { width: auto; margin-right: .8rem; }
+    details p { margin-left: 0; }
+  }
+</style>

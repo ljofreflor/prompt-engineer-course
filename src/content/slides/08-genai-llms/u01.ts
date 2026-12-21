@@ -214,7 +214,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
-    kicker: "17:30 · Traducción · Junio de 2014",
+    kicker: "17:30 · Traducción · 3 de junio de 2014",
     title: "Un único resumen debe servir para toda la frase",
     paragraphs: [
       "Traduce una orden con dos montos. El codificador de Cho et al. lee la entrada y la resume en un vector fijo. El decodificador produce la salida a partir del resumen y los pasos anteriores.",
@@ -246,19 +246,18 @@ export const slides: Slide[] = [
     sources: [alineacion, inversion],
   },
   {
-    type: "prose",
-    kicker: "17:40 · 12 de junio de 2017 · Vaswani y colaboradores",
+    type: "image",
+    kicker: "17:40 · Prepublicación del 12 de junio de 2017 · Vaswani y colaboradores",
     title: "Attention Is All You Need",
-    paragraphs: [
-      "El Transformer de traducción usa un codificador y un decodificador. Sustituye la recurrencia por atención entre posiciones y una red aplicada por separado a cada posición.",
-      "La autoatención consulta la misma secuencia. La atención cruzada permite a la salida consultar la entrada. Dibuja ambos lados de la figura 1 con «orden aprobada» y «approved order».",
-    ],
-    reveal: "¿Qué ocurriría si, al entrenar, dejáramos que la posición encargada de predecir «order» leyera esa respuesta?",
+    src: "images/08/u01/rutas-transformer.svg",
+    alt: "De abajo hacia arriba. El codificador procesa «orden aprobada». El decodificador consulta el prefijo «inicio, approved» y la entrada codificada para predecir la próxima pieza.",
+    prompt: "El Transformer sustituye la recurrencia por atención y una red por posición. En este esquema de la figura 1, ¿qué flecha lleva la pista en español a la salida?",
+    caption: "La autoatención consulta la misma secuencia. La atención cruzada consulta la otra. ¿Qué pasaría si la salida ya pudiera ver «order»?",
     sources: [transformer],
   },
   {
     type: "table",
-    kicker: "Figura 1 · Reconstrucción por rutas",
+    kicker: "Figura 1 · El Transformer de traducción",
     title: "Tres consultas conectan las dos secuencias",
     headers: ["Consulta", "En qué busca", "Ejemplo"],
     rows: [
@@ -271,7 +270,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
-    kicker: "Junio y octubre de 2018 · Dos maneras de aprender",
+    kicker: "2018 · GPT, anuncio del 11 de junio · BERT, prepublicación del 11 de octubre",
     title: "Completar un hueco permite ver otra información",
     paragraphs: [
       "GPT reutiliza bloques de decodificador causal para predecir el token siguiente. En «La orden fue…» aún no dispone de la continuación. No usa la atención cruzada de traducción.",
@@ -399,7 +398,7 @@ export const slides: Slide[] = [
   },
   {
     type: "prose",
-    kicker: "18:35 · Volvemos a 2015 para cambiar la unidad de lectura",
+    kicker: "18:35 · Volvemos al 31 de agosto de 2015 para cambiar la unidad de lectura",
     title: "¿Cómo escribirías una palabra fuera del vocabulario?",
     paragraphs: [
       "Defiende una entrada por palabra. Ahora aparece «autoatención» por primera vez. Una subpalabra es una pieza reutilizable que permite formar términos nuevos.",
@@ -560,7 +559,7 @@ export const slides: Slide[] = [
     kicker: "Presupuesto de entrenamiento · Modelo denso",
     title: "Dos planes pueden costar casi lo mismo",
     latex: String.raw`C\approx 6ND`,
-    explanation: "N cuenta los parámetros sin la tabla de entrada y D los tokens de entrenamiento. Se estiman seis operaciones de punto flotante (FLOP) por parámetro y token para avance y retropropagación. En miles de millones, A usa 1 de parámetros y 20 de tokens. B usa 2 y 10. Calcula ambos presupuestos. ¿Implican igual pérdida?",
+    explanation: "N cuenta los parámetros sin la tabla de entrada y D los tokens de entrenamiento. Se estiman seis operaciones de punto flotante (FLOP) por parámetro y token para avance y retropropagación. A combina 1.000 millones de parámetros y 20.000 millones de tokens. B combina 2.000 y 10.000 millones, respectivamente. Calcula ambos presupuestos. ¿Implican igual pérdida?",
     sources: [kaplan, chinchilla],
   },
   {

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="384" viewBox="0 0 656 384" role="img" aria-labelledby="title desc">
+  <title id="title">Tres rutas del Transformer de traducción</title>
+  <desc id="desc">Esquema simplificado de la figura 1 de Vaswani. Leer de abajo hacia arriba. El codificador transforma la frase española. El decodificador consulta su prefijo en inglés y la representación de la frase española. A partir de ambas calcula probabilidades sobre el vocabulario.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#15171a"/>
+    </marker>
+  </defs>
+  <style>
+    text { text-anchor: middle; font: 23px Arial, sans-serif; fill: #15171a; }
+    .titulo { font-size: 25px; font-weight: bold; }
+    .sub { font-size: 21px; fill: #46484b; }
+    .enfasis { font-weight: bold; }
+    .paso { fill: #f3f5f7; stroke: #616365; stroke-width: 1.5; }
+    .atencion { fill: #d9f6fc; stroke: #00799a; stroke-width: 2; }
+    .ruta { fill: none; stroke: #15171a; stroke-width: 3.5; marker-end: url(#flecha); }
+  </style>
+  <text x="146" y="28" class="titulo">Codificador</text>
+  <text x="510" y="28" class="titulo">Decodificador</text>
+  <text x="146" y="351" class="enfasis">orden aprobada</text>
+  <text x="510" y="351" class="enfasis">inicio · approved</text>
+  <text x="146" y="378" class="sub">Entrada + posición</text>
+  <text x="510" y="378" class="sub">Prefijo + posición</text>
+  <rect x="2" y="257" width="288" height="49" rx="5" class="atencion"/>
+  <text x="146" y="289">Autoatención</text>
+  <rect x="2" y="181" width="288" height="49" rx="5" class="paso"/>
+  <text x="146" y="213">Red por posición</text>
+  <text x="146" y="135" class="enfasis">Texto codificado</text>
+  <rect x="366" y="257" width="288" height="49" rx="5" class="atencion"/>
+  <text x="510" y="289">Autoatención causal</text>
+  <rect x="366" y="181" width="288" height="49" rx="5" fill="#00afd8"/>
+  <text x="510" y="213" class="enfasis">Atención cruzada</text>
+  <rect x="366" y="105" width="288" height="49" rx="5" class="paso"/>
+  <text x="510" y="137">Red por posición</text>
+  <text x="510" y="59" class="enfasis">Próximo token</text>
+  <text x="510" y="83" class="sub">¿«order»?</text>
+  <path class="ruta" d="M146 329 V309"/>
+  <path class="ruta" d="M146 256 V233"/>
+  <path class="ruta" d="M146 180 V146"/>
+  <path class="ruta" d="M252 127 H328 V205 H362"/>
+  <path class="ruta" d="M510 329 V309"/>
+  <path class="ruta" d="M510 256 V233"/>
+  <path class="ruta" d="M510 180 V157"/>
+  <path class="ruta" d="M510 104 V88"/>
+</svg>
