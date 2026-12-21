@@ -40,6 +40,8 @@ B. Predicción antes de mover la pista ___. Longitud ___ y comprobación de frec
 
 ## 3 · Del puntaje al presupuesto · 19:15–20:15
 
+P01. Recupera de A las piezas de $10.450 y $10.540. Último prefijo común ___ / primera elección que los separa ___ / etiqueta que permite decidir ___. ¿En qué se diferencia una distribución sobre posiciones de una distribución sobre tokens?
+
 | T y p | Núcleo previsto | Probabilidades y acumuladas | Núcleo observado | Distribución final | Comparación con el máximo |
 |---|---|---|---|---|---|
 | 1 y 0,80 | | | | | |

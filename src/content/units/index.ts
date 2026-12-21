@@ -251,24 +251,24 @@ const units08: UnitContent[] = [
     ],
     blocks: [
       {
-        title: "17:00–18:00 · De la próxima letra a la atención",
+        title: "17:00–18:00 · ¿Qué pista perdió el lector?",
         minutes: 60,
-        body: "Márkov, Shannon y OC-2041 (20 min). Recurrencia, traducción y Transformer (40 min). Predice en solitario, traza las rutas en pareja y deja visible la segunda fila de la máscara. Pausa de 18:00 a 18:15.",
+        body: "Predice una letra y un monto en OC-2041 con las ideas de Márkov y Shannon (20 min). En pareja, prueba guardar una pista, volver a consultarla y combinarla con otras en el Transformer (40 min). Deja escrita tu predicción para la fila 2. Pausa de 18:00 a 18:15.",
       },
       {
-        title: "18:15–19:15 · La fila, el costo y la posición",
+        title: "18:15–19:15 · ¿La pista quedó fuera o pasó inadvertida?",
         minutes: 60,
-        body: "Completa a mano y en Python los 20 min restantes de Attention Is All You Need. En parejas, registra piezas y costo de mil órdenes (A, 15 min) y compara posiciones con las mismas frecuencias de IDs (B, 25 min).",
+        body: "Termina el cálculo de Attention Is All You Need a mano y en Python (20 min). En pareja, mide costo y copia con y sin recorte (A, 15 min). Con la orden completa, mueve la aprobación y justifica dónde la pondrías (B, 25 min).",
       },
       {
-        title: "19:15–20:15 · De la decodificación al presupuesto",
+        title: "19:15–20:15 · ¿Por qué se repite el error?",
         minutes: 60,
-        body: "Predice el núcleo, compara tres configuraciones en pareja y verifica formato y respaldo (C, 40 min). Lee la curva de pérdida y conserva tu hipótesis para dos planes de entrenamiento (20 min). Pausa de 20:15 a 20:30.",
+        body: "Busca la primera pieza que separa el borrador del monto aprobado. En pareja, compara tres reglas de muestreo y audita la respuesta (C, 40 min). Si quisieras entrenar un modelo mejor, ¿aumentarías tamaño o datos? Contrasta dos planes con la curva de pérdida (20 min). Pausa de 20:15 a 20:30.",
       },
       {
-        title: "20:30–21:30 · Decisión y laboratorio integrador",
+        title: "20:30–21:30 · ¿Qué evidencia basta para usar una cifra?",
         minutes: 60,
-        body: "Defiende el reparto de cómputo (15 min). Registra en equipo tres corridas por piloto (20 min), revisa una hipótesis con otro equipo (15 min) y resuelve una orden nueva por tu cuenta (10 min).",
+        body: "Elige qué tamaño de modelo medir primero (15 min). Regresa a tu predicción inicial y registra tres intentos por piloto en equipo (20 min). Pon a prueba una causa del error con otro equipo (15 min). Resuelve una orden nueva sin ayuda (10 min).",
       },
     ],
     readings: [

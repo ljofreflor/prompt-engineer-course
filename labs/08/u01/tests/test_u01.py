@@ -94,6 +94,14 @@ class Secuencia(unittest.TestCase):
         with self.assertRaises(ValueError):
             doc.copiar_total(m.BPE, "es", -1)
 
+    def test_primer_paso_distinto_en_p01(self):
+        for datos in doc.prueba_a().values():
+            piezas = {f["texto"]: f["piezas"] for f in datos["muestras"]}
+            x, y = piezas["$10.450"], piezas["$10.540"]
+            self.assertEqual(x[:4], y[:4])
+            self.assertEqual("".join(x[:4]), "$10.")
+            self.assertEqual((x[4], y[4]), ("4", "5"))
+
     def test_posicion_controlada_y_empate(self):
         variantes = list(doc.variantes())
         self.assertEqual(len(variantes), 3)

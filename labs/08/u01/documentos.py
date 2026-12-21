@@ -55,7 +55,7 @@ def copiar_total(tokenizador, idioma, limite=48):
 
 
 def prueba_a():
-    textos = ["F-018", "07/06/2027", "$10.540", *MONTOS, "180000",
+    textos = ["F-018", "07/06/2027", "$10.450", "$10.540", *MONTOS, "180000",
               "La orden de compra incluyó tóner y papel.", "caché KV y autoatención",
               ORDEN["texto"]]
     informes = {}

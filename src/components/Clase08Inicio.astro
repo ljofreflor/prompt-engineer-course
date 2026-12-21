@@ -45,7 +45,8 @@ if (!resultados || resultados.length !== entregas.length) throw new Error("Revis
 const bloques = [1, 25, 37, 49];
 const atajos = [
   { n: 4, texto: "Ventana" }, { n: 7, texto: "Prefijo" }, { n: 12, texto: "Memoria" },
-  { n: 17, texto: "Attention Is All You Need" }, { n: 26, texto: "Máscara" },
+  { n: 17, texto: "Attention Is All You Need" }, { n: 20, texto: "Consulta, clave y valor" },
+  { n: 26, texto: "Máscara" },
   { n: 34, texto: "Posición" }, { n: 41, texto: "Muestreo" },
   { n: 48, texto: "Escalamiento" }, { n: 52, texto: "Laboratorio" },
 ];
@@ -65,7 +66,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     <div>
       <p class="rotulo">{unit.title}</p>
       <h1>{slides[0].title}</h1>
-      <p class="bajada">Primero anticiparás una letra. Después tendrás que justificar qué monto se aprobó en una orden de compra. ¿Qué parte del texto necesitas conservar para resolver cada problema?</p>
+      <p class="bajada">«La orden fue aprobad_». «El pago fue aprobad_». Si solo ves las últimas dos letras, las frases se parecen demasiado. El mismo problema reaparece cuando un modelo debe distinguir el monto aprobado del subtotal. Sigue la pista desde la primera letra hasta la decisión de pago.</p>
       <nav class="acciones" aria-label="Material de clase">
         <a class="btn" href={clase}>Abrir clase</a>
         <a href={clase + "?lectura"}>Lectura continua</a>

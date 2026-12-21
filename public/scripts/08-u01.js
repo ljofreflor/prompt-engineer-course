@@ -241,12 +241,14 @@
 
     function muestreo() {
       const opcionesBase = [.60, .25, .10, .05];
+      const candidatos = ["A · Primera cifra", "B · Aprobación", "C · Abstención", "D · Prosa"];
+      const anchoBarra = 372;
       const barras = opcionesBase.map((_, i) => {
         const y = 8 + i * 56;
-        texto(svg, 56, y + 31, "ABCD"[i], 26, 800);
-        caja(svg, 100, y, 495, 43);
+        texto(svg, 12, y + 31, candidatos[i], 25, 800, "start");
+        caja(svg, 223, y, anchoBarra, 43);
         return {
-          barra: caja(svg, 100, y, 0, 43, c.primary),
+          barra: caja(svg, 223, y, 0, 43, c.primary),
           masa: texto(svg, 665, y + 30, "", 24, 800),
           suma: texto(svg, 841, y + 30, "", 22),
           marca: texto(svg, 1015, y + 30, "", 22, 800),
@@ -263,7 +265,7 @@
           const entra = acumulado < p;
           if (entra) elegidas.push(prob);
           acumulado += prob;
-          mover(barra).attr("width", 495 * prob / .60).attr("fill", entra ? c.primary : c.gray);
+          mover(barra).attr("width", anchoBarra * prob / .60).attr("fill", entra ? c.primary : c.gray);
           masa.text(fmtPct(prob));
           suma.text("Acum. " + fmtPct(acumulado));
           marca.text(entra ? "Entra" : "Fuera");
