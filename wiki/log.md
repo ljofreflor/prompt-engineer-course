@@ -39,3 +39,5 @@ Append-only. Formato: `## [YYYY-MM-DD] ingest|query|lint | resumen`
 ## [2026-12-22] ingest | 08/U1–U7 · [Revisión curricular](pedagogy/prompt-revision-08-u01.md#revisión-curricular). Primer contraste de consignas de Stanford, NTU, Carnegie Mellon y Princeton con las evidencias de la planificación UAI.
 
 ## [2026-12-22] ingest | 08/U1–U7 · [Doce cursos de once universidades](pedagogy/prompt-revision-08-u01.md#comparación-de-los-12-cursos). El [registro de 84 cruces](../references/referents/curso-08-comparacion-universitaria.csv) distingue temas declarados, ejercicios y evidencia insuficiente.
+
+## [2026-12-22] query | 08/U1–U7 · [Matriz de 36 resultados](pedagogy/prompt-revision-08-u01.md#matriz-de-los-36-resultados) y [decisiones docentes](pedagogy/prompt-revision-08-u01.md#decisiones-para-las-siete-unidades) para 28 h lectivas. Se reprodujo una incompatibilidad de formato al evaluar en U6 las tres salidas simuladas de U5. Los materiales de aula quedan sin cambios.

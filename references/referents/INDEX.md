@@ -47,4 +47,4 @@ Selección docente, diciembre de 2026. Las actividades propuestas son adaptacion
 
 [Curso 08 · Referentes y ejercicios para las siete unidades](curso-08-practicas.md)
 
-[Curso 08 · Comparación de 12 programas universitarios](../../wiki/pedagogy/prompt-revision-08-u01.md#comparación-de-los-12-cursos) · [84 cruces por unidad, con fuentes](curso-08-comparacion-universitaria.csv)
+[Curso 08 · Comparación de 12 programas universitarios](../../wiki/pedagogy/prompt-revision-08-u01.md#comparación-de-los-12-cursos) · [84 cruces por unidad, con fuentes](curso-08-comparacion-universitaria.csv) · [36 resultados y tiempo por bloque](curso-08-resultados-aprendizaje.csv)
