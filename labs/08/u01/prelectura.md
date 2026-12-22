@@ -65,6 +65,18 @@ Empieza con «orden aprobada» y la traducción a medio hacer, «approved ___».
 
 **Segunda lectura.** En el modelo base, cada pila tiene seis capas con parámetros propios (N ×). Cada cabeza puede aprender una combinación diferente. *Feed Forward* transforma el vector de cada posición por separado con la misma red. En el diseño de 2017, *Add & Norm* suma la entrada de cada subcapa a su resultado y normaliza el vector obtenido. «Seis capas» y «seis pasos del ejemplo» son cosas distintas.
 
+#### Dos signos +, dos operaciones que conviene separar
+
+En el esquema **pre-norm** de la clase, empieza por la columna derecha. Señala la fila de «approved». Los símbolos de onda junto a las entradas representan posición. El primer + suma al vector de la pieza una señal de **dónde** aparece. Los + dentro de los bloques tienen otra función. Sigue con un dedo la flecha lateral y con el otro la ruta por *Norm* y *Attention*. Las dos terminan en el mismo +.
+
+- **Ruta lateral.** Llega una copia de la fila original x. Es la conexión residual.
+- **Ruta de cálculo.** *LayerNorm* centra y ajusta la escala de las características de cada fila, con escala y desplazamiento aprendidos. La operación F, atención o red por posición, calcula una actualización de la misma dimensión que x. Por ejemplo, si x = (2, 1) y la actualización es (−0,5, 1), el resultado de la suma es (1,5, 2). Si la actualización es cero, la fila sigue intacta en esa suma.
+- **Orden.** En pre-norm se calcula `x + F(Norm(x))`. En el [Transformer de 2017, §3.1](https://arxiv.org/pdf/1706.03762#page=3) se calcula `Norm(x + F(x))`. En el primero también se normaliza al salir de la pila. Compara los dibujos de [Xiong et al., 2020, figura 1](https://proceedings.mlr.press/v119/xiong20b.html). Aquí omitimos el *dropout*.
+
+**Una predicción en números.** Una cabeza de atención cruzada forma Q a partir de la fila inglesa y K y V a partir de las dos filas españolas, mediante proyecciones aprendidas. Supón que tras comparar Q con ambas K y aplicar *softmax* obtienes pesos (0,9, 0,1). Con V de «orden» = (2, 0) y V de «aprobada» = (0, 4), la mezcla es (1,8, 0,4). Son números de aula. Ese par todavía es un vector. La probabilidad de «order» se obtiene más arriba, después de combinar cabezas, pasar por las restantes operaciones, proyectar al vocabulario y aplicar otro *softmax*. El primero reparte peso entre **posiciones** y el último reparte probabilidad entre **tokens**.
+
+**Comprueba el dibujo.** Cambia «orden aprobada» por «solicitud aprobada» y conserva «approved». ¿Cuál es la primera subcapa de la derecha que podría distinguir las entradas? En la primera capa, la atención causal aún ve el mismo inglés. La atención cruzada ya recibe otras claves y valores del codificador.
+
 **¿Y GPT?** Dibuja el documento y la pregunta al comienzo de una sola secuencia. GPT usa una pila de decodificación causal sin el codificador separado ni la atención cruzada del traductor. El siguiente token puede consultar el documento porque está en el prefijo. Señala dónde quedó el subtotal y dónde la aprobación.
 
 ### 3 · Elegir una continuación

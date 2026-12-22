@@ -53,6 +53,7 @@ export type VizId =
   | "decode-controls"
   | "align-tax"
   | "uai08-translate"
+  | "uai08-arquitectura"
   | "uai08-pairs"
   | "uai08-align"
   | "uai08-pares-costo"

@@ -215,6 +215,15 @@
 .u01 .uai-viz:not([data-listo]) { display: none; }
 .u01 .uai-viz[data-listo] + .u01-estatica { display: none; }
 .u01 .uai-viz svg { width: 100%; height: 224px; }
+.u01 [data-viz="uai08-arquitectura"] svg { height: 314px; }
+.u01 .uai-viz[data-viz="uai08-arquitectura"] button { padding-inline: 12px; }
+.u01 .uai-viz[data-viz="uai08-arquitectura"] output {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .u01 .uai-viz text { font-family: Roboto, sans-serif; }
 .u01 .u01-controles, .u01 .u01-controles [role="group"] {
   display: flex;

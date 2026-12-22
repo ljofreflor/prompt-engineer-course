@@ -601,7 +601,110 @@
       dibujar(0);
     }
 
+    function arquitectura() {
+      // Corte de una capa pre-norm. El mismo mapa sigue visible en todos los pasos.
+      const pasos = [
+        ["Entrar", "¿Qué entra en cada columna?",
+          "Una fila por pieza del texto.",
+          "El ID selecciona un vector.",
+          "Al sumarle una señal de posición,",
+          "«orden aprobada» se distingue de",
+          "«aprobada orden».",
+          "A la derecha ya salió «approved»."],
+        ["Leer", "¿Qué sabe «orden»?",
+          "El codificador lee todo el español.",
+          "Cada posición pregunta por las demás,",
+          "incluida ella misma. Varias cabezas",
+          "hacen sus propias mezclas en paralelo.",
+          "Al final queda una fila por posición.",
+          "¿Qué pasaría con un único resumen?"],
+        ["Tapar", "¿Qué puede ver «approved»?",
+          "La autoatención causal le deja leer",
+          "el inicio y su propia posición.",
+          "Al entrenar, la máscara le oculta",
+          "«order», que es la respuesta buscada.",
+          "Al generar, «order» aún no existe.",
+          "La pregunta sale de esta columna."],
+        ["Cruzar", "¿Qué aporta la izquierda?",
+          "La derecha forma la consulta Q.",
+          "Cada fila del español aporta una",
+          "clave K para comparar y un valor V",
+          "para mezclar según la coincidencia.",
+          "Aquí buscamos la pista «orden».",
+          "¿Qué se pierde al cortar esta flecha?"],
+        ["Transformar", "¿Qué hace la red FFN?",
+          "Dos capas lineales y una activación",
+          "transforman las características de",
+          "cada fila. Se aplica la misma red",
+          "a todas las posiciones de esa capa.",
+          "La atención mezcla entre filas.",
+          "La FFN trabaja dentro de cada fila."],
+        ["Sumar", "¿Por dónde viaja x?",
+          "En cada subcapa, x sigue dos rutas.",
+          "Una copia llega intacta a la suma.",
+          "Otra pasa por Norm y la operación F.",
+          "Norm ajusta la escala dentro de la fila.",
+          "Si F devuelve cero, ¿qué sobrevive?",
+          "Pre-norm    y = x + F(Norm(x))"],
+        ["Elegir", "¿Cómo aparece «order»?",
+          "Tras las capas del decodificador,",
+          "la última fila normalizada pasa por",
+          "una proyección lineal. Da un puntaje",
+          "por cada token del vocabulario.",
+          "Softmax convierte esos puntajes en",
+          "probabilidades. Elegimos y repetimos."],
+      ];
+      svg.attr("viewBox", "0 0 1080 330");
+      const nodos = [
+        [0, 282, "orden aprobada", [0]], [294, 282, "inicio · approved", [0]],
+        [0, 214, "Autoatención", [1, 5]], [294, 214, "Atención causal", [2, 5]],
+        [0, 146, "Red FFN", [4, 5]], [294, 146, "Atención cruzada", [3, 5]],
+        [0, 78, "Norm · memoria", [1, 3]], [294, 78, "Red FFN", [4, 5]],
+        [294, 10, "Norm → Lineal", [6]],
+      ];
+      const cajas = nodos.map(([x, y, nombre]) => {
+        const rect = caja(svg, x, y, 214, 40);
+        texto(svg, x + 107, y + 28, nombre, 23, 700);
+        if (y > 10 && !(x === 0 && y === 78)) {
+          texto(svg, x + 107, y - 5, "↑", 27, 800);
+        }
+        return rect;
+      });
+      texto(svg, 107, 30, "Codificador", 25, 800);
+      texto(svg, 107, 57, "Español", 22);
+      texto(svg, 248, 140, "K, V", 21, 800);
+      texto(svg, 445, 207, "Q", 20, 800);
+      const cruce = svg.append("path").attr("d", "M214 98 H248 V118 M248 147 V166 H289 M279 158 L289 166 L279 174")
+        .attr("fill", "none").attr("stroke-width", 4);
+      const panel = svg.append("g").attr("transform", "translate(550,0)");
+      function dibujar(i) {
+        cajas.forEach((rect, j) => mover(rect).attr("fill", nodos[j][3].includes(i) ? c.primary : c.soft));
+        mover(cruce).attr("stroke", i === 3 ? c.primaryDark : c.negro);
+        const [, titulo, ...filas] = pasos[i];
+        panel.selectAll("*").remove();
+        texto(panel, 0, 36, titulo, 30, 800, "start");
+        if (i === 5) {
+          panel.append("path").attr("d", "M28 98 H432 M57 98 V155 H448 V119 M422 90 L432 98 L422 106 M440 129 L448 119 L456 129")
+            .attr("stroke", c.primaryDark).attr("stroke-width", 4).attr("fill", "none");
+          caja(panel, 86, 74, 118, 48, c.soft);
+          caja(panel, 244, 74, 144, 48, c.primary);
+          texto(panel, 12, 105, "x", 28, 800);
+          texto(panel, 145, 107, "Norm", 25, 700);
+          texto(panel, 316, 107, "F", 26, 800);
+          texto(panel, 448, 108, "⊕", 32, 800);
+          texto(panel, 245, 187, "Copia de x", 22, 700);
+          texto(panel, 0, 226, filas[3], 25, 400, "start");
+          texto(panel, 0, 264, filas[5], 25, 700, "start");
+          texto(panel, 0, 307, filas[4], 25, 400, "start");
+        } else filas.forEach((s, j) => texto(panel, 0, 87 + 43 * j, s, 25, j === 5 ? 700 : 400, "start"));
+        estado.text(titulo + " " + filas.join(" "));
+      }
+      opciones("Seguir las operaciones del Transformer", pasos.map((p, i) => (i + 1) + " · " + p[0]), 0, dibujar);
+      dibujar(0);
+    }
+
     const ejemplos = {
+      "uai08-arquitectura": arquitectura,
       "uai08-translate": traductor,
       "uai08-pairs": pares, "uai08-align": alineacion,
       "uai08-pares-costo": costo, "uai08-bpe": fusiones,

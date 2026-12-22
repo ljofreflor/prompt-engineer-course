@@ -14,6 +14,7 @@ const cho = source("cho2014learning", "Cho et al. (2014)", "fig. 1 y §§2.1–2
 const inversion = source("sutskever2014sequence", "Sutskever et al. (2014)", "§3.3", "https://arxiv.org/abs/1409.3215");
 const alineacion = source("bahdanau2015align", "Bahdanau et al. (2014/15)", "§3, fig. 1", "https://arxiv.org/abs/1409.0473");
 const transformer = source("vaswani2017attention", "Vaswani et al. (2017)", "fig. 1 y §3.2.3", "https://arxiv.org/pdf/1706.03762");
+const preNorm = source("xiong2020layer", "Xiong et al. (2020)", "fig. 1 · pre y post", "https://proceedings.mlr.press/v119/xiong20b.html");
 const cabeza = { ...transformer, locator: "§3.2.1, ec. 1" };
 const posicion = { ...transformer, locator: "§3.5 y tabla 1" };
 const gpt = source("radford2018gpt", "Radford et al. (2018)", "§3.1 y fig. 1", "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf");
@@ -38,7 +39,7 @@ export const lecturasU01 = [
   {
     title: "Artículo central",
     prompt: "Traduce «orden aprobada» en seis pasos. Luego localiza las tres consultas en la figura 1. Calcula una fila con la ecuación 1 y usa la tabla 1 para discutir su costo.",
-    links: [transformer, cabeza, posicion],
+    links: [transformer, preNorm, cabeza, posicion],
   },
   {
     title: "De la letra al estado",
@@ -85,6 +86,7 @@ export type HitoU01 =
   | "lstm"
   | "cho"
   | "bahdanau"
+  | "arquitectura"
   | "transformer"
   | "gpt"
   | "consulta"
@@ -439,17 +441,14 @@ export const slides: Slide[] = [
     sources: [transformer],
   },
   {
-    type: "table",
-    kicker: "Figura 1 · El Transformer de traducción",
-    title: "Tres formas de consultar el texto",
-    headers: ["Dónde", "Qué puede mirar", "Para qué sirve aquí"],
-    rows: [
-      ["Codificador", "Autoatención sobre toda la entrada.", "Relacionar «orden» con «aprobada»."],
-      ["Decodificador", "Autoatención causal sobre la salida escrita.", "Usar «approved» sin ver la respuesta «order»."],
-      ["Decodificador", "Atención cruzada a la entrada codificada.", "Recuperar la pista «orden» en español."],
-    ],
-    caption: "Una cabeza combina información de varias posiciones. Varias cabezas trabajan en paralelo. Si taparas la conexión entre el español y el inglés, ¿qué consulta perderías?",
-    sources: [transformer],
+    type: "viz",
+    hito: "arquitectura",
+    kicker: "Lectura de abajo arriba · Una capa por lado · Variante pre-norm",
+    title: "¿Cómo llega «orden» al decodificador?",
+    viz: "uai08-arquitectura",
+    fallback: "Suma posición a cada vector. Izquierda, autoatención y red por fila sobre el español. Derecha, atención causal a «inicio, approved», atención cruzada (Q del inglés, K y V del español) y red por fila. En cada subcapa se suma x a F(Norm(x)). Tras la normalización final, una proyección y softmax dan probabilidades para elegir, por ejemplo, «order».",
+    caption: "En 2017 se normalizaba tras sumar. Aquí, antes de la atención o la red FFN.",
+    sources: [transformer, preNorm],
   },
   {
     type: "table",
