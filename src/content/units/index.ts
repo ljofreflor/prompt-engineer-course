@@ -253,7 +253,7 @@ const units08: UnitContent[] = [
       {
         title: "17:00–18:00 · ¿Qué pista perdió el lector?",
         minutes: 60,
-        body: "Predice una letra y un monto en OC-2041 con las ideas de Márkov y Shannon (20 min). En pareja, prueba guardar una pista, volver a consultarla y combinarla con otras en el Transformer (40 min). Deja escrita tu predicción para la fila 2. Pausa de 18:00 a 18:15.",
+        body: "Ubica las siete unidades, predice una letra, separa «casa» y justifica un monto en OC-2041 (23 min). En pareja, ajusta un vector, sigue las pistas de «orden aprobada» y dibuja las tres rutas de atención del Transformer (37 min). Deja escrita tu predicción para la fila 2. Pausa de 18:00 a 18:15.",
       },
       {
         title: "18:15–19:15 · ¿La pista quedó fuera o pasó inadvertida?",

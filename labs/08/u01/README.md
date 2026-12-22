@@ -17,8 +17,8 @@ La demostración completa se reproduce con `python3 labs/08/u01/laboratorio.py`.
 
 | Reloj | Añade la etapa a `python3 labs/08/u01/laboratorio.py` | Acción y evidencia |
 |---|---|---|
-| 17:00–17:20 | `inicio` | Cuenta pares, compara las terminaciones y conserva la predicción inicial. |
-| 17:20–18:00 y 18:15–18:35 | `atencion` | Dibuja la máscara, entrega la fila calculada a mano y contrasta tres ejecuciones. |
+| 17:00–17:23 | `inicio` | Cuenta pares, compara las terminaciones y conserva la predicción inicial. |
+| 17:23–18:00 y 18:15–18:35 | `atencion` | Dibuja la máscara, entrega la fila calculada a mano y contrasta tres ejecuciones. |
 | 18:35–18:50 | `a` | Cuenta dígitos, calcula el costo y prueba una copia con y sin recorte. |
 | 18:50–19:15 | `b` | Mueve la misma pista y elige un orden según los aciertos y citas. |
 | 19:15–19:55 | `c` | Calcula el núcleo, evalúa tres configuraciones y audita el JSON. |

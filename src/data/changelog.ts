@@ -22,6 +22,13 @@ export const changelogQuarters: ChangelogQuarter[] = [
       "Compliance L3 en 08–11, ilustraciones D3/GSAP en clase, rúbrica eval-first, casos Chile y scaffold de capstone transversal.",
     items: [
       {
+        date: "2026-12-22",
+        title: "Curso 08 · De los tríos de Márkov a la atención cruzada",
+        detail:
+          "La clase 1 incorpora la tabla de Oneguin, los cortes de «casa», word2vec y una guía para leer el Transformer. Las 99 láminas incluyen 19 actividades interactivas. El laboratorio permite comprobar qué se conserva al cambiar la segmentación.",
+        tags: ["08", "clase 1", "laboratorio"],
+      },
+      {
         date: "2026-12-21",
         title: "Curso 08 · De una letra de Oneguin al monto aprobado en 90 láminas",
         detail:

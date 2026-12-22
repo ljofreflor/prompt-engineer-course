@@ -1,9 +1,22 @@
 # Prompt evolutivo de revisión pedagógica — Curso 08, Unidad 1
 
-Estado: hallazgos de discusión, pendientes de implementación. Fecha: 2026-12-21.
+La primera revisión de U1 se incorporó el 22 de diciembre de 2026. Las recomendaciones sobre U2–U7 siguen en la matriz curricular.
 Fuente de verdad: programa oficial, planificación docente, diapositivas y guion de la clase. No modificar materiales de clase hasta aprobar la pasada.
 
 **[Ir a la revisión curricular de las siete unidades](#revisión-curricular)** · Actualización del 22/12/2026 con [12 cursos](#comparación-de-los-12-cursos) de 11 universidades, [decisiones recomendadas](#decisiones-para-las-siete-unidades) y [36 resultados de aprendizaje](#matriz-de-los-36-resultados). Se conservan las observaciones originales del día 21.
+
+## Cambios de la primera pasada · 22 de diciembre de 2026
+
+El [guion de 99 láminas](../../labs/hours/guiones/08-genai-llms-u01.md) distribuye las cuatro horas en bloques de 60 minutos. Las dos pausas van aparte. La [matriz docente](../synthesis/teach-08-u01.md) conserva los cinco resultados, actividades, evidencias y criterios oficiales.
+
+| Dificultad observada | Intervención proyectada | Comprobación del alumno |
+| --- | --- | --- |
+| Faltaban el curso completo y una transición hacia Finanzas. | 1–2 presentan las siete unidades y la evaluación. 3–9 distinguen clases de letras, letras y tokens. 10–12 trasladan la búsqueda de una pista al pago. | Compara las pruebas para completar una frase y para respaldar un monto. |
+| La tabla de 1913 se podía leer como tabla de transiciones. | 5 reconstruye el primer recuadro de la p. 593. 6 separa los tríos VVV y CCC de la p. 597. | Explica qué suma da 42 y qué división da 10,4 %. |
+| La palabra «casa», los IDs y los vectores parecían intercambiables. | 13–15 muestran cortes e IDs. 16–25 recuperan el horizonte de la tabla y la memoria. 26–29 muestran una actualización y contrastan word2vec con el uso de contexto. | Compara ambas segmentaciones en el [laboratorio](../../labs/08/u01/representaciones.py) e identifica los números inventados. |
+| El diagrama completo ocultaba de dónde llega la información. | 30–34 comparan notas fijas y consultas. 35 traduce en seis pasos. 36 sigue las flechas en pre-norm. 37–45 vuelven al modelo causal y la orden. | Conserva el prefijo «approved» y sustituye «orden» por «solicitud». Identifica la primera subcapa del decodificador que podría distinguirlas. |
+
+El cronograma es una estimación. En el primer ensayo conviene cronometrar el paso de las láminas 26–36 y comprobar si los estudiantes distinguen el peso de atención de la probabilidad de salida antes de pasar a OC-2041. La [guía autónoma](../../labs/08/u01/prelectura.md) contiene el cálculo extendido, la comparación con la figura de 2017 y los artículos sobre composición de subpalabras.
 
 ## Instrucciones acumulativas para próximas pasadas
 1. Comenzar la primera clase presentando y motivando el curso completo: propósito, objetivos, siete unidades, metodología, evaluación, productos y relación con cursos previos. Verificar que esté en las diapositivas proyectadas, no solo en la página de la unidad.
@@ -19,7 +32,7 @@ Fuente de verdad: programa oficial, planificación docente, diapositivas y guion
 11. Auditar 90 láminas por tres pasadas: (a) estructura, motivación, progresión y transiciones; (b) rigor, definiciones y ejemplos; (c) tiempos, ejercicios, carga cognitiva y evaluación. No confundir número de láminas con duración real.
 12. Registrar hallazgos y decisiones abiertas antes de editar; preservar elementos efectivos y no reescribir indiscriminadamente.
 
-## Decisiones abiertas
+## Preguntas de la revisión inicial del 21 de diciembre
 - Abrir con definición general de modelo de lenguaje o construirla desde el experimento de Márkov.
 - Duración de presentación del curso y diagnóstico de prerrequisitos.
 - Puente exacto y posición del caso Finanzas, conservando su valor como caso transversal.
