@@ -11,7 +11,7 @@ Reserva una primera pasada de 35 minutos autónomos, como estimación. Dedica 5 
 - Si observas los pares CV, CC y CV, ¿cuál es la frecuencia de V entre las letras que siguen a C? Comprueba que el denominador cuenta oportunidades y no letras aisladas.
 - Una función Python recibe una lista de probabilidades. ¿Cómo verificarías que suman uno sin comparar decimales con igualdad estricta? Revisa `math.isclose` si lo necesitas.
 - ¿Qué diferencia hay entre un objeto JSON sin la clave `monto`, uno con el valor `null` y uno con el texto `"null"`? Relee la consigna antes de elegir.
-- Abre el capítulo 7 de Jurafsky y Martin y la figura 1 de Vaswani et al. Dibuja las flechas que salen del texto ya leído. Marca cuál volverías a dibujar si tuvieras que producir una pieza todavía desconocida.
+- Abre el capítulo 7 de Jurafsky y Martin. Antes de leer la figura 1 de Vaswani et al., recorre la traducción en seis pasos de la sección 2. Dibuja las flechas que salen del texto ya leído. Marca cuál volverías a dibujar si tuvieras que producir una pieza todavía desconocida.
 - Haz la comprobación de entorno de la guía. En el campo `texto` de [OC-2041](../ordenes/oc-2041.json) localiza dos posibles fechas. Anota el criterio para distinguirlas. No consultes los resultados de la práctica todavía.
 
 El programa tiene 28 horas lectivas en siete sesiones, 92 autónomas y 4 créditos. La línea base de hoy es formativa. Los talleres de U3, U5 y U6 pesan juntos 30 %, la prueba escrita individual 25 %, el proyecto grupal 40 % y la participación 5 %. El programa establece asistencia mínima de 75 % presencial y 60 % híbrida o en línea. Los atrasos mayores a 15 minutos cuentan como inasistencia. Consulta el programa y a la coordinación para el calendario y las normas completas.
@@ -49,6 +49,23 @@ En [Cho et al., 2014, figura 1 y §§2.1–2.3](https://arxiv.org/abs/1406.1078)
 Una cabeza es una operación de consulta y mezcla. La **consulta** describe qué se busca, la **clave** ofrece una señal de coincidencia y el **valor** aporta información para combinar. Una máscara causal excluye posiciones futuras. La función *softmax* transforma los puntajes permitidos en pesos positivos que suman uno. Con dos puntajes iguales, los valores 4 y 8 aportan la mitad cada uno. La salida 6 es una representación intermedia. Faltan capas y la proyección al vocabulario para obtener probabilidades de tokens.
 
 Una ruta directa puede unir dos posiciones distantes en una capa. La atención densa relaciona todos los pares, de modo que duplicar la longitud cuadruplica las celdas de la matriz completa. Durante la generación, la caché conserva claves y valores anteriores para reutilizarlos. Una **ventana de contexto** limita las posiciones disponibles, mientras que el éxito al recuperar una pista dentro de ella es una cuestión experimental. **Prueba** conservar las unidades de entrada, incluidas sus repeticiones, y mover una sola frase. ¿Qué otra explicación queda si una posición falla una sola vez?
+
+#### Cómo leer la figura 1 de *Attention Is All You Need*
+
+Empieza con «orden aprobada» y la traducción a medio hacer, «approved ___». En este dibujo didáctico usamos una palabra por ficha. Sigue primero una sola predicción en la [figura 1, página 3 del artículo](https://arxiv.org/pdf/1706.03762#page=3). Las flechas van de abajo hacia arriba.
+
+| Paso | Dónde mirar | Qué ocurre en el ejemplo |
+| --- | --- | --- |
+| 1 · Preparar | Abajo, *Input Embedding* y *Positional Encoding* | Cada ID permite buscar un vector. Se suma una señal de posición para distinguir el orden de las fichas. |
+| 2 · Leer | Izquierda, *Multi-Head Attention* | «orden» y «aprobada» pueden consultarse mutuamente. El codificador deja dos representaciones disponibles. |
+| 3 · Tapar | Abajo a la derecha, *Outputs (shifted right)* y *Masked Multi-Head Attention* | El decodificador recibe «inicio, approved». Durante el entrenamiento se desplaza el destino una posición y se oculta el futuro. Para acertar «order» no se puede leer «order» de antemano. |
+| 4 · Cruzar | Flechas de izquierda a derecha, hacia la atención intermedia | La consulta sale del lado inglés. Las claves y valores vienen de la fuente española. Tapar esas flechas deja al decodificador sin acceso a la fuente. |
+| 5 · Elegir | Arriba a la derecha, *Linear* y *Softmax* | La última representación del decodificador da un puntaje por token. Se convierten en probabilidades. Una regla de decodificación elige «order» en nuestro ejemplo. |
+| 6 · Repetir | Vuelve al pie derecho | Con «inicio, approved, order» se puede elegir el fin de secuencia. La fuente se conserva. |
+
+**Segunda lectura.** En el modelo base, cada pila tiene seis capas con parámetros propios (N ×). Cada cabeza puede aprender una combinación diferente. *Feed Forward* transforma el vector de cada posición por separado con la misma red. En el diseño de 2017, *Add & Norm* suma la entrada de cada subcapa a su resultado y normaliza el vector obtenido. «Seis capas» y «seis pasos del ejemplo» son cosas distintas.
+
+**¿Y GPT?** Dibuja el documento y la pregunta al comienzo de una sola secuencia. GPT usa una pila de decodificación causal sin el codificador separado ni la atención cruzada del traductor. El siguiente token puede consultar el documento porque está en el prefijo. Señala dónde quedó el subtotal y dónde la aprobación.
 
 ### 3 · Elegir una continuación
 

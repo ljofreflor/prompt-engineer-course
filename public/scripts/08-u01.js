@@ -517,7 +517,92 @@
       dibujar(0);
     }
 
+    // Una misma traducción. El signo ? nunca se proporciona como respuesta al decodificador.
+    function traductor() {
+      const lienzo = svg.append("g");
+      const pasos = [
+        ["1 · Tarea", "Ya escribimos «approved». ¿Qué palabra falta para traducir «orden aprobada»?"],
+        ["2 · Leer", "El codificador combina las dos posiciones. Entrega una representación por posición."],
+        ["3 · Tapar", "La máscara deja ver lo escrito hasta aquí. No deja consultar la respuesta futura."],
+        ["4 · Cruzar", "Desde «approved» se consultan las dos posiciones en español. La mezcla es ilustrativa."],
+        ["5 · Elegir", "La salida asigna probabilidades. Si elegimos «order», vuelve como entrada al paso siguiente."],
+        ["6 · Repetir", "Con «approved order» ya escrito, el modelo puede elegir el símbolo de fin y detenerse."],
+      ];
+      function dibujar(i) {
+        lienzo.selectAll("*").remove();
+        const modulo = (x, y, w, frase, activo = false) => {
+          caja(lienzo, x, y, w, 57, activo ? c.primary : c.soft);
+          texto(lienzo, x + w / 2, y + 38, frase, 26, 800);
+        };
+        const flecha = (x1, y1, x2, y2, peso = 4) => {
+          const angulo = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+          const linea = lienzo.append("line").attr("stroke", c.primaryDark).attr("stroke-width", peso)
+            .attr("x1", x1).attr("y1", y1).attr("x2", x1).attr("y2", y1);
+          mover(linea).attr("x2", x2).attr("y2", y2);
+          lienzo.append("path").attr("d", "M-15,-9 L0,0 L-15,9 Z").attr("fill", c.primaryDark)
+            .attr("transform", "translate("+x2+","+y2+") rotate("+angulo+")");
+        };
+        const rotulo = (x, y, t) => texto(lienzo, x, y, t, 23, 700);
+        if (i === 0) {
+          rotulo(193, 55, "Entrada completa");
+          modulo(23, 82, 340, "orden aprobada");
+          flecha(380, 110, 523, 110);
+          rotulo(693, 55, "Salida escrita");
+          modulo(540, 82, 306, "approved");
+          modulo(863, 82, 178, "?", true);
+          rotulo(952, 179, "Por predecir");
+        } else if (i === 1) {
+          rotulo(160, 38, "Palabra + posición");
+          modulo(10, 60, 300, "1   orden");
+          modulo(10, 151, 300, "2   aprobada");
+          rotulo(542, 38, "Autoatención");
+          rotulo(900, 38, "Entrada codificada");
+          for (const y of [88, 179]) {
+            for (const destino of [88, 179]) flecha(320, y, 748, destino);
+          }
+          modulo(760, 60, 300, "orden en contexto", true);
+          modulo(760, 151, 300, "aprobada en contexto", true);
+        } else if (i === 2) {
+          rotulo(322, 38, "Prefijo inglés que sí puede consultar");
+          modulo(36, 72, 240, "inicio", true);
+          modulo(326, 72, 267, "approved", true);
+          flecha(457, 156, 166, 156);
+          rotulo(306, 202, "Autoatención causal");
+          lienzo.append("path").attr("d","M646,24 V213").attr("stroke",c.negro)
+            .attr("stroke-dasharray","8 8").attr("stroke-width",4);
+          rotulo(854, 38, "Futuro oculto");
+          modulo(718, 72, 277, "?");
+          rotulo(856, 187, "Respuesta por generar");
+        } else if (i === 3) {
+          rotulo(180, 38, "Fuente codificada");
+          modulo(14, 59, 326, "orden en contexto", true);
+          modulo(14, 150, 326, "aprobada en contexto");
+          flecha(350, 88, 703, 123, 11);
+          flecha(350, 178, 703, 139, 3);
+          rotulo(527, 67, "90 %");
+          rotulo(527, 205, "10 %");
+          rotulo(882, 73, "Decodificador");
+          modulo(717, 103, 329, "tras «approved»");
+          rotulo(879, 197, "Atención cruzada");
+        } else {
+          rotulo(196, 39, "Prefijo");
+          modulo(4, 84, 378, i === 4 ? "inicio   approved" : "inicio   approved   order");
+          flecha(393, 113, 478, 113);
+          rotulo(622, 39, "Puntuar y normalizar");
+          modulo(490, 84, 266, "lineal + softmax");
+          flecha(768, 113, 846, 113);
+          rotulo(959, 39, "Elección");
+          modulo(857, 84, 211, i === 4 ? "order" : "fin", true);
+          rotulo(540, 206, i === 4 ? "Nueva traducción parcial  →  approved order" : "Traducción terminada  →  approved order");
+        }
+        estado.text(pasos[i][1]);
+      }
+      opciones("Traducción paso a paso", pasos.map(paso => paso[0]), 0, dibujar);
+      dibujar(0);
+    }
+
     const ejemplos = {
+      "uai08-translate": traductor,
       "uai08-pairs": pares, "uai08-align": alineacion,
       "uai08-pares-costo": costo, "uai08-bpe": fusiones,
       "uai08-window": ventana, "uai08-prefix": prefijo, "uai08-state": memoria,

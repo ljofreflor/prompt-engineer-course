@@ -37,7 +37,7 @@ const practica = source("stanford2025basics", "Tarea 1", "licencia MIT", "https:
 export const lecturasU01 = [
   {
     title: "Artículo central",
-    prompt: "Reconstruye la figura 1 de Attention Is All You Need. Calcula una fila con la ecuación 1 y usa la tabla 1 para discutir su costo.",
+    prompt: "Traduce «orden aprobada» en seis pasos. Luego localiza las tres consultas en la figura 1. Calcula una fila con la ecuación 1 y usa la tabla 1 para discutir su costo.",
     links: [transformer, cabeza, posicion],
   },
   {
@@ -429,27 +429,26 @@ export const slides: Slide[] = [
     sources: [cho, alineacion, inversion],
   },
   {
-    type: "image",
+    type: "viz",
     hito: "transformer",
-    kicker: "17:40 · Prepublicación del 12 de junio de 2017 · Vaswani y colaboradores",
+    kicker: "Vaswani et al. · 12 de junio de 2017 · Del español al inglés",
     title: "Attention Is All You Need",
-    src: "images/08/u01/rutas-transformer.svg",
-    alt: "De abajo hacia arriba. El codificador procesa «orden aprobada». El decodificador consulta el prefijo «inicio, approved» y la entrada codificada para predecir la próxima pieza.",
-    prompt: "Vaswani y colaboradores quitan la recurrencia. En cada capa, las posiciones consultan otras posiciones y una red procesa el resultado en cada una. Sigamos «approved» hasta «order».",
-    caption: "En la autoatención, la pista viene de la misma secuencia. En la atención cruzada viene de la otra. ¿Qué flecha trae «orden» al lado inglés?",
+    viz: "uai08-translate",
+    fallback: "Entrada completa «orden aprobada». El codificador relaciona ambas piezas. El decodificador ve «inicio, approved», consulta la entrada codificada y puntúa posibles continuaciones. Al elegir «order» lo incorpora al prefijo y puede predecir el fin.",
+    caption: "Una palabra por ficha en este ejemplo. Avanza del 1 al 6. ¿En qué paso se consulta el español? ¿Por qué «order» debe estar oculto justo antes de elegirlo?",
     sources: [transformer],
   },
   {
     type: "table",
     kicker: "Figura 1 · El Transformer de traducción",
-    title: "Para predecir «order» se hacen tres consultas",
+    title: "Tres formas de consultar el texto",
     headers: ["Dónde", "Qué puede mirar", "Para qué sirve aquí"],
     rows: [
       ["Codificador", "Autoatención sobre toda la entrada.", "Relacionar «orden» con «aprobada»."],
       ["Decodificador", "Autoatención causal sobre la salida escrita.", "Usar «approved» sin ver la respuesta «order»."],
       ["Decodificador", "Atención cruzada a la entrada codificada.", "Recuperar la pista «orden» en español."],
     ],
-    caption: "Una cabeza es un mecanismo que consulta y combina información. El Transformer usa varias en paralelo. ¿Qué consulta necesita ver la frase española y qué consulta debe ocultar la respuesta inglesa?",
+    caption: "Una cabeza combina información de varias posiciones. Varias cabezas trabajan en paralelo. Si taparas la conexión entre el español y el inglés, ¿qué consulta perderías?",
     sources: [transformer],
   },
   {
