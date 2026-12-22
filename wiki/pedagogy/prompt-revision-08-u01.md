@@ -3,6 +3,8 @@
 Estado: hallazgos de discusión, pendientes de implementación. Fecha: 2026-12-21.
 Fuente de verdad: programa oficial, planificación docente, diapositivas y guion de la clase. No modificar materiales de clase hasta aprobar la pasada.
 
+**[Ir a la revisión curricular de las siete unidades](#revisión-curricular)** · Primer avance del 22/12/2026 con cuatro cursos. Se conservan las observaciones originales del día 21.
+
 ## Instrucciones acumulativas para próximas pasadas
 1. Comenzar la primera clase presentando y motivando el curso completo: propósito, objetivos, siete unidades, metodología, evaluación, productos y relación con cursos previos. Verificar que esté en las diapositivas proyectadas, no solo en la página de la unidad.
 2. Mantener trazabilidad entre cada objetivo oficial, prerrequisitos, explicación, actividad, evidencia de aprendizaje y criterio de logro. No introducir un concepto técnico sustantivo antes de definirlo o comprobarlo como prerrequisito.
@@ -111,3 +113,25 @@ Detectar → localizar láminas y evidencia → formular diagnóstico → contra
 - Medir mejora antes/después con misma rúbrica, más pruebas de comprensión y ensayo cronometrado. Un alumno sintético no prueba aprendizaje real ni garantiza calidad de aula.
 - Conservar títulos informativos, frases enigmáticas como subtítulos cuando aporten, y estética artística de pollitos. No penalizar originalidad por no parecerse a cursos externos.
 - Estado: propuesta de rúbrica documentada; puntuaciones de las 90 láminas aún no calculadas ni validadas.
+
+## Revisión curricular
+
+**Curso 08 · Magíster en Inteligencia Artificial UAI · Consulta del 22 de diciembre de 2026**
+
+La pregunta que organiza la comparación es qué evidencia debe producir un equipo para defender la elección de un modelo que extraiga **folio, fecha y monto** de documentos en español. Si falta un dato, el equipo debe poder justificar «no verificable». Esta tarea de la [planificación docente](../../programs/08_GenAI_y_LLMs_planificacion.md) permite comparar técnicas muy distintas con el mismo criterio de éxito.
+
+### Alcance y método
+
+- Tomé como referencia los 11 objetivos específicos y los 36 resultados de las siete unidades del [programa oficial](../../programs/08_GenAI_y_LLMs.docx), en el orden de su [versión estructurada](../../src/data/programs/08-genai-llms.json). Distingo lo prescrito, lo planificado para 2027 y lo que propongo revisar. Una actividad planificada aún requiere comprobación en aula.
+- Cada curso cuenta una vez por código y edición. Consulté calendarios, consignas y políticas de evaluación de los equipos docentes. Una lectura aislada, un título promocional o una mención a «IA» no acreditan una competencia. Las referencias previas a Vanderbilt y DeepLearning.AI quedan como contexto de enseñanza de prompts.
+- La restricción local es **7 × 240 minutos lectivos**, con dos pausas de 15 minutos aparte por jornada y 92 horas autónomas en total. Los porcentajes de calificación indican qué se evalúa. Para estimar el tiempo práctico hacen falta minutos por actividad.
+- Los enlaces permiten comprobar el hallazgo en el original. En ausencia de licencia explícita para un recurso, la propuesta es enlazarlo y construir un ejercicio propio con datos sintéticos. Las decisiones quedan para revisión docente.
+
+### Cuatro contrastes para orientar la revisión
+
+| Evidencia externa | Consecuencia para el curso 08 |
+| --- | --- |
+| [Stanford CS336, primavera de 2025](https://cs336.stanford.edu/spring2025/) pide implementar un tokenizador y un Transformer en la tarea 1. Reserva el ajuste de una ley de escala para la tarea 3. | **U1.** Separar dos evidencias. El estudiante primero explica una salida token a token y después interpreta una curva de pérdida con presupuesto fijo. Implementar el modelo entero consumiría el tiempo de ambas actividades. |
+| [National Taiwan University, primavera de 2024](https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php) distingue el ajuste de un LLM (HW5), el aprendizaje de preferencias (HW6) y el ajuste de Stable Diffusion (HW10). | **U2 → U3 → U7.** Distinguir explicar por qué cambió una respuesta, intervenir sobre pesos y controlar una imagen. Solo la segunda requiere que el grupo entrene un adaptador en el curso 08. |
+| [Carnegie Mellon 11-868, primavera de 2024](https://llmsystem.github.io/llmsystem2024spring/docs/Syllabus/) reúne cuantización y ajuste eficiente la semana del 11 de marzo. El [proyecto](https://llmsystem.github.io/llmsystem2024spring/docs/Projects/) exige explicitar carga de trabajo e infraestructura. | **U3 → U4 → U5.** Registrar desde el taller 1 el modelo, la precisión y el equipo. En U4 estimar el costo para un volumen declarado y en U5 volver a calcularlo con latencias medidas. |
+| [Princeton COS 597G, otoño de 2022](https://www.cs.princeton.edu/courses/archive/fall22/cos597G/) permite entrenar o evaluar mediante prompts. El proyecto pesa 40 % e incluye propuesta y artículo final. | **U6 → U7.** El proyecto UAI también pesa 40 %. Pedir que cada equipo explicite antes de ver la prueba reservada qué resultado lo llevaría a cambiar su recomendación. Recuperar ese compromiso en la defensa. |

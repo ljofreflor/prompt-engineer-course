@@ -35,3 +35,5 @@ Append-only. Formato: `## [YYYY-MM-DD] ingest|query|lint | resumen`
 ## [2026-12-21] query | 08/U1 · [Reconstrucción en 90 láminas](synthesis/acid-08-u01.md). El [guion](../labs/hours/guiones/08-genai-llms-u01.md) articula 20 tramos y 14 experimentos con los [cinco resultados](synthesis/teach-08-u01.md). El índice permite buscar por número, título, autor o año.
 
 ## [2026-12-21] ingest | 08/U1 · [Márkov, traducción de 2006](https://doi.org/10.1017/S0269889706001074), pp. 594 y 596. La lámina 4 y el [laboratorio](../labs/08/u01/README.md) distinguen el recuento de cinco pares de los 19.999 pares del estudio.
+
+## [2026-12-22] ingest | 08/U1–U7 · [Revisión curricular](pedagogy/prompt-revision-08-u01.md#revisión-curricular). Primer contraste de consignas de Stanford, NTU, Carnegie Mellon y Princeton con las evidencias de la planificación UAI.

@@ -53,6 +53,7 @@ Catálogo de páginas. Una línea por entrada. Operaciones: ver schema en `AGENT
 | Página | Categoría | Una línea |
 |--------|-----------|-----------|
 | [pedagogy/authoring-08.md](pedagogy/authoring-08.md) | pedagogy | Assertion-evidence, beats TED, presentación≠wiki |
+| [pedagogy/prompt-revision-08-u01.md](pedagogy/prompt-revision-08-u01.md#revisión-curricular) | pedagogy | Curso 08 · Revisión curricular y contraste universitario de las siete unidades |
 | [pedagogy/reveal-chrome.md](pedagogy/reveal-chrome.md) | pedagogy | Lecciones UAI / proyección |
 | [pedagogy/prompt-editor-clase.md](pedagogy/prompt-editor-clase.md) | pedagogy | Prompt público (Plexor+SAGE+Winkel) para editar clase |
 
