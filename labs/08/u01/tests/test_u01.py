@@ -16,6 +16,7 @@ import documentos as doc
 import laboratorio as lab
 import mecanismos as m
 import modelo_local
+import representaciones as r
 
 
 class Secuencia(unittest.TestCase):
@@ -40,6 +41,30 @@ class Secuencia(unittest.TestCase):
         self.assertAlmostEqual(libro["p_vocal"], 0.4319)
         self.assertAlmostEqual(libro["p_vocal_tras_c"], 0.663, places=3)
         self.assertAlmostEqual(libro["p_vocal_tras_v"], 0.128, places=3)
+
+        self.assertAlmostEqual(libro["p_vocal_tras_vv"], 115 / 1104)
+        self.assertAlmostEqual(libro["p_c_tras_cc"], 505 / 3827)
+
+    def test_invarianza_y_contraejemplo(self):
+        for muestra in r.MUESTRA["ejemplos"]:
+            self.assertEqual(r.g(*muestra["piezas"]), muestra["texto"])
+            self.assertEqual(len(muestra["ids"]), len(muestra["piezas"]))
+        for piezas in [("c", "asa"), ("casa", ""), ("", "casa"), ("ca", "sa")]:
+            self.assertEqual(r.g(*piezas), "casa")
+            self.assertEqual(r.canonica(*piezas), [66, 5643])
+        self.assertEqual(r.canonica(" ", "casa"), [10859])
+        self.assertEqual(r.canonica("Casa"), [72701])
+        a, b = r.comparar()
+        self.assertEqual(a["ids_juntos"], b["ids_juntos"])
+        self.assertNotEqual(a["ids_separados"], b["ids_separados"])
+        self.assertNotEqual(a["suma_de_aula"], b["suma_de_aula"])
+
+    def test_aprendizaje_de_una_fila(self):
+        inicial, primera, segunda = r.aprendizaje(2)
+        self.assertEqual(primera["fila"], (0.5, -0.5))
+        self.assertAlmostEqual(primera["p_azul"], 0.731059, places=6)
+        self.assertLess(segunda["perdida"], primera["perdida"])
+        self.assertLess(primera["perdida"], inicial["perdida"])
 
     def test_control_cambia_una_cifra_completa(self):
         a, b = lab.apertura()["reconstrucciones"]

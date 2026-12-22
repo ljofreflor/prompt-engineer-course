@@ -7,6 +7,8 @@ const archivos = [
   "runs/u01-decode-lmstudio-gemma4.json",
   "u01/README.md",
   "u01/prelectura.md",
+  "u01/representaciones.py",
+  "u01/casa.json",
   "u01/hoja.md",
   "u01/clase1.ipynb",
   "u01/pilotos.json",

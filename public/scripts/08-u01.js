@@ -632,7 +632,7 @@
           "para mezclar según la coincidencia.",
           "Aquí buscamos la pista «orden».",
           "¿Qué se pierde al cortar esta flecha?"],
-        ["Transformar", "¿Qué hace la red FFN?",
+        ["Transformar", "FFN · Red por posición",
           "Dos capas lineales y una activación",
           "transforman las características de",
           "cada fila. Se aplica la misma red",
@@ -703,7 +703,92 @@
       dibujar(0);
     }
 
+    function conteo() {
+      const filas = [[6, 8, 11, 11, 13], [12, 11, 7, 7, 5], [6, 6, 6, 7, 13],
+        [8, 10, 11, 9, 4], [10, 11, 5, 10, 8]];
+      const tabla = filas.map(f => [...f, d3.sum(f)]);
+      tabla.push([...d3.transpose(filas).map(f => d3.sum(f)), 15]);
+      const pistas = [
+        ["Cada punto es una letra.", "Se ordenan en 10 filas de 10.", "Las columnas 1 y 6 reúnen", "20 letras. Seis son vocales."],
+        ["Una columna de la tabla", "resume 100 letras del libro.", "6 + 12 + 6 + 8 + 10 = 42", "vocales en las primeras 100."],
+        ["42 + 46 + 40 + 44 + 43", "= 215 vocales en 500 letras.", "Márkov restó 200 al total.", "Por eso anotó 15 abajo."],
+      ];
+      function dibujar(i) {
+        svg.selectAll("*").remove();
+        for (let j = 0; j < 100; j++) {
+          const par = [0, 5].includes(j % 10);
+          caja(svg, 8 + (j % 10) * 23, 6 + Math.floor(j / 10) * 22, 16, 16, i === 0 && par ? c.primary : c.border);
+        }
+        tabla.forEach((fila, r) => {
+          texto(svg, 322, 29 + 36 * r, r === 5 ? "Total" : (r + 1) + " y " + (r + 6), 21, 700, "end");
+          fila.forEach((n, k) => {
+            const activo = i === 0 ? r === 0 && k === 0 : i === 1 ? k === 0 : r === 5;
+            const x = 335 + k * 53, y = 5 + r * 36;
+            caja(svg, x, y, 50, 33, activo ? c.primary : c.soft);
+            texto(svg, x + 25, y + 25, n, 23, r === 5 || k === 5 ? 800 : 400);
+          });
+        });
+        pistas[i].forEach((t, k) => texto(svg, 693, 46 + 47 * k, t, 25, k === 2 ? 800 : 400, "start"));
+        estado.text(["Cada fila cuenta vocales en un par de columnas del cuadrado.", "El 42 cuenta vocales. ¿Nos dice cuántas se siguieron una a otra?", "Cuarenta tablas de 500 letras cubren las 20.000 de la muestra."][i]);
+      }
+      opciones("Reconstruye la primera tabla", ["1 · Una casilla", "2 · Cien letras", "3 · Quinientas letras"], 0, dibujar);
+      dibujar(0);
+    }
+
+    function casa() {
+      const muestras = JSON.parse(host.dataset.muestras).slice(0, 8);
+      const marca = s => s.replaceAll(" ", "▁");
+      function dibujar(i) {
+        svg.selectAll("*").remove();
+        const { texto: cadena, piezas, ids } = muestras[i];
+        texto(svg, 540, 44, "«" + marca(cadena) + "»", 32, 700);
+        const anchoPieza = Math.min(232, 895 / piezas.length);
+        texto(svg, 145, 113, "Pieza", 26, 700, "end");
+        texto(svg, 145, 190, "ID", 26, 700, "end");
+        piezas.forEach((p, j) => {
+          const x = 164 + j * anchoPieza;
+          caja(svg, x, 68, anchoPieza - 8, 65, c.primary);
+          caja(svg, x, 145, anchoPieza - 8, 65);
+          texto(svg, x + anchoPieza / 2 - 4, 111, marca(p), 29, 700);
+          texto(svg, x + anchoPieza / 2 - 4, 188, ids[j], 29, 700);
+        });
+        estado.text(piezas.length + (piezas.length === 1 ? " token" : " tokens") + " · " +
+          piezas.map((p, j) => marca(p) + " → " + ids[j]).join("  ·  "));
+      }
+      opciones("Texto que se tokeniza", ["casa", "Casa", "▁casa", "casas", "casita", "Mi casa…", "La orden…", "El pago…"], 0, dibujar);
+      dibujar(0);
+    }
+
+    function aprender() {
+      function dibujar(n) {
+        svg.selectAll("*").remove();
+        // Modelo de dos salidas. Logits = fila, tasa 1, objetivo «azul».
+        let x = 0;
+        for (let j = 0; j < n; j++) x += 1 - 1 / (1 + Math.exp(-2 * x));
+        const p = 1 / (1 + Math.exp(-2 * x));
+        texto(svg, 202, 43, "Fila de «▁casa»", 28, 700);
+        caja(svg, 24, 66, 355, 82);
+        texto(svg, 202, 118, "(" + numero(x) + " , " + numero(-x) + ")", 34, 800);
+        texto(svg, 202, 197, "Objetivo observado · azul", 24);
+        texto(svg, 427, 116, "→", 48, 700);
+        texto(svg, 762, 43, "Probabilidad de la palabra siguiente", 27, 700);
+        [p, 1 - p].forEach((v, j) => {
+          const y = 72 + j * 73;
+          texto(svg, 535, y + 34, j ? "gris" : "azul", 25, 700);
+          caja(svg, 599, y, 340, 48);
+          mover(caja(svg, 599, y, 0, 48, c.primary)).attr("width", v * 340);
+          texto(svg, 1007, y + 34, fmtPct(v), 25, 700);
+        });
+        estado.text("Paso " + n + " · Pérdida = −ln P(azul) = " + numero(-Math.log(p), 3) + ". ¿Qué cambiaría si el ejemplo dijera «gris»?");
+      }
+      opciones("Repetir el mismo ejemplo de entrenamiento", ["Antes", "1 actualización", "2 actualizaciones", "3 actualizaciones"], 0, dibujar);
+      dibujar(0);
+    }
+
     const ejemplos = {
+      "uai08-aprender": aprender,
+      "uai08-casa": casa,
+      "uai08-conteo": conteo,
       "uai08-arquitectura": arquitectura,
       "uai08-translate": traductor,
       "uai08-pairs": pares, "uai08-align": alineacion,

@@ -4,6 +4,17 @@ const source = (key: string, label: string, locator: string, url: string): Slide
   ({ key, label, locator, url });
 const markov = source("markov1913onegin", "Márkov (1913)", "trad. de 2006, pp. 591, 594 y 596", "https://doi.org/10.1017/S0269889706001074");
 const recuento = { ...markov, locator: "traducción de 2006, pp. 594 y 596 · PDF", url: "https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6" };
+const tablaMarkov = { ...markov, locator: "pp. 592–593 · tabla 1", url: recuento.url.replace("#page=6", "#page=3") };
+const triples = { ...markov, locator: "p. 597 · VVV y CCC", url: recuento.url.replace("#page=6", "#page=7") };
+const conteos = source("kneser1995improved", "Kneser y Ney (1995)", "respaldo", "https://doi.org/10.1109/ICASSP.1995.479394");
+const word2vec = source("mikolov2013efficient", "Mikolov et al. (2013)", "fig. 1 · word2vec", "https://arxiv.org/abs/1301.3781");
+const glove = source("pennington2014glove", "Pennington et al. (2014)", "§3 · GloVe", "https://aclanthology.org/D14-1162/");
+const tiktoken = source("openaitiktoken", "OpenAI · tiktoken", "o200k_base · 0.14.0", "https://github.com/openai/tiktoken");
+const regularizar = source("kudo2018subword", "Kudo (2018)", "§3", "https://aclanthology.org/P18-1007/");
+const dropout = source("provilkov2020dropout", "Provilkov et al. (2020)", "BPE-Dropout", "https://aclanthology.org/2020.acl-main.170/");
+const consistencia = source("wang2021multi", "Wang et al. (2021)", "consistencia entre vistas", "https://aclanthology.org/2021.naacl-main.40/");
+const composicion = source("chai2024falling", "Chai et al. (2024)", "fig. 1", "https://aclanthology.org/2024.findings-emnlp.86/");
+const geometria = source("peng2025compositionality", "Peng et al. (2025)", "fig. 1 y §3", "https://aclanthology.org/2025.emnlp-main.1146/");
 const shannon = source("shannon1948communication", "Shannon (1948)", "§3", "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf");
 const lectores = source("shannon1951prediction", "Shannon (1951)", "§3", "https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf");
 const elman = source("elman1990time", "Elman (1990)", "resumen", "https://doi.org/10.1207/s15516709cog1402_1");
@@ -44,7 +55,17 @@ export const lecturasU01 = [
   {
     title: "De la letra al estado",
     prompt: "Con las páginas 594 y 596, compara la frecuencia de vocales en el texto y después de otra vocal. ¿Qué problema distinto plantea Shannon a sus lectores?",
-    links: [markov, recuento, shannon, lectores, elman, lstm, historiaLSTM, bengio],
+    links: [markov, tablaMarkov, recuento, triples, shannon, lectores, conteos, elman, lstm, historiaLSTM],
+  },
+  {
+    title: "De una pieza a un vector",
+    prompt: "Compara «casa» y « casa». ¿Qué controla el tokenizador y qué aprende el modelo? Dibuja los objetivos de CBOW y skip-gram.",
+    links: [bengio, word2vec, glove, bpe, tiktoken],
+  },
+  {
+    title: "¿Qué se conserva cuando cambia la segmentación?",
+    prompt: "Compara «c | asa» y «ca | sa». Distingue reconstrucción del texto, parecido de vectores y estabilidad de la predicción. ¿Cuál de las tres mide cada trabajo?",
+    links: [regularizar, dropout, consistencia, composicion, geometria],
   },
   {
     title: "Dos secuencias, tres consultas",
@@ -76,6 +97,13 @@ export const lecturasU01 = [
 // El índice de la unidad, la cronología y el guion enlazan por tema, aunque cambie el número.
 export type HitoU01 =
   | "inicio"
+  | "curso"
+  | "tabla"
+  | "casa"
+  | "invarianza"
+  | "embedding"
+  | "aprender"
+  | "word2vec"
   | "pares"
   | "genero"
   | "ventana"
@@ -142,6 +170,19 @@ export const slides: Slide[] = [
     sources: [markov],
   },
   {
+    type: "table",
+    hito: "curso",
+    kicker: "Curso 08 · Siete unidades · ¿Confiarías un pago a un modelo de lenguaje?",
+    title: "De una predicción a una decisión con evidencia",
+    headers: ["Unidades", "Pregunta del equipo", "Producto"],
+    rows: [
+      ["1 y 2", "¿Cómo genera y cómo aprende a seguir instrucciones?", "Extraer folio, fecha y monto. Registrar errores."],
+      ["3 y 4", "¿Adaptar el modelo? ¿Abierto o cerrado?", "Comparar alternativas y justificar la elección."],
+      ["5, 6 y 7", "¿Cuánto tarda y cuesta? ¿Falla con un escaneo?", "Medir, evaluar riesgos y defender el proyecto."],
+    ],
+    caption: "Usaremos Python y probabilidad en parejas. Talleres 30 %, escrita individual 25 %, proyecto 40 % y participación 5 %. Empecemos con una sola apuesta. Tras C, ¿cuándo elegirías V?",
+  },
+  {
     type: "prose",
     kicker: "23 de enero de 1913 · San Petersburgo · Andréi Márkov",
     title: "¿Sirve conocer la letra anterior?",
@@ -167,22 +208,32 @@ export const slides: Slide[] = [
     sources: [markov],
   },
   {
+    type: "viz",
+    hito: "tabla",
+    kicker: "1913 · Primera de las 40 tablas de Eugenio Oneguin · Página 593",
+    title: "¿Qué cuenta el 6 de la esquina?",
+    viz: "uai08-conteo",
+    fallback: "Por cada 100 letras, Márkov forma un cuadrado de 10 × 10. Cuenta vocales en las columnas 1 y 6, luego 2 y 7, y así sucesivamente. El primer grupo tiene 6. Al sumar los cinco obtiene 42. Las cinco centenas tienen 42, 46, 40, 44 y 43. El 15 impreso equivale a 215 menos 200.",
+    caption: "Los puntos indican posiciones. Para saber cuántas vocales siguieron a otra vocal necesitamos volver al texto y contar pares consecutivos.",
+    sources: [tablaMarkov],
+  },
+  {
     type: "table",
-    kicker: "1913 · Del recuento a una predicción de primer orden",
-    title: "En Oneguin, ¿qué ganas al mirar una letra atrás?",
-    headers: ["Muestra", "Vocales en total", "Vocal tras C", "Vocal tras V"],
+    kicker: "1913 · De las frecuencias de la página 594 a los tríos de la página 597",
+    title: "¿Cuánto cambia la apuesta al mirar atrás?",
+    headers: ["Historia conocida", "Recuento de Márkov", "Frecuencia estimada de vocal"],
     rows: [
-      ["ПРАВИЛ", "2 de 6", "2 de 3", "0 de 2"],
-      ["АИПРВЛ · reordenada", "2 de 6", "0 de 3", "1 de 2"],
-      ["Márkov · 20.000 letras", "43,19 %", "≈ 66,3 %", "≈ 12,8 %"],
+      ["Ninguna", "8.638 vocales entre 20.000 letras", "43,19 %"],
+      ["Una clase", "7.534 CV y 1.104 VV", "Tras C ≈ 66,3 %. Tras V ≈ 12,8 %."],
+      ["Dos clases", "115 VVV y 505 CCC", "Tras VV ≈ 10,4 %. Tras CC ≈ 86,8 %."],
     ],
-    caption: "Un modelo de primer orden usa solo la clase anterior para predecir la siguiente. En el texto de Márkov, sin esa pista conviene apostar por consonante. Acabas de leer una C. ¿Cambiarías tu apuesta? ¿Sabes ya qué letra escribir?",
-    sources: [recuento],
+    caption: "Para VV divide 115 por 1.104. Para CC, resta de 1 la fracción 505/3.827. Márkov estudió dependencias entre clases. ¿Podrías distinguir las vocales A y O con esa clasificación?",
+    sources: [recuento, triples],
   },
   {
     type: "image",
     hito: "genero",
-    kicker: "17:05 · Pollito en pana",
+    kicker: "17:07 · Pollito en pana · Ejemplo de aula",
     title: "¿Qué vocal sigue a «ad»?",
     src: "images/08/u01/01-ventana-trigrama.png",
     alt: "«La orden fue aprobad_» y «El pago fue aprobad_». El marco rojo encierra la a y la d. El pollito duda entre las fichas a y o para completar la tercera casilla.",
@@ -193,13 +244,13 @@ export const slides: Slide[] = [
   {
     type: "table",
     kicker: "1948 y 1951 · Dos experimentos de Shannon",
-    title: "Generar una muestra y adivinar una letra son tareas distintas",
+    title: "¿Quién dijo que había que predecir letras?",
     headers: ["Experimento", "Qué se hace", "Qué se aprende"],
     rows: [
-      ["Julio de 1948", "Se genera texto con frecuencias del inglés.", "Con más contexto, las muestras imitan secuencias más largas."],
+      ["Julio de 1948", "Shannon genera muestras con letras y luego con palabras.", "Con más contexto, las muestras imitan secuencias más largas."],
       ["Enero de 1951", "Una persona adivina la letra siguiente.", "Los intentos revelan cuánto puede anticipar el lector."],
     ],
-    caption: "Podemos generar texto sorteando una letra según las frecuencias de una tabla. El lector además conoce el idioma. ¿Le basta la terminación «ad» para elegir entre A y O?",
+    caption: "Un carácter es un signo como «a». Un token es la unidad que el modelo trata como una pieza. Puede ser una letra, una palabra o parte de ella. En 1948 ya coexistían varias elecciones. Probemos primero con letras.",
     sources: [shannon, lectores],
   },
   {
@@ -209,7 +260,7 @@ export const slides: Slide[] = [
     title: "¿Cuántas letras necesitas para elegir A u O?",
     viz: "uai08-window",
     fallback: "Dos letras → «ad» en ambos casos. Siete → «aprobad» en ambos. Entrada completa → «La orden fue aprobad» y «El pago fue aprobad». Compara las dos continuaciones sin tapar el sujeto.",
-    caption: "Un modelo de lenguaje asigna probabilidades a las continuaciones. Un trigrama de letras usa las dos anteriores para predecir la tercera. Amplía la ventana. ¿Qué palabra permite elegir la terminación? Busca ahora una pista igual de decisiva en una orden de compra.",
+    caption: "Un modelo de lenguaje asigna probabilidades a las continuaciones. Un trigrama de letras usa las dos anteriores para predecir la tercera. La concordancia depende de un sustantivo anterior. Para completar «Monto aprobado: $___», ¿qué línea anterior necesitarías leer?",
     sources: [shannon, lectores],
   },
   {
@@ -255,6 +306,35 @@ export const slides: Slide[] = [
     sources: [tokens],
   },
   {
+    type: "image",
+    kicker: "De letras a palabras y subpalabras · Tres vocabularios posibles",
+    title: "¿Cuántas piezas tiene «casa»?",
+    src: "images/08/u01/07-cajas-casa.png",
+    alt: "El pollito señala tres estantes. Arriba están c, a, s y a. En el centro c y asa. Abajo casa en una pieza.",
+    prompt: "Lee cada fila de izquierda a derecha. ¿Cuál requiere menos pasos? ¿Qué harías si llega «casita» y falta esa palabra?",
+    caption: "Las tres filas reconstruyen «casa». Las piezas disponibles dependen del vocabulario. Probemos uno real.",
+    sources: [bpe, tiktoken],
+  },
+  {
+    type: "viz",
+    hito: "casa",
+    kicker: "o200k_base · Medición con tiktoken · La raya baja ▁ indica espacio",
+    title: "La misma palabra puede ocupar uno o dos tokens",
+    viz: "uai08-casa",
+    fallback: "«casa» → c | asa → [66, 5643]. «Casa» → [72701]. «▁casa» → [10859]. «casas» → cas | as. En «La orden fue aprobada» el final es ▁aprob | ada. En «El pago fue aprobado» la última pieza es ▁aprobado.",
+    caption: "Un ID es una etiqueta entera. La distancia entre dos IDs no mide parecido. Cambia el espacio, la mayúscula y el plural. ¿En qué pieza se decide el género en las dos frases?",
+    sources: [tiktoken],
+  },
+  {
+    type: "equation",
+    hito: "invarianza",
+    kicker: "Invarianza ante la segmentación · g concatena en orden · ε es el texto vacío",
+    title: "¿Qué podemos garantizar al volver a unir?",
+    latex: String.raw`g(\text{c},\text{asa})=g(\text{casa},\varepsilon)=g(\varepsilon,\text{casa})=\text{casa}`,
+    explanation: "Unir antes de tokenizar da siempre [66, 5643] con esta codificación. Si tokenizas «ca» y «sa» por separado, obtienes [3743, 4578]. Ambas listas reconstruyen «casa». Un espacio sí cambia el texto. ¿Qué se conserva al separar un monto?",
+    sources: [tiktoken, consistencia],
+  },
+  {
     type: "viz",
     hito: "prefijo",
     kicker: "OC-2041 · Sigue la primera diferencia",
@@ -274,8 +354,8 @@ export const slides: Slide[] = [
       { label: "Mismo final", before: "para las resmas y, tras revisar el tóner, el subtotal y el IVA, el monto aprobado ", focus: "fue $", after: "___" },
     ],
     paragraphs: ["En esta reconstrucción solo cambiamos el importe inicial. El trigrama usa los dos tokens anteriores, aquí el espacio y el signo $. ¿Podrá preferir una cifra distinta para cada historia?"],
-    reveal: "En ambas historias consulta la misma fila de su tabla de frecuencias. Contemos qué información quedó en esa fila.",
-    sources: [shannon],
+    reveal: "Consulta la misma fila. Con 1.000 tokens hay un millón de pares posibles. Si un par nunca apareció, podemos recurrir a una historia más corta. La pista lejana sigue fuera.",
+    sources: [shannon, conteos],
   },
   {
     type: "table",
@@ -327,7 +407,7 @@ export const slides: Slide[] = [
   {
     type: "image",
     hito: "estado",
-    kicker: "17:20 · De la ventana al estado",
+    kicker: "17:23 · De la ventana al estado",
     title: "¿Qué guardarías si solo pudieras leer una vez?",
     src: "images/08/u01/02-maleta-recurrencia.png",
     alt: "El aprendiz azul lleva una maleta que primero muestra una estrella y después otras figuras.",
@@ -370,13 +450,63 @@ export const slides: Slide[] = [
       "En una LSTM con compuerta de olvido, esta regula qué parte del estado permanece. La entrada regula el aporte nuevo. Aquí redondeamos las compuertas para hacer cuentas.",
       "Si la salida muestra poco de la celda, ¿se ha perdido necesariamente el dato?",
     ],
-    reveal: "Puede seguir guardado. Conservar una pista y poder usarla al responder son problemas distintos. Probemos a traducir con una sola nota.",
+    reveal: "Puede seguir guardado. Conservar una pista y poder usarla al responder son problemas distintos. ¿Qué números recibe la red cuando lee «casa»?",
     sources: [historiaLSTM],
+  },
+  {
+    type: "prose",
+    hito: "embedding",
+    kicker: "2003 · Bengio et al. · Representaciones distribuidas",
+    title: "¿Qué hay en la fila 10859?",
+    examples: [
+      { label: "Tokenizador", before: "«▁casa» → ", focus: "10859" },
+      { label: "Tabla de aula", before: "Fila 10859 → ", focus: "(0,2  ·  −0,7  ·  0,4)" },
+    ],
+    paragraphs: [
+      "Un embedding de entrada es el vector que el modelo aprende para un token. El ID indica qué fila leer. Las coordenadas son parámetros del modelo. Aquí inventamos tres para poder verlos.",
+      "Con 50.000 filas de 768 números, ¿cuántos parámetros habría en esa tabla?",
+    ],
+    reveal: "38.400.000. Es una tabla hipotética. Si intercambias dos IDs y todas sus filas correspondientes, el cálculo puede seguir siendo idéntico. ¿De dónde salen las coordenadas?",
+    sources: [bengio, tiktoken],
+  },
+  {
+    type: "viz",
+    hito: "aprender",
+    kicker: "Entrenamiento de aula · Tras «▁casa» observamos «azul»",
+    title: "¿Cómo aprende una fila de la tabla?",
+    viz: "uai08-aprender",
+    fallback: "Solo dos salidas, azul y gris. La fila sirve directamente de puntajes. (0, 0) da un empate. Con tasa 1 y objetivo azul, el gradiente es (−0,5, 0,5). Al restarlo queda (0,5, −0,5) y P(azul) sube de 50 % a 73,1 %.",
+    caption: "Las filas suelen comenzar con valores aleatorios. Aquí partimos en cero y usamos dos números como puntajes. Cada paso los ajusta para reducir el error de predicción.",
+    sources: [bengio],
+  },
+  {
+    type: "table",
+    hito: "word2vec",
+    kicker: "2013 · Word2vec y el contexto · Comparemos con GPT de 2018",
+    title: "«Mi nueva casa tiene jardín»",
+    headers: ["Tarea", "Qué recibe", "Qué aprende a predecir"],
+    rows: [
+      ["CBOW", "Mi, nueva, tiene, jardín", "El centro omitido, «casa»."],
+      ["Skip-gram", "casa", "Cada vecino por separado, por ejemplo «jardín»."],
+      ["GPT", "El prefijo «Mi nueva casa»", "La próxima pieza, que podría ser «▁tiene»."],
+    ],
+    caption: "Word2vec aprende vectores de palabras a partir de sus vecinos. GPT aprende su propia tabla de tokens junto con las capas que procesan el prefijo. ¿Qué comparten dos palabras rodeadas de los mismos vecinos?",
+    sources: [word2vec, gpt],
+  },
+  {
+    type: "image",
+    kicker: "Una palabra y varios sentidos · Del vector de entrada a la representación contextual",
+    title: "¿Dónde pondrías «banco»?",
+    src: "images/08/u01/08-vecinos-palabras.png",
+    alt: "El pollito agrupa casa con edificio, perro con gato y automóvil con camión. Son vecindades ilustrativas.",
+    prompt: "«Fui al banco a depositar».\n«Fui al banco a sentarme».\n\n¿En qué momento se puede distinguir el sentido?",
+    caption: "La misma pieza parte de la misma fila. Tras leer la frase completa, un codificador puede distinguir usos. Un modelo causal en «banco» aún no ve el verbo.",
+    sources: [word2vec, bert, gpt],
   },
   {
     type: "image",
     hito: "cho",
-    kicker: "17:30 · Cho y colaboradores · Prepublicación del 3 de junio de 2014",
+    kicker: "17:34 · Cho y colaboradores · Prepublicación del 3 de junio de 2014",
     title: "Cho y sus colegas traducen con un resumen fijo",
     src: "images/08/u01/codificador-cho.svg",
     alt: "El codificador lee «orden», «aprobada» y fin. Su último estado c llega a cada paso del decodificador. El segundo paso usa también el estado previo y la salida «approved» para proponer «order».",
@@ -653,16 +783,15 @@ export const slides: Slide[] = [
     sources: [posicion, blog],
   },
   {
-    type: "prose",
+    type: "image",
     hito: "segmentacion",
-    kicker: "18:35 · Prueba A · Por qué volver a 2003 y a 2015",
-    title: "¿Qué hace el modelo con una palabra que nunca vio?",
-    paragraphs: [
-      "Bengio y colaboradores aprendían un vector por palabra en una ventana fija. ¿Qué vector usar si «autoatención» nunca apareció? Las subpalabras permiten combinar piezas conocidas para formar palabras nuevas.",
-      "En 2015, Sennrich y colaboradores adaptaron la codificación por pares (BPE) a la traducción. Se fusiona el par vecino más frecuente y se vuelve a contar. Así «t» y «o» pueden formar «to».",
-    ],
-    reveal: "Con BPE aprendemos qué piezas unir en un conjunto de textos. Al leer una orden nueva aplicamos esas uniones en el orden aprendido. Probemos con «$180.000».",
-    sources: [bengio, bpe, tokens],
+    kicker: "18:35 · Prueba A · Sennrich et al. · 2015/16",
+    title: "¿Cuántas fichas hacen $180.000?",
+    src: "images/08/u01/04-fichas-tokenizacion.png",
+    alt: "El pollito separa $, 180, punto y 000.",
+    prompt: "Para representar palabras raras con piezas conocidas, BPE fusiona el par vecino más frecuente y vuelve a contar.",
+    caption: "El laboratorio aprende las fusiones en un corpus. Al leer otra orden aplica las reglas aprendidas en orden. ¿Cuántos dígitos hay en cada ficha?",
+    sources: [bpe, tokens],
   },
   {
     type: "viz",
@@ -738,15 +867,14 @@ export const slides: Slide[] = [
     sources: [cache],
   },
   {
-    type: "prose",
+    type: "image",
     hito: "estudio",
-    kicker: "6 de julio de 2023 · Prepublicación · TACL 2024",
-    title: "Lost in the Middle puso a prueba el lugar de la evidencia",
-    paragraphs: [
-      "Liu y colaboradores pidieron responder una pregunta con varios documentos. Movieron el documento que contenía la respuesta entre otros que distraían.",
-      "En varias condiciones los modelos acertaron más cuando la información estaba en los extremos. La figura 1 permite comparar modelos. ¿Qué predices para una aprobación en el centro de nuestra orden?",
-    ],
-    reveal: "Separa dos hipótesis. El fragmento pudo quedar fuera de la ventana, o el lector pudo ignorarlo aunque estuviera presente. Diseña una prueba que distinga ambas.",
+    kicker: "Prepublicación del 6 de julio de 2023 · TACL 2024",
+    title: "Lost in the Middle",
+    src: "images/08/u01/05-pista-en-el-centro.png",
+    alt: "El pollito busca una estrella entre los pliegues de un documento.",
+    prompt: "Liu y colegas movieron el documento con la respuesta entre distractores. En varios casos hubo más aciertos en los extremos.",
+    caption: "Si la pista queda en el centro, ¿cómo distinguirías una pista ignorada de una que se perdió por recorte?",
     sources: [liu],
   },
   {
@@ -854,14 +982,13 @@ export const slides: Slide[] = [
     sources: [generacion, nucleo],
   },
   {
-    type: "prose",
-    kicker: "22 de abril de 2019 · Prepublicación · ICLR 2020",
-    title: "¿Cuántas opciones entran al sorteo?",
-    paragraphs: [
-      "Holtzman y colaboradores estudiaron la repetición en texto abierto. Su muestreo por núcleo, o top-p, permite descartar una larga cola de continuaciones poco probables.",
-      "Después de aplicar la temperatura, ordena las opciones de mayor a menor. Suma hasta alcanzar o superar p por primera vez. Conserva ese grupo y divide cada probabilidad por la masa retenida.",
-    ],
-    reveal: "Anticipa el tamaño del núcleo con las cuatro opciones. Prueba T = 1 y p = 0,80. Luego sube solo T a 2. Vuelve al inicio y sube solo p a 0,90.",
+    type: "image",
+    kicker: "22 de abril de 2019 · Holtzman et al. · ICLR 2020",
+    title: "¿Quién entra al sorteo?",
+    src: "images/08/u01/06-ruleta-muestreo.png",
+    alt: "El pollito junto a una ruleta de cuatro sectores ilustrativos.",
+    prompt: "Top-p o muestreo por núcleo. Tras aplicar temperatura, ordena de mayor a menor probabilidad. Suma hasta alcanzar o superar p.",
+    caption: "Divide cada probabilidad retenida por la suma del grupo. Con p = 0,80, ¿bastan 0,60 y 0,25? Usa las cifras de la tabla para calcular.",
     sources: [nucleo],
   },
   {

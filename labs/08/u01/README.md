@@ -29,9 +29,19 @@ Son **240 minutos lectivos**. Las pausas van de 18:00 a 18:15 y de 20:15 a 20:30
 
 ## ¿Qué hizo perder la pista?
 
-En la lámina 3 cuenta los pares que empiezan en C y en V. ¿Qué fracción de cada grupo termina en V? Compara ПРАВИЛ con АИПРВЛ. La etapa `inicio` guarda los dos recuentos y reconstruye las frecuencias de la lámina 4 en `oneguin_1913`. Usa los recuentos publicados por [Márkov, traducción de 2006, pp. 594 y 596](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6). Son 19.999 pares en 20.000 letras. No se requiere descargar la novela.
+En la lámina 4 cuenta los pares que empiezan en C y en V. ¿Qué fracción de cada grupo termina en V? Compara ПРАВИЛ con АИПРВЛ. La etapa `inicio` guarda los dos recuentos y reconstruye las frecuencias de la lámina 6 en `oneguin_1913`. Usa los recuentos publicados por [Márkov, traducción de 2006, pp. 594, 596 y 597](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6). Son 19.999 pares en 20.000 letras. No se requiere descargar la novela.
 
 Pasa a «La orden fue aprobad_» y «El pago fue aprobad_». Las dos terminaciones son vocales y las dos vienen detrás de «ad». Para decidir la letra tuviste que volver al sujeto. En la orden de compra la pista que importa cambia. Ahora necesitas distinguir «autorizada» de «subtotal». Anota tu predicción antes de mirar cada resultado y conserva el primer intento.
+
+## ¿Qué se conserva al juntar dos piezas?
+
+Ejecuta `python3 labs/08/u01/representaciones.py` o usa el cuaderno. Examina `casa.json`, una muestra de doce textos medida con `tiktoken` 0.14.0 y `o200k_base`. El programa funciona sin esa biblioteca. Los vectores y puntajes del ejercicio son didácticos.
+
+1. Predice los IDs de `"casa"`, `"Casa"` y `" casa"`. Anota si se trata de una o varias piezas. Verifica el efecto de mantener un espacio real en lugar de la cadena vacía.
+2. Compara las listas de `comparar()`. ¿En qué orden aplicaste la concatenación y la tokenización? ¿Reconstruir el mismo texto obliga a que coincidan las sumas de vectores?
+3. Usa `aprendizaje(1)`. Recalcula el primer paso según la [guía](prelectura.md) y cambia el objetivo a gris con `paso((0, 0), objetivo=1)`. ¿Qué se invierte?
+
+Para contrastar los datos con el tokenizador real, desde `labs/08/u01` y con `tiktoken` instalado ejecuta `python3 -c "import representaciones as r; r.verificar_tokenizador()"`. Solo esta comprobación opcional puede requerir red para obtener el vocabulario.
 
 ## Dos predicciones para una orden
 
@@ -43,7 +53,7 @@ Sustituye solo el primer monto por $225.000. Un trigrama predice la pieza siguie
 
 ## De la consulta a la combinación
 
-En las láminas 32 y 33 vuelves a OC-2041. Cada pista se representa con una clave y un valor. El subtotal tiene clave 0 y valor 4. La aprobación tiene clave ln 2 y valor 10. Son números inventados para representar una señal interna de la red. El resultado de la mezcla tampoco es un precio.
+En las láminas 41 y 42 vuelves a OC-2041. Cada pista se representa con una clave y un valor. El subtotal tiene clave 0 y valor 4. La aprobación tiene clave ln 2 y valor 10. Son números inventados para representar una señal interna de la red. El resultado de la mezcla tampoco es un precio.
 
 Conserva las pistas y cambia la consulta. Con 1 buscas la aprobación, con −1 el subtotal y con 0 no favoreces a ninguno. Multiplica la consulta por cada clave, toma las dos exponenciales, divide cada una por la suma y combina los valores con esos pesos. ¿Cómo cambia la mezcla? Comprueba tu explicación en `consulta_oc` del registro de `inicio`. Después pasa al problema nuevo de tres posiciones.
 

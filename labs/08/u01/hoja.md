@@ -8,8 +8,8 @@ Anota primero tu hipótesis. En pareja, una persona ejecuta y la otra verifica. 
 
 1. Individual. Escribe las clases de ПРАВИЛ y APROBADA. Pares CV ___ / consonantes con sucesora ___. Pares VV ___ / vocales con sucesora ___. Reordena las seis letras rusas. Compara con Márkov. ¿Por qué podría engañarte la primera coincidencia? En español, ¿qué perderías al sustituir A por O?
 2. En pareja. Con «ad» apuesto por ___ porque ___. Al recuperar el sujeto cambio ___. Construye dos contextos donde aún prefieras el trigrama.
-3. OC-2041. Monto defendible ___ y cita literal ___. Continuación probable ___. Marca qué información falta en el sufijo. ¿Cuántos pasos consume cada monto con cada tokenizador? Marca la primera pieza que separa ambas rutas y explica cómo condiciona la siguiente predicción.
-4. Dibuja un estado recurrente que conserve la pista y otro que la pierda. Compara el resumen fijo de Cho con dos mezclas de Bahdanau. Dibuja las tres rutas del Transformer. Propón una forma de prescindir de la recurrencia e indica cómo distinguir el orden.
+3. OC-2041. Monto defendible ___ y cita literal ___. Continuación probable ___. Marca qué información falta en el sufijo. Compara «c | asa» y «ca | sa». ¿Qué se conserva al unir? ¿Qué puede cambiar al consultar la tabla? ¿Cuántos pasos consume cada monto con cada tokenizador? Marca la primera pieza que separa ambas rutas y explica cómo condiciona la siguiente predicción.
+4. Dibuja un estado recurrente que conserve la pista y otro que la pierda. Compara el resumen fijo de Cho con dos mezclas de Bahdanau. Dibuja las tres rutas del Transformer. En «approved ___», marca de dónde salen Q, K y V. ¿Qué llega al + si la actualización vale cero? Propón una forma de prescindir de la recurrencia e indica cómo distinguir el orden.
 5. Individual antes de la pausa. En fila 2 predigo que al multiplicar por diez el valor futuro ocurrirá ___ porque ___. Dibuja las posiciones permitidas. Deja esta fila visible.
 
 ## 2 · De la máscara al documento · 18:15–19:15

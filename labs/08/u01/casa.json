@@ -1,0 +1,142 @@
+{
+  "version": "0.14.0",
+  "codificacion": "o200k_base",
+  "ejemplos": [
+    {
+      "texto": "casa",
+      "piezas": [
+        "c",
+        "asa"
+      ],
+      "ids": [
+        66,
+        5643
+      ]
+    },
+    {
+      "texto": "Casa",
+      "piezas": [
+        "Casa"
+      ],
+      "ids": [
+        72701
+      ]
+    },
+    {
+      "texto": " casa",
+      "piezas": [
+        " casa"
+      ],
+      "ids": [
+        10859
+      ]
+    },
+    {
+      "texto": "casas",
+      "piezas": [
+        "cas",
+        "as"
+      ],
+      "ids": [
+        14617,
+        288
+      ]
+    },
+    {
+      "texto": "casita",
+      "piezas": [
+        "cas",
+        "ita"
+      ],
+      "ids": [
+        14617,
+        2580
+      ]
+    },
+    {
+      "texto": "Mi casa es azul.",
+      "piezas": [
+        "Mi",
+        " casa",
+        " es",
+        " azul",
+        "."
+      ],
+      "ids": [
+        28716,
+        10859,
+        878,
+        59871,
+        13
+      ]
+    },
+    {
+      "texto": "La orden fue aprobada",
+      "piezas": [
+        "La",
+        " orden",
+        " fue",
+        " aprob",
+        "ada"
+      ],
+      "ids": [
+        4579,
+        24569,
+        10684,
+        57609,
+        1194
+      ]
+    },
+    {
+      "texto": "El pago fue aprobado",
+      "piezas": [
+        "El",
+        " pago",
+        " fue",
+        " aprobado"
+      ],
+      "ids": [
+        4422,
+        41090,
+        10684,
+        158006
+      ]
+    },
+    {
+      "texto": "ca",
+      "piezas": [
+        "ca"
+      ],
+      "ids": [
+        3743
+      ]
+    },
+    {
+      "texto": "sa",
+      "piezas": [
+        "sa"
+      ],
+      "ids": [
+        4578
+      ]
+    },
+    {
+      "texto": "c",
+      "piezas": [
+        "c"
+      ],
+      "ids": [
+        66
+      ]
+    },
+    {
+      "texto": "asa",
+      "piezas": [
+        "asa"
+      ],
+      "ids": [
+        5643
+      ]
+    }
+  ]
+}

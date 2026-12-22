@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import katex from "katex";
+import muestraCasa from "../../../../../../labs/08/u01/casa.json";
 import "katex/dist/katex.min.css";
 import SlideSources from "../../../../../components/SlideSources.astro";
 import IndiceClase08 from "../../../../../components/IndiceClase08.astro";
@@ -255,7 +256,9 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 <section id={slideId} class:list={["slide-content", "slide-viz", { "slide-viz--sourced": s.sources?.length }]} data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
-                  <div class="uai-viz" data-viz={s.viz} aria-label={s.title}></div>
+                  <div class="uai-viz" data-viz={s.viz}
+                    data-muestras={s.viz === "uai08-casa" ? JSON.stringify(muestraCasa.ejemplos) : undefined}
+                    aria-label={s.title}></div>
                   {s.fallback && <p class="u01-estatica">{s.fallback}</p>}
                   {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
                   <SlideSources sources={s.sources} />

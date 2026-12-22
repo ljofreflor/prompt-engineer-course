@@ -22,17 +22,48 @@ El programa tiene 28 horas lectivas en siete sesiones, 92 autónomas y 4 crédit
 
 En 1913, Márkov contó vocales y consonantes en 20.000 letras de *Eugenio Oneguin*. De ellas, 8.638 eran vocales. En el texto completo de esa muestra, ¿por qué apostarías por consonante? Después de responder, contrasta tu apuesta con la que harías si la letra anterior fuera una consonante. Usa los recuentos de [Márkov, traducción de 2006, pp. 594 y 596](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6). Al clasificar letras como C y V se pueden contar dependencias y se pierde la identidad de cada letra.
 
+**La tabla y los tríos.** En las [páginas 592–593](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=3), cada centena se escribe en un cuadrado de 10 × 10. En la primera centena hay seis vocales en las columnas 1 y 6 juntas. Al agregar los cinco pares de columnas hay 42. En cinco centenas hay 42 + 46 + 40 + 44 + 43 = 215. Por economía de espacio, el último número de la tabla es 215 − 200 = 15. Esa tabla no informa cuántas vocales fueron consecutivas.
+
+Para eso hay otro conteo. Busca «vowel, vowel, vowel» en la [página 597](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=7). Márkov informa 115 VVV y 505 CCC. Divide por 1.104 VV y 3.827 CC y estima 10,4 % de V tras VV y 13,2 % de C tras CC. Son **trigramas de clases**. «ada» y «ado» son **trigramas de letras** que en la clasificación de Márkov se ven iguales, VCV. Los ejemplos de Finanzas son nuestros.
+
 En 1948 Shannon generó aproximaciones al inglés con estadísticas de distinto orden. En 1951 midió predicciones de lectores. Reconstruimos la pregunta en español con datos distintos.
 
 Un **token** es una unidad del vocabulario, representada por un identificador. El prefijo contiene la entrada disponible y lo que ya se emitió. La generación **autorregresiva** calcula una distribución para el token que sigue, elige uno y lo agrega al prefijo. La probabilidad de una secuencia ordenada se obtiene multiplicando las probabilidades condicionales sucesivas. Si el primer paso tiene probabilidad 0,5 y el segundo, dado el primero, 0,4, la ruta tiene probabilidad 0,2. Eso no es la probabilidad de que el monto esté autorizado.
 
-Un trigrama conserva dos unidades. Una **red neuronal recurrente (RNN)** lee la entrada en orden y combina cada pieza con un estado anterior. El estado es una lista de números, o vector. Si ese vector se actualiza con el último monto visto, pasará de $180.000 a $225.000. Si se actualiza solo frente a una aprobación, puede conservar $180.000. Son reglas inventadas para la comparación. Una red aprende la actualización durante el entrenamiento.
+Un **trigrama** es una secuencia de tres unidades. Un modelo de trigramas usa dos para predecir la tercera. Una tabla de orden n puede necesitar hasta |V|ⁿ⁻¹ historias para un vocabulario V. Al aumentar n, muchos contextos apenas se observan. El suavizado redistribuye probabilidad y el [respaldo a órdenes menores](https://doi.org/10.1109/ICASSP.1995.479394) permite aprovechar historias más cortas. Ninguna de esas operaciones vuelve visible por sí sola un sustantivo que quedó fuera de la ventana. Este límite describe la tabla de aula.
+
+**¿Cómo hacer que una pista siga presente?** Una **red neuronal recurrente (RNN)** lee la entrada en orden y combina cada pieza con un estado anterior. El estado es una lista de números, o vector. Si ese vector se actualiza con el último monto visto, pasará de $180.000 a $225.000. Si se actualiza solo frente a una aprobación, puede conservar $180.000. Son reglas inventadas para la comparación. Una red aprende la actualización durante el entrenamiento.
 
 **¿Qué es una LSTM?** LSTM significa *Long Short-Term Memory*. Es una red recurrente que distingue la memoria interna de lo que muestra en cada paso. Una **celda** permite que cierta información perdure. Una **compuerta** regula cuánto pasa, como una llave que puede quedar parcialmente abierta. La de entrada controla cuánto escribir y la de salida, cuánto exponer. La señal guardada es numérica. La maleta ilustra su función, sin suponer que contiene una copia literal del documento.
 
 Prueba con la orden. Al leer «aprobado $180.000» se podría admitir una señal y reducir después la escritura al encontrar «subtotal $225.000». ¿Qué habría que exponer al preguntar por el monto aprobado? [Hochreiter y Schmidhuber, 1997](https://doi.org/10.1162/neco.1997.9.8.1735) introdujeron las compuertas de entrada y salida. La compuerta de olvido que regula cuánto del estado anterior se retiene llegó más tarde. [Greff et al., §III](https://arxiv.org/pdf/1503.04069#page=3) reconstruyen el cambio.
 
 En 2003, [Bengio et al., §2](https://www.jmlr.org/papers/v3/bengio03a.html) mostraron cómo aprender vectores de palabras y generalizar entre contextos semejantes. Su ventana seguía siendo de longitud fija. Una representación que relaciona «resmas» y «papel» ayuda a manejar palabras parecidas. ¿Qué ocurre si la autorización está fuera de la ventana?
+
+#### De la letra a la palabra y a las piezas
+
+Shannon ya alterna letras y palabras en [1948, §3](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf). Elegir palabras reduce el número de pasos, pero exige decidir qué hacer con términos nuevos. En 2015/16, [Sennrich et al.](https://aclanthology.org/P16-1162/) adaptaron BPE a la traducción con subpalabras. Una vez aprendidas las fusiones, el mismo vocabulario puede representar muchas palabras nuevas. En el BPE sobre bytes del laboratorio, los 256 bytes iniciales permiten reconstruir cualquier texto UTF-8.
+
+**Un ID elige una fila.** Con [tiktoken](https://github.com/openai/tiktoken) y `o200k_base`, `"casa"` da [66, 5643], `"Casa"` da [72701] y `" casa"` da [10859]. Un token puede incluir el espacio. El ID 10859 no describe una vivienda. Permite consultar la fila 10859 de una matriz de parámetros. Dos modelos pueden compartir la numeración y aprender matrices diferentes.
+
+**¿Cómo se aprende?** En el modelo de aula solo hay dos opciones tras « casa», «azul» y «gris». Para hacer la cuenta usamos la fila directamente como dos puntajes. La función *softmax* eleva e a cada puntaje y divide por la suma. Con (0, 0), las probabilidades son (0,5, 0,5). Vemos «azul». La pérdida es el negativo del logaritmo natural de su probabilidad. Su gradiente respecto de los puntajes es la predicción menos el objetivo (1, 0), es decir (−0,5, 0,5). Restarlo con tasa 1 deja (0,5, −0,5). La nueva probabilidad de «azul» es 1/(1 + exp(−1)) ≈ 0,731. El ejercicio ajusta una sola fila a un caso. Un Transformer propaga el error por muchas capas hasta la tabla de entrada.
+
+**¿Qué aporta word2vec?** La idea de aprender vectores con una tarea de predicción ya estaba en Bengio. En [Mikolov et al., 2013, figura 1](https://arxiv.org/abs/1301.3781), CBOW usa las palabras vecinas para predecir el centro y skip-gram aprende a predecir vecinos desde la palabra central. [GloVe (2014)](https://aclanthology.org/D14-1162/) aprovecha recuentos globales de coaparición. Estas tareas pueden acercar palabras que comparten contextos. La analogía «rey − hombre + mujer ≈ reina» es una hipótesis empírica sobre vecinos del vector resultante. No es una identidad algebraica. Un modelo causal puede aprender sus propios embeddings y luego transformar cada fila a partir del prefijo.
+
+#### ¿Hay invarianza de representación?
+
+Fija el texto, su orden, el contexto y el modelo. Cambia solo los cortes.
+
+| Qué comparas | Prueba | Alcance |
+| --- | --- | --- |
+| Texto reconstruido | `g(a,b) = a + b` concatena cadenas. `g("c","asa") = g("casa","") = g("","casa")`. | La cadena vacía es neutra. Una cadena de un espacio cambia el texto. |
+| IDs | Tokenizar después de unir da [66, 5643]. Tokenizar «ca» y «sa» por separado da [3743, 4578]. | Las dos listas se decodifican como «casa». La segunda es una segmentación alternativa válida. |
+| Vectores | En la tabla inventada de `representaciones.py` las sumas son (1, 1) y (3, 1). | Un solo contraejemplo descarta la garantía para tablas sin restricciones. Los vectores reales de esos tokens no se midieron. |
+| Predicción | Con el mismo vocabulario de salida, compara la distribución siguiente tras cada lista. | Una misma opción ganadora puede ocultar probabilidades distintas. Con vocabularios distintos hay que acordar un evento común, como generar la misma cadena. |
+
+**Una garantía por construcción.** Si T tokeniza de forma determinista y H es una función vectorial fija, `G(a,b) = H(T(g(a,b)))` entrega el mismo vector para cualquier corte del mismo texto. Se obtiene la garantía al volver a unir antes de tokenizar. El desafío científico es qué ocurre si entregamos directamente al modelo las dos secuencias diferentes. Para comparar estados de distinta longitud hay que definir qué fila o agregación se compara, por ejemplo la última posición de la misma capa al terminar la palabra.
+
+**Qué ha medido la investigación.** [Kudo (2018)](https://aclanthology.org/P18-1007/) y [BPE-Dropout (2020)](https://aclanthology.org/2020.acl-main.170/) exponen al modelo a más de una segmentación. [Wang et al. (2021)](https://aclanthology.org/2021.naacl-main.40/) penalizan diferencias entre las distribuciones de salida. [Chai et al. (2024), figura 1](https://aclanthology.org/2024.findings-emnlp.86.pdf) informan similitud coseno de 0,21 entre el embedding de «assignment» y la suma de «assign» y «ment». Ese dato distingue vectores en un ejemplo. [Peng et al. (2025), §3](https://aclanthology.org/2025.emnlp-main.1146/) comparan la geometría de palabras completas y composiciones de subpalabras a través de capas. La robustez aprendida se evalúa con datos. Una igualdad para todos los cortes requiere una propiedad adicional del sistema.
 
 ### 2 · ¿Qué pasa del codificador al decodificador?
 

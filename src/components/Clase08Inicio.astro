@@ -44,9 +44,13 @@ const entregas = [
 ];
 if (!resultados || resultados.length !== entregas.length) throw new Error("Revisar los resultados del programa 08/U1 y sus evidencias");
 const atajos = [
-  { n: numeroU01("pares"), texto: "Márkov" },
+  { n: numeroU01("tabla"), texto: "Tabla de Márkov" },
   { n: numeroU01("orden"), texto: "OC-2041" },
+  { n: numeroU01("casa"), texto: "Tokens de «casa»" },
+  { n: numeroU01("invarianza"), texto: "Invarianza" },
   { n: numeroU01("lstm"), texto: "LSTM" },
+  { n: numeroU01("embedding"), texto: "Embeddings" },
+  { n: numeroU01("word2vec"), texto: "Word2vec" },
   { n: numeroU01("cho"), texto: "Cho" },
   { n: numeroU01("transformer"), texto: "Attention Is All You Need" },
   { n: numeroU01("arquitectura"), texto: "Cómo leer el diagrama" },

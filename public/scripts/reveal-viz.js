@@ -5585,6 +5585,9 @@
   var registry = {
     "uai08-translate": vizUai08Lesson,
     "uai08-arquitectura": vizUai08Lesson,
+    "uai08-conteo": vizUai08Lesson,
+    "uai08-casa": vizUai08Lesson,
+    "uai08-aprender": vizUai08Lesson,
     "uai08-pairs": vizUai08Lesson,
     "uai08-align": vizUai08Lesson,
     "uai08-pares-costo": vizUai08Lesson,

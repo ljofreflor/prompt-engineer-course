@@ -71,13 +71,15 @@ def resumen(etapa, datos):
         print("Márkov (1913) · 20.000 letras · cálculo a partir de los recuentos publicados")
         print(f"Vocal {estudio['p_vocal']:.2%} · tras C {estudio['p_vocal_tras_c']:.1%} · "
               f"tras V {estudio['p_vocal_tras_v']:.1%}".replace(".", ","))
+        print(f"VVV {estudio['vvv']} · V tras VV ≈ {estudio['p_vocal_tras_vv']:.1%} · "
+              f"CCC {estudio['ccc']} · C tras CC ≈ {estudio['p_c_tras_cc']:.1%}".replace(".", ","))
         for caso in ("orden", "pago"):
             print(caso, datos[caso])
         print(datos["orden_fuente"])
         print(*datos["reconstrucciones"], sep="\n")
         print("Piezas", datos["trigrama"]["respuestas"])
         print(*datos["trigrama"]["pasos"], sep="\n")
-        print("Láminas 32 y 33 · Las tres consultas se guardan en el campo consulta_oc de registro.json.")
+        print("Láminas 41 y 42 · Las tres consultas se guardan en el campo consulta_oc de registro.json.")
     elif etapa == "a":
         for nombre, informe in datos.items():
             print(nombre, "· tarifa CLP por mil tokens", informe["tarifa_clp_por_mil"])

@@ -84,13 +84,14 @@ def transiciones(palabra, vocales):
 
 
 def frecuencias_oneguin():
-    """Cálculo con los recuentos de Márkov (1913), traducción de 2006, pp. 594 y 596."""
+    """Cálculo con los recuentos de Márkov (1913), traducción de 2006, pp. 594, 596 y 597."""
     letras, vocales, vv, cc = 20_000, 8_638, 1_104, 3_827
     # El fragmento comienza y termina en C. Cada V tiene antecesora y sucesora.
     cv = vocales - vv
     return dict(letras=letras, vocales=vocales, vv=vv, cc=cc, cv=cv, vc=cv,
                 p_vocal=vocales / letras, p_vocal_tras_c=cv / (cv + cc),
-                p_vocal_tras_v=vv / vocales)
+                p_vocal_tras_v=vv / vocales,
+                vvv=115, ccc=505, p_vocal_tras_vv=115 / vv, p_c_tras_cc=505 / cc)
 
 
 def trigrama():
