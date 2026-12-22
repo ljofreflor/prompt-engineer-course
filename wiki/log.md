@@ -37,3 +37,5 @@ Append-only. Formato: `## [YYYY-MM-DD] ingest|query|lint | resumen`
 ## [2026-12-21] ingest | 08/U1 · [Márkov, traducción de 2006](https://doi.org/10.1017/S0269889706001074), pp. 594 y 596. La lámina 4 y el [laboratorio](../labs/08/u01/README.md) distinguen el recuento de cinco pares de los 19.999 pares del estudio.
 
 ## [2026-12-22] ingest | 08/U1–U7 · [Revisión curricular](pedagogy/prompt-revision-08-u01.md#revisión-curricular). Primer contraste de consignas de Stanford, NTU, Carnegie Mellon y Princeton con las evidencias de la planificación UAI.
+
+## [2026-12-22] ingest | 08/U1–U7 · [Doce cursos de once universidades](pedagogy/prompt-revision-08-u01.md#comparación-de-los-12-cursos). El [registro de 84 cruces](../references/referents/curso-08-comparacion-universitaria.csv) distingue temas declarados, ejercicios y evidencia insuficiente.

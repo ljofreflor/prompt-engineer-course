@@ -46,3 +46,5 @@ Selección docente, diciembre de 2026. Las actividades propuestas son adaptacion
 - **11/u03–u04 · Despliegue y monitoreo.** Tomar la secuencia de despliegue, monitoreo y proyecto final de MLOps Zoomcamp. Simular un cambio de distribución en los tickets del curso 09 mientras el servicio sigue disponible. Entregar una alerta, la evidencia de pérdida de calidad y un criterio de reversión. [DataTalks.Club, MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp)
 
 [Curso 08 · Referentes y ejercicios para las siete unidades](curso-08-practicas.md)
+
+[Curso 08 · Comparación de 12 programas universitarios](../../wiki/pedagogy/prompt-revision-08-u01.md#comparación-de-los-12-cursos) · [84 cruces por unidad, con fuentes](curso-08-comparacion-universitaria.csv)
