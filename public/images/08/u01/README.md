@@ -10,6 +10,6 @@ Tres ilustraciones para abrir los experimentos de la [clase 1](../../../../src/c
 
 ## Escenas anteriores
 
-| [Márkov y Oneguin](00-markov-oneguin.png) | [Ventana del trigrama](01-ventana-trigrama.png) | [Memoria recurrente](02-maleta-recurrencia.png) | [Atención](03-hilos-atencion.png) |
+| [Márkov y Oneguin](00-markov-oneguin.png) | [Pollito en pana · El trigrama](01-ventana-trigrama.png) | [Memoria recurrente](02-maleta-recurrencia.png) | [Atención](03-hilos-atencion.png) |
 | --- | --- | --- | --- |
-| ![El pollito clasifica vocales y consonantes](00-markov-oneguin.png) | ![Ventana para observar el contexto cercano](01-ventana-trigrama.png) | ![Maleta del pollito como memoria](02-maleta-recurrencia.png) | ![Hilos con distintos grosores conectan al pollito con las pistas](03-hilos-atencion.png) |
+| ![El pollito clasifica vocales y consonantes](00-markov-oneguin.png) | ![El pollito ve «ad» en ambas frases y duda entre «a» y «o»](01-ventana-trigrama.png) | ![Maleta del pollito como memoria](02-maleta-recurrencia.png) | ![Hilos con distintos grosores conectan al pollito con las pistas](03-hilos-atencion.png) |

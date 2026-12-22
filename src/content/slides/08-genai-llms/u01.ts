@@ -180,12 +180,12 @@ export const slides: Slide[] = [
   {
     type: "image",
     hito: "genero",
-    kicker: "17:05 · Dos terminaciones en español",
-    title: "Si la próxima letra es una vocal, ¿cuál escribes?",
+    kicker: "17:05 · Pollito en pana",
+    title: "¿Qué vocal sigue a «ad»?",
     src: "images/08/u01/01-ventana-trigrama.png",
-    alt: "Un marco rojo deja ver dos figuras cercanas. La estrella queda al otro extremo de la secuencia.",
-    prompt: "La orden fue aprobad_\nEl pago fue aprobad_\n\nCompleta ambas frases. Codifica APROBADA y APROBADO con V y C, como acabamos de hacer.",
-    caption: "A y O dan la misma V. Para elegir la letra necesitamos conservar otra pista. La estrella señala la palabra «orden» o «pago».",
+    alt: "«La orden fue aprobad_» y «El pago fue aprobad_». El marco rojo encierra la a y la d. El pollito duda entre las fichas a y o para completar la tercera casilla.",
+    prompt: "Un trigrama reúne tres letras seguidas. El pollito ve dos y predice la tercera.\n\nCompleta las frases. ¿Qué pista usaste?",
+    caption: "Tú lees «orden» y «pago» y eliges entre «ada» y «ado». El pollito solo ve «ad» en ambos casos. Le falta la pista que cambia la respuesta.",
     sources: [shannon],
   },
   {
