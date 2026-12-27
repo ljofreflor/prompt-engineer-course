@@ -1,39 +1,29 @@
-# Guion 08/u02 · Post-entrenamiento
+# Guion 08/U2 · ¿Por qué cambió la respuesta?
 
-Corpus: `labs/08/ordenes/oc-2041.json`. Referente: Hugging Face LLM Course, capítulo 11 (https://huggingface.co/learn/llm-course/chapter11/1). Guía: `references/referents/curso-08-practicas.md`.
+[Práctica y pauta](../../08/u02/README.md) · [OC-2041](../../08/ordenes/oc-2041.json) · [Referentes](../../../references/referents/curso-08-practicas.md) · [Hugging Face, capítulo 11](https://huggingface.co/learn/llm-course/chapter11/1)
 
-## Bloque 1 — Pre-entrenamiento (60 min)
+Pide una predicción individual y una razón. Una pareja en sala y otra remota comparan sus pruebas antes de mostrar la solución. Ambas registran qué explicación podrían descartar.
 
-Fuente: HF LLM Course cap. 11; programa 08 sesión 2 bloque 1.
+## Bloque 1 · Preentrenamiento (60 min)
 
-- Exposición 20 min — El modelo base continúa texto. No tiene obligación de devolver folio, fecha y monto en campos separados.
-- Ejemplo 15 min — Misma orden OC-2041, sin plantilla de chat, pidiendo «el monto». Anotar si devuelve 225000 o 180000, y si respeta un formato.
-- Trabajo 20 min — Cada estudiante guarda esa salida como columna «base».
-- Cierre 5 min — Un acierto de formato aquí sería sorprendente; no se atribuye todavía a alineación.
+- 10 min. Recupera el error de U1. ¿Para qué pregunta sería correcto devolver $225.000?
+- 25 min. Usa las probabilidades del laboratorio para comparar pérdidas. Pregunta primero qué token sorprende más.
+- 25 min. Contrasta P01 duplicado, P02 reformateado y una instancia nueva de P03. Dibuja las particiones para probar transferencia a otra plantilla.
 
-## Bloque 2 — Instrucciones (60 min)
+## Bloque 2 · Instrucciones (60 min)
 
-Fuente: HF cap. 11 (SFT). Programa, bloque 2.
+- 20 min. Corrige una etiqueta de monto con su cita. Revisa la ficha de permisos del maestro antes de incorporar datos sintéticos.
+- 25 min. Compara la base y la versión ajustada de la misma familia sobre OC-2041 y los pilotos. Guarda plantillas, sintaxis, campos y tiempo.
+- 15 min. Nombra dos factores que impiden atribuir el cambio al ajuste. Si usas la tabla didáctica, identifica la medición pendiente.
 
-- Exposición 20 min — El ajuste por instrucciones enseña a seguir la consigna. No demuestra, por sí solo, que el modelo «entienda» el monto aprobado.
-- Ejemplo 15 min — La misma orden y la misma consigna, ahora en la variante de instrucciones de la misma familia, misma temperatura.
-- Trabajo 20 min — Tabla de dos columnas: ¿formato válido? ¿monto = 180000?
-- Cierre 5 min — Las dos preguntas se anotan por separado.
+## Bloque 3 · Preferencias (60 min)
 
-## Bloque 3 — Preferencias (60 min)
+- 25 min. Compara demostración y preferencia. Construye un par donde copiar el subtotal compita con abstenerse.
+- 25 min. Aísla la longitud manteniendo el dato correcto y alterna el orden. Puntúa la tarea de control en dos versiones y registra cambios por documento.
+- 10 min. Distingue una pérdida observada de una atribución causal. Pide otro control si variaron varias etapas.
 
-Fuente: programa 08, bloque 3 (Ouyang / Rafailov en lecturas). HF cap. 11 nombra la etapa de alineación.
+## Bloque 4 · Atribución (60 min)
 
-- Exposición 20 min — La preferencia humana puede premiar respuestas largas y complacientes. En una extracción, lo correcto es corto y a veces abstenerse.
-- Ejemplo 15 min — Comparar la longitud de la respuesta base y la de instrucciones sobre OC-2041. Si la segunda explica de más y cita el subtotal «por si acaso», eso es una hipótesis de alineación, no una prueba.
-- Trabajo 20 min — Escribir la hipótesis en una frase y un control que la distinguiría de la plantilla de chat: repetir la variante de instrucciones sin la plantilla, o la base con la plantilla.
-- Cierre 5 min — La comparación no identifica la etapa de forma causal. El entregable lo dice.
-
-## Bloque 4 — Taller de atribución (60 min)
-
-Fuente: programa 08, bloque 4. Entregable de la guía docente.
-
-- Exposición 20 min — Recorrer la pareja de respuestas ya guardada. Atribuir formato a instrucciones y el número equivocado al documento, no a la etapa.
-- Ejemplo 15 min — Si ambas variantes dicen 225000, el fallo sobrevivió al post-entrenamiento: es el hilo de OC-2041.
-- Trabajo 20 min — Entregar las dos respuestas, la hipótesis y el control adicional.
-- Cierre 5 min — Lo que no se corrió no se atribuye.
+- 20 min. Si el modelo lo admite, compara presupuestos de razonamiento y registra calidad, tiempo y consumo. Identifica los datos ausentes.
+- 20 min. Presenta las dos líneas del recorte de OC-2041. Predice, permuta las filas y contrasta las hipótesis. Aplica los tres criterios de la guía.
+- 20 min. Cierra la ficha con pilotos etiquetados, versiones, permisos, controles y una partición que deje fuera del ajuste los documentos de evaluación.

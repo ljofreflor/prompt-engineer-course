@@ -1,39 +1,31 @@
-# Guion 08/u05 · Inferencia, costo, latencia y contexto · Evaluación 2
+# Guion 08/U5. Inferencia, costo, latencia y contexto
 
-Corpus: `oc-2041.json`. El monto aprobado está en la última frase; el subtotal, antes. Referente: recorrido askFSDL (https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/). Lab: `labs/08/u05/measure_inference.py`. Guía: `references/referents/curso-08-practicas.md`.
+Cuatro horas lectivas. Pausas de 18:00 a 18:15 y de 20:15 a 20:30. Antes de clase prepara dos precisiones de la misma versión y un segundo tamaño de la misma familia con una precisión común. Prueba el acceso, las tarifas y el medidor de memoria. Conserva una corrida real de contingencia con sus metadatos. Si falta una medición, regístrala como pendiente.
 
-## Bloque 1 — Latencia (60 min)
+El caso de apertura es OC-2041. El [Taller 2](../../08/u05/README.md) usa [tres órdenes diferentes](../../08/u05/cases.json) para comprobar transferencia. En ellas se solicita el total vigente. Los tiempos sin modelo son ficticios. Usa las láminas de consulta cuando surja la duda y deja el resto como prelectura.
 
-Fuente: programa 08 sesión 5 bloque 1; Kwon et al. en la lectura, no reescrito.
+## Bloque 1. Latencia, 17:00 a 18:00 (60 min)
 
-- Exposición 20 min — Tiempo al primer token y tiempo entre tokens no miden lo mismo. En extracción importa el total, porque la respuesta es corta y el documento es la entrada.
-- Ejemplo 15 min — Medir OC-2041 completo. Anotar TTFT y tiempo total.
-- Trabajo 20 min — Repetir una vez y quedarse con el mismo guion de medición, no con el mejor intento.
-- Cierre 5 min — Un número sin la longitud de entrada no se compara.
+- Explicación, 20 min. Láminas 1 a 17. Pregunta qué significa ver una llave de apertura antes que el monto. Traza solicitud, primer token y último token. Con 25 tokens entre 0,4 y 1,6 segundos, los 24 intervalos promedian 50 ms.
+- Medición, 25 min. Láminas 18 a 21 y 26. Alterna entrada corta y entrada con un anexo neutro a igual modelo y carga. Registra el primer y último evento con texto, la mediana y el rango. Si hay marcas por token, obtiene TTFT y TPOT. Señala qué queda sin medir si solo llegan eventos agrupados.
+- Discusión, 15 min. Láminas 22 a 25. Pide un umbral para el primer avance en pantalla y otro para completar el lote. Pregunta cuándo se podría revisar el pago y qué prueba refutaría la explicación de la demora.
 
-## Bloque 2 — Costo (60 min)
+## Bloque 2. Costo, 18:15 a 19:15 (60 min)
 
-Fuente: programa, bloque 2.
+- Explicación, 20 min. Láminas 27 a 36. Con diez llamadas de $10 y ocho aceptaciones, calcula $10 por intento y $12,50 por aceptación. Identifica tokens de entrada nuevos, reutilizados y de salida.
+- Cálculo, 25 min. Láminas 37 a 40 y 45. Anota fuente y fecha de tarifa. Estima gasto por documento y al mes con el volumen y la política de reintentos. Cuenta cada orden resuelta una sola vez. Si faltan tokens o precio, deja explícito qué dato necesitas.
+- Revisión, 15 min. Láminas 41 a 44. Intercambia el cálculo entre equipos. Cambia una hipótesis de volumen, caché o reintento. Comprueba si se sumaron también los fallos y cómo se informa aceptación cero.
 
-- Exposición 20 min — La entrada se paga aunque la respuesta sea «180000». Mandar las tres órdenes enteras no es gratis.
-- Ejemplo 15 min — Contar tokens de OC-2041 completo y de un recorte que solo trae la línea autorizada y el monto aprobado.
-- Trabajo 20 min — Costo por llamada con las tarifas que declara el lab, no con un precio recordado.
-- Cierre 5 min — Entrada y salida van en columnas distintas.
+## Bloque 3. Cuantización y tamaño, 19:15 a 20:15 (60 min)
 
-## Bloque 3 — Cuantización y tamaño (60 min)
+- Explicación, 20 min. Láminas 46 a 58. Distingue pesos, memoria de claves y valores, carga simultánea y tamaño. Compara la intervención de Kwon et al. con la de Frantar et al. Cada equipo fija sus límites de calidad y latencia.
+- Medición, 25 min. Láminas 59 y 65. Compara dos precisiones de la misma base. Fija hardware, órdenes, decodificación y carga. Registra memoria pico en MiB, tiempo y calidad por campo. Exige los dos archivos originales. Si se trabaja con la simulación, agenda la medición real.
+- Elección, 15 min. Láminas 50 y 60 a 64. Primero resuelve el ejemplo de 7 y 14 mil millones de parámetros. Después compara los dos tamaños disponibles a igual precisión. Aplica umbrales comunes y anota qué configuración queda descartada y por qué.
 
-Fuente: programa, bloque 3.
+## Bloque 4. Taller 2, 20:30 a 21:30 (60 min)
 
-- Exposición 20 min — Un modelo más chico puede acertar el monto y fallar el folio, o al revés. El tamaño no es un ranking.
-- Ejemplo 15 min — Si hay dos modelos locales, la misma orden en ambos. Si no, declarar el único modelo y qué no se pudo comparar.
-- Trabajo 20 min — Tabla de calidad del monto aprobado, no del subtotal.
-- Cierre 5 min — La cuantización solo se afirma si se midió.
+- Experimento, 30 min. Láminas 66 a 75. Compara las tres órdenes completas con sus recortes. En OC-073 prueba también la misma frase al principio, al medio y al final manteniendo el resto. Contrasta el control de posición de Liu et al. con la ausencia de la frase en el recorte.
+- Evidencia, 20 min. Láminas 76 a 82. Conserva el texto recibido y las citas. Explica por qué la abstención de OC-073 deja una omisión del sistema y la de OC-109 resuelve el caso. Completa calidad, latencia, costo y proyección mensual con sus supuestos.
+- Defensa, 10 min. Láminas 83 a 85. Pide una recomendación y una medición que la invertiría. Reúne protocolo, informe original, tablas de ambas comparaciones y fallos pendientes. Conserva el JSON para U6.
 
-## Bloque 4 — Evaluación 2 (60 min)
-
-Fuente: askFSDL (documento entero contra fragmentos). Programa, bloque 4.
-
-- Exposición 20 min — El contexto largo manda el documento. La recuperación manda un recorte. Si el recorte trae el subtotal y no el monto aprobado, el modelo no puede acertar.
-- Ejemplo 15 min — Tres posiciones: monto al principio, al medio y al final del texto de OC-2041. Más un recorte que omite la frase «Monto aprobado».
-- Trabajo 20 min — Entregar latencia, tokens y costo por respuesta aceptable. Ante un monto incorrecto, mostrar si la evidencia iba en el fragmento.
-- Cierre 5 min — Diagnosticar el fallo antes de cambiar el modelo.
+Lecturas del programa. Kwon et al. (2023), Liu et al. (2024) y Frantar et al. (2023). [Referente de la práctica](../../../references/referents/curso-08-practicas.md).

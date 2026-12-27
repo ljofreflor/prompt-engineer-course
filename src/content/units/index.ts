@@ -253,7 +253,7 @@ const units08: UnitContent[] = [
       {
         title: "17:00–18:00 · ¿Qué pista perdió el lector?",
         minutes: 60,
-        body: "Ubica las siete unidades, predice una letra, separa «casa» y justifica un monto en OC-2041 (23 min). En pareja, ajusta un vector, sigue las pistas de «orden aprobada» y dibuja las tres rutas de atención del Transformer (37 min). Deja escrita tu predicción para la fila 2. Pausa de 18:00 a 18:15.",
+        body: "Presenta el problema, vota sobre OC-2041 y cambia la cifra conservando el final de la orden (28 min). Compara un resumen fijo con atención y predice el efecto de la máscara (32 min). La tabla completa, el gradiente y las compuertas quedan en la prelectura. Pausa de 18:00 a 18:15.",
       },
       {
         title: "18:15–19:15 · ¿La pista quedó fuera o pasó inadvertida?",
@@ -321,7 +321,7 @@ const units08: UnitContent[] = [
     ],
     lab: {
       title: "Taller de atribución",
-      body: "Usa labs/08/u02/README.md para contrastar un modelo base y uno de instrucciones de la misma familia. Registra cambios de plantilla, costo, latencia e hipótesis alternativas.",
+      body: "Compara base y ajuste en la misma familia. Separa sintaxis de monto, cambia el orden de las filas y registra permisos de uso y una tarea de control en labs/08/u02/README.md.",
     },
   },
   {
@@ -361,7 +361,7 @@ const units08: UnitContent[] = [
     ],
     lab: {
       title: "Taller 1 · Adaptación con LoRA",
-      body: "make lab-08-u03 analiza predicciones de ejemplo. La ejecución de entrenamiento se documenta en labs/08/u03/README.md. Compara la base y su adaptador sobre los mismos documentos reservados.",
+      body: "make lab-08-u03 ensaya con ejemplos resueltos. Para el taller, entrena y compara la base y su adaptador en órdenes nuevas con la misma consigna, según labs/08/u03/README.md.",
     },
   },
   {
@@ -396,7 +396,7 @@ const units08: UnitContent[] = [
     readings: ["Bommasani et al. (2021) — bommasani2021foundation"],
     lab: {
       title: "Lab — costo local vs API",
-      body: "make lab-08-u04 compara costo local y API en CLP por mes. Usa los escenarios de volumen, sensibilidad y capacidad de labs/08/u04/README.md para verificar el punto de cruce.",
+      body: "Aplica los requisitos de labs/08/u04/README.md antes de comparar precios. Usa make lab-08-u04 para estudiar el cruce hipotético. Adjunta mediciones locales y por API en casos equivalentes.",
     },
   },
   {
@@ -476,7 +476,7 @@ const units08: UnitContent[] = [
     ],
     lab: {
       title: "Taller 3 · Evaluación de dominio",
-      body: "make lab-08-u06 compara candidatos con datos sintéticos y mide concordancia y robustez. Usa el protocolo de labs/08/u06/README.md para construir una comparación propia.",
+      body: "make lab-08-u06 guarda el informe del ejemplo. make lab-08-transferencia compara las entradas de U5. Usa labs/08/u06/README.md para contrastar dos modelos con casos propios, citas y anotaciones independientes.",
     },
   },
   {
@@ -516,7 +516,7 @@ const units08: UnitContent[] = [
     ],
     lab: {
       title: "Práctica multimodal y defensa",
-      body: "Compara el texto y la imagen del mismo documento con la guía de labs/08/u07/README.md. Lleva a la defensa el informe con la comparación, sus límites y los pasos para reproducirla.",
+      body: "Compara los canales de OC-027 y varía solo los pasos de difusión con labs/08/u07/README.md. Prepara la defensa con labs/08/proyecto.md. Se reservan 48 minutos para los equipos y 12 para la síntesis.",
     },
   },
 ];

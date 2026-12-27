@@ -1,7 +1,17 @@
-# Prompt evolutivo de revisión pedagógica — Curso 08, Unidad 1
+# Prompt evolutivo de revisión pedagógica — Curso 08, U1 a U7
 
-La primera revisión de U1 se incorporó el 22 de diciembre de 2026. Las recomendaciones sobre U2–U7 siguen en la matriz curricular.
-Fuente de verdad: programa oficial, planificación docente, diapositivas y guion de la clase. No modificar materiales de clase hasta aprobar la pasada.
+## Segunda pasada · 27 de diciembre de 2026
+
+El [diagnóstico completo del curso](https://github.com/ljofreflor/prompt-engineer-course/issues/2) corresponde a la versión `c33c14c`. Los puntajes y la matriz histórica de abajo permiten reconstruir las decisiones de diseño. Para dictar las clases, usar los [siete guiones actualizados](../../labs/hours/guiones/), los [talleres](../../labs/08/) y la [pauta de defensa](../../labs/08/proyecto.md). El programa y la planificación oficiales conservan su vigencia.
+
+Para la próxima revisión, leer cada título sin el cuerpo de la lámina. Anotar qué pregunta puede contestar un alumno en ese punto, qué concepto aún falta y qué observación cambiaría su respuesta. Antes de mostrar la solución, pedir una predicción individual y una justificación. Anotar el caso, la lámina y la confusión concreta. Mantener la ilustración o interacción que permite comprobar la respuesta.
+
+- **U1.** Ensayar la ruta de aula de 28 láminas en la primera hora. Hacer que una pareja explique de dónde sale la consulta antes de revelar la palabra siguiente.
+- **U2 a U4.** Pedir un ejemplo que distinga dos explicaciones, separar una reserva para medir la adaptación y descartar opciones inadmisibles antes de comparar costos.
+- **U5 y U6.** Ejecutar `make lab-08-transferencia`. Para cada error, reconstruir qué recibió el modelo, qué dijo y qué evidencia quedó registrada. Identificar qué resultados se simularon.
+- **U7.** Separar las dos órdenes, dar tiempo a difusión y reservar 48 minutos para la defensa y 12 para la síntesis. Recoger una objeción que cambie o acote la decisión.
+
+Ejecutar `make test-08` para detectar pérdidas de material y fallos de los talleres. En sala, registrar tiempos efectivos, legibilidad a distancia, navegación por teclado y participación remota. Las pruebas automáticas no miden comprensión. Dejar pendiente todo resultado que exija un modelo real hasta disponer de las ejecuciones.
 
 **[Ir a la revisión curricular de las siete unidades](#revisión-curricular)** · Actualización del 22/12/2026 con [12 cursos](#comparación-de-los-12-cursos) de 11 universidades, [decisiones recomendadas](#decisiones-para-las-siete-unidades) y [36 resultados de aprendizaje](#matriz-de-los-36-resultados). Se conservan las observaciones originales del día 21.
 

@@ -79,6 +79,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
       <p class="bajada">«La orden fue aprobad_». «El pago fue aprobad_». Si solo ves las últimas dos letras, las frases se parecen demasiado. El mismo problema reaparece cuando un modelo debe distinguir el monto aprobado del subtotal. Sigue la pista desde la primera letra hasta la decisión de pago.</p>
       <nav class="acciones" aria-label="Material de clase">
         <a class="btn" href={clase}>Abrir clase</a>
+        <a href={clase + "?aula"}>Ruta de aula</a>
         <a href={clase + "?lectura"}>Lectura continua</a>
         <a href={asset("labs/08/u01.zip")} download>Laboratorio y cuaderno ↓</a>
       </nav>
@@ -98,6 +99,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     <section aria-labelledby="sesion">
       <h2 id="sesion">Actividades del alumno</h2>
       <p>Cuatro bloques de 60 minutos lectivos. Las dos pausas de 15 minutos van aparte. Las pruebas A, B y C ya están incluidas en las cuatro horas.</p>
+      <p>En la ruta de aula, las teclas <kbd>N</kbd> y <kbd>P</kbd> recorren 28 láminas durante la primera hora. Las flechas y el índice permiten consultar las 99.</p>
       <ol>
         {content.blocks.map((bloque, i) => (
           <li>

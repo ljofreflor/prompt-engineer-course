@@ -28,59 +28,60 @@ export const slides: Slide[] = [
   {
         type: "title",
         kicker: "Curso 08 · Unidad 5",
-        title: "Latencia, costo y contexto se deciden en el modelo, no en la nube",
-        subtitle: "Inferencia: TTFT, tokens y cuantización · prelectura",
+        title: "¿Cuánto cuesta una respuesta correcta?",
+        subtitle: "Inferencia, latencia y contexto",
       },
 
   {
         type: "prose",
         kicker: "Tesis",
-        title: "Una configuración más rápida que se equivoca de campo no gana",
+        title: "El costo de equivocarse de campo",
         paragraphs: [
-          "Costo y latencia se deciden al elegir modelo, tamaño, cuantización, longitud de contexto y estrategia de generación. La infraestructura viene después, en otro curso.",
-          "El caso sigue siendo OC-2041. Aceptar es devolver 180000, no el subtotal 225000. Las tres medidas —calidad, tiempo y costo— se leen juntas.",
+          "La orden OC-2041 autoriza $180.000. Si el modelo copia el subtotal de $225.000, el pago sería $45.000 mayor.",
+          "¿Cuánto tarda la respuesta, cuánto cuesta y qué dato del documento permite aceptarla?",
         ],
       },
 
   {
         type: "bullets",
         kicker: "Al finalizar",
-        title: "Al terminar debes recomendar con las tres medidas del mismo caso",
+        title: "Cómo elegir una configuración de inferencia",
         items: [
-          "Descomponer la latencia en TTFT y TPOT y decir cuál importa según la interfaz.",
-          "Estimar el costo unitario distinguiendo entrada, salida, caché y reintentos.",
-          "Medir el efecto de la cuantización sobre calidad, memoria y velocidad.",
-          "Comparar documento completo y fragmentos, declarando el compromiso de posición y cobertura.",
+          "Distinguir la espera inicial del ritmo de generación y medirlas cuando haya datos por token.",
+          "Calcular costo por aceptación y proyectarlo al mes con reintentos.",
+          "Medir memoria, velocidad y aciertos de dos precisiones. Comparar también dos tamaños con reglas comunes.",
+          "Comprobar si los fragmentos contienen el dato necesario.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Hilo",
-        title: "Eval 2 mide las mismas órdenes con configuraciones distintas",
+        title: "Del monto aprobado al total vigente",
         paragraphs: [
-          "Corpus: labs/08/ordenes/. El script measure_inference.py compara documento completo y fragmentos. En un caso los fragmentos omiten el monto vigente.",
-          "Eso permite separar un fallo de recuperación de un fallo de posición. Guion: labs/hours/guiones/08-genai-llms-u05.md.",
+          "En OC-2041 buscamos el monto aprobado. En las tres órdenes del Taller 2 buscamos el total vigente y excluimos las cotizaciones.",
+          "La regla común exige identificar el campo y citar su respaldo. En OC-073 solo una de las dos entradas contiene el total vigente.",
         ],
       },
 
   {
         type: "bullets",
         kicker: "Contrato",
-        title: "El numerador incluye los intentos que se rechazaron",
+        title: "¿Qué intentos entran en la cuenta?",
         items: [
-          "Costo por documento procesado divide el gasto por los enviados.",
-          "Costo por respuesta aceptable divide el mismo gasto solo por quienes pasaron la rúbrica.",
-          "Si ninguno se acepta, se informa el gasto total y aceptación cero. No se divide por cero.",
+          "Suma lo que costaron todos los intentos, incluidos los rechazados.",
+          "Divide ese gasto por el número de intentos para estimar el costo medio, o por las respuestas aceptadas para estimar el costo por aceptación.",
+          "Si ninguna respuesta cumple, informa gasto y cero aceptaciones. El cociente queda sin definir.",
         ],
       },
 
   {
         type: "prose",
-        kicker: "Arco",
-        title: "Cuatro apuestas con OC-2041: reloj, token, bit y cobertura",
+        kicker: "Recorrido",
+        title: "¿Qué cambia al reducir la entrada?",
         paragraphs: [
-          "Cada bloque plantea la tensión, muestra el mecanismo, devuelve el callback al monto aprobado y cierra en el lab — no un catálogo de términos en fila.",
+          "Un fragmento más corto puede ahorrar tiempo y dinero. Si omite la frase que autoriza el pago, ¿cómo cambia el costo por respuesta aceptada?",
+          "Mediremos la espera y el gasto. Luego cambiaremos la precisión de los pesos y la parte del documento que recibe el modelo.",
         ],
       },
 
@@ -92,41 +93,41 @@ export const slides: Slide[] = [
 
   {
       type: "bullets",
-      kicker: "Setup",
-      title: "La pantalla de aprobación espera el primer token; el lote espera el turno completo",
+      kicker: "Caso",
+      title: "¿Quién espera la respuesta?",
       items: [
-        "Misma orden OC-2041: folio, fecha y monto aprobado con evidencia.",
-        "Interfaz interactiva: alguien mira la espera hasta ver «180000». Lote nocturno: importan documentos por minuto.",
+        "En pantalla, el primer texto indica que empezó la respuesta. Para autorizar un pago necesitamos el monto y su respaldo completos.",
+        "En el lote nocturno importa cuántas órdenes válidas completamos por minuto.",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "Añades anexos que no cambian el monto y el primer token tarda más",
+      kicker: "Pregunta",
+      title: "¿Qué demora añadir un anexo?",
       paragraphs: [
-        "La rúbrica sigue pidiendo 180000. La salida sigue siendo corta. Solo creció la entrada.",
-        "Antes de abrir el profiler: ¿moviste el reloj de la pantalla o el ritmo después del primer token?",
+        "Conserva la instrucción y el monto de OC-2041. Agrega al final un anexo que no modifique ningún campo.",
+        "Predice cuándo aparecerá el primer texto y cuánto tardará en completarse la respuesta.",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "OC-2041 con anexos legales: el fallo de UX no es copiar 225000, es hacer esperar",
+      kicker: "Aplicación",
+      title: "El primer texto puede ser una llave",
       paragraphs: [
-        "Si el monto sigue siendo 180000 pero el TTFT cruza el umbral, la configuración pierde en pantalla aunque «acierte».",
-        "En lote, el mismo alargamiento puede ser irrelevante si el tiempo total por documento sigue dentro del turno.",
+        "Ver «{» confirma que el modelo empezó a responder. El monto y su respaldo pueden llegar mucho después.",
+        "¿Qué marca de tiempo usarías para informar que el pago ya se puede revisar?",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es qué reloj manda según la interfaz",
+        title: "Dos etapas para explicar la espera",
         paragraphs: [
-          "Trade-off: alargar la entrada mueve el prellenado y el primer token; alargar la salida mueve el ritmo y el tiempo total. Ganas fluidez percibida o throughput; no las dos con el mismo número.",
-          "Pregunta guía: ¿alguien espera el monto en pantalla o el trabajo es un lote nocturno?",
+          "Para responder, el modelo primero procesa la entrada y después genera la salida. La red y la cola del servidor también consumen tiempo.",
+          "Con una salida breve, ¿qué etapa conviene medir si alargamos el documento?",
         ],
       },
 
@@ -171,9 +172,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Prefill y decode no se pagan con el mismo reloj",
+        title: "Del texto al primer token",
         viz: "latency-ttft-tpot",
-        caption: "El prellenado escala con la entrada. El decode escala con los tokens de salida. Confundirlos atribuye mal un cambio de plantilla.",
+        caption: "La entrada afecta el prellenado. ¿Cuántos pasos más hacen falta para completar la salida?",
       },
 
   {
@@ -187,89 +188,93 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Teoría",
-        title: "Añadir anexos que no cambian el monto debería mover el TTFT, no la rúbrica",
+        title: "Prueba con una entrada larga y otra corta",
         paragraphs: [
-          "La predicción se escribe antes de medir. Modelo, plantilla, temperatura y límite de salida quedan iguales. Se alternan las corridas.",
-          "Se anotan versión, hardware, orden, concurrencia y si la caché estaba caliente.",
+          "Añade un anexo neutro a la misma orden. Alterna el orden de ejecución y mantén fijos modelo, plantilla, temperatura y límite de salida.",
+          "Registra versión, equipo, concurrencia y estado de la caché. Contrasta las marcas de tiempo sin cambiar la regla de acierto.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "Con pocas repeticiones se mira mediana y rango, no un solo shot",
+        title: "La primera entrega de texto puede agrupar tokens",
         paragraphs: [
-          "Una sola corrida no separa el ruido del efecto. El lab usa repeticiones y reporta first_event_ms y last_event_ms desde el cliente.",
-          "Un evento puede agrupar varios tokens. Para informar TTFT o TPOT hay que confirmar tiempos por token o telemetría del servidor.",
+          "El cliente registra los tiempos hasta el primer y el último evento con texto. Resume cada serie con mediana y rango.",
+          "Para informar TTFT o TPOT exige marcas por token o telemetría equivalente. Si solo hay eventos, deja esos dos indicadores pendientes.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "El reloj que manda se declara con la interfaz, no con el promedio",
+        title: "¿Qué demora acepta el usuario?",
         paragraphs: [
-          "Interactivo: umbral sobre la mediana de TTFT. Lote: umbral sobre tiempo total y documentos por minuto.",
-          "Mezclar los dos en un solo «latencia» hace incomparable cualquier tabla.",
+          "Fija el límite antes de medir. Para mostrar un avance usa el tiempo al primer texto. Para revisar un pago mide hasta recibir el documento completo.",
+          "Para el lote cuenta documentos aceptados por minuto. Pocas repeticiones dicen poco sobre las esperas extremas.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Medir en máquina vacía no predice la espera bajo carga",
+        title: "El efecto de la carga simultánea",
         paragraphs: [
-          "Agrupar solicitudes sube el rendimiento agregado y puede subir la espera de una orden concreta.",
-          "La espera se mide bajo la carga que importa, no en un puerto libre de LM Studio a las 2 a.m.",
+          "Agrupar solicitudes puede aumentar el rendimiento y también la espera de una orden concreta.",
+          "¿Qué carga de trabajo tendrías que reproducir para evaluar el cierre de mes?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Alargas OC-2041 con anexos y el primer token tarda más. ¿Qué fase moviste?",
+        title: "Los anexos retrasan el primer texto. ¿Qué mediste?",
         paragraphs: [
-          "A) Solo TPOT. B) El prellenado y, con él, el TTFT. C) El orquestador de agentes.",
-          "Elige. La respuesta sigue.",
+          "A) Preparación exacta del modelo. B) Tiempo por token de salida. C) Demora hasta el primer texto recibido.",
+          "Propón un control para separar preparación y cola del servidor.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: más tokens de entrada alargan el estado inicial",
+        title: "La opción C · El cliente incluye varias esperas",
         paragraphs: [
-          "A sería el síntoma de más tokens de salida. C es otro curso. B coincide con el mecanismo del bloque.",
+          "El primer evento puede agrupar varios tokens. Una entrada larga sugiere más trabajo inicial, pero también hay red y espera.",
+          "Fija carga y salida, alterna longitudes y pide marcas del servidor para aislar fases.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Un lote nocturno de órdenes. ¿Qué reloj usas para aceptar la configuración?",
+        title: "El lote debe terminar antes de las seis. ¿Qué compruebas?",
         paragraphs: [
-          "A) Solo TTFT, porque «es lo que siente el usuario». B) Tiempo total y documentos por minuto. C) El ranking de una arena pública.",
-          "Elige.",
+          "A) Mediana hasta el primer texto. B) Cuándo termina el lote y cuántas órdenes pasan. C) Tokens por segundo de una orden.",
+          "Explica cómo incluirías los reintentos.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: en lote nadie mira el primer carácter de cada JSON",
+        title: "La opción B · El plazo incluye reintentos y validación",
         paragraphs: [
-          "A aplica a la pantalla interactiva. C no es el dominio. El programa pide nombrar el reloj según la interfaz.",
+          "Cronometra desde el envío inicial hasta el cierre. Cuenta órdenes únicas aceptadas y pendientes.",
+          "El primer evento y el ritmo de una solicitud no dicen cuándo terminó todo el trabajo.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "measure_inference.py registra primer y último evento por condición",
+        title: "Compara las marcas del cliente",
         lines: [
+          "# Ensayo con tiempos simulados",
           "$ make lab-08-u05",
-          "# labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md",
-          "# Por defecto usa tiempos simulados para practicar el protocolo. Con --model mide un servidor OpenAI-compatible"
+          "# Medición real con el ID del servidor y el equipo registrados",
+          "$ python3 labs/08/u05/measure_inference.py --model \"$MODELO\" --hardware \"$EQUIPO\" --repeats 5",
+          "# Lee first_event_ms y last_event_ms. Reserva TTFT y TPOT para marcas por token.",
         ],
       },
 
@@ -281,49 +286,49 @@ export const slides: Slide[] = [
 
   {
       type: "bullets",
-      kicker: "Setup",
-      title: "Cada intento sobre OC-2041 suma tokens aunque el JSON sea rechazado",
+      kicker: "Caso",
+      title: "¿Cuánto cuesta corregir una respuesta?",
       items: [
-        "Entrada: documento e instrucción. Salida: el JSON con folio, fecha y monto.",
-        "Un reintento por formato inválido o monto sin evidencia es otro intento en el numerador.",
+        "La entrada incluye documento e instrucción. La salida incluye folio, fecha, monto y evidencia.",
+        "Si el sistema vuelve a consultar porque falta una cita, suma también esa segunda llamada.",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "Diez corridas, ocho pasan la rúbrica: ¿cuál es el costo «unitario» que recomiendas?",
+      kicker: "Pregunta",
+      title: "Diez intentos por ocho respuestas aceptables",
       paragraphs: [
-        "Ocho JSON bonitos. Diez facturas pagadas al proveedor. Dos montos falsos que igual consumieron entrada y salida.",
-        "Si divides solo entre ocho, el negocio cree que extracción fiel es más barata de lo que es.",
+        "Ejemplo. Diez llamadas cuestan $100 en total. Ocho cumplen la rúbrica. El costo medio por intento es $10.",
+        "¿Cuánto se gastó por respuesta aceptable? Los $100 se reparten entre ocho aciertos. Cada uno costó $12,50.",
       ],
     },
 
   {
       type: "viz",
-      kicker: "Punch",
-      title: "A bajo volumen gana el contador; a alto volumen cambia el cruce",
+      kicker: "Resultado",
+      title: "¿Cómo influye el volumen mensual?",
       viz: "cost-crossover",
-      caption: "Mismo caso, distinto volumen mensual: el punto de cruce entre API y despliegue propio mueve la recomendación aunque el monto aprobado sea el mismo.",
+      caption: "Compara el costo de API y operación propia al variar el número de órdenes. Comprueba que cada alternativa cumpla el mínimo de calidad.",
     },
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "Pegar OC-2041 entera paga más entrada; el fragmento barato puede no traer 180000",
+      kicker: "Aplicación",
+      title: "¿Qué se pierde al acortar la entrada?",
       paragraphs: [
-        "El documento completo deja subtotal y monto aprobado a la vista. El fragmento ahorra n_in y puede omitir la línea autorizada.",
-        "Se comparan costo, cobertura y exactitud. Un contexto más breve no gana si deja de ver el campo que la regla exige.",
+        "El texto completo de OC-073 incluye una cifra preliminar y otra vigente. Si solo llega el primer fragmento, ¿podemos verificar el total?",
+        "Para decidir si conviene ahorrar tokens, registra el costo junto con los aciertos y las omisiones.",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es qué token se cobra y cuántas veces",
+        title: "Cómo reconocer un costo repetido",
         paragraphs: [
-          "Trade-off: el contexto repetido paga entrada en cada orden, salvo caché de prefijo. La salida suele ser más cara por token. Un reintento es otro intento: entra en la suma.",
-          "Pregunta guía: ¿estás cotizando el documento procesado o la respuesta aceptable?",
+          "Reenviar el mismo prefijo puede generar un cobro en cada solicitud. Revisa si existe una tarifa para el contenido reutilizado.",
+          "¿Qué multiplicarías por el volumen mensual si algunas órdenes requieren dos llamadas?",
         ],
       },
 
@@ -340,10 +345,10 @@ export const slides: Slide[] = [
   {
         type: "bullets",
         kicker: "Definición",
-        title: "La caché de prefijo rebaja lo ya visto, no lo nuevo",
+        title: "¿Cuándo hay descuento por caché?",
         items: [
-          "Caché de prefijo — el proveedor cobra un precio menor por la parte de la entrada que ya está en caché.",
-          "n_cache es esa parte. El resto de la entrada paga tarifa llena. Sin evidencia de la política, no se inventa el descuento.",
+          "El servidor puede reutilizar el cálculo de un prefijo común. El descuento depende de la tarifa y del número de tokens que el proveedor declara reutilizados.",
+          "Separa esos tokens del resto de la entrada para evitar cobrarlos dos veces.",
         ],
       },
 
@@ -358,7 +363,7 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "El costo útil se reparte solo entre las respuestas aceptadas",
+        title: "Costo por respuesta aceptada",
         viz: "uai08-inference-cost",
         caption: "Ejemplo simulado. Ocho respuestas cumplen la regla después de diez intentos. Los dos fallidos igual se pagaron.",
       },
@@ -366,89 +371,92 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Teoría",
-        title: "El costo por respuesta aceptable es el que decide la configuración",
+        title: "Cómo comparar configuraciones con rechazos",
         paragraphs: [
-          "El costo por documento procesado puede verse barato si muchos JSON parsean y el monto es falso. Esos intentos se pagaron y no sirven.",
-          "La rúbrica del curso exige evidencia del campo. Sin aceptación, no hay costo unitario útil.",
+          "Calcula primero la proporción de documentos que cumplen la rúbrica. Una respuesta válida en JSON puede citar la cifra equivocada.",
+          "Entre las configuraciones que superan el umbral, compara la demora y el gasto por aceptación.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "El lab proyecta al mes con moneda, fecha y fuente de tarifa",
+        title: "Proyección del gasto mensual",
         paragraphs: [
-          "Se multiplica el costo por documento por el volumen mensual y se vuelve a calcular al cambiar el largo de entrada, el uso de caché o los reintentos.",
-          "Una tarifa sin fecha no se puede revisar cuando el proveedor la cambie. El script deja el costo vacío si el servidor no informa tokens.",
+          "Si cada orden requiere en promedio 1,2 llamadas de $10 y recibes 1.000 órdenes al mes, proyectas $12.000. Añade los costos externos que correspondan.",
+          "Adjunta volumen, moneda, fecha y fuente de tarifa. Si el servidor omite el consumo, deja el costo sin estimar.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "Pasar OC-2041 entera paga más entrada; el fragmento puede perder la línea",
+        title: "Qué cuenta como una orden resuelta",
         paragraphs: [
-          "El documento completo deja subtotal y monto aprobado a la vista. El fragmento ahorra n_in y puede omitir la línea autorizada.",
-          "Se comparan costo, cobertura y exactitud. Un contexto más breve no gana si deja de ver el campo que la regla exige.",
+          "Dos intentos sobre el mismo folio pueden aportar dos observaciones de latencia. Para estimar cuántos pagos resolviste, cuenta cada folio una sola vez.",
+          "En un protocolo de reintento suma ambos costos y registra la primera respuesta aceptable.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Olvidar los reintentos subestima el costo por aceptación",
+        title: "Cómo cambia el costo al omitir los fallos",
         paragraphs: [
-          "Diez intentos para ocho aceptaciones: el numerador son diez. Reportar solo las ocho es maquillaje.",
-          "Si la aceptación es cero, se informa el gasto y se detiene. No se inventa un costo unitario.",
+          "Si sumas solo las ocho llamadas exitosas del ejemplo, informas $80 en vez de $100. El gasto por aceptación baja artificialmente de $12,50 a $10.",
+          "Comprueba qué pagos y qué intentos contiene cada suma.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Diez intentos, ocho aceptados. ¿Cuál es el denominador del costo útil?",
+        title: "Diez intentos cuestan $100 y dejan ocho órdenes válidas. ¿Costo por orden válida?",
         paragraphs: [
-          "A) Diez. B) Ocho. C) El número de tokens de salida.",
-          "Elige.",
+          "A) $12,50. B) $10. C) $8.",
+          "Explica qué ocurre si ningún documento supera la pauta.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el denominador son las aceptadas; el numerador incluye las diez",
+        title: "La opción A · Cada fallo consume presupuesto",
         paragraphs: [
-          "A sería el costo por documento procesado. C no es un conteo de documentos. El bloque pide nombrar ambos.",
+          "Divide los $100 de los diez intentos por ocho órdenes aceptadas. Dividir por diez describe costo por intento.",
+          "Con cero aceptaciones informa gasto y cero éxitos. El costo por éxito queda indefinido.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué falta para defender una proyección mensual?",
+        title: "¿Cómo proyectas el costo mensual desde el piloto?",
         paragraphs: [
-          "A) Solo el volumen. B) Moneda, fecha y fuente de la tarifa, más el protocolo de muestreo. C) Un logo del proveedor.",
-          "Elige.",
+          "A) Usar solo intentos exitosos. B) Multiplicar el mínimo por la demanda. C) Incluir mezcla de casos, reintentos y tarifa fechada.",
+          "Nombra un supuesto que invalidaría la extrapolación.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el número es perecible sin metadatos de tarifa",
+        title: "La opción C · La mezcla de documentos cambia el costo",
         paragraphs: [
-          "A no se puede auditar. C no enseña. Coincide con la unidad 4: el supuesto se escribe al lado del número.",
+          "Un mes con más anexos puede consumir más tokens por orden válida. Conserva volumen, fecha y unidades de precio.",
+          "Recalcula con otra tasa de rechazo y compara ambos presupuestos.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "La tabla del script resume costo por intento y por intento aceptable",
+        title: "Calcula el costo para un mes de trabajo",
         lines: [
           "$ make lab-08-u05",
-          "# labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md",
-          "# Si conoces la tarifa, pasa --input-rate, --output-rate, --currency y --rate-source"
+          "# En summary compara cost_per_attempt y cost_per_acceptable_attempt.",
+          "# La simulación usa USD ficticios. Con un modelo real declara ambas tarifas,",
+          "# moneda y fuente fechada. Adjunta el volumen y los reintentos del mes.",
         ],
       },
 
@@ -460,49 +468,49 @@ export const slides: Slide[] = [
 
   {
       type: "bullets",
-      kicker: "Setup",
-      title: "La GPU tiene presupuesto de memoria: pesos, KV y solicitudes en paralelo compiten",
+      kicker: "Caso",
+      title: "¿Qué ocupa la memoria del acelerador?",
       items: [
-        "Mismo modelo, mismos documentos OC-2041: cambias bits o carga, no la rúbrica.",
-        "El campo crítico sigue siendo 180000. Un ahorro que copia 225000 no es victoria.",
+        "Además de los pesos del modelo, cada solicitud activa ocupa memoria para reutilizar información de su contexto.",
+        "¿Qué ahorro esperarías si redujeras a la mitad los bits por peso y mantuvieras el mismo contexto?",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "INT4 libera VRAM y el modelo empieza a citar el subtotal impreso",
+      kicker: "Pregunta",
+      title: "Un modelo más liviano que copia el subtotal",
       paragraphs: [
-        "La latencia mejoró. La factura entra. El JSON es válido. El monto es 225000.",
-        "¿Recomiendas esa configuración porque «cabe» o porque cumple las tres medidas?",
+        "Supón que al guardar cada peso con cuatro bits el modelo responde antes, pero devuelve $225.000 donde la orden autoriza $180.000.",
+        "¿Qué condición de aceptación incumple? ¿Qué comparación permitiría atribuir el cambio a la precisión?",
       ],
     },
 
   {
       type: "viz",
-      kicker: "Punch",
-      title: "Interactivo y lote no comparten el mismo régimen de servicio",
+      kicker: "Resultado",
+      title: "¿Qué cuesta agrupar órdenes?",
       viz: "inference-regimes",
-      caption: "Bajo agrupación, el throughput sube y la cola de una pantalla concreta puede alargarse. El reloj que importa depende de la interfaz.",
+      caption: "El lote puede resolver más órdenes por minuto. ¿Cuánto espera la primera solicitud?",
     },
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "Un 7B que acierta 180000 gana a un 70B cuantizado que copia 225000",
+      kicker: "Aplicación",
+      title: "Dos tamaños bajo los mismos límites",
       paragraphs: [
-        "Los umbrales de calidad y latencia se escriben antes de elegir tamaño. No se relaja el monto aprobado para que quepa el modelo grande.",
-        "Si ambas precisiones exceden presupuesto, se prueba un modelo menor — no un campo falso más rápido.",
+        "Ejemplo ilustrativo. Exigimos al menos 95 aciertos en 100 órdenes y mediana de tiempo total de hasta 2 segundos.",
+        "El modelo de 7 mil millones de parámetros logra 96 aciertos en 1,7 s de mediana. El de 14 mil millones logra 98 en 2,3 s. ¿Cuál cumple ambos límites?",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es cuántos bits y cuánta caché KV",
+        title: "Cómo separar tamaño y precisión",
         paragraphs: [
-          "Trade-off: menos bits bajan memoria y pueden subir velocidad; la calidad del monto no está garantizada. La KV crece con el contexto vivo y con las secuencias concurrentes.",
-          "Pregunta guía: ¿el ahorro de bits se midió sobre el mismo modelo y los mismos documentos?",
+          "Para estudiar el tamaño, compara dos modelos de la misma familia con igual precisión. Para estudiar los bits por peso, usa la misma versión del modelo.",
+          "Mantén el equipo y las órdenes. Si cambias ambas variables a la vez, ¿qué podrías atribuir a cada una?",
         ],
       },
 
@@ -541,16 +549,16 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "La escalera de bits no es una promesa de paridad",
+        title: "El efecto de reducir los bits por peso",
         viz: "quant-ladder",
-        caption: "Bajar bits ahorra memoria de pesos. Hay que medir el monto aprobado, no solo el tamaño del archivo.",
+        caption: "Compara la memoria de los pesos con los aciertos del monto. El tamaño del archivo por sí solo no indica la calidad de la extracción.",
         sources: [gptq],
       },
 
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "La caché se reparte en bloques, no en un solo tramo",
+        title: "Cómo se reparte la caché KV",
         viz: "uai08-kv-pages",
         caption: "Esquema a partir de la figura 6 de Kwon et al. Bloques lógicos seguidos pueden quedar en posiciones físicas separadas.",
         sources: [pagedAttention],
@@ -581,69 +589,72 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "Dos precisiones, el mismo modelo y los mismos documentos",
+        title: "Dos precisiones de la misma base",
         paragraphs: [
-          "Si cambia más de una cosa, el efecto de los bits no se puede atribuir. Se anota la memoria pico y si ese número es del proceso o solo del acelerador.",
-          "Se comparan tiempos y exactitud por campo, con el monto aprobado como campo crítico.",
+          "Carga dos versiones de la misma base con distinta precisión. Mantén equipo, casos, instrucción, decodificación y carga. Haz un calentamiento y alterna el orden.",
+          "Registra memoria pico en MiB con su alcance, tiempo hasta el último texto y aciertos por campo. Conserva ambas corridas.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Si ambas precisiones se pasan del presupuesto, se prueba un modelo menor",
+        title: "¿Qué modelo cumple el límite de tiempo?",
         paragraphs: [
-          "Los umbrales de calidad y de latencia se escriben antes de elegir el tamaño. No se relaja el monto aprobado para que quepa el modelo grande.",
-          "Un 7B que acierta 180000 gana a un 70B cuantizado que copia 225000.",
+          "En el ejemplo, solo el modelo de 7 mil millones de parámetros cumple ambos límites. Si admitimos hasta 2,5 s, los dos cumplen. ¿Cuál cuesta menos por acierto?",
+          "Aplica las mismas reglas a tus dos tamaños y declara qué medición cambiaría tu elección.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "INT4 baja memoria y el monto pasa de 180000 a 225000. ¿Gana la configuración?",
+        title: "INT4 ahorra memoria pero copia el subtotal prohibido. ¿Pasa?",
         paragraphs: [
-          "A) Sí, porque cabe en la GPU. B) No: falló el mínimo de calidad. C) Sí, si el TTFT mejoró.",
-          "Elige.",
+          "A) Falla el umbral del monto. B) Pasa si reduce la memoria a la mitad. C) Pasa si mantiene la latencia.",
+          "Diseña una comparación que aísle la precisión de los pesos.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el ahorro de bits no compra un campo falso",
+        title: "La opción A · El ahorro se evalúa con el mismo umbral",
         paragraphs: [
-          "A y C optimizan recursos. El programa exige las tres medidas. El campo crítico no se relaja.",
+          "Si se exigen $180.000, la respuesta $225.000 falla. Registra también la mejora de memoria.",
+          "Fija base, equipo, documentos y decodificación al cambiar precisión. Para estudiar tamaño, fija la precisión.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿PagedAttention y GPTQ optimizan la misma memoria?",
+        title: "¿Qué separa PagedAttention de GPTQ?",
         paragraphs: [
-          "A) Sí, ambas comprimen pesos. B) No: una pagina la KV y la otra cuantiza pesos. C) Solo en API cerrada.",
-          "Elige.",
+          "A) Ambos reducen el número de parámetros. B) Ambos acortan la entrada. C) Uno gestiona la caché y el otro cuantiza pesos.",
+          "Predice qué medirías al alargar el contexto con la misma base.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: son mecanismos distintos y se miden aparte",
+        title: "La opción C · Los consumos tienen orígenes distintos",
         paragraphs: [
-          "A confunde artefactos. C no aplica. Kwon pagina bloques de caché; Frantar aproxima pesos post-entrenamiento.",
+          "PagedAttention organiza bloques de claves y valores. GPTQ reduce la precisión de los pesos.",
+          "Compara memoria al cargar y bajo generación a diferentes longitudes. Registra ocupación de caché si el motor la expone.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "Repite el protocolo con dos precisiones y anota memoria pico",
+        title: "Mide dos precisiones con el mismo equipo",
         lines: [
-          "$ make lab-08-u05",
-          "# labs/08/u05/README.md y measure_inference.py. Misma base, mismos documentos, mismo hardware",
-          "# Guion: labs/hours/guiones/08-genai-llms-u05.md"
+          "# Define BASE_P y BASE_Q con los dos ID reales y EQUIPO con el entorno.",
+          "$ python3 labs/08/u05/measure_inference.py --model \"$BASE_P\" --hardware \"$EQUIPO\" --output p.json",
+          "$ python3 labs/08/u05/measure_inference.py --model \"$BASE_Q\" --hardware \"$EQUIPO\" --output q.json",
+          "# Anota el pico de memoria de cada corrida y compara tiempo y aciertos.",
         ],
       },
 
@@ -655,58 +666,58 @@ export const slides: Slide[] = [
 
   {
       type: "bullets",
-      kicker: "Setup",
-      title: "Eval 2 enfrenta documento completo y fragmentos sobre las mismas órdenes",
+      kicker: "Caso",
+      title: "Taller 2. ¿Conviene enviar fragmentos?",
       items: [
-        "Corpus: labs/08/ordenes/. Condiciones: OC-2041 entera versus trozos recuperados.",
-        "La entrega compara calidad, latencia y costo con la misma regla de 180000.",
+        "En labs/08/u05/cases.json, cada documento tiene una versión completa y un recorte. Extrae folio, fecha de emisión y total vigente con sus citas.",
+        "Prueba ambas entradas en el mismo modelo. La orden OC-073 distingue la cifra preliminar del total vigente.",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "El modelo copia 225000: ¿falló porque no vio 180000 o porque lo vio en el medio?",
+      kicker: "Pregunta",
+      title: "¿Qué recibió el modelo para OC-073?",
       paragraphs: [
-        "Sin cobertura declarada, «lost in the middle» y «el fragmento no trajo el campo» se confunden.",
-        "La pregunta económica: ¿el dato estaba en la entrada sí o no?",
+        "En el documento completo figura un total vigente de $21.800. El recorte incluye $18.000 de la versión preliminar y omite el total.",
+        "Si el modelo responde null, ¿qué parte del sistema habría que mejorar?",
       ],
     },
 
   {
       type: "viz",
-      kicker: "Punch",
-      title: "Contexto largo y recuperación apilan capas distintas de costo y riesgo",
+      kicker: "Resultado",
+      title: "Costo y cobertura de los fragmentos",
       viz: "context-stack",
-      caption: "Pegar el documento entero evita un índice y paga entrada completa. Los fragmentos ahorran tokens y dependen de que el campo crítico viaje.",
+      caption: "El documento entero requiere más entrada. Al enviar fragmentos hay que sumar el costo de recuperarlos y comprobar si contienen la evidencia.",
     },
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "El demo acepta nueve con documento completo y seis con fragmentos porque un caso omite el monto",
+      kicker: "Aplicación",
+      title: "Nueve intentos por condición, tres órdenes",
       paragraphs: [
-        "Tres casos, tres repeticiones por condición. Con fragmentos, la omisión enseña el costo por respuesta aceptable: se pagaron intentos inútiles.",
-        "La recomendación dice qué medición —TTFT, costo por aceptación o monto mal leído— haría elegir la otra configuración.",
+        "El ensayo simula tres repeticiones por documento. Con el texto completo acepta nueve intentos. Con los fragmentos acepta seis.",
+        "Las tres pérdidas corresponden a OC-073. ¿Qué cambiaría si midiéramos solo la conducta del modelo ante información incompleta?",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es dónde está la evidencia y qué se omitió",
+        title: "Dos explicaciones para un monto ausente",
         paragraphs: [
-          "Trade-off: el contexto extenso evita un índice y paga más entrada, con degradación según la posición. El fragmento ahorra y puede perder la línea del monto.",
-          "Pregunta guía: ¿el error es de posición (el dato estaba) o de selección (nunca llegó)?",
+          "Si el texto enviado omitió el total vigente, revisa la recuperación. Si lo incluyó, cambia únicamente la posición del dato y repite la medición.",
+          "Antes de atribuir el error guarda el texto que recibió el modelo y la cita que devolvió.",
         ],
       },
 
   {
         type: "viz",
         kicker: "Evidencia",
-        title: "La evidencia en el medio del contexto se usa peor",
+        title: "¿Influye la posición de la evidencia?",
         viz: "lost-middle",
-        caption: "En Liu et al., varios modelos acertaron más cuando la evidencia estaba cerca del principio o del final del contexto.",
+        caption: "En los experimentos de Liu et al., varios modelos acertaron más cuando la evidencia estaba cerca del principio o del final del contexto.",
         sources: [contextPosition],
       },
 
@@ -724,10 +735,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Teoría",
-        title: "Mover la evidencia no es lo mismo que no recuperarla",
+        title: "Un control para medir el efecto de la posición",
         paragraphs: [
-          "Modelo, pregunta, límite de salida y documentos se mantienen. Se anota qué fragmentos volvieron y si el correcto iba entre ellos.",
-          "Liu et al. (Fig. 1) mueven la posición de la evidencia. El taller copia ese control sobre órdenes sintéticas, no el número del paper.",
+          "Crea tres versiones completas de OC-073. Desplaza el fragmento con $21.800 al inicio, al medio y al final. Conserva los mismos fragmentos, pregunta y modelo.",
+          "Compara las tres respuestas. Evalúa por separado el recorte que omite el monto.",
         ],
         sources: [contextPosition],
       },
@@ -735,78 +746,80 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "El demo del lab acepta nueve con documento completo y seis con fragmentos",
+        title: "Una abstención adecuada puede dejar una orden sin resolver",
         paragraphs: [
-          "Tres casos, tres repeticiones: nueve intentos por condición. Con fragmentos, un caso omite el monto vigente y cae la aceptación.",
-          "Eso enseña el costo por respuesta aceptable: se pagaron intentos que no sirvieron porque la evidencia no estaba.",
+          "OC-073 tiene un monto verificable en el original. Si falta en el recorte, responder null evita inventarlo y revela un fallo de recuperación.",
+          "OC-109 tiene un monto ilegible desde el origen. Allí responder null satisface la tarea completa.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "La recomendación nombra la medida que la cambiaría",
+        title: "La recomendación necesita un límite verificable",
         paragraphs: [
-          "Se comparan documento completo y fragmentos en folio, fecha y monto. La tabla cierra calidad, latencia y costo con la misma regla.",
-          "La recomendación dice qué medición —un TTFT peor, un costo por aceptación más alto, un monto mal leído— haría elegir la otra configuración.",
+          "Informa calidad por campo, latencia y costo por aceptación en cada condición. Identifica las órdenes en que cambió la decisión.",
+          "¿Cuántos casos adicionales tendrían que resolverse para que convenga pagar la entrada completa?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Atribuir a «el modelo es tonto» un fragmento que no trae el monto",
+        title: "Un monto preliminar carece de respaldo vigente",
         paragraphs: [
-          "Si la línea de resmas no está en el contexto, copiar el subtotal es coherente con lo visible. Eso no se arregla cuantizando.",
-          "Eval 2 exige declarar cobertura: ¿el monto aprobado estaba en la entrada sí o no?",
+          "En OC-073, informar $18.000 como total vigente añade un error de interpretación al fallo de recuperación. La propia cita lo llama preliminar.",
+          "Guarda tanto el recorte como la respuesta para distinguir los dos errores.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "El monto está en el medio de un contexto largo y el modelo copia el subtotal del final. ¿Qué hipótesis es más económica?",
+        title: "La aprobación está en el medio y el modelo falla. ¿Qué aísla la posición?",
         paragraphs: [
-          "A) Falta un Service Mesh. B) Degradación por posición. C) Hay que hacer LoRA del folio.",
-          "Elige.",
+          "A) Cambiar longitud y modelo. B) Mover la misma pista sin perder texto ni cambiar longitud. C) Usar un resumen más corto.",
+          "Indica qué debes inspeccionar antes de comparar los aciertos.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el dato llegó; el uso según posición es el objeto de Liu et al.",
+        title: "La opción B · Primero verifica qué recibió el modelo",
         paragraphs: [
-          "A es otro curso. C es la vía equivocada para un hecho de un documento. B se prueba moviendo la evidencia al inicio o al final.",
+          "Guarda la entrada efectiva y comprueba que contiene la misma aprobación en las tres posiciones. Controla longitud en tokens y decodificación.",
+          "Si la pista desapareció al recortar, esa corrida no mide posición.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Los fragmentos no incluyen 180000 y el modelo escribe 225000. ¿Qué falló?",
+        title: "En OC-073 solo llegan el folio y el borrador de $18.000. ¿Qué falló primero?",
         paragraphs: [
-          "A) Lost in the middle. B) Selección: el modelo no vio el campo. C) La tarifa de la API.",
-          "Elige.",
+          "A) La recuperación omitió el total vigente. B) La decodificación ocultó el monto correcto. C) El modelo ignoró una pista presente.",
+          "¿Qué debería responder con ese recorte? ¿Cómo lo probarías?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: sin el campo en el prefijo no hay degradación de posición",
+        title: "La opción A · El total de $21.800 quedó fuera",
         paragraphs: [
-          "A exige que la evidencia esté presente. C no explica el campo. El lab está diseñado para ver esa omisión.",
+          "Con el recorte, abstenerse es razonable. El sistema completo sigue debiendo el total vigente. Copiar el borrador añade un error de selección.",
+          "Repite incluyendo el fragmento vigente y mantén el resto fijo.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Taller",
-        title: "Eval 2 cierra calidad, latencia y costo sobre las mismas órdenes",
+        title: "Entrega del Taller 2",
         paragraphs: [
-          "Lab: labs/08/u05/measure_inference.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u05.md.",
-          "Entrega el JSON, el protocolo y una recomendación que nombra qué evidencia la cambiaría.",
+          "Entrega el protocolo, los JSON originales con sus citas y las tablas de latencia, costo y calidad. Compara precisiones y tamaños por separado.",
+          "Justifica la elección y su límite. Si solo hubo simulación, identifica la medición pendiente. Lab: labs/08/u05/README.md.",
         ],
       },
 
@@ -825,17 +838,17 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Síntesis",
-        title: "Sin las tres medidas, la configuración no se recomienda",
+        title: "¿Qué probarías con órdenes nuevas?",
         paragraphs: [
-          "TTFT o TPOT según la interfaz. Costo por aceptación, no por JSON bonito. Bits y posición como variables del modelo.",
-          "La siguiente unidad pregunta si esa configuración, ya medida, sirve al dominio: hay que construir el conjunto propio.",
+          "Una configuración puede cumplir en las tres órdenes y fallar con otras plantillas. Conserva las respuestas originales junto al texto que recibió el modelo.",
+          "En la próxima clase usaremos esas salidas para comprobar si cambia el veredicto al cambiar de evaluador.",
         ],
       },
 
   {
         type: "title",
         kicker: "Cierre",
-        title: "Una configuración sin las tres medidas no se recomienda",
-        subtitle: "Siguiente · un protocolo de evaluación de dominio",
+        title: "¿Qué configuración recomendarías?",
+        subtitle: "La próxima clase pondrá a prueba la elección con documentos reservados",
       },
 ];

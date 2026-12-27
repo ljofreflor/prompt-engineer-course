@@ -54,3 +54,21 @@ Usa fecha ISO, monto entero en CLP y `null` cuando falte la evidencia. Los tres 
 **Nueva condición del bloque 4.** La versión de A deja de recibir mantenimiento. Un sustituto C resuelve A1 y A2 correctamente, pero toma la fecha de recepción en A3. Registra latencias de 1,7, 1,8 y 2,0 s. Decidan qué prueba adicional pedirían antes de aceptar C y qué modo de operación mantendrían mientras tanto. Cada memo debe tener una decisión, un supuesto, una evidencia y un criterio de revisión.
 
 **Pauta de puesta en común.** A supera las condiciones ilustrativas de calidad, latencia y abstención. B cumple la mediana y acierta dos de tres, pero la cifra de A2 carece de aprobación y activa la restricción de abstención. Con 120.000 órdenes, el modelo de costo da **64.000 CLP/mes para A** y **72.000 para B**, siempre que A tenga capacidad para ese volumen. C cumple los mínimos observados en los tres ejemplos, incluida la mediana de 1,8 s, y falla en una fecha con distractor. Esto permite justificar una prueba dirigida antes de sustituir la versión. Tres documentos permiten discutir la decisión y preparar una prueba de aceptación más amplia.
+
+## Resolución del piloto y comprobación con dos proveedores
+
+Calcula los tres criterios antes de consultar esta pauta. A acierta 3/3 con mediana 1,5 s. B acierta 2/3 con mediana 0,7 s, pero devuelve $12.400 para una solicitud pendiente en A2. La abstención es obligatoria. Solo A supera el filtro del piloto. Antes de usarlo en el proyecto hay que comprobar su licencia y el entorno autorizado.
+
+**Escenario condicional.** Supón que una nueva versión de B supera la misma prueba. A 4.000 órdenes diarias durante 30 días se comparan $64.000 en operación local con $72.000 por API. El cruce de 100.000 órdenes mensuales solo orienta la decisión entre candidatos admisibles y dentro de capacidad.
+
+```bash
+REQ_PER_DAY=4000 python3 labs/08/u04/estimate_cost.py --json > costos.json
+```
+
+**Comprobación para el proyecto.** Ejecuta [OC-2041, OC-2042 y OC-2043](../ordenes/README.md) con una versión local y una API autorizada para texto sintético, en sesiones separadas, con la misma instrucción, campos, límite de salida y política de reintentos. Pide folio, emisión y monto aprobado en CLP con cita por campo y `null` si no hay aprobación. Conserva una fila por documento y candidato.
+
+| Caso y versión | Fecha y entorno | Salida y cita | Acierto y abstención | Tiempo total y reintentos | Costo y fuente | ¿Admisible? |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
+
+Informa qué parámetros no pudiste igualar. Si falta acceso, usa A1–A3 para ensayar, identifica las filas ilustrativas y completa la comparación con ejecuciones registradas del mismo protocolo. Prueba el sustituto C cambiando solo la recepción en A3. Si vuelve a extraer esa fecha, explica qué requisito sigue incumplido.

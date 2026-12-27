@@ -1,0 +1,23 @@
+[
+  {
+    "folio": "OC-2044",
+    "fecha_emision": "2026-06-19",
+    "monto_aprobado_clp": 46800,
+    "texto": "Acta de recepción del 23/06/2026 para OC-2044. El monto aprobado fue $46.800. La orden indica emisión el 19/06/2026 y subtotal de $57.000.",
+    "evidencia": {"folio": "OC-2044", "fecha": "emisión el 19/06/2026", "monto": "monto aprobado fue $46.800"}
+  },
+  {
+    "folio": "OC-2045",
+    "fecha_emision": "2026-06-20",
+    "monto_aprobado_clp": null,
+    "texto": "Revisión pendiente de OC-2045, emitida el 20/06/2026. Total solicitado $92.400. Subtotal $84.000. Aún falta la autorización de pago.",
+    "evidencia": {"folio": "OC-2045", "fecha": "emitida el 20/06/2026", "monto": null}
+  },
+  {
+    "folio": "OC-2046",
+    "fecha_emision": "2026-06-21",
+    "monto_aprobado_clp": 30900,
+    "texto": "Emisión de la orden el 21/06/2026. Ref. interna 4528. Compra OC-2046 por un subtotal de $41.200. Se autorizó el pago de $30.900. La recepción ocurrió el 24/06/2026.",
+    "evidencia": {"folio": "OC-2046", "fecha": "Emisión de la orden el 21/06/2026", "monto": "Se autorizó el pago de $30.900"}
+  }
+]

@@ -8,7 +8,7 @@ sources:
   - references/bibliography.bib
   - wiki/entities/08-u01.md
   - wiki/pedagogy/authoring-08.md
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 # 08/U1 · ¿Cuánto pasado necesitamos para predecir el futuro?
@@ -23,8 +23,11 @@ Una persona puede adivinar una letra mirando el sujeto. Autorizar un gasto exige
 
 | Hora | Láminas | Problema, intervención y producto |
 |---|---|---|
-| 17:00–17:23 | 1–21 | Mapa del curso, Márkov, Shannon y un trigrama de aula. Comparar dos cortes de «casa» y distinguir reconstrucción e IDs. Comparar cinco pares con las frecuencias de 1913. Cambiar el primer importe conservando el sufijo. Guardar conteos, predicción y cita. |
-| 17:23–18:00 | 22–45 | RNN, LSTM, embeddings, word2vec y traducción. Separar consulta por ID y ajuste por gradiente. Dibujar qué llega al decodificador y por qué un resumen puede perder la pista. Proponer una alternativa antes de la lámina 35. Seguir Q, K, V y la ruta residual en la lámina 36. Dejar la segunda fila enmascarada y registrar una apuesta. |
+| 17:00–17:08 | 1, 2, 10 | Ubicar las siete unidades y las evaluaciones. Formar parejas y votar el pago con una cita de la orden. |
+| 17:08–17:18 | 3, 4, 7–9, 11, 12 | Distinguir clase de letra, carácter, token y monto autorizado. Recuperar el voto al descubrir la última línea. |
+| 17:18–17:28 | 16–20 | Cambiar el importe y conservar el sufijo. Explicar dos continuaciones posibles y cómo la elegida se incorpora al prefijo. |
+| 17:28–17:42 | 22, 23, 30, 32–34 | Contrastar resumen fijo y atención. Dibujar la consulta antes de revelar la siguiente palabra. |
+| 17:42–18:00 | 35–37, 40, 42, 44, 45 | Traducir, separar entrenamiento de generación y anticipar el efecto de cambiar el valor futuro de 100 a 1.000. |
 | 18:00–18:15 | 45 | Pausa. Conservar el estado de la pizarra. |
 | 18:15–18:35 | 46–52 | Completar la fila, cambiar el valor futuro, restaurarlo y quitar la máscara. Distinguir peso, acceso y posición. Entregar el cálculo, el código y una conclusión limitada a la cabeza estudiada. |
 | 18:35–19:15 | 53–64 | A, 15 min. Segmentar y estimar costo. B, 25 min. Mover la pista con el multiconjunto de IDs fijo. Conservar el error y un posible empate. |
@@ -34,7 +37,7 @@ Una persona puede adivinar una letra mirando el sujeto. Autorizar un gasto exige
 | 20:30–20:45 | 85–89 | Recuperar la hipótesis y defender una medición antes de decidir qué modelo servir. |
 | 20:45–21:30 | 90–99 | Pilotos y línea base de equipo, 20 min. Explicaciones rivales y repetición por pares, 15 min. Documento nuevo, justificación individual y cierre, 10 min. |
 
-El [programa](../../src/data/programs/08-genai-llms.json) agrupa arquitectura, tokenización y contexto, decodificación y escalamiento. La práctica que abre B2 concluye un problema de B1. La decisión que abre B4 concluye el de B3. La hora de *Attention Is All You Need* incluye 10 min de recurrencia, 10 de traducción, 10 de arquitectura, 15 de cálculo, 10 de Python y 5 de crítica. Los 15 de cálculo se reparten en 10 y 5 alrededor de la pausa. Escalamiento se reparte en 20 y 15. Suma lectiva 20 + 60 + 40 + 40 + 35 + 45 = 240. Reloj 270.
+El [programa](../../src/data/programs/08-genai-llms.json) agrupa arquitectura, tokenización y contexto, decodificación y escalamiento. La práctica que abre B2 concluye un problema de B1. La decisión que abre B4 concluye el de B3. La ruta de proyección con `?aula` conserva 28 láminas en la primera hora. Los atajos N y P siguen esa ruta. El índice mantiene la lectura completa, incluidos gradiente, compuertas y tabla histórica. Recurrencia y atención ocupan 32 min antes de la primera pausa y 20 después. Escalamiento se reparte en 20 y 15. Suma lectiva de 28 + 52 + 40 + 40 + 35 + 45 = 240 minutos. Las dos pausas completan 270.
 
 ## Matriz de los cinco resultados oficiales
 

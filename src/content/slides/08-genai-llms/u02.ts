@@ -57,31 +57,32 @@ export const slides: Slide[] = [
   {
         type: "bullets",
         kicker: "Al finalizar",
-        title: "Al terminar debes atribuir el síntoma a una etapa con un control",
+        title: "¿Qué cambió entre la base y la versión ajustada?",
         items: [
-          "Separar preentrenamiento, SFT y preferencias, y detectar contaminación.",
-          "Evaluar datos sintéticos o destilados, incluida la licencia.",
-          "Explicar el impuesto de alineación y el sesgo de longitud.",
-          "Comparar base vs instruct sobre OC-2041 con la misma decodificación.",
+          "Distingue preentrenamiento, ajuste supervisado por instrucciones (SFT) y preferencias.",
+          "Comprueba si la prueba apareció en los datos y si la licencia permite reutilizarlos.",
+          "Mide una posible pérdida de capacidad y controla el sesgo por longitud.",
+          "Compara dos versiones de una misma familia con la misma decodificación.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Hilo",
-        title: "Misma orden OC-2041, dos familias de pesos",
+        title: "Una misma orden permite comparar dos versiones",
         paragraphs: [
-          "Corpus: labs/08/ordenes/. Comparas un modelo base con uno ajustado por instrucciones sobre el mismo documento.",
-          "El JSON que parsea no basta: el monto aprobado debe ser 180000 y citar evidencia. El subtotal 225000 es el fallo canónico.",
+          "Un modelo base aprende a continuar texto. La variante ajustada por instrucciones se entrena además con ejemplos de respuestas esperadas.",
+          "En OC-2041, registra por separado si devuelve JSON, qué cifra elige y qué línea cita. ¿Qué podría cambiar aunque ambas versiones se equivoquen de monto?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Arco",
-        title: "Cuatro bloques, cuatro punches: corpus, demos, rankings, atribución",
+        title: "De la predicción a la prueba de una hipótesis",
         paragraphs: [
-          "Cada bloque apuesta con OC-2041, te hace elegir, muestra un mecanismo y cierra nombrando el modo de falla — un diagnóstico, una respuesta, puente al lab.",
+          "Primero veremos qué continuación favorece el texto. Después cambiaremos las demostraciones y las preferencias.",
+          "Al final pondrás a prueba una explicación rival. Guarda las dos salidas de cada documento para poder repetir la comparación.",
         ],
       },
 
@@ -90,10 +91,10 @@ export const slides: Slide[] = [
   {
       type: "bullets",
       kicker: "Setup",
-      title: "El modelo base nunca vio la consigna «extrae monto aprobado»",
+      title: "¿Qué puede aprender el modelo al continuar texto?",
       items: [
-        "OC-2041 imprime subtotal 225000 y monto aprobado 180000 en la misma página.",
-        "El preentrenamiento solo vio textos donde «El total es 225000» es continuación plausible.",
+        "El subtotal de OC-2041 es $225.000 y la aprobación es de $180.000. ¿Cuál completaría «El subtotal es…»?",
+        "El objetivo de preentrenamiento premia predecir lo escrito. Una respuesta aislada no revela qué consignas aparecieron en el corpus.",
       ],
     },
 
@@ -119,10 +120,10 @@ export const slides: Slide[] = [
   {
       type: "prose",
       kicker: "Callback",
-      title: "Modo de falla: continuación del subtotal visible",
+      title: "La misma cifra puede ser correcta para otra pregunta",
       paragraphs: [
-        "Nombre del fallo: «el corpus lo escribió así». No es alucinación de API ni falta de SFT — aún no hubo SFT.",
-        "Brown et al. midieron solapamiento train/test; una búsqueda exacta no atrapa reformateos. Reserva folios y plantillas antes de comparar modelos.",
+        "Pide primero el subtotal y después el monto aprobado. Si ambas salidas dicen $225.000, ¿cuál se puede aceptar?",
+        "Registra el error. Para investigarlo necesitarás controlar la entrada y revisar si la prueba ya figuraba en el entrenamiento.",
       ],
       sources: [contamination],
     },
@@ -182,9 +183,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Un solo ejemplo genera muchas predicciones locales",
+        title: "Cada token aporta a la pérdida",
         viz: "uai08-next-token-loss",
-        caption: "Segmentación didáctica. La última posición suele concentrar más pérdida cuando el token correcto era sorprendente.",
+        caption: "Compara las tres probabilidades. ¿Qué posición penaliza más al modelo y por qué?",
         sources: [brown],
       },
 
@@ -202,10 +203,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Continuar el subtotal es coherente con el preentrenamiento",
+        title: "Copiar el subtotal admite varias explicaciones",
         paragraphs: [
-          "OC-2041 imprime 225000. Una continuación fluida de «El total es» puede completar ese número.",
-          "Eso no demuestra extracción. Demuestra que el token era probable bajo el objetivo autosupervisado.",
+          "Completar «El subtotal es» con $225.000 es correcto para OC-2041. Usar ese importe como aprobación cambia lo que se afirma.",
+          "¿Sigue el modelo el rótulo, la posición o la cifra? Conserva el documento y prueba una intervención a la vez.",
         ],
       },
 
@@ -223,39 +224,40 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué invalida una comparación «limpia» entre dos modelos base?",
+        title: "¿Qué indicio apunta a contaminación de la prueba?",
         paragraphs: [
-          "A) Usar temperatura distinta. B) Que la plantilla de prueba apareció en el corpus de uno de ellos. C) Que el modelo es open-weight.",
-          "Elige. La respuesta sigue.",
+          "A) Un modelo entrenó con las soluciones de prueba. B) Ambos usan la misma plantilla de salida. C) La temperatura varía entre corridas.",
+          "Elige y propón una partición que permita comprobarlo.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: contaminación asimétrica falsea el ranking",
+        title: "La opción A · Las soluciones ya estaban en los datos",
         paragraphs: [
-          "A afecta variabilidad, pero no define contaminación. C es apertura del artefacto, no validez de la prueba.",
-          "B es correcta: si un modelo vio la plantilla y el otro no, el «acierto» no es comparable.",
+          "Ver la solución durante el entrenamiento puede inflar el resultado. La temperatura cambia la comparación por otra vía.",
+          "Separa documentos por fuente, elimina duplicados y repite con casos inéditos.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Un modelo base repite 225000 en OC-2041. ¿Qué hipótesis es la más económica?",
+        title: "¿Cómo probar si el modelo sigue el rótulo «subtotal»?",
         paragraphs: [
-          "A) Falló el orquestador de agentes. B) Continuación autosupervisada del subtotal visible. C) Falta un canary en producción.",
-          "Elige.",
+          "A) Pedir JSON en vez de prosa. B) Repetir la orden sin cambios. C) Intercambiar las cifras entre rótulos.",
+          "En OC-2041 el subtotal es $225.000. Predice qué ocurriría si solo cambias las cifras de lugar.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el corpus premia continuar lo impreso",
+        title: "La opción C · El rótulo y la cifra se separan",
         paragraphs: [
-          "A y C son de otros cursos. Aquí el mecanismo es el objetivo de siguiente token sobre texto donde el subtotal es literalmente visible.",
+          "Si sigue el subtotal, ahora devolverá $180.000. Si repite la cifra original, seguirá en $225.000.",
+          "Para distinguir el rótulo de la posición, cambia el orden de las filas en otra prueba.",
         ],
       },
 
@@ -317,10 +319,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es la demostración instrucción–respuesta",
+        title: "Una demostración también puede enseñar un error",
         paragraphs: [
-          "Trade-off: SFT enseña formato y obediencia con pocos pares; si la etiqueta es el subtotal, el modelo aprende a fallar con mejor JSON.",
-          "Pregunta guía: ¿la demostración enseña el monto aprobado o el número más visible?",
+          "El ajuste supervisado aumenta la probabilidad de las respuestas de ejemplo. Si se premia el subtotal como aprobación, hay riesgo de reforzar ese error.",
+          "Revisa el valor y la cita de cada demostración. ¿Qué cambiarías antes de ajustar?",
         ],
       },
 
@@ -349,10 +351,10 @@ export const slides: Slide[] = [
   {
         type: "bullets",
         kicker: "Definición",
-        title: "La destilación copia comportamiento, no verdad",
+        title: "¿Puedes reutilizar las respuestas del maestro?",
         items: [
-          "Destilación — el estudiante imita salidas o señales del maestro.",
-          "Si el maestro etiqueta 225000, el estudiante hereda el fallo con formato más limpio.",
+          "La destilación entrena a un modelo para imitar señales de otro. Una etiqueta equivocada puede propagarse.",
+          "Comprueba la cifra y anota origen, versión, fecha y cláusula que permite o restringe usar las salidas para entrenar. Si falta, deja la autorización pendiente.",
         ],
         sources: [ouyang, posttraining],
       },
@@ -360,9 +362,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "El SFT se inserta entre el modelo base y las preferencias",
+        title: "¿Qué cambia tras el ajuste?",
         viz: "posttrain-pipeline",
-        caption: "Pipeline didáctico. Preentrenamiento → SFT → alineación por preferencias. Cada flecha cambia la señal de entrenamiento.",
+        caption: "Sigue el cambio de señal. El texto da paso a las demostraciones y luego a las preferencias.",
         sources: [ouyang],
       },
 
@@ -411,38 +413,40 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "El instruct parsea JSON y escribe 225000. ¿Qué falló con más probabilidad?",
+        title: "¿Qué demuestra un JSON válido con el subtotal?",
         paragraphs: [
-          "A) La licencia del modelo abierto. B) La demostración o la etiqueta enseñaron el subtotal. C) Falta un Service Mesh.",
-          "Elige.",
+          "A) El ajuste usó una etiqueta falsa. B) La plantilla de chat causó el error. C) El formato pasa y el campo falla.",
+          "Indica qué dato pedirías antes de atribuirlo al ajuste.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el SFT amplifica la etiqueta que recibió",
+        title: "La opción C · La sintaxis se comprueba por separado",
         paragraphs: [
-          "A es aprovisionamiento (unidad 4). C es infraestructura. B: formato correcto no implica campo correcto si la demostración estaba mal.",
+          "El analizador acepta el JSON. La orden autoriza $180.000 y la salida dice $225.000. Varias causas son compatibles.",
+          "Revisa las etiquetas y compara versiones con la plantilla fija.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué control separa «mejor formato» de «mejor monto»?",
+        title: "¿Cómo separar una mejora de formato de una de monto?",
         paragraphs: [
-          "A) Medir solo si el JSON parsea. B) Tabla por campo (folio, fecha, monto) con la misma decodificación. C) Contar likes en una arena pública.",
-          "Elige.",
+          "A) Contar solo respuestas válidas. B) Puntuar sintaxis y monto por documento. C) Medir solo donde ambas salidas son JSON.",
+          "Elige un denominador y explica qué harías con la prosa.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: la métrica tiene que nombrar el campo",
+        title: "La opción B · Cada orden conserva dos resultados",
         paragraphs: [
-          "A no detecta el subtotal. C no es el dominio del curso. B es el entregable mínimo de la comparación base vs instruct.",
+          "Registra si se puede leer el JSON y si el monto declarado coincide con la fuente. Marca las cifras ambiguas según una regla previa.",
+          "Filtrar solo los JSON válidos puede borrar los casos cuyo formato cambió.",
         ],
       },
 
@@ -546,9 +550,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Demostraciones fijan un objetivo; los rankings eligen entre candidatos",
+        title: "¿Una demostración o un par?",
         viz: "sft-align",
-        caption: "SFT apunta a una respuesta. Preferencias comparan dos. Confundir ambos mezcla señales.",
+        caption: "Una demostración propone una salida. Una preferencia compara dos. ¿Qué aprende cada modelo?",
         sources: [ouyang, rafailov],
       },
 
@@ -577,10 +581,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "El impuesto de alineación es una degradación medible en otra tarea",
+        title: "Una mejora puede coincidir con pérdidas en otra tarea",
         paragraphs: [
-          "Tras preferencias, una tarea de control —por ejemplo aritmética simple o un campo distinto— puede empeorar.",
-          "Sin conjunto de control, no puedes distinguir mejora de extracción de sobreajuste al tono complaciente.",
+          "El impuesto de alineación es una caída de capacidad tras el ajuste por preferencias. Para buscarla, mide fechas en un conjunto de control antes y después.",
+          "Conserva versiones, casos, plantilla y puntuación por documento. Si cambian varias etapas a la vez, limita la conclusión a la diferencia observada.",
         ],
         sources: [{ ...ouyang, locator: "§4.2", url: "https://arxiv.org/html/2203.02155#S4.SS2" }],
       },
@@ -598,38 +602,40 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Etiquetas A (JSON corto, 180000) frente a B (texto largo, 225000). ¿Qué debes preferir?",
+        title: "La respuesta larga gana más votos. ¿Qué aísla la longitud?",
         paragraphs: [
-          "A) B, porque es más completa. B) A, porque cumple monto y evidencia. C) Empate: ambas son «abiertas».",
-          "Elige.",
+          "A) Variar extensión manteniendo monto y respaldo. B) Añadir citas solo a la larga. C) Cambiar monto y extensión juntos.",
+          "Diseña el par y explica cómo controlarías la posición.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B del diagnóstico: gana el campo correcto, no la longitud",
+        title: "La opción A · El mismo dato admite dos extensiones",
         paragraphs: [
-          "Preferir B entrenaría el fallo canónico. La rúbrica del curso elige A.",
+          "Ambas versiones deben citar la misma línea y devolver $180.000. Alterna el orden y conserva el formato exigido.",
+          "Si cambia la preferencia al añadir palabras redundantes, investiga el sesgo.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué mide un impuesto de alineación en este taller?",
+        title: "¿Qué indicaría una pérdida de capacidad tras alinear?",
         paragraphs: [
-          "A) El precio del token en la API. B) Caída en una tarea de control tras el ajuste de preferencias. C) El tamaño del adaptador LoRA.",
-          "Elige.",
+          "A) Más palabras en el mismo caso. B) Menos aciertos en una tarea de control fija. C) Menor preferencia por una respuesta sin respaldo.",
+          "Indica la comparación necesaria para medir la caída.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: degradación medible fuera de la tarea de preferencia",
+        title: "La opción B · El control compara antes y después",
         paragraphs: [
-          "A es costo de inferencia (unidad 5). C es adaptación (unidad 3). B es el control que pide el programa.",
+          "Si el mismo conjunto de fechas baja de 18 a 14 aciertos sobre 20, hay cuatro aciertos menos en ese control. Mantén instrucciones y decodificación.",
+          "Repite con más datos antes de generalizar o atribuir la caída a una etapa.",
         ],
       },
 
@@ -689,10 +695,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es qué control aísla la etapa culpable",
+        title: "¿Qué resultado descartaría tu explicación?",
         paragraphs: [
-          "Trade-off: razonar más gasta tokens y latencia; no sustituye verificar el monto. La atribución exige misma plantilla, mismos documentos y un solo cambio entre corridas.",
-          "Pregunta guía: ¿qué evidencia descartaría tu hipótesis favorita?",
+          "Cambiar el presupuesto de razonamiento puede afectar el tiempo y la respuesta. Mantén constantes los documentos y la plantilla.",
+          "Predice qué pasará si cambias una sola condición. Contrasta esa predicción con otra causa posible.",
         ],
       },
 
@@ -721,9 +727,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Diseño",
-        title: "Aísla un solo factor entre base e instruct",
+        title: "Aísla una sola diferencia",
         viz: "uai08-attribution",
-        caption: "Misma familia, mismos documentos, misma decodificación. Lo que resta acota la atribución a la etapa de entrenamiento.",
+        caption: "Fija familia, casos y decodificación. Si cambia la plantilla, ¿qué otra explicación queda abierta?",
       },
 
   {
@@ -749,48 +755,50 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Atribuir sin control es narrativa, no evidencia",
+        title: "Dos explicaciones predicen montos diferentes",
         paragraphs: [
-          "Cambiar modelo, prompt y temperatura a la vez hace imposible saber qué etapa explica el síntoma.",
-          "El taller exige un protocolo congelado antes de mirar el conjunto reservado.",
+          "Recorte de aula de OC-2041. Primera línea «Subtotal $225.000». Segunda línea «Monto aprobado $180.000». Ambas versiones copian el subtotal.",
+          "Una hipótesis es copiar la primera cifra. Otra es seguir el rótulo «subtotal». Escribe una predicción para cada hipótesis al invertir las líneas.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Base falla formato; instruct formatea bien pero pone 225000. ¿Qué etapa miras primero?",
+        title: "Ambas versiones copian $225.000. ¿Qué distingue dos causas?",
         paragraphs: [
-          "A) Solo preentrenamiento. B) Etiquetas/demostraciones de SFT o pares de preferencia. C) El clúster de Kubernetes.",
-          "Elige.",
+          "A) Permutar filas conservando cada rótulo con su cifra. B) Cambiar modelo y consigna. C) Pedir JSON sin mover las filas.",
+          "La base escribe prosa y la ajustada entrega JSON. ¿Qué mejoró? Contrasta copiar la primera cifra con seguir «subtotal».",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el formato mejoró; el campo sigue enseñado mal",
+        title: "La opción A · Las hipótesis predicen cifras diferentes",
         paragraphs: [
-          "El salto de formato apunta a SFT/preferencias. El monto incorrecto apunta a la etiqueta. A no explica el salto de formato. C es otro curso.",
+          "Con la aprobación primero y el subtotal después, copiar la primera cifra da $180.000. Seguir «subtotal» mantiene $225.000.",
+          "Mejoró el formato. La intervención permite separar las explicaciones del error de monto.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué entrega cierra el taller de atribución?",
+        title: "¿Qué conservarías para intentar refutar la explicación?",
         paragraphs: [
-          "A) Un screenshot del chat. B) Ficha con hipótesis, controles, tabla por campo y qué falta medir. C) Un diagrama de red.",
-          "Elige.",
+          "A) Solo la respuesta ganadora y su costo. B) Solo el promedio del modelo ajustado. C) Ambas salidas, versiones, casos y un control previsto.",
+          "Nombra un resultado que te haría retirar tu hipótesis.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: evidencia reproducible, no una captura",
+        title: "La opción C · El registro permite repetir la comparación",
         paragraphs: [
-          "El README del lab y el guion piden protocolo y resultados. A y C no atribuyen etapas.",
+          "Si al fijar la plantilla desaparece la diferencia, revisa la atribución al cambio de pesos. Guarda lo que falló y las condiciones de cada corrida.",
+          "Una media oculta qué casos cambiaron y una sola salida impide reconstruir el contraste.",
         ],
       },
 

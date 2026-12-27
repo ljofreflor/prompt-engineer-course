@@ -29,17 +29,17 @@ export const slides: Slide[] = [
   {
         type: "title",
         kicker: "Curso 08 · Unidad 6",
-        title: "El liderazgo en una tabla no predice el monto de una orden",
-        subtitle: "Evaluación de dominio, jueces y fidelidad · prelectura",
+        title: "¿Qué modelo sirve para nuestras órdenes?",
+        subtitle: "Evaluación de dominio, concordancia y fidelidad a la fuente",
       },
 
   {
         type: "prose",
         kicker: "Tesis",
-        title: "La decisión depende de la prueba propia, no del ranking público",
+        title: "Dos modelos pueden empatar y fallar en casos distintos",
         paragraphs: [
-          "Un modelo puede liderar una evaluación generalista y seguir confundiendo el subtotal con el monto aprobado en una orden que no vio en entrenamiento.",
-          "En esta unidad dos candidatos extraen folio, fecha y monto bajo la misma rúbrica. Deben abstenerse cuando el dato no está. Esta unidad evalúa el modelo, no despliega infra.",
+          "Una tabla pública puede dar el mismo puntaje a dos modelos. Al procesar órdenes, uno confunde el subtotal con el total y el otro confunde fechas.",
+          "¿Qué prueba permitiría elegir entre ambos antes de autorizar un pago?",
         ],
       },
 
@@ -58,30 +58,31 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Hilo",
-        title: "Eval 3 pide conjunto, rúbrica y un desacuerdo explicado",
+        title: "Taller 3. De las salidas a la decisión",
         paragraphs: [
-          "Corpus: labs/08/ordenes/. El error clásico es devolver 225000 cuando el monto aprobado es 180000. OC-2043 exige abstención.",
-          "El demo de labs/08/u06/demo.json incluye el mismo fallo (caso d3) y preferencias para practicar kappa y el sesgo de orden del juez.",
+          "En U5 guardamos el texto que recibió el modelo y su respuesta con citas. Primero comprobaremos si el nuevo evaluador reproduce los aciertos.",
+          "Después compararemos dos modelos en documentos reservados. Los ejemplos resueltos sirven para practicar y quedan fuera de la prueba.",
         ],
       },
 
   {
         type: "bullets",
         kicker: "Contrato",
-        title: "La etiqueta null es un acierto cuando el campo no está",
+        title: "¿Qué exige cada respuesta?",
         items: [
-          "Fecha en ISO, monto entero en CLP, folio literal, null si no hay evidencia.",
-          "Inventar un monto ilegible o copiar el subtotal son errores distintos y se reportan aparte.",
-          "El protocolo se congela antes de mirar el conjunto reservado.",
+          "Folio, fecha ISO y monto en CLP son cadenas de texto. Usa null cuando el dato no sea verificable.",
+          "Si el protocolo exige citas, guarda también evidencia con las tres claves. Conserva el original y valida cada cita contra la entrada recibida.",
+          "Distingue errores de formato, valor, respaldo y recuperación.",
         ],
       },
 
   {
         type: "prose",
-        kicker: "Arco",
-        title: "Cuatro bloques: setup, tensión, punch y callback en cada uno",
+        kicker: "Recorrido",
+        title: "Cómo evaluar una decisión de pago",
         paragraphs: [
-          "Rankings públicos → conjunto propio → jueces auditados → fidelidad y Eval 3. Un diagnóstico por bloque. Guion: labs/hours/guiones/08-genai-llms-u06.md.",
+          "Primero revisaremos qué mide una prueba pública. Luego construiremos la muestra y compararemos a dos evaluadores humanos con un juez automático.",
+          "Al final cambiaremos el formato de una orden y después su monto. ¿Cuándo debería cambiar la respuesta?",
         ],
       },
 
@@ -89,28 +90,28 @@ export const slides: Slide[] = [
 
   {
       type: "bullets",
-      kicker: "Setup",
-      title: "Dos instruct empatan en MMLU: uno copia 225000 en OC-2041",
+      kicker: "Caso",
+      title: "¿Qué oculta un empate en una prueba general?",
       items: [
-        "La tabla dice empate técnico o victoria por décimas en tareas generales.",
-        "Solo 180000 pasa la rúbrica del curso. El subtotal 225000 es el punch que las tablas casi nunca miden.",
+        "Supón que dos modelos ajustados para seguir instrucciones empatan en MMLU, una prueba de preguntas de múltiples disciplinas.",
+        "En OC-2041, uno informa el subtotal de $225.000. El otro informa el monto aprobado de $180.000. ¿Qué requisito distingue las dos respuestas?",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "¿Elegirías al líder del ranking sin abrir una orden en español?",
+      kicker: "Pregunta",
+      title: "¿Qué tareas incluye la prueba pública?",
       paragraphs: [
-        "Muchos equipos sí — y después pagan el reintento, el rechazo contable o la auditoría.",
-        "La pregunta no es si el modelo «es inteligente». Es si el protocolo público incluye plantilla, idioma y trampa del subtotal.",
+        "Antes de elegir al líder, comprueba si la evaluación incluye órdenes en español con varias fechas, subtotales y montos que faltan.",
+        "¿Qué error crítico para tu proceso quedaría oculto aun con un puntaje alto?",
       ],
     },
 
   {
       type: "viz",
-      kicker: "Punch",
-      title: "Las evaluaciones públicas operan en capas distintas de tu tarea",
+      kicker: "Resultado",
+      title: "¿Qué mide la prueba pública?",
       viz: "eval-levels",
       caption: "Agregados, arenas y benchmarks generales no sustituyen la fila «orden OC en español con subtotal distractor».",
       sources: [helm],
@@ -118,21 +119,21 @@ export const slides: Slide[] = [
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "El líder de la arena puede preferir prosa larga y perder el monto",
+      kicker: "Aplicación",
+      title: "¿Qué premia una comparación de conversación?",
       paragraphs: [
-        "Las arenas miden preferencia de chat, no fidelidad al campo «monto aprobado». Usa la tabla como filtro grosero, no como veredicto.",
-        "El escenario OC se escribe aquí — con d3 del demo: 15000 subtotal versus 17850 total.",
+        "Los participantes de una arena eligen la respuesta que prefieren. Pueden preferir una explicación detallada aunque contenga una cifra equivocada.",
+        "En el documento d3 la pregunta se resuelve con el texto. El subtotal es $15.000 y el total es $17.850.",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es qué mide el protocolo público",
+        title: "Cómo revisar la utilidad de una prueba",
         paragraphs: [
-          "Trade-off: un ranking comparable ahorra trabajo; no sustituye la tarea de folio, fecha y monto con subtotal engañoso. Contaminación, saturación y distancia de dominio ocultan diferencias útiles.",
-          "Pregunta guía: ¿el escenario de esa tabla es el de tus órdenes en español?",
+          "Identifica la tarea, quién decide si la respuesta sirve y qué resultados se promedian.",
+          "¿Las órdenes difíciles pesan en la prueba tanto como en las decisiones de tu equipo?",
         ],
       },
 
@@ -172,7 +173,7 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "HELM separa escenario, adaptación y métrica",
+        title: "El marco de evaluación HELM",
         viz: "uai08-helm",
         caption: "Adaptación didáctica del marco HELM a la extracción de folio, fecha y monto. Cambiar el formato del prompt puede mover el resultado sin que el modelo mejore.",
         sources: [helm],
@@ -181,7 +182,7 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "El dominio propio no es una fila más de la tabla pública",
+        title: "La prueba de las órdenes",
         viz: "eval-domain",
         caption: "La decisión del curso se toma sobre el conjunto de órdenes, no sobre un promedio de tareas ajenas.",
         sources: [helm],
@@ -190,10 +191,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Teoría",
-        title: "La contaminación mezcla entrenamiento y prueba",
+        title: "Qué ocurre si el modelo ya vio la prueba",
         paragraphs: [
-          "Contaminación — los datos de prueba alcanzan el entrenamiento o el ajuste. El modelo no responde a un documento nuevo; reconoce un ejemplo visto.",
-          "En extracción documental, un conjunto que filtró al corpus de instrucciones infla la exactitud sin decir nada sobre órdenes nuevas.",
+          "Hay contaminación si un documento reservado o su solución entra en el entrenamiento o ajuste. El resultado puede sobreestimar el desempeño en órdenes nuevas.",
+          "Distingue un duplicado literal de otra orden de la misma plantilla. Define qué tipo de generalización deseas medir.",
         ],
         sources: [helm],
       },
@@ -212,69 +213,72 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "El promedio esconde el error que paga la orden",
+        title: "Dos errores que el promedio oculta",
         paragraphs: [
-          "Dos errores de la línea base de la unidad 1: JSON inválido versus monto incorrecto. El segundo mueve dinero; el primero se ve en el parseo.",
-          "Un ranking generalista casi nunca incluye plantillas en español con subtotal distractor. Ese escenario se escribe aquí.",
+          "Una respuesta usa un formato ilegible para el programa. Otra cumple el formato y permite pagar el subtotal equivocado.",
+          "Si los dos errores restan un punto, ¿qué información adicional necesita Finanzas para decidir?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Elegir el líder de una arena para extraer OC-2041 es un salto indebido",
+        title: "Una prueba específica para los finalistas",
         paragraphs: [
-          "La arena mide preferencia de chat, no fidelidad al monto aprobado. Preferir prosa larga puede empeorar la extracción.",
-          "Se puede usar la tabla como filtro grosero de candidatos. No como veredicto de dominio.",
+          "Usa la tabla pública para seleccionar candidatos. Exige a ambos el mismo lote de órdenes y la misma definición de acierto.",
+          "Fija un umbral para el error crítico antes de ver sus respuestas.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Un modelo lidera MMLU y copia 225000 en OC-2041. ¿Qué concluye?",
+        title: "El líder de MMLU copia $225.000. ¿Qué sabes?",
         paragraphs: [
-          "A) Que MMLU garantiza extracción documental. B) Que la validez externa no cubre este escenario. C) Que hay que subir la temperatura.",
-          "Elige. La respuesta sigue.",
+          "A) Falla en todas las órdenes. B) Falló en OC-2041 y falta evaluar el dominio. C) MMLU predice su tasa de errores de monto.",
+          "Diseña una prueba con una decisión de aceptación previa.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el escenario de la tabla no es el de la orden",
+        title: "La opción B · El caso revela un riesgo específico",
         paragraphs: [
-          "A es el salto que el bloque prohibe. C no repara validez. B es el vocabulario de HELM aplicado al hilo del curso.",
+          "La orden exige $180.000. Un promedio público no estima la frecuencia de ese error local.",
+          "Compara en una muestra del dominio e informa por separado montos sin autorización.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué invalida una comparación «limpia» entre dos instruct?",
+        title: "¿Qué puede inflar el resultado de un solo candidato?",
         paragraphs: [
-          "A) Usar la misma plantilla. B) Que la plantilla de prueba apareció en el ajuste de uno de ellos. C) Que ambos son open-weight.",
-          "Elige.",
+          "A) Haber visto las respuestas durante el ajuste. B) Usar los mismos documentos en ambos modelos. C) Ocultar la identidad al evaluador.",
+          "Explica qué reservarías si buscas generalizar a plantillas nuevas.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: contaminación asimétrica falsea el ranking",
+        title: "La opción A · La prueba pierde independencia",
         paragraphs: [
-          "A es un control. C es apertura (unidad 4). B: el «acierto» no es comparable.",
+          "Entrenar con respuestas de prueba favorece la reproducción. Emparejar casos y ocultar marcas ayudan a comparar.",
+          "Separa familias de plantillas antes del ajuste y vuelve a medir con documentos nuevos.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "Antes de evaluate.py, escribe escenario, métrica primaria y umbral",
+        title: "Define la prueba antes de ejecutarla",
         lines: [
           "$ make lab-08-u06",
-          "# labs/08/u06/README.md. Propón dos tipos de documento que un ranking generalista casi nunca incluye",
-          "# Guion: labs/hours/guiones/08-genai-llms-u06.md"
+          "# En el ejemplo, compara los errores de d3 y d6.",
+          "# Describe dos casos que una puntuación general ocultaría.",
+          "# Propón una métrica y un límite para el error crítico.",
         ],
       },
 
@@ -282,50 +286,50 @@ export const slides: Slide[] = [
 
   {
       type: "prose",
-      kicker: "Setup",
-      title: "Solo tienes seis PDF y el comité pide «significancia»",
+      kicker: "Caso",
+      title: "¿Qué se puede concluir con seis documentos?",
       paragraphs: [
-        "demo.json trae seis documentos principales, dos controles y cuatro pares. Tamaño chico, lectura honesta.",
-        "El objetivo no es un p-valor: es ver en qué folio cambia la elección entre A y B.",
+        "El ejemplo contiene seis documentos principales, dos variantes de control y cuatro pares de opiniones.",
+        "Podemos localizar errores concretos. Para planificar una comparación mayor necesitamos estimar con qué frecuencia solo uno de los candidatos acierta.",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "¿Congelas la rúbrica antes de mirar los errores del modelo?",
+      kicker: "Pregunta",
+      title: "¿Qué documento queda reservado?",
       paragraphs: [
-        "Si ajustas el prompt con el reservado delante, ya no es reservado — es piloto nuevo.",
-        "Si cuentas d1 y d1-formato como dos éxitos independientes, inflas n sin nueva evidencia.",
+        "Si usas un caso para corregir el modelo o la rúbrica, trasládalo al piloto y consigue otro para la prueba.",
+        "El original d1 y su variante d1-formato pertenecen al mismo grupo. Separarlos entre ajuste y prueba puede inflar el resultado.",
       ],
     },
 
   {
       type: "viz",
-      kicker: "Punch",
-      title: "Un conjunto congelado es la línea base que no negocias cada semana",
+      kicker: "Resultado",
+      title: "¿Qué mantienes fijo?",
       viz: "regression-suite",
-      caption: "Cambiar modelo o prompt sin suite fija convierte cada deploy en otra historia. Aquí el caso es folio, fecha y monto con la misma rúbrica.",
+      caption: "Conserva casos y pauta. Registra las versiones y la diferencia que quieres estudiar.",
       sources: [helm],
     },
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "d3 del demo es el hilo: A elige el subtotal, B el total",
+      kicker: "Aplicación",
+      title: "¿Cómo puntuarías el documento d3?",
       paragraphs: [
-        "d2 pide abstención ante monto ilegible. d4 mezcla emisión con recepción. Es el conjunto propio en miniatura.",
-        "Dos etiquetadores anotan el piloto y guardan el desacuerdo antes de discutir.",
+        "A copia el subtotal de $15.000 y B extrae el total de $17.850. La exactitud del campo se decide con la línea original.",
+        "En d2 el total es ilegible. En d4 aparecen dos fechas. Cada evaluador debe guardar su primera decisión antes de discutirla.",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es qué casos entran y cuáles se reservan",
+        title: "¿Qué diferencia cambiaría la elección?",
         paragraphs: [
-          "Trade-off: un conjunto chico se etiqueta bien y detecta poco; uno grande sin rúbrica congela ruido. Primero se escribe qué diferencia cambiaría la elección.",
-          "Pregunta guía: ¿cuántos documentos distintos harían falta para ver el error que te importa?",
+          "Imagina que cambiar de proveedor solo compensa si mejora la tasa de aceptación en diez puntos porcentuales.",
+          "Para estimar cuántas órdenes necesitas, toma un piloto y cuenta los documentos donde solo uno de los dos modelos acierta.",
         ],
       },
 
@@ -353,26 +357,26 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Se pilotea, se congela y recién se compara",
+        title: "Piloto, reserva y comparación",
         viz: "uai08-eval-split",
-        caption: "Las variantes de un mismo documento comparten grupo. No se cuentan como observaciones independientes si solo cambió el formato.",
+        caption: "Agrupa las variantes con la orden original. ¿Cuántos documentos independientes quedan?",
       },
 
   {
         type: "equation",
         kicker: "Mecanismo",
-        title: "Cada documento aporta una sola diferencia pareada",
+        title: "Cada documento aporta una diferencia",
         latex: String.raw`\widehat{\Delta}=\frac{1}{n}\sum_{i=1}^{n}\bigl(s_B(i)-s_A(i)\bigr)`,
-        explanation: "s vale 1 si la extracción pasa la rúbrica y 0 si no. La unidad de análisis es el documento, no el campo suelto. Mezclar documentos distintos en el promedio esconde en qué folio falló cada modelo.",
+        explanation: "Cada acierto vale 1 y cada error vale 0. Una orden aporta +1 si solo B acierta, −1 si solo A acierta y 0 si ambos tienen el mismo resultado. El promedio mide la diferencia en aceptación.",
       },
 
   {
         type: "prose",
         kicker: "Teoría",
-        title: "El tamaño depende de la diferencia que cambiaría la elección",
+        title: "¿Cuántos pares discrepan?",
         paragraphs: [
-          "Con el piloto se estima cuántos documentos podrían dar veredictos distintos. Si la incertidumbre del piloto es mayor que esa diferencia, el conjunto crece.",
-          "Las variantes de la misma plantilla se reportan agrupadas. evaluate.py excluye las variantes de la tasa principal para que un documento no pese más que otro.",
+          "Ejemplo de planificación. Si solo un modelo acierta en 20 de 100 documentos piloto, la proporción discordante es 0,20. Queremos detectar una mejora de 0,10.",
+          "Con documentos independientes, nivel bilateral del 5 % y potencia aproximada del 80 %, la guía estima 157 documentos nuevos. ¿Qué pasa si hay más desacuerdos?",
         ],
         sources: [helm],
       },
@@ -380,89 +384,92 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "El demo tiene seis documentos principales, dos controles y cuatro pares",
+        title: "Los seis documentos sirven para ensayar",
         paragraphs: [
-          "d3 es el fallo del hilo: A copia el subtotal, B el total. d2 pide abstención ante monto ilegible. d4 confunde emisión con recepción.",
-          "El tamaño permite una lectura descriptiva, no un veredicto estadístico. El README lo declara.",
+          "En el ejemplo, solo B acierta en d2, d3 y d6. Solo A acierta en d4. Los otros dos empatan. Hay cuatro pares discordantes de seis.",
+          "Ese piloto pequeño deja mucha incertidumbre. Calcula el tamaño con más de un supuesto y explica qué diferencia podrás detectar.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "Dos etiquetadores etiquetan el piloto antes de hablar",
+        title: "Dos personas etiquetan por separado",
         paragraphs: [
-          "Guardan los desacuerdos antes de discutirlos. Definen cómo normalizar folios, fechas y montos. Usan null cuando el campo no se puede verificar.",
-          "Versionan la rúbrica. El protocolo congelado es el que va al reservado y al script.",
+          "Cada una registra documento, campo, etiqueta y cita antes de hablar. Si la fecha es ambigua, anota la convención que permitiría resolverla.",
+          "Conserva ambas fichas originales. Documenta el acuerdo final en otra columna y fija la versión de la rúbrica.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Contar d1 y d1-formato como dos éxitos independientes infla n",
+        title: "Una variante comparte su documento de origen",
         paragraphs: [
-          "d1-formato es una variante de control, no un documento nuevo. El script las aparta de la tasa principal.",
-          "Si reetiquetas después de ver los errores del modelo, esos documentos ya no son reservados.",
+          "El evaluador excluye d1-formato y d1-monto de la tasa principal. Ambos controles permiten explicar por qué cambió la respuesta sobre d1.",
+          "La unidad de análisis sigue siendo cada documento original.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué unidad de análisis usa Δ sombrero?",
+        title: "Seis órdenes y dos variantes de una de ellas. ¿Cuántos pares para la tasa principal?",
         paragraphs: [
-          "A) El token. B) El documento. C) El promedio de una arena pública.",
-          "Elige.",
+          "A) Ocho. B) Dieciséis. C) Seis.",
+          "Explica dónde reportarías las otras dos observaciones.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: cada orden cuenta una vez",
+        title: "La opción C · Cada orden pesa una vez",
         paragraphs: [
-          "A no es el contrato del curso. C no es el dominio. Mezclar campos sueltos esconde el folio que falló.",
+          "Se comparan A y B en cada documento principal. Incluir variantes sobrerrepresenta una orden.",
+          "Usa los otros dos pares para informar sensibilidad a formato y a un cambio de valor.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Ajustas el prompt después de ver el reservado. ¿Qué haces con esos casos?",
+        title: "Ajustaste la consigna tras mirar la reserva. ¿Cómo estimas la mejora?",
         paragraphs: [
-          "A) Los dejas como prueba. B) Pasan a piloto o se reemplazan por una reserva nueva. C) Los duplicas para subir n.",
-          "Elige.",
+          "A) Repites con los mismos casos. B) Congelas la revisión y abres una reserva nueva. C) Barajas los documentos ya vistos.",
+          "¿Cómo reportarías el conjunto anterior?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: lo que se usó para ajustar ya no es prueba",
+        title: "La opción B · Los casos revisados pasan a desarrollo",
         paragraphs: [
-          "A contamina. C infla. El README pide un conjunto nuevo si vuelves a ajustar con los errores observados.",
+          "La consigna ya incorpora información de esa prueba. Barajar o repetir mantiene esa dependencia.",
+          "Conserva el informe original y registra por qué cambiaste la consigna antes de la nueva evaluación.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Actividad",
-        title: "Etiqueta dos casos piloto en forma independiente y guarda el desacuerdo",
+        title: "Construye el piloto y justifica la muestra",
         paragraphs: [
-          "Incluye un monto ilegible y un subtotal distractor. Escribe cómo tratar fechas 03/05/2026 y campos ausentes.",
-          "Esa rúbrica versionada es la que corre evaluate.py.",
+          "Incluye un monto ilegible y un subtotal distractor. Guarda ambas anotaciones, calcula el acuerdo y resuelve las diferencias con citas.",
+          "Fija una mejora mínima, estima la proporción discordante y justifica cuántos documentos nuevos vas a reservar.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "Congela demo.json antes de comparar candidatos",
+        title: "Congela la rúbrica antes de abrir el reservado",
         lines: [
           "$ make lab-08-u06",
-          "# labs/08/u06/evaluate.py y labs/08/u06/demo.json. Corpus: labs/08/ordenes/. Etiqueta dos pilotos en forma independiente",
-          "# Guion: labs/hours/guiones/08-genai-llms-u06.md"
+          "# Examina pares_discordantes y diferencia_B_menos_A.",
+          "# Practica con demo.json. Separa el piloto y la prueba de tu equipo.",
+          "# Conserva el ID de cada documento, su etiqueta y el fragmento original.",
         ],
       },
 
@@ -470,32 +477,32 @@ export const slides: Slide[] = [
 
   {
       type: "bullets",
-      kicker: "Setup",
-      title: "Dos salidas JSON: una corta y correcta, otra larga y complaciente",
+      kicker: "Caso",
+      title: "¿Cuál explicación justifica mejor el pago?",
       items: [
-        "A devuelve folio OC-2041 y monto 180000 en JSON compacto de una línea.",
-        "B explica en párrafos por qué «debería» ser 225000. El comité quiere «la mejor respuesta».",
+        "A cita la autorización de $180.000 en una frase. B detalla el cálculo de $225.000 sin comprobar cuál era el monto autorizado.",
+        "La regla del monto resuelve el valor. ¿Cómo evaluarías la calidad de las dos justificaciones?",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "¿Inviertes A y B y miras si cambia el ganador?",
+      kicker: "Pregunta",
+      title: "¿El orden cambia el veredicto?",
       paragraphs: [
-        "Si no, no sabes si ganó el modelo o el lado izquierdo del juez.",
-        "Zheng et al. Tabla 2: el orden mueve el veredicto aunque el contenido sea el mismo.",
+        "Presenta las mismas justificaciones al juez en dos conversaciones nuevas. Primero muestra A y luego B. Después invierte las posiciones.",
+        "Convierte «primera» y «segunda» a la identidad original del candidato antes de comparar.",
       ],
       sources: [judge],
     },
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "juez_AB elige A y juez_BA elige B — revisión humana, no promedio",
+      kicker: "Aplicación",
+      title: "El juez prefiere la primera posición en d2",
       paragraphs: [
-        "Si el juez contradice la regla en un campo numérico, gana el documento, no el juez.",
-        "En demo.json, humano_1 y humano_2 pueden discrepar: ese par va a Eval 3 con cita al fragmento.",
+        "En el ejemplo, el juez elige A cuando A aparece primero y B cuando B aparece primero. Ambos humanos prefieren B porque el monto es ilegible.",
+        "Revisa el par. Un cambio aislado también puede deberse a variación entre ejecuciones.",
       ],
       sources: [judge],
     },
@@ -503,10 +510,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es quién emite el veredicto y con qué sesgo",
+        title: "¿Qué requiere juicio humano?",
         paragraphs: [
-          "Trade-off: el juez escala; hereda sesgos de posición, longitud y estilo. La regla determinista no escala a prosa libre; es la fuente de verdad cuando hay FINAL=n.",
-          "Pregunta guía: ¿el veredicto cambia si inviertes A y B?",
+          "Una regla exacta permite comprobar la fecha. Evaluar si una explicación justifica abstenerse puede exigir interpretar una cita.",
+          "Escribe dos criterios observables para esa explicación antes de pedir un veredicto.",
         ],
       },
 
@@ -543,7 +550,7 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Longitud, estilo y posición empujan al juez sin tocar el monto",
+        title: "Qué puede sesgar al juez",
         viz: "judge-bias",
         caption: "Un JSON corto y correcto puede perder contra una prosa larga y complaciente si el juez premia verbosidad.",
         sources: [judge],
@@ -560,10 +567,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Teoría",
-        title: "Zheng et al. miden el sesgo de posición y proponen mitigações",
+        title: "Cómo auditar al juez con respuestas reales",
         paragraphs: [
-          "Correr el mismo par con A a la izquierda y con B a la izquierda. Los veredictos que solo cambian por orden van a revisión humana.",
-          "El demo incluye un par donde juez_AB elige A y juez_BA elige B: desacuerdo de orden, no de contenido.",
+          "Entrega al juez las mismas dos explicaciones en ambos órdenes. Conserva instrucción, versión, salida literal y veredicto por identidad.",
+          "Compara su decisión con las dos fichas humanas. Repite con respuestas de longitud semejante para investigar una posible preferencia por la extensión.",
         ],
         sources: [judge],
       },
@@ -571,20 +578,20 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "Un desacuerdo humano se explica con el fragmento, no con el gusto",
+        title: "¿Qué fecha corresponde a d4?",
         paragraphs: [
-          "En las preferencias del demo, un par tiene humano_1 = A y humano_2 = empate. Ese caso va a la entrega de Eval 3 con cita al documento.",
-          "Reporta acuerdo global y por tipo de error: monto, fecha, abstención. Un kappa alto en fechas y bajo en montos no se promedia en silencio.",
+          "La fuente dice «Emisión: 15/07/2027. Recepción: 18/07/2027». A elige el día 15 y B el 18. Una persona eligió A y la otra declaró empate.",
+          "Conserva ambos veredictos y explica la resolución. La tarea pide la fecha de emisión. ¿Qué palabra de la fuente decide el caso?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "Auditar al juez es compararlo con humanos independientes",
+        title: "Acuerdo entre personas y auditoría del juez",
         paragraphs: [
-          "Conserva empates y desacuerdos. No fuerces un ganador para «cerrar» la tabla.",
-          "Si el juez contradice la regla determinista en un campo con FINAL=n, gana el documento, no el juez.",
+          "Las personas coinciden en 3 de 4 pares. Sus frecuencias dan un acuerdo esperado de 0,375. El coeficiente kappa es (0,75 − 0,375) / (1 − 0,375) = 0,60.",
+          "Contrasta cada orden del juez con los humanos y conserva los desacuerdos. Cuatro pares solo permiten describir el ejemplo.",
         ],
         sources: [judge],
       },
@@ -592,10 +599,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Un solo orden A/B convierte el sesgo de posición en ranking",
+        title: "Qué probar ante un cambio de preferencia",
         paragraphs: [
-          "Sin el swap, no sabes si ganó el modelo o el lado izquierdo. Zheng et al. lo muestran en la tabla 2.",
-          "Tampoco se usa el juez para reemplazar la rúbrica de monto: 180000 no es una preferencia.",
+          "Repite la comparación en ambos órdenes con la misma configuración. Si el juez suele preferir la primera posición, deriva esos pares a revisión humana.",
+          "Anota también los empates. Una puntuación global puede ocultar los casos afectados.",
         ],
         sources: [judge],
       },
@@ -603,49 +610,52 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "juez_AB elige A y juez_BA elige B. ¿Qué haces?",
+        title: "El juez elige A en AB y B en BA. ¿Qué observas?",
         paragraphs: [
-          "A) Promedias y declaras empate técnico sin mirar. B) Marcas sesgo de posición y mandas el par a revisión humana. C) Descartas al humano.",
-          "Elige.",
+          "A) La misma respuesta ganó dos veces. B) Hay empate humano. C) Ganó la primera posición en ambos órdenes.",
+          "Las letras identifican candidatos. ¿Basta un par para afirmar un sesgo estable?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el swap existe para detectar ese patrón",
+        title: "La opción C · La inversión cambió al ganador",
         paragraphs: [
-          "A esconde el sesgo. C invierte la auditoría. El demo está escrito para practicar exactamente este caso.",
+          "Normaliza las etiquetas por candidato. Cambió el veredicto al invertir el orden, aunque el contenido se mantuvo.",
+          "Registra ambos juicios y repite en más pares antes de estimar un patrón sistemático.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "p_o = 0,8 y p_e = 0,8. ¿Qué reportas?",
+        title: "Acuerdo observado y esperado del 80 %. ¿Cuánto vale kappa?",
         paragraphs: [
-          "A) κ = 1. B) κ = 0, y el acuerdo se explica por las frecuencias. C) κ indefinido, así que inventas 0,5.",
-          "Elige.",
+          "A) 0. B) 0,8. C) 1.",
+          "Explica qué aporta el acuerdo esperado y qué revisarías después.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el acuerdo observado iguala al esperado por azar",
+        title: "La opción A · El acuerdo coincide con el esperado",
         paragraphs: [
-          "A confundiría p_o con kappa. C no aplica: p_e no es 1. Kappa cero no es «no hubo acuerdo»; es que el acuerdo no supera el azar.",
+          "Al restar 0,8 de 0,8 el numerador vale cero. El denominador es 0,2. El cociente vale cero.",
+          "Informa también distribución de categorías y casos discordantes. El acuerdo bruto solo no explica los errores.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "evaluate.py imprime concordancia y el JSON de la comparación",
+        title: "Guarda la comparación y reconstruye un desacuerdo",
         lines: [
           "$ make lab-08-u06",
-          "# labs/08/u06/evaluate.py — make lab-08-u06. Salida: labs/08/runs/u06-eval-report.json",
-          "# Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u06.md"
+          "# Abre labs/08/runs/u06-eval-report.json.",
+          "# Localiza d4 en preferencias y comprueba la cita de emisión.",
+          "# Repite el procedimiento con tus anotaciones y dos veredictos reales del juez.",
         ],
       },
 
@@ -653,41 +663,41 @@ export const slides: Slide[] = [
 
   {
       type: "prose",
-      kicker: "Setup",
-      title: "OC-2043 no trae monto aprobado — solo subtotal 54000",
+      kicker: "Caso",
+      title: "¿Qué debe devolver el modelo si falta el monto?",
       paragraphs: [
-        "El modelo devuelve 54000 con confianza. El JSON parsea. La contabilidad no perdona.",
-        "Eval 3 cierra con protocolo congelado, tasas por documento y un desacuerdo humano citado.",
+        "En OC-2043 solo figura el subtotal de $54.000. Copiarlo como monto aprobado incumple la rúbrica aunque el JSON sea válido.",
+        "En OC-073 el documento sí contiene el total vigente, pero falta en el recorte. ¿Dónde se perdió la evidencia en cada caso?",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Tensión",
-      title: "¿Es lo mismo reformatear la tabla que cambiar el número en la fuente?",
+      kicker: "Pregunta",
+      title: "Cambia el formato y después cambia un dato",
       paragraphs: [
-        "d1-formato mueve maquetado; d1-monto cambia el valor en el texto. La predicción debería seguir a la fuente, no al CSS.",
-        "Confundir estabilidad con permiso para inventar es el error que mezcla Eval 3 con «se ve bien en pantalla».",
+        "En d1-formato mantenemos el valor y variamos su presentación. En d1-monto sustituimos la cifra dentro de la misma plantilla.",
+        "Predice qué respuesta debe conservarse y cuál debe cambiar.",
       ],
     },
 
   {
       type: "prose",
-      kicker: "Callback",
-      title: "Sin conjunto congelado, el ranking público no decide — esta evidencia sí",
+      kicker: "Aplicación",
+      title: "¿Conserva U6 los aciertos de U5?",
       paragraphs: [
-        "Mismo fallo que en la unidad 1: subtotal versus total. La recomendación nombra qué faltaría para cambiar de candidato.",
-        "La unidad 7 añade el canal visual y pide defender con esta prueba.",
+        "Compara la primera repetición de las tres órdenes. En la simulación se aceptan tres documentos completos y dos recortes.",
+        "Conserva el JSON original, incluida la evidencia. Comprueba el veredicto de OC-073 contra el texto que recibió el modelo.",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es si el valor está respaldado en la fuente",
+        title: "Cómo localizar el fallo",
         paragraphs: [
-          "Trade-off: un JSON válido puede contradecir el documento o añadir un monto que no está. Reformatear no debería mover el valor si la evidencia no cambia.",
-          "Pregunta guía: ¿el error es contradicción, invención o sensibilidad al maquetado?",
+          "¿Se puede leer la respuesta? ¿Coincide el valor con el documento? ¿La cita lo respalda? ¿Llegó el fragmento correcto?",
+          "Si OC-073 llega sin el total y el modelo se abstiene, falla la recuperación. Informar la cifra preliminar añadiría un error de interpretación.",
         ],
       },
 
@@ -716,7 +726,7 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Hipótesis",
-        title: "Reformatear no debería mover el monto correcto",
+        title: "Dos controles sobre el monto",
         viz: "uai08-eval-invariance",
         caption: "En la variante estable, solo cambia el maquetado. En la variante adversa, el monto en la fuente cambia. La predicción debería seguir a la fuente, no al formato.",
         sources: [invariance],
@@ -736,10 +746,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "d1-formato mueve el maquetado; d1-monto cambia el número en la fuente",
+        title: "Dos controles para la misma orden",
         paragraphs: [
-          "A falla d1-formato (41000 en vez de 41500) y d1-monto (se queda en 41500). B sigue a la fuente en ambos.",
-          "Eso es el control de estabilidad y el de seguimiento al texto. El taller pide una variante de cada tipo.",
+          "El total original vale $41.500. A lo cambia a $41.000 al reformatear el texto y conserva $41.500 cuando la fuente cambia a $39.800.",
+          "B sigue el dato en ambos controles. Registra por separado si el valor cambió y si terminó siendo correcto.",
         ],
         sources: [invariance],
       },
@@ -747,68 +757,70 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "Una diferencia pareada pequeña puede ser decisiva para el proceso",
+        title: "Dos aciertos más en seis documentos",
         paragraphs: [
-          "En seis documentos, un candidato acepta tres y otro cinco. La diferencia es descriptiva, no un p-valor.",
-          "Un error inventa un monto ilegible. Otro confunde emisión con recepción. La pregunta es cuál error es más costoso para quien paga la orden.",
+          "A acierta tres de seis y B cinco de seis. La diferencia observada es de 33,3 puntos porcentuales. No basta para extrapolarla a toda la población.",
+          "¿Cuál error penalizarías más, inventar un monto ilegible o confundir emisión con recepción?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Usar el juez para puntuar el monto cuando hay etiqueta numérica",
+        title: "El juez revisa la explicación del monto",
         paragraphs: [
-          "180000 no es una preferencia. La regla determinista cierra el campo. El juez, si se usa, se reserva a prosa o a empates de estilo, con swap y auditoría humana.",
-          "Eval 3 entrega protocolo, resultados por documento y un desacuerdo entre etiquetadores con cita al fragmento.",
+          "La etiqueta permite puntuar la cifra. Al juez pídele evaluar si la explicación identifica el campo y justifica su decisión con evidencia.",
+          "Conserva las respuestas en los dos órdenes y los dos juicios humanos. Documenta el desacuerdo o el acuerdo observado sin inventar uno.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "OC-2043 no trae monto aprobado y el modelo escribe 54000. ¿Qué tipo de error es?",
+        title: "OC-2043 solo informa un subtotal de $54.000. ¿Cómo anotas esa cifra como aprobación?",
         paragraphs: [
-          "A) Abstención correcta. B) Copiar el subtotal: falla de abstención / fidelidad. C) Un éxito de HELM.",
-          "Elige.",
+          "A) Abstención correcta. B) Aprobación sin respaldo. C) Aprobación fiel por copia literal.",
+          "Identifica el campo exigido y la frase que justifica abstenerse.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: 54000 es el subtotal; la salida correcta era null",
+        title: "La opción B · La cifra existe bajo otra etiqueta",
         paragraphs: [
-          "A sería el contrato. C no aplica. El hilo del curso cierra aquí igual que en la unidad 1.",
+          "El documento indica que falta el monto aprobado. Copiar el subtotal como aprobación atribuye al documento una decisión que no contiene.",
+          "Devuelve null y conserva el motivo para distinguir ausencia de error de lectura.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué entrega cierra la Evaluación 3?",
+        title: "En d4, una persona votó A y otra empate. ¿Qué permite revisarlo?",
         paragraphs: [
-          "A) El ranking de una arena. B) Protocolo congelado, JSON de evaluate.py, tasas y un desacuerdo humano citado. C) Un Dockerfile.",
-          "Elige.",
+          "A) Solo el kappa global. B) Solo el ganador del juez. C) Ambos votos, campo, documento y cita.",
+          "Distingue la emisión de la recepción en B-02 y explica tu decisión.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: evidencia de dominio, no una tabla ajena",
+        title: "La opción C · El desacuerdo vuelve a la fuente",
         paragraphs: [
-          "El README pide recomendación de cuatro líneas y una limitación del conjunto. A y C no evalúan el modelo en el caso.",
+          "En d4 se pide emisión. A usa el 15 de julio y B toma la recepción del 18. Cita las dos fechas y explica por qué la pauta favorece A.",
+          "Conserva las anotaciones originales junto con la resolución y el protocolo.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Taller",
-        title: "Corre la comparación pareada y una variante de formato",
+        title: "Entrega del Taller 3",
         paragraphs: [
-          "Lab: labs/08/u06/evaluate.py — make lab-08-u06. Salida: labs/08/runs/u06-eval-report.json. Corpus: labs/08/ordenes/.",
-          "Guion: labs/hours/guiones/08-genai-llms-u06.md. Reformatea un documento sin cambiar datos; en otra variante cambia el monto y verifica que la predicción siga al texto.",
+          "Compara ambos candidatos con la rúbrica fija. Adjunta resultados por documento, citas, anotaciones, veredictos del juez y justificación del tamaño muestral.",
+          "Incluye un cambio de formato y otro de valor. Explica el error que más pesa en tu decisión. Lab: labs/08/u06/README.md.",
         ],
       },
 
@@ -828,17 +840,17 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Síntesis",
-        title: "Sin conjunto congelado, el ranking público no decide",
+        title: "¿Qué evidencia podría invertir tu elección?",
         paragraphs: [
-          "HELM enseña a nombrar escenario y métrica. El conjunto propio puntúa el hilo OC. El juez se audita. La fidelidad cierra el campo.",
-          "La unidad 7 añade el canal visual y pide defender, con esta evidencia, una selección de modelo.",
+          "Identifica un tipo de documento donde cambiaría tu recomendación. Si ajustas el modelo a partir de los errores, reserva casos nuevos para la siguiente prueba.",
+          "En la próxima clase compararemos qué información conserva una imagen y cuál se pierde en la transcripción.",
         ],
       },
 
   {
         type: "title",
         kicker: "Cierre",
-        title: "Sin conjunto congelado, el ranking público no decide",
-        subtitle: "Siguiente · multimodalidad, riesgos del modelo y defensa",
+        title: "¿Qué aprendimos de los desacuerdos?",
+        subtitle: "La próxima prueba compara imágenes y transcripciones",
       },
 ];

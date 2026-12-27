@@ -5,7 +5,7 @@ export OPENAI_BASE_URL ?= http://localhost:1234/v1
 export OPENAI_API_KEY ?= lm-studio
 export OPENAI_MODEL ?= local-model
 
-.PHONY: help smoke lab-08-u01 lab-08-u01-lm test-08-u01 lab-08-u03 lab-08-u04 lab-08-u05 lab-08-u06 lab-09-u01 lab-09-u01-compaction lab-09-u02 lab-09-u03 lab-09-u04 lab-09-u04-harness labs-09 lab-11-u01 referents-fetch hours-audit-demo compliance-snapshot
+.PHONY: help smoke test-08 test-08-u03 test-08-u06 test-08-slides lab-08-transferencia lab-08-u01 lab-08-u01-lm test-08-u01 lab-08-u03 lab-08-u04 lab-08-u05 lab-08-u06 lab-09-u01 lab-09-u01-compaction lab-09-u02 lab-09-u03 lab-09-u04 lab-09-u04-harness labs-09 lab-11-u01 referents-fetch hours-audit-demo compliance-snapshot
 
 # Optional: make hours-audit-demo RENDER=1  (requires manim + ffmpeg)
 RENDER ?=
@@ -14,6 +14,8 @@ help:
 	@echo "Targets:"
 	@echo "  make smoke            — ping LM Studio / API local"
 	@echo "  make lab-08-u01       — clase 1 sin red, de Márkov a la línea base"
+	@echo "  make test-08          — pruebas de las siete clases y laboratorios sin red"
+	@echo "  make lab-08-transferencia — evaluar en U6 una simulación nueva de U5"
 	@echo "  make test-08-u01      — verificar cálculos y controles locales"
 	@echo "  make lab-08-u01-lm    — sondeo opcional de temperatura con LM Studio"
 	@echo "  make lab-08-u03       — análisis de ejemplo LoRA, sin GPU"
@@ -51,10 +53,24 @@ lab-08-u04:
 	python3 labs/08/u04/estimate_cost.py
 
 lab-08-u05:
-	python3 labs/08/u05/measure_inference.py
+	python3 labs/08/u05/measure_inference.py --output labs/08/runs/u05-inference.json
 
 lab-08-u06:
-	python3 labs/08/u06/evaluate.py
+	python3 labs/08/u06/evaluate.py --salida labs/08/runs/u06-eval-report.json
+
+lab-08-transferencia: lab-08-u05
+	python3 labs/08/u06/evaluate.py --u05 labs/08/runs/u05-inference.json --salida labs/08/runs/u06-transferencia.json
+
+test-08: test-08-slides test-08-u01 test-08-u03 test-08-u06
+
+test-08-slides:
+	node --experimental-strip-types scripts/check-08.mjs
+
+test-08-u03:
+	python3 -m unittest discover -s labs/08/u03 -p 'test_*.py' -v
+
+test-08-u06:
+	python3 -m unittest discover -s labs/08/u06/tests -v
 
 lab-09-u01:
 	python3 labs/09/u01/run_structured.py

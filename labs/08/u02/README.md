@@ -37,3 +37,19 @@ Si el modelo permite ajustar el presupuesto de razonamiento, compara dos valores
 ## Entrega formativa
 
 Completa una ficha con criterios de aceptación, casos piloto, configuración de las corridas, resultados por campo, una hipótesis y una explicación alternativa. Reserva otros casos sin consultar para evaluar la hipótesis en unidades siguientes. Si trabajaste con salidas didácticas, registra esa procedencia en la ficha.
+
+## Prueba de atribución para la entrega
+
+Para la discusión de las láminas 74 a 76 se usa un recorte sintético. La orden original tiene más líneas. No busques allí la primera cifra de esta prueba.
+
+| Variante | Primera línea | Segunda línea | Si copia la primera cifra | Si sigue «subtotal» |
+| --- | --- | --- | --- | --- |
+| Original | Subtotal $225.000 | Monto aprobado $180.000 | $225.000 | $225.000 |
+| Filas invertidas | Monto aprobado $180.000 | Subtotal $225.000 | $180.000 | $225.000 |
+
+Pide siempre el monto aprobado, usa conversaciones independientes y conserva la plantilla. Registra primero la predicción, luego la salida. Si aparece una tercera conducta, revisa ambas hipótesis. La versión que entrega JSON puede mejorar el formato y conservar el error. Un punto de retroalimentación por separar formato y fidelidad, otro por dos explicaciones compatibles y otro por una intervención que prediga resultados distintos.
+
+Añade dos anexos breves a la ficha.
+
+- **Capacidad.** Define una tarea de control, por ejemplo extraer la fecha de emisión con dos fechas visibles. Fija los casos, la métrica y la decodificación. Anota aciertos sobre el mismo total antes y después, y qué casos cambiaron. Para atribuir una pérdida a la etapa de preferencias hacen falta versiones que aíslen esa etapa. Si solo tienes base y ajuste final, declara esa limitación.
+- **Permisos.** Para cada fuente sintética, registra modelo maestro, revisión, origen, enlace, fecha y cláusula sobre reutilización de salidas para entrenamiento. Anota una etiqueta revisada y quién la verificó. Si falta respaldo para ese uso, deja los ejemplos fuera del ajuste hasta aclararlo.

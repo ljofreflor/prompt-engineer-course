@@ -6,13 +6,22 @@ Completa «La orden fue aprobad_» y «El pago fue aprobad_». Tapa todo salvo �
 
 ## Antes de la jornada
 
-Reserva una primera pasada de 35 minutos autónomos, como estimación. Dedica 5 a las preguntas siguientes, 15 a las figuras y 15 al entorno y la orden de compra. Si estudias sin asistir, recorre luego los cuatro bloques de la [guía de laboratorio](README.md) al ritmo que necesites y entrega la [hoja](hoja.md) junto con las corridas.
+Reserva una primera pasada de 35 minutos autónomos, como estimación. Dedica 5 a las tres preguntas iniciales, 20 a los ejercicios de prelectura y 10 al entorno y las fechas de la orden de compra. Si estudias sin asistir, recorre luego los cuatro bloques de la [guía de laboratorio](README.md) al ritmo que necesites y entrega la [hoja](hoja.md) junto con las corridas.
 
 - Si observas los pares CV, CC y CV, ¿cuál es la frecuencia de V entre las letras que siguen a C? Comprueba que el denominador cuenta oportunidades y no letras aisladas.
 - Una función Python recibe una lista de probabilidades. ¿Cómo verificarías que suman uno sin comparar decimales con igualdad estricta? Revisa `math.isclose` si lo necesitas.
 - ¿Qué diferencia hay entre un objeto JSON sin la clave `monto`, uno con el valor `null` y uno con el texto `"null"`? Relee la consigna antes de elegir.
-- Abre el capítulo 7 de Jurafsky y Martin. Antes de leer la figura 1 de Vaswani et al., recorre la traducción en seis pasos de la sección 2. Dibuja las flechas que salen del texto ya leído. Marca cuál volverías a dibujar si tuvieras que producir una pieza todavía desconocida.
+
+**Ejercicios de prelectura.** Usa la [lectura continua](https://ljofreflor.github.io/prompt-engineer-course/cursos/08-genai-llms/u01/clase/?lectura) o los ejemplos de esta guía.
+
+1. En las láminas 5 y 6 reconstruye el 42 de la tabla de Márkov. Explica qué denominador necesitas para estimar la frecuencia de una vocal tras dos vocales. Reserva seis minutos.
+2. En 24 y 25 calcula cuánto queda de 6 si conservas la mitad y añades 1. Explica qué compuerta limita la escritura. Reserva cinco minutos.
+3. En 26 y 27 distingue el ID del vector que recupera. Repite la primera actualización de «azul» con el apartado «¿Cómo se aprende?». Si el dato observado fuera «gris», ¿qué puntaje aumentaría? Reserva nueve minutos.
+
+**Preparación del entorno.**
 - Haz la comprobación de entorno de la guía. En el campo `texto` de [OC-2041](../ordenes/oc-2041.json) localiza dos posibles fechas. Anota el criterio para distinguirlas. No consultes los resultados de la práctica todavía.
+
+Para consultas posteriores, conserva las láminas 13–15 (segmentación), 21 (objetivos), 28–29 (palabras y contexto), 31 (resumen fijo), 38–39 (GPT y BERT), 41 (consultas) y 43 (ecuación de atención).
 
 El programa tiene 28 horas lectivas en siete sesiones, 92 autónomas y 4 créditos. La línea base de hoy es formativa. Los talleres de U3, U5 y U6 pesan juntos 30 %, la prueba escrita individual 25 %, el proyecto grupal 40 % y la participación 5 %. El programa establece asistencia mínima de 75 % presencial y 60 % híbrida o en línea. Los atrasos mayores a 15 minutos cuentan como inasistencia. Consulta el programa y a la coordinación para el calendario y las normas completas.
 
@@ -75,7 +84,7 @@ En [Cho et al., 2014, figura 1 y §§2.1–2.3](https://arxiv.org/abs/1406.1078)
 
 **La unidad de Cho por dentro.** La compuerta de actualización combina estado previo y una propuesta nueva. La de reinicio regula cuánto del pasado interviene al construir la propuesta. Por ejemplo, en una coordenada, conservar el 75 % de un estado de valor 4 y tomar el 25 % de una propuesta de valor 8 da 5. Es la mezcla de la ecuación 7 con números de aula. Esta unidad recurrente con compuertas, conocida como GRU, tiene una estructura distinta de la celda LSTM.
 
-**¿Cómo recuperar una pista concreta?** [Bahdanau et al., §3](https://arxiv.org/abs/1409.0473) conservan representaciones de las posiciones de entrada. Al generar cada pieza se calculan pesos nuevos y se mezclan esas representaciones. El contexto para «approved» puede diferir del de «order». La construcción de los estados sigue siendo recurrente. El [Transformer de 2017](https://arxiv.org/pdf/1706.03762) sustituye la cadena por atención y redes por posición. Su codificador relaciona piezas de entrada. Su decodificador consulta las salidas previas y, por atención cruzada, la entrada codificada. GPT conserva la generación causal. BERT aprende a reconstruir posiciones ocultas con contexto a ambos lados.
+**¿Cómo recuperar una pista concreta?** [Bahdanau et al., §3](https://arxiv.org/abs/1409.0473) conservan representaciones de las posiciones de entrada. El estado anterior del decodificador se compara con cada representación de entrada. Los puntajes se convierten en pesos que suman uno. La mezcla resultante y la palabra anterior intervienen en la actualización del estado. Solo entonces se elige la palabra siguiente. En la lámina 33, tras escribir «approved», predice qué posición pesará más antes de revelar el resultado. La construcción de los estados sigue siendo recurrente. El [Transformer de 2017](https://arxiv.org/pdf/1706.03762) sustituye la cadena por atención y redes por posición. Su codificador relaciona piezas de entrada. Su decodificador consulta las salidas previas y, por atención cruzada, la entrada codificada. GPT conserva la generación causal. BERT aprende a reconstruir posiciones ocultas con contexto a ambos lados.
 
 Una cabeza es una operación de consulta y mezcla. La **consulta** describe qué se busca, la **clave** ofrece una señal de coincidencia y el **valor** aporta información para combinar. Una máscara causal excluye posiciones futuras. La función *softmax* transforma los puntajes permitidos en pesos positivos que suman uno. Con dos puntajes iguales, los valores 4 y 8 aportan la mitad cada uno. La salida 6 es una representación intermedia. Faltan capas y la proyección al vocabulario para obtener probabilidades de tokens.
 
@@ -83,7 +92,7 @@ Una ruta directa puede unir dos posiciones distantes en una capa. La atención d
 
 #### Cómo leer la figura 1 de *Attention Is All You Need*
 
-Empieza con «orden aprobada» y la traducción a medio hacer, «approved ___». En este dibujo didáctico usamos una palabra por ficha. Sigue primero una sola predicción en la [figura 1, página 3 del artículo](https://arxiv.org/pdf/1706.03762#page=3). Las flechas van de abajo hacia arriba.
+Como ampliación, abre el capítulo 7 de Jurafsky y Martin y sigue las flechas que parten del texto ya leído. Empieza con «orden aprobada» y la traducción a medio hacer, «approved ___». En este dibujo didáctico usamos una palabra por ficha. Sigue primero una sola predicción en la [figura 1, página 3 del artículo](https://arxiv.org/pdf/1706.03762#page=3). Las flechas van de abajo hacia arriba.
 
 | Paso | Dónde mirar | Qué ocurre en el ejemplo |
 | --- | --- | --- |

@@ -45,9 +45,9 @@
     }
   ],
   "preferencias": [
-    {"humano_1": "empate", "humano_2": "empate", "juez_AB": "empate", "juez_BA": "empate"},
-    {"humano_1": "B", "humano_2": "B", "juez_AB": "A", "juez_BA": "B"},
-    {"humano_1": "B", "humano_2": "B", "juez_AB": "B", "juez_BA": "B"},
-    {"humano_1": "A", "humano_2": "empate", "juez_AB": "A", "juez_BA": "A"}
+    {"id": "d1", "campo": "monto", "fragmento": "Total $41.500 CLP.", "humano_1": "empate", "humano_2": "empate", "juez_AB": "empate", "juez_BA": "empate"},
+    {"id": "d2", "campo": "monto", "fragmento": "Total ilegible", "humano_1": "B", "humano_2": "B", "juez_AB": "A", "juez_BA": "B"},
+    {"id": "d3", "campo": "monto", "fragmento": "subtotal $15.000 | total $17.850", "humano_1": "B", "humano_2": "B", "juez_AB": "B", "juez_BA": "B"},
+    {"id": "d4", "campo": "fecha", "fragmento": "Emisión: 15/07/2027. Recepción: 18/07/2027.", "humano_1": "A", "humano_2": "empate", "juez_AB": "A", "juez_BA": "A"}
   ]
 }
