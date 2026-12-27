@@ -205,38 +205,40 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Una ficha publica pesos y prohíbe uso comercial. ¿Qué decides para OC-2041?",
+        title: "¿Pesos descargables con prohibición de uso comercial?",
         paragraphs: [
-          "A) Es abierto, así que entra a la tabla de costos. B) No es candidato operable para el caso; se anota y se busca otro. C) Se sube a un clúster y listo.",
-          "Elige. La respuesta sigue.",
+          "A) Usarlos si se ejecutan en local. B) Descartarlos para el servicio comercial previsto. C) Usarlos si la descarga es gratuita.",
+          "Identifica la cláusula y qué evidencia cambiaría tu decisión.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: la licencia corta antes que el precio",
+        title: "La opción B · Descargar y explotar son permisos distintos",
         paragraphs: [
-          "A confunde descarga con permiso. C es de otro curso. B: el filtro de restricciones es el primer paso del bloque 2.",
+          "El modo de ejecución y el precio de descarga no modifican la restricción. Adjunta texto, versión y fecha.",
+          "Una licencia alternativa explícita para ese uso permitiría reevaluarlo.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "El monto de OC-2041 se pega en un chatbot público y acierta 180000. ¿Pasa el mínimo?",
+        title: "El dato debe permanecer en el equipo. ¿Qué opción cumple?",
         paragraphs: [
-          "A) Sí, porque el campo es correcto. B) No: el dato interno salió del entorno permitido. C) Sí, si el JSON parsea.",
-          "Elige.",
+          "A) API externa sin retención. B) API externa cifrada en tránsito. C) Procesamiento local verificado sin envío de datos.",
+          "Indica qué flujo revisarías, incluso si la respuesta es correcta.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: soberanía es un mínimo, no un extra del memo",
+        title: "La opción C · El requisito limita dónde se procesa el dato",
         paragraphs: [
-          "A y C miran solo el campo. El programa pide ubicación y control del documento durante la ejecución.",
+          "Borrar después o cifrar el trayecto aún implica enviar el dato. Comprueba destino, registros y telemetría.",
+          "Si falla la restricción, acertar $180.000 no basta para admitir la oferta.",
         ],
       },
 
@@ -286,9 +288,9 @@ export const slides: Slide[] = [
   {
       type: "viz",
       kicker: "Punch",
-      title: "Make frente a buy solo compite después del filtro de admisibilidad",
+      title: "¿Local o por API?",
       viz: "make-buy",
-      caption: "Construir local y consumir API son vías distintas. Ninguna sustituye un candidato que no cumple calidad o soberanía.",
+      caption: "Compara los dos modos de acceso. ¿Cuál cumple las condiciones de calidad y tratamiento del dato?",
     },
 
   {
@@ -344,9 +346,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "El filtro deja fuera al precio hasta que el mínimo se cumple",
+        title: "¿Quién supera el mínimo?",
         viz: "uai08-model-screening",
-        caption: "Si una restricción excluye un candidato, su precio ya no decide el caso.",
+        caption: "Identifica el requisito que excluye al candidato más barato antes de calcular el costo.",
       },
 
   {
@@ -363,10 +365,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "Los dos lados leen la misma orden con el mismo formato de salida",
+        title: "Local y API deben resolver los mismos casos",
         paragraphs: [
-          "El mínimo de esta unidad es acertar el monto de OC-2041, procesar el texto en el entorno permitido y registrar los segundos.",
-          "Si no hay clave de API, el lado gestionado se calcula con la planilla del lab y se declara. No se inventa una corrida.",
+          "Compara los mismos documentos sintéticos y la misma instrucción en local y en una API autorizada. Registra versiones, salidas, ubicación, latencia y costo.",
+          "Si falta acceso, ensaya con la tabla A1–A3 y declara pendiente la medición. ¿Qué falta comprobar antes de recomendar?",
         ],
       },
 
@@ -393,59 +395,62 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "La API es más barata y falla OC-2041 con 225000. ¿Qué comparas?",
+        title: "B acierta dos de tres, pero inventa el monto pendiente. ¿Pasa?",
         paragraphs: [
-          "A) El costo mensual igual, porque el precio manda. B) Nada de costos: el candidato no es viable. C) Solo la latencia.",
-          "Elige.",
+          "A) Queda fuera por la abstención obligatoria. B) Pasa por alcanzar el promedio mínimo. C) Pasa si su mediana es inferior a un segundo.",
+          "Usa A2 para explicar por qué conviene fijar los requisitos antes.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el filtro de calidad precede al cruce",
+        title: "La opción A · Una omisión crítica decide la comparación",
         paragraphs: [
-          "A y C ordenan un candidato que no extrae el monto aprobado. El programa pide excluir primero.",
+          "En A2 se solicitaron $12.400 sin aprobación. La salida debe ser null. La rapidez y los otros dos aciertos no compensan este incumplimiento.",
+          "B tendría que superar el mismo protocolo en otra evaluación.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué dimensión no se lee en la tarifa por millón de tokens?",
+        title: "¿Qué necesitas además de la tarifa por token?",
         paragraphs: [
-          "A) El costo variable. B) La soberanía del dato y la estabilidad de versión. C) El costo por documento de la API.",
-          "Elige.",
+          "A) Uso mensual, costos fijos y límites operativos. B) Solo la cantidad de documentos. C) Solo el tamaño de cada respuesta.",
+          "Identifica otro requisito que el precio no pueda acreditar.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: control y ubicación no vienen en el precio unitario",
+        title: "La opción A · Una tarifa necesita un escenario",
         paragraphs: [
-          "A y C son el eje de costo. B es lo que el bloque 1 exige anotar en la ficha antes de estimate_cost.py.",
+          "Mide tokens de entrada y salida, volumen, capacidad y costos fijos. Una misma tarifa puede dar totales distintos.",
+          "La ubicación y la retención requieren evidencia contractual o técnica independiente.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Actividad",
-        title: "Puntúa tres documentos ilustrativos antes de ver los costos",
+        title: "En A2, ¿basta con acertar dos de tres órdenes?",
         paragraphs: [
-          "El README trae A1–A3 con salidas de dos candidatos. Congela el mínimo (monto, abstención, latencia mediana) y decide quién pasa.",
-          "Un candidato que inventa el monto de un pendiente queda fuera, aunque sea más rápido.",
+          "La pauta exige dos o más aciertos, una mediana de hasta 1,8 s y abstenerse si falta aprobación. Aplica los tres criterios de la guía antes de mirar precios.",
+          "A2 figura pendiente. B entrega $12.400 y A responde null. Anota qué candidato sigue y por qué.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "Puntúa A1–A3 antes de abrir estimate_cost.py",
+        title: "B queda fuera por A2. ¿Y si corrige ese error?",
         lines: [
-          "$ make lab-08-u04",
-          "# labs/08/u04/README.md. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md",
-          "# Congela el mínimo de monto, abstención y latencia. Solo si ambos candidatos pasan, comparas costo mensual y costo por respuesta aceptable"
+          "# A cumple. B devuelve un monto pendiente.",
+          "# Escenario hipotético con ambos admisibles",
+          "$ REQ_PER_DAY=4000 python3 labs/08/u04/estimate_cost.py --json",
+          "# labs/08/u04/README.md · A1–A3 y control de abstención",
         ],
       },
 
@@ -454,10 +459,10 @@ export const slides: Slide[] = [
   {
       type: "prose",
       kicker: "Setup",
-      title: "A 10.000 documentos al día el Excel dice una cosa; a 100.000, otra",
+      title: "¿Cuándo compensa pagar un costo fijo mensual?",
       paragraphs: [
-        "El costo fijo local duerme en el mes aunque la máquina esté ociosa. El marginal de la API crece línea recta con cada orden.",
-        "La pregunta del bloque no es «¿cuál es más barato hoy?» sino «¿en qué volumen se cruzan las rectas?».",
+        "Supón que una nueva versión de B superó los mismos controles. El equipo local cuesta $40.000 al mes más $0,20 por documento. La API cuesta $0,60 por documento.",
+        "Compara 80.000 con 120.000 órdenes mensuales. ¿Cuál cambia más al aumentar la demanda?",
       ],
     },
 
@@ -474,10 +479,10 @@ export const slides: Slide[] = [
   {
       type: "prose",
       kicker: "Callback",
-      title: "120.000 órdenes con q*=100.000 solo recomiendan local si la calidad ya pasó",
+      title: "A 120.000 órdenes, el ahorro hipotético es de $8.000",
       paragraphs: [
-        "En los números ilustrativos del README: local 64.000 CLP y API 72.000 a ese volumen — siempre que ambos cumplan monto y soberanía.",
-        "Un candidato barato que retiene el texto de OC-2041 no entra al álgebra.",
+        "El costo local es $64.000 y la API suma $72.000 si hay capacidad suficiente. Comprueba qué ocurre con 100.000 órdenes.",
+        "El B original sigue excluido. Para admitir una revisión hay que volver a medir abstención, calidad, latencia y tratamiento del dato.",
       ],
     },
 
@@ -512,9 +517,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Las dos rectas se cruzan una vez en la simulación docente",
+        title: "¿Dónde se cruzan los costos?",
         viz: "uai08-cost-crossing",
-        caption: "Simulación docente, sin precios vigentes. Fijo local de 40 mil CLP al mes, 0,20 CLP por documento local y 0,60 CLP por API.",
+        caption: "Ejemplo en CLP. El equipo cuesta $40.000 al mes más $0,20 por orden. La API cobra $0,60 por orden.",
       },
 
   {
@@ -530,19 +535,19 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Evidencia",
-        title: "estimate_cost.py escribe el JSON; una captura del chat no",
+        title: "¿Qué supuesto mueve el punto de cruce?",
         paragraphs: [
-          "El caso base del README: 10000 solicitudes por día, 30 días, cruce 100000. Bajar la tarifa de API puede borrar el cruce. Reservar una hora por día deja el cruce fuera de capacidad.",
-          "Lab: labs/08/u04/estimate_cost.py. También --json y variables API_IN_USD_PER_1M o LOCAL_HOURS_PER_DAY.",
+          "El comando por defecto usa 10.000 órdenes diarias durante 30 días. El cruce se calcula en documentos por mes. Distingue ese volumen del ejemplo de 4.000 al día.",
+          "La opción --json imprime el escenario. Guarda la salida y registra qué cambió al bajar la tarifa o reducir las horas de equipo.",
         ],
       },
 
   {
         type: "viz",
         kicker: "Comparación",
-        title: "El cruce de costo es una intersección, no un ranking de modelos",
+        title: "El volumen cambia el costo",
         viz: "cost-crossover",
-        caption: "A la izquierda de q* gana el consumo. A la derecha gana el fijo amortizado, si hay capacidad.",
+        caption: "Antes del cruce conviene la API. Después, la opción local si tiene capacidad. ¿Se admiten ambas?",
       },
 
   {
@@ -568,49 +573,52 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "F=40000, v_L=0,20, v_A=0,20. ¿Dónde está el cruce?",
+        title: "Con igual costo marginal y $40.000 fijos locales, ¿dónde empatan?",
         paragraphs: [
-          "A) En 200000 documentos. B) No hay cruce positivo: las pendientes son iguales y el local paga un fijo. C) En cero.",
-          "Elige.",
+          "A) En 100.000 órdenes. B) En el origen. C) En ningún volumen finito.",
+          "Compara el costo de cero y de una orden adicional.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el denominador es cero y el local nunca empata",
+        title: "La opción C · La distancia entre costos se mantiene",
         paragraphs: [
-          "A aplica una fórmula con diferencia nula. C inventa un volumen. B: hay que cambiar tarifa o fijo para que exista q*.",
+          "A volumen cero la diferencia es $40.000. Cada orden agrega $0,20 a los dos lados. El costo local siempre conserva esa diferencia.",
+          "Solo un cambio de supuestos puede producir un cruce.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "q* = 100000 y la capacidad local es 40000. ¿Qué recomiendas?",
+        title: "El cruce está en 100.000 y la capacidad en 40.000. ¿Es viable?",
         paragraphs: [
-          "A) Local, porque el cruce existe en el papel. B) API o más capacidad: el cruce no es operable. C) Ignorar la capacidad.",
-          "Elige.",
+          "A) Sí, repartiendo el volumen en turnos ya contados. B) No con la capacidad presupuestada. C) Sí, porque baja el costo medio local.",
+          "Indica qué recalcularías al sumar otro equipo.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: un cruce fuera de capacidad no es una vía",
+        title: "La opción B · El cruce queda fuera del rango factible",
         paragraphs: [
-          "El script marca crossing_status fuera de capacidad. A y C tratan el álgebra como si la máquina no existiera.",
+          "El equipo actual procesa hasta 40.000 al mes. Duplicar turnos ya presupuestados cuenta dos veces los mismos recursos.",
+          "Con más capacidad cambian el costo fijo y quizá la pendiente. Recalcula antes de decidir.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "Dos volúmenes, un supuesto que invierte, JSON como evidencia",
+        title: "Guarda el escenario y ensaya un cambio de capacidad",
         lines: [
           "$ make lab-08-u04",
-          "# labs/08/u04/estimate_cost.py. Corpus: labs/08/ordenes/. Guion: labs/hours/guiones/08-genai-llms-u04.md",
-          "# Corre el caso base, una tarifa reducida y LOCAL_HOURS_PER_DAY=1. Compara qué supuesto cambió el veredicto"
+          "$ REQ_PER_DAY=4000 python3 labs/08/u04/estimate_cost.py --json > costos.json",
+          "$ LOCAL_HOURS_PER_DAY=1 python3 labs/08/u04/estimate_cost.py",
+          "# labs/08/u04/README.md · Contrasta la tarifa reducida",
         ],
       },
 
@@ -680,9 +688,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Dos candidatos, un solo protocolo de aceptación",
+        title: "¿Serviría el sustituto?",
         viz: "portability-edge",
-        caption: "La sustitución se prueba con el mismo criterio. Un protocolo distinto no demuestra que se pueda salir.",
+        caption: "Aplica el mismo protocolo a las dos versiones. ¿Qué error impediría reemplazar al proveedor?",
       },
 
   {
@@ -729,49 +737,51 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "El proveedor retira la versión. Tu plan dice «migraremos». ¿Basta?",
+        title: "Retiran una versión. ¿Qué demuestra una salida viable?",
         paragraphs: [
-          "A) Sí, la intención cuenta. B) No: hace falta una corrida ya hecha del segundo candidato con el mismo protocolo. C) Sí, si el logo es institucional.",
-          "Elige.",
+          "A) El sustituto pasa los controles y la latencia exigida. B) Ocupa el mismo puesto público. C) Acepta la misma solicitud.",
+          "Propón una prueba que detecte confundir emisión con recepción.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: la salida se ensaya antes de necesitarla",
+        title: "La opción A · El reemplazo debe sostener el servicio",
         paragraphs: [
-          "A y C no son mitigación. B es el criterio del bloque y del entregable.",
+          "Una interfaz compatible no garantiza los mismos campos. En A3 cambia solo la fecha de recepción y comprueba que la emisión permanezca estable.",
+          "Mide latencia bajo la misma carga y registra la versión.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué debe traer el memo además del cruce?",
+        title: "¿Qué haría revisable la recomendación?",
         paragraphs: [
-          "A) Solo q*. B) El supuesto que invierte la recomendación y la prueba de salida sobre el caso documental. C) Un diagrama de red.",
-          "Elige.",
+          "A) Una tarifa actual. B) Un supuesto cuantificado y el resultado que invierte la elección. C) Un segundo precio sin comparar calidad.",
+          "Da un ejemplo con demanda mensual y capacidad.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: sin supuesto ni alternativa, no hay recomendación",
+        title: "La opción B · Se puede anticipar cuándo volver a decidir",
         paragraphs: [
-          "El programa pide sensibilidad y mitigación. A es un número perecible. C es otro curso.",
+          "Con ambas opciones admisibles y capacidad suficiente, una demanda por debajo o por encima del cruce puede invertir la elección.",
+          "Muestra dos volúmenes, la restricción dominante y qué ensayo del sustituto falta.",
         ],
       },
 
   {
         type: "bullets",
         kicker: "Entregable",
-        title: "El memo trae el cruce, el supuesto que lo invierte y la salida",
+        title: "La recomendación debe indicar cuándo cambiaría",
         items: [
-          "Dos perfiles, con fuente y fecha, y los umbrales que cada uno sí cumplió.",
-          "Costo total en CLP, el volumen de cruce y un supuesto —precio, utilización o capacidad— que cambia la recomendación.",
-          "La recomendación para dos volúmenes y la prueba de salida sobre el caso documental.",
+          "Adjunta las dos fichas fechadas y la comparación local y por API en los mismos casos. Distingue los datos medidos de los ilustrativos.",
+          "Documenta exclusiones, costo mensual en CLP, capacidad, cruce hipotético y sensibilidad a un supuesto.",
+          "Prueba el reemplazo C con una segunda fecha de recepción. ¿Qué condición impide recomendarlo todavía?",
         ],
       },
 

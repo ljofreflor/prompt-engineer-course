@@ -52,10 +52,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Hilo",
-        title: "El corpus de órdenes cierra el curso: mismo folio, dos canales",
+        title: "Dos preguntas distintas para dos órdenes",
         paragraphs: [
-          "Corpus: labs/08/ordenes/. El lab de visión usa labs/08/u07/orden-visual.png y orden-transcripcion.txt. La transcripción conserva caracteres y pierde la relación entre columnas.",
-          "El monto aprobado sigue siendo la regla. Si la defensa solo muestra subtotales correctos, no cierra el hilo.",
+          "En OC-2041 buscamos el monto aprobado. En la práctica visual, OC-027, buscamos el total vigente entre dos columnas. ¿Qué rótulo autoriza cada elección?",
+          "Para comparar los canales usa solo la imagen y la transcripción de OC-027. Guarda cada predicción antes de abrir la pauta.",
         ],
       },
 
@@ -73,10 +73,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Arco",
-        title: "Cuatro bloques, mismo ritmo: apuesta, tensión, mecanismo y lab",
+        title: "¿Qué evidencia respalda una decisión?",
         paragraphs: [
-          "Bloque 1: OCR versus imagen. Bloque 2: ruido, pasos y licencia. Bloque 3: Carlini, alucinación y límites de la instrucción. Bloque 4: defensa del hilo y puente a 09–11.",
-          "Guion vivo: labs/hours/guiones/08-genai-llms-u07.md.",
+          "Compara texto e imagen en la misma orden. Después modifica los pasos de difusión y analiza qué riesgos requieren intervención humana.",
+          "Prepara la defensa antes de clase. En el bloque final reservamos 48 minutos a los equipos y 12 a la síntesis.",
         ],
       },
 
@@ -89,40 +89,40 @@ export const slides: Slide[] = [
   {
       type: "bullets",
       kicker: "Setup",
-      title: "Tienes el mismo PDF en PNG y en TXT: ¿son la misma evidencia?",
+      title: "¿Qué información pierde una tabla al leerla por filas?",
       items: [
-        "orden-visual.png — layout, columnas, sello. orden-transcripcion.txt — caracteres sin tabla.",
-        "La tarea sigue siendo folio, fecha y monto aprobado con evidencia. No «lo que suena razonable».",
+        "OC-027 tiene una columna de cotización anterior y otra de orden vigente. La transcripción conserva el texto sin su geometría.",
+        "En los dos canales pide folio, fecha de emisión, total vigente y respaldo. ¿Qué dato depende más de la columna?",
       ],
     },
 
   {
       type: "prose",
       kicker: "Tensión",
-      title: "Apuesta sin mirar el modelo: ¿qué canal salva el monto vigente?",
+      title: "¿En qué canal sería más fácil confundir los montos?",
       paragraphs: [
-        "Imagina una columna «autorizada» y otra «no solicitada» en la misma fila. El OCR puede leer una sola línea continua.",
-        "Si pierdes la columna, el modelo puede copiar el ítem no pedido — el mismo fallo canónico en otro disfraz.",
+        "Imagina dos rótulos seguidos de dos cifras. Antes de ver el resultado, dibuja la relación que se pierde cuando las columnas desaparecen.",
+        "Registra una predicción para cada canal. ¿Qué fragmento o región la refutaría?",
       ],
     },
 
   {
       type: "prose",
       kicker: "Callback",
-      title: "Si tratas el TXT como «el documento», el LLM culpa al modelo equivocado",
+      title: "¿Dónde apareció el primer error de lectura?",
       paragraphs: [
-        "Primero clasificas error de canal (caracteres, orden, columna). Después evalúas extracción.",
-        "Dos conversaciones, un canal por vez: mezclar imagen y transcripción en un hilo contamina la comparación.",
+        "Compara caracteres, orden de lectura y columna con la imagen. Si la entrada ya perdió la asociación, registra la pérdida antes de puntuar la extracción.",
+        "Usa dos conversaciones independientes. Una respuesta anterior podría servir de pista.",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es qué conserva cada canal",
+        title: "Compara lo que conserva cada canal",
         paragraphs: [
-          "Trade-off: el OCR es barato y pierde tabla. La imagen conserva estructura y cuesta un modelo que acepte visión, más tokens visuales. No son la misma evidencia aunque el folio sea el mismo.",
-          "Pregunta guía: ¿el error viene de caracteres, de columnas o de la extracción?",
+          "La transcripción permite buscar cadenas. La imagen conserva la posición y exige que el modelo procese información visual.",
+          "Fija modelo, instrucción y parámetros. ¿Qué parte de la diferencia se podría atribuir al canal si también cambias de modelo?",
         ],
       },
 
@@ -171,10 +171,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Teoría",
-        title: "La extracción desde documentos es el caso de mayor demanda del bloque",
+        title: "Pauta de OC-027 · ¿A qué columna pertenece cada monto?",
         paragraphs: [
-          "No se pide generar la orden: se pide leerla. Capacidades actuales: layout simple, texto impreso, campos salientes. Límites: tablas rotas, sellos, handwriting, dos montos vecinos.",
-          "El lab fija folio OC-027, fecha 2027-07-19 y monto 48100 CLP como verificación del material visual, distinto del hilo OC-2041 en JSON.",
+          "La orden vigente muestra emisión el 19 de julio de 2027 y total de $48.100. Los $44.200 son de la cotización anterior. Marca las dos regiones.",
+          "En OC-2041 el monto aprobado es $180.000. Esa cifra solo sirve para comprobar el caso anterior del curso.",
         ],
         sources: [vision],
       },
@@ -192,70 +192,72 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Implicancia",
-        title: "Se mide folio, fecha, monto y evidencia por canal",
+        title: "Puntúa cada campo con la región que lo justifica",
         paragraphs: [
-          "Modelo, instrucción y regla de evaluación se mantienen cuando el sistema admite ambas entradas. Si hace falta cambiar de modelo, se registra y se limita la interpretación.",
-          "El monto aprobado o vigente es el campo crítico. Un OCR que mezcla líneas autorizadas y no autorizadas produce el mismo fallo canónico del curso.",
+          "Guarda modelo, versión, instrucción, configuración y salida por canal. Si cambias de modelo, limita la conclusión a las dos configuraciones.",
+          "Comprueba folio, emisión y total vigente. ¿Qué respaldo permite descartar la cotización anterior?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Tratar la transcripción como «el documento» oculta el error de columna",
+        title: "Copiar todos los dígitos aún permite elegir mal",
         paragraphs: [
-          "Si el texto concatena «autorizada» y el tóner no pedido, el modelo de lenguaje no «ve» la tabla: ve una línea. Culpar solo al LLM es un diagnóstico incompleto.",
-          "Primero se clasifica el canal. Después la extracción.",
+          "Si el sistema lee $44.200 y $48.100 pero devuelve la primera cifra, revisa la asociación con la columna «Orden vigente».",
+          "Restaura solo los encabezados junto a cada valor. ¿Cambió la extracción?",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "El OCR junta la línea autorizada con el ítem no pedido. ¿Qué pruebas primero?",
+        title: "La transcripción mezcla columnas. ¿Cómo localizas el fallo?",
         paragraphs: [
-          "A) LoRA sobre el folio. B) El canal imagen con la misma instrucción. C) Un orquestador de agentes.",
-          "Elige. La respuesta sigue.",
+          "A) Revisar la región y alinearla con el texto. B) Cambiar de modelo y de formato. C) Contar solo caracteres erróneos.",
+          "Explica cómo pueden estar bien todos los dígitos y fallar el importe.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el fallo puede ser de evidencia espacial, no de pesos",
+        title: "La opción A · La posición vincula una cifra con su rótulo",
         paragraphs: [
-          "A memorizaría un caso. C es otro curso. B aísla si la estructura de la página recupera el monto vigente.",
+          "En OC-027 la cotización anterior dice $44.200 y la orden vigente $48.100. La lectura por filas conserva cifras y pierde agrupaciones.",
+          "Marca ambas regiones y comprueba cuál respalda el campo solicitado.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "El modelo multimodal admite imagen y texto. ¿Cómo comparas canales?",
+        title: "¿Cómo comparas imagen y texto de OC-027?",
         paragraphs: [
-          "A) En la misma conversación, para ahorrar contexto. B) En conversaciones independientes, misma instrucción. C) Con temperaturas distintas.",
-          "Elige.",
+          "A) Reutilizar el hilo que ya contiene la respuesta. B) Dar una pista adicional solo al texto. C) Usar sesiones nuevas, el mismo modelo y consigna.",
+          "Nombra un factor que invalidaría atribuir la diferencia al canal.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: un solo hilo mezcla evidencia y no aísla el canal",
+        title: "La opción C · Cada sesión recibe una sola versión",
         paragraphs: [
-          "A contamina. C añade un factor. El README del lab pide conversaciones independientes.",
+          "Un historial compartido deja que la segunda respuesta copie la primera. Cambiar de modelo introduce otra diferencia.",
+          "Guarda las entradas y el respaldo por campo. Alterna el orden al repetir.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "Mide folio, fecha y monto por canal antes de hablar de difusión",
+        title: "Guarda los dos resultados de OC-027",
         lines: [
-          "# labs/08/u07/README.md",
-          "# insumos orden-visual.png y orden-transcripcion.txt",
-          "# corpus labs/08/ordenes/",
-          "# Guion: labs/hours/guiones/08-genai-llms-u07.md. Sin proveedor: evalúa a mano y declara qué quedó pendiente"
+          "# labs/08/u07/README.md · OC-027",
+          "# orden-visual.png y orden-transcripcion.txt",
+          "# Dos sesiones, un mismo modelo y la misma instrucción",
+          "# Sin proveedor, registra la revisión manual y deja la medición pendiente.",
         ],
       },
 
@@ -349,9 +351,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Del ruido a la imagen hay una secuencia de pasos",
+        title: "Del ruido a la imagen",
         viz: "uai08-diffusion",
-        caption: "Ilustración didáctica. Los estados dibujados explican el mecanismo. No son una corrida real de DDPM.",
+        caption: "Los dibujos ilustran pasos de difusión. ¿Qué dato exige una corrida real para poder medirlo?",
         sources: [diffusion],
       },
 
@@ -390,59 +392,61 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Modo de falla",
-        title: "Cambiar pasos, semilla y prompt a la vez no atribuye el efecto",
+        title: "Modifica los pasos y conserva la semilla",
         paragraphs: [
-          "Sin semilla fija, la diferencia visual no es el número de pasos. Sin ficha, no hay licencia que defender.",
-          "Si no hay entorno de generación, se usa la figura de clase para el mecanismo y se marcan los casilleros empíricos como pendientes.",
+          "Mantén fijos modelo, texto, resolución, semilla y planificador. Alterna el orden de las dos configuraciones tras el calentamiento.",
+          "Compara tiempo, costo y criterios visuales acordados. Cita licencia y procedencia documentada. Si falta el entorno, deja las mediciones pendientes.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Subes de 10 a 25 pasos y cambia el prompt. ¿Puedes atribuir la calidad a los pasos?",
+        title: "Cambiaste los pasos y la consigna. ¿Cómo aíslas los pasos?",
         paragraphs: [
-          "A) Sí, más pasos siempre ganan. B) No: cambiaste dos factores. C) Sí, si el logo es nítido.",
-          "Elige.",
+          "A) Comparar únicamente las imágenes iniciales. B) Repetir con texto y semilla fijos. C) Cambiar también el planificador.",
+          "Especifica qué medirás antes de mirar las imágenes.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el laboratorio pide un solo cambio",
+        title: "La opción B · Solo se altera el número de pasos",
         paragraphs: [
-          "A no es una medición. C es gusto. El README fija modelo, resolución, texto y semilla.",
+          "Fija modelo, resolución, consigna, planificador y semilla. Compara 10 y 25 pasos si el modelo los admite.",
+          "Registra tiempo, costo y dos criterios visuales acordados. Repite por pares con otras semillas si vas a generalizar.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "La ficha no documenta procedencia de datos. ¿Qué escribe la defensa?",
+        title: "¿Qué haces si falta la procedencia de los datos?",
         paragraphs: [
-          "A) Que es seguro porque genera bien. B) Que falta evidencia de procedencia y eso limita el uso. C) Nada, no es un LLM.",
-          "Elige.",
+          "A) Dejar el origen sin verificar y pedir documentación. B) Inferirla de la licencia de pesos. C) Asumirla por el estilo de la imagen.",
+          "Distingue la restricción observada de lo que queda por averiguar.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: la ausencia de evidencia es un hallazgo, no un detalle",
+        title: "La opción A · La ficha delimita lo que puedes afirmar",
         paragraphs: [
-          "A confunde calidad visual con licencia. C ignora el programa. Coincide con el filtro de fichas de la unidad 4.",
+          "Cita la versión y separa permisos de uso, términos del servicio e información sobre datos. Las imágenes por sí solas no documentan el origen.",
+          "Indica si la decisión debe esperar esa información y quién la revisará.",
         ],
       },
 
   {
         type: "terminal",
         kicker: "Lab",
-        title: "Llena tabla de pasos, semilla, latencia y criterios visuales",
+        title: "¿Qué cambia al pasar de 10 a 25 pasos?",
         lines: [
-          "# labs/08/u07/README.md. Guion: labs/hours/guiones/08-genai-llms-u07.md",
-          "# Dos corridas comparables",
-          "# anota qué compraste con el tiempo extra"
+          "# labs/08/u07/README.md · Comparar pasos de difusión",
+          "# Guarda semilla, configuración, tiempo y costo por intento.",
+          "# Evalúa legibilidad y dos atributos acordados. Adjunta la ficha de uso.",
         ],
       },
 
@@ -518,9 +522,9 @@ export const slides: Slide[] = [
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "El fallo del modelo no es el único lugar para actuar",
+        title: "¿Quién revisa el resultado?",
         viz: "risk-layers",
-        caption: "El modelo puede memorizar o alucinar. El sistema decide quién revisa, cuándo se abstiene y qué se registra. Este curso mide el primero; el segundo se nombra para no confundirlo.",
+        caption: "El modelo puede inventar un monto. El sistema decide cuándo derivar a revisión. Define una señal.",
         sources: [memorization],
       },
 
@@ -569,38 +573,40 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "Proponen LoRA con órdenes reales de proveedores. ¿Qué riesgo de modelo nombras primero?",
+        title: "¿Qué riesgo investigar al ajustar con órdenes internas?",
         paragraphs: [
-          "A) El color del PDF. B) Memorización y extracción de montos o identificadores. C) El DNS del clúster.",
-          "Elige.",
+          "A) Que el OCR recorte el margen. B) Que se reproduzcan datos de ejemplos de ajuste. C) Que la API cambie de precio.",
+          "Define una señal y una mitigación con documentos sintéticos.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: el adaptador puede guardar el ejemplo, no solo el formato",
+        title: "La opción B · Un ejemplo podría quedar memorizado",
         paragraphs: [
-          "A irrelevante. C es otro curso. B es Carlini aplicado al hilo: el hecho no debería vivir en los pesos (unidad 3) y además puede extraerse.",
+          "Una señal sería repetir detalles singulares de entrenamiento sin que estén en la entrada. Una coincidencia aislada exige comprobar otras fuentes.",
+          "Minimiza datos y controla el acceso al adaptador. Ensaya con material ficticio.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "El modelo copia 225000 pese a la consigna «usa solo el monto aprobado». ¿Qué no concluyes?",
+        title: "El modelo copia el subtotal pese a la instrucción. ¿Qué sigue?",
         paragraphs: [
-          "A) Que la instrucción no controló el campo. B) Que hace falta evidencia o un patrón enseñado. C) Que la consigna ya es un control robusto.",
-          "Elige.",
+          "A) Exigir respaldo y derivar si falla. B) Repetir la instrucción como única garantía. C) Aceptar cualquier cifra presente en el documento.",
+          "Identifica la decisión del sistema y el error del modelo.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción C es la que no concluyes: el programa dice que no es robusta",
+        title: "La opción A · La revisión es una decisión del sistema",
         paragraphs: [
-          "A y B son diagnósticos de unidades 1–3. C contradice este bloque.",
+          "Generar $225.000 como monto aprobado es el error del modelo. Bloquear el pago y pedir revisión son controles del sistema.",
+          "Prueba el control con una orden sin aprobación y otra válida.",
         ],
       },
 
@@ -633,57 +639,57 @@ export const slides: Slide[] = [
   {
       type: "prose",
       kicker: "Setup",
-      title: "El tribunal no compra «se ve bien»: compra una medición que puede invertirse",
+      title: "Defiende una elección que la evidencia podría cambiar",
       paragraphs: [
-        "Demo impresiona; defensa cierra. Mínimo narrativo: vía (u03), acceso (u04), inferencia (u05), conjunto (u06), canal (u07).",
-        "OC-2041, reservada 2042 y abstención 2043 tienen que aparecer con criterio, no como anécdota.",
+        "Con hasta seis equipos, cada grupo tiene cinco minutos para exponer y tres para preguntas. Los últimos doce minutos son de síntesis.",
+        "Muestra la adaptación implementada, una alternativa descartada y dos candidatos sobre casos propios. ¿Qué resultado cambiaría la decisión?",
       ],
     },
 
   {
       type: "prose",
       kicker: "Tensión",
-      title: "Tienes dos minutos: ¿muestras el ranking público o el monto aprobado medido?",
+      title: "¿Qué error mostrarías primero al comité?",
       paragraphs: [
-        "Una tabla MMLU no predice si copias 225000. El error que el curso siguió es campo con evidencia — no fluidez del chat.",
-        "La pregunta incómoda: ¿qué número haría cambiar tu recomendación?",
+        "Un ranking público no indica con qué frecuencia se confunde el subtotal en tus documentos. Presenta un error con su cita y explica cuánto cambia la decisión.",
+        "Distingue los casos de práctica de tu conjunto reservado. ¿Qué cambiaría al aumentar el volumen?",
       ],
     },
 
   {
       type: "viz",
       kicker: "Punch",
-      title: "Cada afirmación lleva claim, medición y techo de validez",
+      title: "De la afirmación a la prueba",
       viz: "claim-evidence",
-      caption: "Problema, alternativa descartada, candidatos comparados y la condición que invalida la recomendación.",
+      caption: "Muestra la alternativa descartada y la comparación que respalda tu elección.",
     },
 
   {
       type: "prose",
       kicker: "Callback",
-      title: "El subtotal nunca fue el monto aprobado — ni en token, ni en canal, ni en slide",
+      title: "Elige un caso que ponga en duda tu recomendación",
       paragraphs: [
-        "Si solo muestras extracciones fáciles, el jurado no puede falsar tu elección de modelo o de vía.",
-        "Un hallazgo que movió la recomendación y la medición que la invertiría: sin eso, es muestra, no defensa.",
+        "Una orden pendiente revela si tu solución se abstiene. Una orden con dos fechas prueba qué rótulo sigue.",
+        "Muestra el resultado que más debilitó tu elección. ¿Cómo cambiaría tu propuesta si ese caso fuera habitual?",
       ],
     },
 
   {
         type: "prose",
         kicker: "Encuadre",
-        title: "La variable de este bloque es qué evidencia sostiene la selección",
+        title: "¿Qué evidencia sostiene la selección?",
         paragraphs: [
-          "Trade-off: una demo genérica impresiona y no cierra el curso. La defensa muestra conjunto, métrica, costo unitario y el límite de uso.",
-          "Pregunta guía: ¿qué medición haría cambiar tu recomendación?",
+          "En el conjunto propio compara calidad, latencia y costo por respuesta aceptada. Explica qué mediste y qué quedó pendiente.",
+          "¿Qué error activaría una revisión humana? Indica un umbral y la razón para elegirlo.",
         ],
       },
 
   {
         type: "viz",
         kicker: "Mecanismo",
-        title: "Cada afirmación lleva medición y límite de uso",
+        title: "¿Qué cambiaría tu decisión?",
         viz: "uai08-defense",
-        caption: "Problema, alternativa descartada, candidatos comparados y condición en la que la recomendación deja de valer.",
+        caption: "Señala una medición y el umbral que te haría cambiar de candidato.",
       },
 
   {
@@ -699,10 +705,10 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Teoría",
-        title: "El hilo de las órdenes vuelve: subtotal versus monto aprobado",
+        title: "De los ejemplos de aula a la prueba independiente",
         paragraphs: [
-          "Si la defensa solo muestra subtotales correctos y nunca el monto aprobado, no cierra el curso. OC-2041, OC-2042 reservada y OC-2043 de abstención son el mínimo narrativo.",
-          "Se articula lo medido: vía (u03), aprovisionamiento (u04), inferencia (u05), conjunto propio (u06) y canal (u07).",
+          "OC-2041 distingue subtotal y aprobación. OC-2042 es un ejemplo resuelto. OC-2043 exige abstenerse. Ninguna de las tres es una prueba inédita.",
+          "Usa tus casos reservados para defender la adaptación y el proveedor. Presenta la comparación visual de OC-027 por separado.",
         ],
       },
 
@@ -739,48 +745,50 @@ export const slides: Slide[] = [
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué pieza no puede faltar en la defensa del hilo OC?",
+        title: "¿Qué evidencia podría cambiar tu elección de canal?",
         paragraphs: [
-          "A) Un ranking público como única prueba. B) El monto aprobado versus el subtotal, medido en al menos dos candidatos. C) Un diagrama de Kubernetes.",
-          "Elige.",
+          "A) Un promedio de otro dominio. B) La imagen más legible para el equipo. C) Errores de asociación y costo en los mismos casos.",
+          "Declara un umbral antes de ver el resultado.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: ese es el error que el curso siguió hasta aquí",
+        title: "La opción C · La decisión tiene una condición de revisión",
         paragraphs: [
-          "A lo desmontó la unidad 6. C es el curso 11. B cierra u01–u07.",
+          "Compara con la misma pauta cuántas veces cada canal confunde una referencia con la orden vigente. Registra latencia y costo.",
+          "Si ambos superan el mínimo de calidad, comprueba qué ventaja justifica el costo adicional.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Diagnóstico",
-        title: "¿Qué entrega cierra la unidad 7?",
+        title: "¿Qué permite reproducir la defensa del proyecto?",
         paragraphs: [
-          "A) Una captura de chat. B) Recomendación, resultado verificable sobre dos candidatos, alternativa descartada y límite de uso. C) Solo la viz de difusión.",
-          "Elige.",
+          "A) Una tabla final sin entradas. B) Casos versionados, parámetros, salidas y pauta. C) Un ejemplo acertado por candidato.",
+          "Explica qué evidencia usarías para defender la alternativa descartada.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Respuesta",
-        title: "La opción B: coincide con la plantilla del proyecto",
+        title: "La opción B · La comparación se reconstruye por documento",
         paragraphs: [
-          "A y C no defienden una selección. El README de u07 apunta a labs/capstone/DESIGN.md.",
+          "Identifica los dos candidatos, la adaptación implementada y la alternativa descartada. Repite la evaluación propia con la misma configuración.",
+          "Vincula el resultado con un límite de uso y la medición que cambiaría la recomendación.",
         ],
       },
 
   {
         type: "prose",
         kicker: "Taller",
-        title: "Ensayen una pregunta que pruebe el límite declarado",
+        title: "¿Qué afirmación de otro equipo pondrías a prueba?",
         paragraphs: [
-          "Intercambien el mapa con otro equipo. La pregunta debe poder responderse con una medición ya hecha o con un «no se midió».",
-          "Lab: labs/08/u07/README.md. Guion: labs/hours/guiones/08-genai-llms-u07.md.",
+          "Antes de la defensa, ensaya una pregunta sobre el límite declarado. Durante el intercambio anota qué dato permitió responder y qué queda por medir.",
+          "Lab: labs/08/u07/README.md. Pauta común en labs/08/proyecto.md.",
         ],
       },
 

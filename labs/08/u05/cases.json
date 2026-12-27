@@ -8,6 +8,7 @@
       "Anexo: la recepción queda sujeta a disponibilidad de despacho."
     ],
     "retrieved": [0, 1],
+    "support": { "folio": 0, "fecha": 0, "monto": 1 },
     "expected": { "folio": "OC-031", "fecha": "2027-07-13", "monto": "48000" }
   },
   {
@@ -19,6 +20,7 @@
       "Anexo: los plazos de entrega empiezan al aprobar este documento."
     ],
     "retrieved": [0, 1],
+    "support": { "folio": 1, "fecha": 1, "monto": 2 },
     "expected": { "folio": "OC-073", "fecha": "2027-07-14", "monto": "21800" }
   },
   {
@@ -30,6 +32,7 @@
       "Adjunto: el destinatario valida la fecha y el folio."
     ],
     "retrieved": [0, 1],
+    "support": { "folio": 0, "fecha": 0, "monto": null },
     "expected": { "folio": "OC-109", "fecha": "2027-07-17", "monto": null }
   }
 ]

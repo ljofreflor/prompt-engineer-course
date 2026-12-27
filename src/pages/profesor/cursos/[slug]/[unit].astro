@@ -18,8 +18,7 @@ const unitMeta = course.units.find((u) => u.id === Astro.params.unit);
 if (!unitMeta) throw new Error("unit");
 const content = getUnitContent(course.slug, unitMeta.id);
 const primeraClase08 = course.code === "08" && unitMeta.id === "u01";
-const guion08 =
-  "https://github.com/ljofreflor/prompt-engineer-course/blob/main/labs/hours/guiones/08-genai-llms-u01.md";
+const guion08 = `https://github.com/ljofreflor/prompt-engineer-course/blob/main/labs/hours/guiones/08-genai-llms-${unitMeta.id}.md`;
 const pasos08 = [
   {
     n: numeroU01("prefijo"),
@@ -67,6 +66,16 @@ const pasos08 = [
           </p>
         )}
 
+        {course.code === "08" && (
+          <p>
+            {primeraClase08 ? (
+              <a href={asset("cursos/08-genai-llms/u01/clase/?aula")}>Proyectar ruta de aula con N y P</a>
+            ) : (
+              <a href={guion08}>Guion de los cuatro bloques</a>
+            )}
+            {" · "}<a href="https://github.com/ljofreflor/prompt-engineer-course/blob/main/labs/08/proyecto.md">Pauta común de defensa</a>
+          </p>
+        )}
         <h2>Guion por bloques</h2>
         {
           content ? (
@@ -86,6 +95,8 @@ const pasos08 = [
                     <li>{pasos08[i].pregunta}</li>
                     <li><strong>En papel</strong> · {pasos08[i].papel}</li>
                   </ul>
+                ) : course.code === "08" ? (
+                  <p><a href={asset(`cursos/${course.slug}/${unitMeta.id}/clase/`)}>Abrir clase</a> · <a href={guion08}>Ver tiempos y actividad del bloque {i + 1}</a></p>
                 ) : (
                   <ul>
                     <li>
@@ -123,7 +134,11 @@ const pasos08 = [
               <ul>
                 <li>Exigir batería de casos antes de “se ve bien”.</li>
                 <li>Registrar modelo, temperatura y seed/config en el informe.</li>
-                <li>Rechazar entregas sin tope de iteraciones/costo/tiempo en agentes.</li>
+                {course.code === "08" ? (
+                  <li>Distinguir simulaciones y mediciones propias. Pedir un resultado que haría cambiar la decisión.</li>
+                ) : (
+                  <li>Rechazar entregas sin tope de iteraciones/costo/tiempo en agentes.</li>
+                )}
               </ul>
             </>
           )

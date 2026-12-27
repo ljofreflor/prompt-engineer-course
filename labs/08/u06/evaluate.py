@@ -15,18 +15,44 @@ def normalize(value):
     return value.strip() if isinstance(value, str) else value
 
 
-def score_case(gold, prediction):
-    format_ok = (
+def score_case(gold, prediction, source=None, coverage=None, require_evidence=False):
+    """Admite las tres claves de U6 y la extensión exacta con evidencia de U5."""
+    has_evidence = isinstance(prediction, dict) and "evidencia" in prediction
+    evidence = prediction.get("evidencia") if has_evidence else None
+    valid_values = (
         isinstance(prediction, dict)
-        and set(prediction) == set(FIELDS)
-        and all(value is None or isinstance(value, str) for value in prediction.values())
+        and set(prediction) == set(FIELDS) | ({"evidencia"} if has_evidence else set())
+        and all(prediction[k] is None or isinstance(prediction[k], str) for k in FIELDS)
     )
-    errors = {}
+    valid_evidence = (
+        isinstance(evidence, dict) and set(evidence) == set(FIELDS)
+        and all(v is None or isinstance(v, str) for v in evidence.values())
+    )
+    format_ok = valid_values and (valid_evidence or not (has_evidence or require_evidence))
+    errors, value_ok, citation_ok = {}, {}, {}
+    missing, appropriate = [], []
     for field in FIELDS:
         expected = gold[field]
-        actual = normalize(prediction[field]) if format_ok else None
+        if coverage is not None and coverage[field] is False:
+            missing.append(field)
+        actual = prediction[field] if valid_values else None
+        # U5 exige igualdad literal. U6 normaliza espacios del esquema de tres claves.
+        if not has_evidence:
+            actual = normalize(actual)
+        value_ok[field] = actual == expected if valid_values else None
+        if valid_evidence:
+            quote = evidence[field]
+            citation_ok[field] = (
+                quote is None if actual is None
+                else isinstance(quote, str) and actual in quote
+                and (source is None or quote in source)
+            )
         if not format_ok:
             errors[field] = "formato"
+        elif field in missing and actual is None and citation_ok.get(field, True):
+            # Falló el sistema completo aunque el modelo se abstuviera correctamente.
+            errors[field] = "recuperacion"
+            appropriate.append(field)
         elif actual != expected:
             if expected is None:
                 errors[field] = "sin_respaldo"
@@ -34,7 +60,66 @@ def score_case(gold, prediction):
                 errors[field] = "abstencion_incorrecta"
             else:
                 errors[field] = "contradiccion"
-    return {"formato_valido": format_ok, "aceptado": not errors, "errores": errors}
+        elif not citation_ok.get(field, True):
+            errors[field] = "evidencia"
+        elif field in missing:
+            errors[field] = "recuperacion"
+    return {
+        "formato_valido": format_ok, "aceptado": not errors, "errores": errors,
+        "valor_correcto": value_ok, "evidencia": evidence,
+        "cita_coincide": citation_ok, "entrada": source,
+        "faltas_de_recuperacion": missing, "abstenciones_ante_omision": appropriate,
+    }
+
+
+def from_u05(report, repeat=1):
+    """Un par por documento. Se elige la repetición antes de conocer el resultado."""
+    if repeat < 1:
+        raise ValueError("La repetición comienza en 1.")
+    variants = {"A": "documento-completo", "B": "fragmentos"}
+    rows = {}
+    for row in report["attempts"]:
+        if row["repeat"] != repeat:
+            continue
+        key = (row["case"], row["variant"])
+        if key in rows:
+            raise ValueError(f"Intento duplicado {key}.")
+        if row.get("error"):
+            raise ValueError(f"Fallo de ejecución en {key}. Revisa la corrida original.")
+        rows[key] = row
+    cases = []
+    for doc in report["documents"]:
+        case = {
+            "id": doc["id"], "texto": "\n".join(doc["fragments"]),
+            "esperado": doc["expected"], "exige_evidencia": True,
+            "predicciones": {}, "entradas": {}, "coberturas": {}, "originales": {},
+        }
+        for model, variant in variants.items():
+            key = (doc["id"], variant)
+            if key not in rows:
+                raise ValueError(f"Falta el intento {key} en la repetición {repeat}.")
+            row = rows.pop(key)
+            indices = doc["retrieved"] if model == "B" else range(len(doc["fragments"]))
+            source = "\n".join(doc["fragments"][i] for i in indices)
+            coverage = {k: None if i is None else i in indices for k, i in doc["support"].items()}
+            if source != row["context"] or coverage != row["coverage"]:
+                raise ValueError(f"El contexto o la cobertura de {key} difiere del protocolo.")
+            try:
+                prediction = json.loads(row["output"])
+            except json.JSONDecodeError:
+                prediction = row["output"]  # conservar la respuesta inválida como error de formato
+            case["originales"][model] = row["output"]
+            case["predicciones"][model] = prediction
+            case["entradas"][model] = source
+            case["coberturas"][model] = coverage
+        cases.append(case)
+    if rows:
+        raise ValueError("Hay intentos que no corresponden al conjunto declarado.")
+    return {
+        "origen": report["source"], "casos": cases,
+        "protocolo": {"condiciones": variants, "repeticion": repeat,
+                      "modelo": report["model"], **report["protocol"]},
+    }
 
 
 def agreement(first, second):
@@ -66,7 +151,13 @@ def evaluate(data):
         ):
             raise ValueError(f"Caso {case_id}: referencia inválida.")
         predictions = case["predicciones"]
-        scores = {model: score_case(gold, predictions[model]) for model in ("A", "B")}
+        scores = {}
+        for model in ("A", "B"):
+            scores[model] = score_case(
+                gold, predictions[model], case.get("entradas", {}).get(model, case.get("texto")),
+                case.get("coberturas", {}).get(model), case.get("exige_evidencia", False),
+            )
+            scores[model]["salida_original"] = case.get("originales", {}).get(model, predictions[model])
         if "variante_de" not in case:
             results[case_id] = scores
             continue
@@ -112,6 +203,7 @@ def evaluate(data):
             for gold in cases[case_id]["esperado"].values()
         )
         summary[model] = {
+            "aceptados": sum(scores[model]["aceptado"] for scores in results.values()),
             "tasa_aceptacion": sum(scores[model]["aceptado"] for scores in results.values()) / n,
             "abstenciones_correctas": abstentions,
             "campos_sin_evidencia": possible_abstentions,
@@ -124,6 +216,10 @@ def evaluate(data):
     report = {
         "origen": data["origen"],
         "documentos": n,
+        "protocolo": data.get("protocolo"),
+        "pares_discordantes": sum(
+            pair["A"]["aceptado"] != pair["B"]["aceptado"] for pair in results.values()
+        ),
         "resumen": summary,
         "diferencia_B_menos_A": sum(
             scores["B"]["aceptado"] - scores["A"]["aceptado"] for scores in results.values()
@@ -132,6 +228,13 @@ def evaluate(data):
         "controles_de_robustez": variants,
     }
     if ratings:
+        for row in ratings:
+            citation = row["fragmento"]
+            if (row["id"] not in cases or row["campo"] not in FIELDS
+                    or not isinstance(citation, str) or not citation.strip()
+                    or citation not in cases[row["id"]]["texto"]):
+                raise ValueError("Cada preferencia debe identificar un documento, campo y cita literal.")
+        report["preferencias"] = ratings
         labels = {
             name: [row[name] for row in ratings]
             for name in ("humano_1", "humano_2", "juez_AB", "juez_BA")
@@ -141,6 +244,9 @@ def evaluate(data):
         report["concordancia"] = {
             "entre_humanos": agreement(labels["humano_1"], labels["humano_2"]),
             "juez_AB_con_humano_1": agreement(labels["juez_AB"], labels["humano_1"]),
+            "juez_BA_con_humano_1": agreement(labels["juez_BA"], labels["humano_1"]),
+            "juez_AB_con_humano_2": agreement(labels["juez_AB"], labels["humano_2"]),
+            "juez_BA_con_humano_2": agreement(labels["juez_BA"], labels["humano_2"]),
             "estabilidad_juez_al_invertir_orden": agreement(labels["juez_AB"], labels["juez_BA"]),
         }
     return report
@@ -148,13 +254,28 @@ def evaluate(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archivo", type=Path, default=DEMO, help="JSON en el formato de demo.json")
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--archivo", type=Path, help="JSON de casos en el formato de demo.json")
+    inputs.add_argument("--u05", type=Path, help="Informe de measure_inference.py de U5")
+    parser.add_argument("--repeticion", type=int, help="Par de U5 preseleccionado (por defecto 1)")
+    parser.add_argument("--salida", type=Path, help="Guarda una copia del informe")
     args = parser.parse_args()
+    if args.repeticion is not None and not args.u05:
+        parser.error("--repeticion requiere --u05.")
+    source = args.u05 or args.archivo or DEMO
+    if args.salida and args.salida.resolve() == source.resolve():
+        parser.error("Usa un archivo distinto para el informe.")
     try:
-        report = evaluate(json.loads(args.archivo.read_text(encoding="utf-8")))
-    except (OSError, KeyError, TypeError, ValueError) as error:
+        data = json.loads(source.read_text(encoding="utf-8"))
+        if args.u05:
+            data = from_u05(data, 1 if args.repeticion is None else args.repeticion)
+        rendered = json.dumps(evaluate(data), ensure_ascii=False, indent=2)
+        if args.salida:
+            args.salida.parent.mkdir(parents=True, exist_ok=True)
+            args.salida.write_text(rendered + "\n", encoding="utf-8")
+    except (OSError, IndexError, KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(rendered)
 
 
 if __name__ == "__main__":

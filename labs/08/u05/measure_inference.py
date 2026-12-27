@@ -33,14 +33,23 @@ def context_for(case: dict, variant: str) -> str:
     return "\n".join(fragments)
 
 
+def coverage(case, variant):
+    """La rúbrica identifica el fragmento pertinente antes de consultar al modelo."""
+    visible = case["retrieved"] if variant == "fragmentos" else range(len(case["fragments"]))
+    return {
+        field: None if index is None else index in visible
+        for field, index in case["support"].items()
+    }
+
+
 def replay(case: dict, variant: str) -> dict:
     """Genera observaciones de ejemplo. Las cifras son simuladas."""
     expected = case["expected"]
     parts = case["fragments"]
-    source = context_for(case, variant)
+    visible = coverage(case, variant)
     result = {**expected, "evidencia": {}}
     for field, value in expected.items():
-        evidence = next((part for part in parts if value and value in part and part in source), None)
+        evidence = parts[case["support"][field]] if visible[field] else None
         result["evidencia"][field] = evidence
         if evidence is None:
             result[field] = None
@@ -138,6 +147,7 @@ def attempt_cost(measurement: dict, input_rate: Decimal | None, output_rate: Dec
 def summarize(rows: list[dict], repetitions: int) -> dict:
     acceptance = sum(row["acceptable"] for row in rows)
     first_event = [row["first_event_ms"] for row in rows if row.get("first_event_ms") is not None]
+    last_event = [row["last_event_ms"] for row in rows if row.get("last_event_ms") is not None]
     observed_costs = [Decimal(row["cost"]) for row in rows if row["cost"] is not None]
     cost = sum(observed_costs) if len(observed_costs) == len(rows) else None
     return {
@@ -147,6 +157,8 @@ def summarize(rows: list[dict], repetitions: int) -> dict:
         "accepted_attempts": acceptance,
         "first_event_ms_median": statistics.median(first_event) if first_event else None,
         "first_event_ms_range": [min(first_event), max(first_event)] if first_event else None,
+        "last_event_ms_median": statistics.median(last_event) if last_event else None,
+        "last_event_ms_range": [min(last_event), max(last_event)] if last_event else None,
         "total_cost": str(cost) if cost is not None else None,
         "cost_per_attempt": str(cost / len(rows)) if cost is not None else None,
         "cost_per_acceptable_attempt": str(cost / acceptance) if cost is not None and acceptance else None,
@@ -156,6 +168,8 @@ def summarize(rows: list[dict], repetitions: int) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", help="ID exacto de un modelo. Sin modelo, usa datos simulados.")
+    parser.add_argument("--output", type=Path, help="Guarda una copia del informe JSON.")
+    parser.add_argument("--cases", type=Path, default=CASES, help="Órdenes sintéticas en formato cases.json.")
     parser.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", "http://localhost:1234/v1"))
     parser.add_argument("--without-stream-usage", action="store_true", help="Para servidores sin stream_options.")
     parser.add_argument("--repeats", type=int, default=3)
@@ -166,6 +180,10 @@ def main() -> int:
     parser.add_argument("--hardware", help="Equipo o proveedor y versión del entorno.")
     parser.add_argument("--cache", default="no controlada", help="Condición de caché documentada.")
     args = parser.parse_args()
+    if args.model is not None and not args.model.strip():
+        parser.error("Para medir, indica un ID real. Para simular, omite --model.")
+    if args.output and args.output.resolve() == args.cases.resolve():
+        parser.error("El informe debe ir en un archivo distinto de los casos.")
     if args.repeats < 1:
         parser.error("--repeats debe ser al menos 1")
     rate_values = [rate for rate in (args.input_rate, args.output_rate) if rate is not None]
@@ -178,7 +196,17 @@ def main() -> int:
         args.rate_source = "Tarifas ficticias del ejercicio"
         args.currency = "USD"
 
-    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    cases = json.loads(args.cases.read_text(encoding="utf-8"))
+    if not cases or len({case["id"] for case in cases}) != len(cases):
+        parser.error("Se requieren órdenes con identificadores únicos.")
+    for case in cases:
+        for field, value in case["expected"].items():
+            index = case["support"][field]
+            if (value is None) != (index is None) or (
+                index is not None and (index not in range(len(case["fragments"]))
+                                       or value not in case["fragments"][index])
+            ):
+                parser.error(f"Revisa la referencia de {field} en {case['id']}.")
     rows = []
     for repeat in range(args.repeats):
         variants = VARIANTS if repeat % 2 == 0 else VARIANTS[::-1]
@@ -195,6 +223,8 @@ def main() -> int:
                     "case": case["id"],
                     "variant": variant,
                     "repeat": repeat + 1,
+                    "context": source,
+                    "coverage": coverage(case, variant),
                     **measured,
                     "field_ok": fields,
                     "acceptable": all(fields.values()),
@@ -204,6 +234,8 @@ def main() -> int:
     result = {
         "source": "stream del proveedor" if args.model else "simulación didáctica",
         "model": args.model,
+        "protocol": {"instruction": PROMPT, "temperature": 0, "max_tokens": 320},
+        "documents": cases,
         "hardware": args.hardware,
         "cache_condition": args.cache,
         "currency": args.currency,
@@ -218,7 +250,11 @@ def main() -> int:
         },
         "attempts": rows,
     }
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    rendered = json.dumps(result, ensure_ascii=False, indent=2)
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered + "\n", encoding="utf-8")
+    print(rendered)
     return int(any("error" in row for row in rows))
 
 

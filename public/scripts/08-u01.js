@@ -1,5 +1,5 @@
 /* Proyección de 08/u01. La alternativa de cada experimento está en el HTML.
-   Se reconstruye al volver a la lámina, sin listeners globales. */
+   Cada escena se reconstruye al volver a la lámina. */
 (function () {
   "use strict";
 
@@ -7,6 +7,41 @@
   const fmtPct = (x) => numero(100 * x, 1) + " %";
   const ancho = 1080;
   const alto = 232;
+
+  // El recorrido abreviado conserva las 99 anclas. Las flechas y el índice siguen
+  // disponibles para consultar cualquier lámina. Solo se activa en proyección con ?aula.
+  if (typeof location !== "undefined" && new URLSearchParams(location.search).has("aula") && !document.body.classList.contains("u01-lectura")) {
+    document.querySelector(".reveal")?.addEventListener("ready", () => {
+      const ruta = [
+        1, 2, 10,
+        3, 4, 7, 8, 9, 11, 12,
+        16, 17, 18, 19, 20,
+        22, 23, 30, 32, 33, 34,
+        35, 36, 37, 40, 42, 44, 45, 46,
+      ];
+      const clase = window.Reveal;
+      function recorrer(direccion) {
+        const numero = clase.getIndices().h + 1;
+        const destino = ruta[ruta.indexOf(numero) + direccion];
+        const avance = direccion > 0;
+        if (!ruta.includes(numero) || !destino || clase.isOverview() ||
+            clase.availableFragments()[avance ? "next" : "prev"]) {
+          if (avance) clase.next();
+          else clase.prev();
+          return;
+        }
+        clase.slide(destino - 1, 0, avance ? -1 : Number.MAX_SAFE_INTEGER);
+      }
+      clase.addKeyBinding({keyCode: 78, key: "N", description: "Avanzar en la ruta de aula"}, () => recorrer(1));
+      clase.addKeyBinding({keyCode: 80, key: "P", description: "Volver en la ruta de aula"}, () => recorrer(-1));
+      const enlace = document.createElement("a");
+      enlace.textContent = "Aula (N/P)";
+      enlace.href = "?" + location.hash;
+      enlace.title = "N avanza, P vuelve. Salir de la ruta de aula";
+      document.querySelector(".slide-topbar nav")?.prepend(enlace);
+      clase.on("slidechanged", () => { enlace.href = "?#" + clase.getCurrentSlide().id; });
+    }, { once: true });
+  }
 
   window.Uai08Lesson = function (host, c, movimiento) {
     host.replaceChildren();
@@ -91,33 +126,67 @@
 
     function alineacion() {
       const capa = svg.append("g");
-      const xs = [207, 873];
+      // Las dos mezclas se fijan antes de mostrar la elección. Son ejemplos de aula.
+      const pesos = [[.20, .80], [.90, .10]];
       function dibujar(i) {
         capa.selectAll("*").remove();
-        const pesos = i === 1 ? [.20, .80] : [.90, .10];
-        xs.forEach((x, j) => {
-          caja(capa, x - 147, 5, 294, 61);
-          texto(capa, x, 46, j ? "aprobada" : "orden", 31, 800);
-          const ruta = i ? "M" + x + ",70 C" + x + ",144 540,70 540,151"
-            : j ? "M873,70 V187 H792" : "M357,35 H712";
-          const trazo = capa.append("path").attr("d", ruta)
-            .attr("stroke", i ? c.primaryDark : c.negro).attr("fill", "none").attr("stroke-width", 2);
-          mover(trazo).attr("stroke-width", i ? 3 + pesos[j] * 14 : 5);
-          if (i) texto(capa, x, 146, fmtPct(pesos[j]), 25, 800);
-        });
-        if (!i) {
-          capa.append("path").attr("d", "M726,35 l-20,-11 v22 Z M781,187 l20,-11 v22 Z").attr("fill", c.negro);
-          texto(capa, 540, 24, "Estado anterior", 22, 700);
+        const paso = i <= 2 ? 0 : 1;
+        const revelar = i === 2 || i === 4;
+        const pistas = ["orden", "aprobada"];
+        const prefijo = paso ? "inicio, approved" : "inicio";
+        const elegida = paso ? "order" : "approved";
+        const flujo = (x, y, x2, grosor = 4) => {
+          const trazo = capa.append("line").attr("x1", x).attr("x2", x2 - 12)
+            .attr("y1", y).attr("y2", y).attr("stroke", c.primaryDark).attr("stroke-width", 2);
+          mover(trazo).attr("stroke-width", grosor);
+          capa.append("path").attr("d", "M" + x2 + "," + y + " l-15,-10 v20 Z").attr("fill", c.primaryDark);
+        };
+        if (i === 0) {
+          texto(capa, 156, 45, "Frase de entrada", 25, 700);
+          texto(capa, 536, 45, "Último estado", 25, 700);
+          texto(capa, 918, 45, "Decodificador", 25, 700);
+          caja(capa, 12, 88, 288, 65);
+          texto(capa, 156, 130, "orden aprobada", 29, 700);
+          flujo(310, 120, 389);
+          caja(capa, 398, 88, 276, 65, c.primary);
+          texto(capa, 536, 130, "Resumen fijo c", 29, 800);
+          [82, 160].forEach((y, j) => {
+            caja(capa, 774, y - 29, 288, 58);
+            texto(capa, 918, y + 9, "Paso " + (j + 1) + " con c", 27, 700);
+            capa.append("path").attr("d", "M674,120 H716 V" + y)
+              .attr("stroke", c.primaryDark).attr("stroke-width", 4).attr("fill", "none");
+            flujo(714, y, 769);
+          });
+          estado.text("Cho usa el mismo resumen en ambos pasos. ¿Cómo cambiaría el contexto si pudiéramos volver al original?");
+          return;
         }
-        caja(capa, 300, 154, 480, 67, c.primary);
-        texto(capa, 540, 197, ["Resumen fijo c", "1 · approved", "2 · order"][i], 31, 800);
-        estado.text([
-          "Cho · Primero se lee toda la frase. El último estado c llega a ambos pasos de la traducción.",
-          "Bahdanau · Para «approved», el 80 % del peso recae en el estado de «aprobada».",
-          "Bahdanau · Para «order», el 90 % del peso recae en el estado de «orden».",
-        ][i]);
+        texto(capa, 174, 31, "Estados de entrada", 24, 700);
+        texto(capa, 511, 31, "Estado previo del decodificador", 24, 700);
+        texto(capa, 907, 31, "Palabra siguiente", 24, 700);
+        caja(capa, 390, 45, 244, 47);
+        texto(capa, 512, 77, paso ? "Después del paso 1" : "Estado inicial", 23, 700);
+        pistas.forEach((t, j) => {
+          const y = 84 + 85 * j;
+          const peso = pesos[paso][j];
+          caja(capa, 12, y - 29, 207, 58);
+          texto(capa, 115, y + 9, t, 26, 700);
+          texto(capa, 299, y - 10, fmtPct(peso), 24, 800);
+          flujo(227, y + (j ? 8 : 24), 379, 3 + 12 * peso);
+        });
+        caja(capa, 390, 100, 244, 99, c.primary);
+        texto(capa, 512, 142, "Mezcla", 27, 800);
+        texto(capa, 512, 176, "del paso " + (paso + 1), 25, 700);
+        flujo(645, 152, 741);
+        caja(capa, 752, 106, 310, 93);
+        texto(capa, 907, 164, revelar ? elegida : "?", 33, 800);
+        texto(capa, 907, 80, "Prefijo · " + prefijo, 23, 700);
+        const instruccion = revelar ? "El decodificador actualiza su estado y elige «" + elegida + "»."
+          : "¿Qué palabra propones? Justifica tu predicción antes de revelarla.";
+        estado.text("En este ejemplo, «orden» recibe el " + fmtPct(pesos[paso][0]) +
+          " y «aprobada», el " + fmtPct(pesos[paso][1]) + ". " + instruccion);
       }
-      opciones("Información que llega al decodificador", ["Cho · Resumen", "Bahdanau · approved", "Bahdanau · order"], 0, dibujar);
+      opciones("Comparar el resumen fijo con dos pasos de atención",
+        ["Resumen fijo", "1. Mezclar", "1. Revelar", "2. Mezclar", "2. Revelar"], 0, dibujar);
       dibujar(0);
     }
 
@@ -522,10 +591,10 @@
       const lienzo = svg.append("g");
       const pasos = [
         ["1 · Tarea", "Ya escribimos «approved». ¿Qué palabra falta para traducir «orden aprobada»?"],
-        ["2 · Leer", "El codificador combina las dos posiciones. Entrega una representación por posición."],
-        ["3 · Tapar", "La máscara deja ver lo escrito hasta aquí. No deja consultar la respuesta futura."],
-        ["4 · Cruzar", "Desde «approved» se consultan las dos posiciones en español. La mezcla es ilustrativa."],
-        ["5 · Elegir", "La salida asigna probabilidades. Si elegimos «order», vuelve como entrada al paso siguiente."],
+        ["2 · Leer", "En la autoatención cada posición consulta las piezas de la misma frase. Queda una fila por posición."],
+        ["3 · Tapar", "La máscara causal permite consultar solo lo escrito hasta aquí. La respuesta futura sigue oculta."],
+        ["4 · Cruzar", "La consulta del inglés se compara con las claves del español para mezclar sus valores. Pesos de aula."],
+        ["5 · Elegir", "La capa lineal puntúa cada token. Softmax convierte los puntajes en probabilidades. Añadimos «order» al prefijo."],
         ["6 · Repetir", "Con «approved order» ya escrito, el modelo puede elegir el símbolo de fin y detenerse."],
       ];
       function dibujar(i) {
@@ -769,7 +838,7 @@
         texto(svg, 202, 43, "Fila de «▁casa»", 28, 700);
         caja(svg, 24, 66, 355, 82);
         texto(svg, 202, 118, "(" + numero(x) + " , " + numero(-x) + ")", 34, 800);
-        texto(svg, 202, 197, "Objetivo observado · azul", 24);
+        texto(svg, 202, 197, "Palabra observada: azul", 24);
         texto(svg, 427, 116, "→", 48, 700);
         texto(svg, 762, 43, "Probabilidad de la palabra siguiente", 27, 700);
         [p, 1 - p].forEach((v, j) => {
@@ -779,7 +848,7 @@
           mover(caja(svg, 599, y, 0, 48, c.primary)).attr("width", v * 340);
           texto(svg, 1007, y + 34, fmtPct(v), 25, 700);
         });
-        estado.text("Paso " + n + " · Pérdida = −ln P(azul) = " + numero(-Math.log(p), 3) + ". ¿Qué cambiaría si el ejemplo dijera «gris»?");
+        estado.text("Paso " + n + ". La pérdida mide la sorpresa por «azul» y vale " + numero(-Math.log(p), 3) + ". ¿Qué cambiaría si observaras «gris»?");
       }
       opciones("Repetir el mismo ejemplo de entrenamiento", ["Antes", "1 actualización", "2 actualizaciones", "3 actualizaciones"], 0, dibujar);
       dibujar(0);

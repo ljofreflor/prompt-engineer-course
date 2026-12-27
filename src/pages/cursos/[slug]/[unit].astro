@@ -66,6 +66,13 @@ const content = getUnitContent(course.slug, unitMeta.id);
               <>
                 <h2>{content.lab.title}</h2>
                 <p>{content.lab.body}</p>
+                {course.code === "08" && (
+                  <p>
+                    <a href={`https://github.com/ljofreflor/prompt-engineer-course/blob/main/labs/08/${unitMeta.id}/README.md`}>Guía de la práctica</a>
+                    {" · "}
+                    <a href="https://github.com/ljofreflor/prompt-engineer-course/blob/main/labs/08/proyecto.md">Pauta del proyecto y la defensa</a>
+                  </p>
+                )}
                 <p>
                   Ver <a href={asset("herramientas/")}>configuración LM Studio / Ollama</a>.
                 </p>

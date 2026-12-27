@@ -22,6 +22,12 @@ export const changelogQuarters: ChangelogQuarter[] = [
       "Compliance L3 en 08–11, ilustraciones D3/GSAP en clase, rúbrica eval-first, casos Chile y scaffold de capstone transversal.",
     items: [
       {
+        date: "2026-12-27",
+        title: "Curso 08 · Del monto autorizado a la defensa del proyecto",
+        detail: "La primera hora incorpora una ruta de aula y la traducción revela cada palabra después de la consulta. Los 48 diagnósticos piden justificar la decisión. LoRA se prueba con órdenes nuevas y la evaluación conserva las citas y los recortes de inferencia.",
+        tags: ["08", "Pedagogía", "Laboratorios"],
+      },
+      {
         date: "2026-12-22",
         title: "Curso 08 · De los tríos de Márkov a la atención cruzada",
         detail:

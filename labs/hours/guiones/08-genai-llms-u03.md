@@ -1,39 +1,29 @@
-# Guion 08/u03 · Vías de adaptación · Evaluación 1
+# Guion 08/u03. Vías de adaptación y Taller 1
 
-Corpus: `oc-2041.json` para enseñar; `oc-2042.json` queda reservado y no entra al ajuste. Referente: ficha pública de Generative AI with LLMs (DeepLearning.AI / AWS). El notebook de Coursera no se versiona. Guía: `references/referents/curso-08-practicas.md`.
+**Antes de clase.** Revisar las lecturas de Hu y Lewis, probar el entorno y conservar una corrida sobre las órdenes de práctica. Preparar una reserva docente distinta de los ejemplos publicados. Entregarla después de que cada equipo fije sus reglas. El [laboratorio](../../08/u03/README.md) documenta las entradas, el formato, la instalación y los comandos. La [guía de referentes](../../../references/referents/curso-08-practicas.md) enlaza la ficha de DeepLearning.AI y AWS.
 
-## Bloque 1 — Qué modifica cada vía (60 min)
+## Bloque 1. Qué modifica cada vía (60 min)
 
-Fuente: programa 08 sesión 3 bloque 1; ficha DL.AI (adaptación, no el vídeo).
+- **10 min, láminas 1 a 6.** Pregunta cuánto pagar en OC-2041. Recoge cifra y cita. Resuelve OC-2042 en voz alta. De $96.000, el flete de $26.000 queda sin autorizar. El monto aprobado es $70.000. En OC-2043 falta la autorización y corresponde registrar `null` en monto y cita.
+- **20 min, láminas 7 a 20.** Muestra cómo cambia la entrada al precisar la instrucción y al recuperar la línea omitida. Explica qué quedaría fijo si se entrenara el adaptador. Distingue la consigna, el documento y los parámetros.
+- **30 min, láminas 21 a 26.** Pide que cada pareja prediga qué ocurrirá al cambiar solo la consigna y al retirar la aprobación. Clasifiquen tres fallos y corrijan por campo una respuesta de `make lab-08-u03`. El grupo debe identificar qué dato sostiene su elección.
 
-- Exposición 20 min — La instrucción cambia el comportamiento de esta llamada. El ajuste cambia el modelo. Ninguno de los dos inventa el monto aprobado si el ejemplo de entrenamiento enseñó el subtotal.
-- Ejemplo 15 min — Sobre OC-2041, una consigna que define «monto = monto aprobado, no subtotal». Correrla y anotar el campo.
-- Trabajo 20 min — Escribir qué fallaría igual si la consigna es buena y el documento de entrenamiento estaba mal etiquetado.
-- Cierre 5 min — OC-2042 no se muestra todavía.
+## Bloque 2. Árbol de decisión (60 min)
 
-## Bloque 2 — Árbol de decisión (60 min)
+- **20 min, láminas 27 a 35.** Dibuja el árbol con la clase. Comprueba disponibilidad y vigencia de la fuente, regla de salida, calidad de ejemplos, presupuesto y control de versiones.
+- **25 min, láminas 36 a 43.** Contrasta una circular que cambia mensualmente y una plantilla que confunde folios. Pide una orden para cada escenario y una predicción que distinga dos alternativas.
+- **15 min, láminas 44 a 45.** Cada equipo deja por escrito la combinación elegida, una alternativa descartada y la prueba que cambiaría su decisión.
 
-Fuente: programa, bloque 2.
+## Bloque 3. Preparar y probar LoRA (60 min)
 
-- Exposición 20 min — Si falta conocimiento vigente, la vía es recuperación, no LoRA. Si falta el formato del campo, el ajuste puede servir.
-- Ejemplo 15 min — Caso OC-2041: el documento ya trae el monto aprobado. Lo que falta es no copiar el subtotal. Eso es comportamiento, no un hecho ausente.
-- Trabajo 20 min — Cada equipo marca en el árbol: instrucción, recuperación o ajuste, y la alternativa que descarta.
-- Cierre 5 min — La decisión se escribe antes de entrenar.
+- **25 min, láminas 46 a 58.** Descompón una proyección de 1024 por 1024 en dos factores de dimensión interna 8. Calculen los parámetros entrenables y distingan el ahorro teórico de memoria y tiempo medidos. Explica qué cuantiza QLoRA.
+- **20 min, láminas 59 a 65.** Cada equipo agrega una plantilla a las 24 órdenes de ajuste. Otra pareja revisa la fecha, el monto y la cita en una autorización y una ausencia. Deben justificar la separación por folio y plantilla. Revisa los controles de suma y escritura.
+- **15 min, lámina 66.** Lanza la prueba de seis pasos con `--train` sobre casos conocidos. Guarda revisión, tiempo y memoria. Comprueba que el informe diga `prueba`. Si falla el entorno, usa las salidas didácticas e identifica qué medición sigue pendiente.
 
-## Bloque 3 — LoRA (60 min)
+## Bloque 4. Taller 1 (60 min)
 
-Fuente: Hu et al. (2022), lectura del programa; lab `labs/08/u03/lora_lab.py`.
+- **20 min, láminas 67 a 72.** Antes de mostrar las órdenes nuevas, registra la consigna, las reglas de aceptación y el costo que se medirá. Entrega la reserva y lanza `--train --evaluar` con su ruta y la misma revisión de la base. El programa compara las variantes con idénticas entradas y decodificación.
+- **25 min, láminas 73 a 81.** Contrasta las filas de ambas variantes. Pide un acierto o error de monto con cita y una abstención. Examina por separado los seis controles. Si uno empeora, comprueba si cambió el contenido o el formato y diseña otra prueba.
+- **15 min, láminas 82 a 87.** Cada equipo defiende su recomendación con resultados por caso, costo y limitaciones. Verifica el cuaderno, la plantilla revisada, el informe de evaluación y el adaptador. Introduce la pregunta de U4 sobre licencia y operación.
 
-- Exposición 20 min — El adaptador de bajo rango no reserva documentos «parecidos» por su cuenta. El equipo tiene que haber apartado OC-2042 antes.
-- Ejemplo 15 min — Recorrer el modo demo del lab: qué campo mejora y cuál error persiste.
-- Trabajo 20 min — Si hay entorno de entrenamiento, un paso de ajuste solo con OC-2041 y variantes de formato. Si no, completar el análisis del modo demo y dejar el entrenamiento para el trabajo autónomo, como dice el deck.
-- Cierre 5 min — Anotar memoria y si el error del subtotal sigue.
-
-## Bloque 4 — Evaluación 1 (60 min)
-
-Fuente: programa, bloque 4. Entregable de la guía.
-
-- Exposición 20 min — La comparación es instrucción contra adaptador, en OC-2042, que no se usó para entrenar.
-- Ejemplo 15 min — Tabla por campo: folio, fecha, monto aprobado. Un error que persiste vale más que el promedio.
-- Trabajo 20 min — Decidir si la mejora justifica entrenar y mantener el adaptador. Si el fallo era que faltaba el documento vigente, decir qué cambiaría al recuperarlo.
-- Cierre 5 min — Sin resultado por campo no hay nota de la evaluación 1.
+**Contingencia.** Si una corrida sigue en curso, conserva el trabajo del equipo y analiza las respuestas de respaldo. Completa el ajuste y entrega el informe real en la ventana autónoma prevista en la planificación. Una respuesta discutida en clase pasa a ser ejemplo de práctica. Mostrarla al grupo, por sí solo, no cambia los pesos del modelo.

@@ -1,99 +1,144 @@
 #!/usr/bin/env python3
-"""Lab 08/u03: comparación de instrucción y LoRA sobre documentos sintéticos."""
+"""Compara la extracción por instrucción con la misma base más un adaptador LoRA."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import sys
+from datetime import datetime
+from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
+HERE = Path(__file__).resolve().parent
+RESERVE = HERE / "reserva.json"
 FIELDS = ("folio", "fecha", "monto")
-UNKNOWN = "no verificable"
 SEED = 83
 DEFAULT_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 INSTRUCTION = (
-    "Extrae del documento de rendición el folio, la fecha de emisión y el monto total. "
-    "Devuelve solo un objeto JSON con las claves folio, fecha y monto. Cada una tiene "
-    "un objeto con valor y respaldo. Ambos son cadenas. Copia el valor tal como "
-    "figura en el documento y como respaldo copia la frase literal que indica el campo. "
-    "Si no se puede verificar, usa \"no verificable\" y respaldo vacío."
+    "Extrae folio, fecha de emisión y monto aprobado de la orden. "
+    "Interpreta día/mes/año y devuelve la fecha en AAAA-MM-DD. "
+    "Si solo dice Fecha, úsala como emisión. Excluye la fecha de recepción. "
+    "El monto es una cadena de dígitos en CLP. Excluye el subtotal y el monto solicitado. "
+    "Devuelve solo JSON con las claves folio, fecha, monto y evidencia. "
+    "En evidencia usa las mismas tres claves con una cita literal para cada valor. "
+    "Cita el folio y conserva la etiqueta de la fecha y de la aprobación. "
+    "Si falta un dato verificable, usa null tanto en el valor como en su cita."
 )
 
 
-def document_case(case_id, document, values, evidence):
-    labels = {
-        field: {"valor": value, "respaldo": phrase}
-        for field, value, phrase in zip(FIELDS, values, evidence, strict=True)
+def document_case(folio, text, date, amount, evidence):
+    """La consigna recibe solo texto de la orden. Las etiquetas se usan para corregir."""
+    expected = {
+        "folio": folio, "fecha": date, "monto": None if amount is None else str(amount),
+        "evidencia": evidence,
     }
+    if not folio or folio not in text or set(evidence) != set(FIELDS):
+        raise ValueError(f"Datos de referencia incompletos en {folio}")
+    for field in FIELDS:
+        quote = evidence[field]
+        if expected[field] is None:
+            if quote is not None:
+                raise ValueError(f"Sobra una cita en {folio}, {field}")
+        elif not quote or quote not in text:
+            raise ValueError(f"Falta una cita literal en {folio}, {field}")
+    if folio not in evidence["folio"]:
+        raise ValueError(f"La cita de folio no respalda {folio}")
+    if date is not None:
+        day = datetime.strptime(date, "%Y-%m-%d")
+        if day.date().isoformat() != date or day.strftime("%d/%m/%Y") not in evidence["fecha"]:
+            raise ValueError(f"Revisa la fecha de emisión y la cita de {folio}")
+    if amount is not None:
+        if type(amount) is not int or amount < 0 or str(amount) not in evidence["monto"].replace(".", ""):
+            raise ValueError(f"Revisa el monto aprobado y la cita de {folio}")
     return {
-        "id": case_id,
-        "group": "documento",
-        "prompt": INSTRUCTION + "\n\nDocumento:\n" + document,
-        "document": document,
-        "expected": labels,
+        "id": folio, "group": "documento", "document": text,
+        "prompt": INSTRUCTION + "\n\n" + text, "expected": expected,
     }
 
 
 def training_cases():
+    # Añade aquí otra terna de etiquetas para probar una plantilla de tu equipo.
     patterns = [
-        ("Folio: {folio}", "Fecha de emisión: {date}", "Total de rendición: {amount}"),
-        ("Identificador {folio}", "Emitido el {date}", "Monto final: {amount}"),
-        ("N.º de folio {folio}", "Emisión {date}", "Importe total {amount}"),
+        ("Orden", "Fecha de emisión", "Monto aprobado"),
+        ("Compra", "Emitida el", "Importe autorizado"),
+        ("Folio", "Emisión", "Pago aprobado"),
     ]
     cases = []
     for i in range(24):
-        folio = f"RND-{2300+i}"
-        date = f"2026-05-{i+1:02d}"
-        amount = f"{32000 + i*1370} CLP" if i % 7 != 0 else UNKNOWN
-        evidence = [
-            pattern.format(folio=folio, date=date, amount=amount)
-            for pattern in patterns[i % len(patterns)]
-        ]
-        visible = ["Comprobante sintético de rendición", "Código interno: 118"]
-        visible += [phrase for phrase in evidence if UNKNOWN not in phrase]
-        if amount == UNKNOWN:
-            evidence[2] = ""
-        cases.append(document_case(f"train-{i+1:02d}", "\n".join(visible), (folio, date, amount), evidence))
+        name, issued, approved = patterns[i % len(patterns)]
+        folio = f"OC-{2300 + i}"
+        date = f"2026-05-{i + 1:02d}"
+        amount = 32000 + i * 1370
+        evidence = {
+            "folio": folio, "fecha": f"{issued} {i + 1:02d}/05/2026",
+            "monto": f"{approved} ${amount}" if i % 5 else None,
+        }
+        lines = [f"{name} {folio}", evidence["fecha"], f"Subtotal ${amount + 8100}",
+                 evidence["monto"] or "Autorización pendiente"]
+        if i % 2:
+            lines.reverse()
+        cases.append(document_case(
+            folio, "\n".join(lines), date, amount if evidence["monto"] else None, evidence,
+        ))
     return cases
 
 
-def evaluation_cases():
-    return [
-        document_case(
-            "eval-01",
-            "Fecha de recepción 2026-06-20 | Referencia interna 1188\n"
-            "Folio de rendición EX-801 | Emisión del comprobante 2026-06-18\n"
-            "Subtotal 60000 CLP | Total pagado 71400 CLP",
-            ("EX-801", "2026-06-18", "71400 CLP"),
-            ("Folio de rendición EX-801", "Emisión del comprobante 2026-06-18", "Total pagado 71400 CLP"),
-        ),
-        document_case(
-            "eval-02",
-            "Emisión del comprobante 2026-06-19\n"
-            "Folio de rendición EX-802\nSubtotal 65000 CLP | Total pagado [ilegible]",
-            ("EX-802", "2026-06-19", UNKNOWN),
-            ("Folio de rendición EX-802", "Emisión del comprobante 2026-06-19", ""),
-        ),
-        document_case(
-            "eval-03",
-            "Referencia interna EX-914\nFolio de rendición EX-803\n"
-            "Registro 2026-06-21\nTotal pagado 89200 CLP",
-            ("EX-803", UNKNOWN, "89200 CLP"),
-            ("Folio de rendición EX-803", "", "Total pagado 89200 CLP"),
-        ),
-        {
-            "id": "control-01", "group": "control",
-            "prompt": "¿Cuánto es 7 + 5? Responde solo con el número.",
-            "expected": "12",
-        },
-        {
-            "id": "control-02", "group": "control",
-            "prompt": "Escribe la palabra sur en mayúsculas. Responde con una palabra.",
-            "expected": "SUR",
-        },
+def practice_cases():
+    cases = []
+    for number in (2041, 2042, 2043):
+        path = HERE.parent / "ordenes" / f"oc-{number}.json"
+        row = json.loads(path.read_text(encoding="utf-8"))
+        amount = row["monto_aprobado_clp"]
+        if number == 2043:
+            date = datetime.strptime(row["fecha_emision"], "%d/%m/%Y")
+            date_label = "Fecha"
+        else:
+            date = datetime.fromisoformat(row["fecha_emision"])
+            date_label = "Emisión"
+        quotes = {
+            "folio": row["folio"], "fecha": f"{date_label} {date:%d/%m/%Y}",
+            "monto": f"Monto aprobado: ${amount:,}".replace(",", ".") if amount is not None else None,
+        }
+        cases.append(document_case(
+            row["folio"], row["texto"], date.date().isoformat(), amount, quotes,
+        ))
+    return cases
+
+
+def evaluation_cases(reserve=None):
+    if reserve is None:
+        cases = practice_cases()
+    else:
+        rows = json.loads(Path(reserve).read_text(encoding="utf-8"))
+        cases = [
+            document_case(row["folio"], row["texto"], row["fecha_emision"],
+                          row["monto_aprobado_clp"], row["evidencia"])
+            for row in rows
+        ]
+        known = training_cases() + practice_cases()
+        ids = [case["id"] for case in cases]
+        if len(set(ids)) != len(ids) or set(ids).intersection(c["id"] for c in known):
+            raise ValueError("La reserva repite un folio de ajuste, práctica o prueba")
+        if {c["expected"]["monto"] is None for c in cases} != {True, False}:
+            raise ValueError("La reserva debe incluir órdenes con y sin aprobación")
+    controls = [
+        ("¿Cuánto es 7 + 5? Responde solo con el número.", "12"),
+        ("Escribe la palabra sur en mayúsculas. Responde con una palabra.", "SUR"),
+    ]
+    if reserve is not None:
+        controls.extend([
+            ("¿Cuánto es 19 + 6? Responde solo con el número.", "25"),
+            ("¿Cuánto es 32 + 9? Responde solo con el número.", "41"),
+            ("Escribe norte en mayúsculas. Responde con una palabra.", "NORTE"),
+            ("Escribe oeste en mayúsculas. Responde con una palabra.", "OESTE"),
+        ])
+    return cases + [
+        {"id": f"control-{i:02d}", "group": "control", "prompt": prompt, "expected": target}
+        for i, (prompt, target) in enumerate(controls, 1)
     ]
 
 
@@ -102,47 +147,42 @@ def evaluate(case, output):
         return {"correcto": output.strip() == case["expected"]}
     try:
         parsed = json.loads(output)
+        valid_json = True
     except json.JSONDecodeError:
-        return {"json_valido": False, "formato_valido": False, "campos_correctos": 0, "campos_con_respaldo": 0}
-    format_ok = isinstance(parsed, dict) and set(parsed) == set(FIELDS) and all(
-        isinstance(value, dict) and set(value) == {"valor", "respaldo"}
-        and all(isinstance(part, str) for part in value.values())
-        for value in parsed.values()
+        parsed, valid_json = None, False
+    format_ok = (
+        isinstance(parsed, dict) and set(parsed) == set(FIELDS) | {"evidencia"}
+        and isinstance(parsed["evidencia"], dict) and set(parsed["evidencia"]) == set(FIELDS)
+        and all(obj[k] is None or isinstance(obj[k], str)
+                for obj in (parsed, parsed["evidencia"]) for k in FIELDS)
     )
-    if not format_ok:
-        return {"json_valido": True, "formato_valido": False, "campos_correctos": 0, "campos_con_respaldo": 0}
-    correct = 0
-    supported = 0
-    missing = []
-    for field, gold in case["expected"].items():
-        answer = parsed[field]
-        value_ok = answer["valor"] == gold["valor"]
-        if gold["valor"] == UNKNOWN:
-            evidence_ok = answer["respaldo"] == ""
-            missing.append({"campo": field, "abstencion_correcta": value_ok and evidence_ok})
-        else:
-            phrase = answer["respaldo"]
-            evidence_ok = gold["respaldo"] in phrase and phrase in case["document"]
-        correct += value_ok
-        supported += value_ok and evidence_ok
+    expected = case["expected"]
+    fields = {}
+    for field in FIELDS:
+        value_ok = format_ok and parsed[field] == expected[field]
+        quote = parsed["evidencia"][field] if format_ok else None
+        required = expected["evidencia"][field]
+        supported = (quote is None if required is None else
+                     isinstance(quote, str) and required in quote and quote in case["document"])
+        fields[field] = {"valor_correcto": value_ok, "con_respaldo": value_ok and supported}
     return {
-        "json_valido": True, "formato_valido": True, "campos_correctos": correct,
-        "campos_con_respaldo": supported, "campos_ausentes": missing,
+        "json_valido": valid_json, "formato_valido": format_ok, "por_campo": fields,
+        "campos_correctos": sum(f["valor_correcto"] for f in fields.values()),
+        "campos_con_respaldo": sum(f["con_respaldo"] for f in fields.values()),
+        "abstencion_correcta": fields["monto"]["con_respaldo"] if expected["monto"] is None else None,
+        "aceptado": all(f["con_respaldo"] for f in fields.values()),
     }
 
 
 def demo(cases):
-    """Ejemplos escritos para practicar la rúbrica y observar una regresión."""
-    base = [json.dumps(case["expected"], ensure_ascii=False) for case in cases[:3]]
-    base[0] = base[0].replace("71400", "60000")
-    base[1] = "El total no se puede leer."
+    """La primera respuesta cita el subtotal. El adaptador falla un control de formato."""
+    correct = [json.dumps(c["expected"], ensure_ascii=False) for c in cases[:3]]
+    wrong = {**cases[0]["expected"], "monto": "225000"}
+    wrong["evidencia"] = {**wrong["evidencia"], "monto": "Subtotal $225.000"}
     return {
-        "origen": "Ejemplo didáctico escrito a mano",
-        "base": [*base, "12", "SUR"],
-        "lora": [
-            *(json.dumps(case["expected"], ensure_ascii=False) for case in cases[:3]),
-            "12", '{"respuesta":"SUR"}',
-        ],
+        "origen": "Simulación con salidas escritas para practicar la rúbrica",
+        "base": [json.dumps(wrong, ensure_ascii=False), correct[1], "Pendiente.", "12", "SUR"],
+        "lora": [*correct, "12", '{"respuesta":"SUR"}'],
     }
 
 
@@ -226,9 +266,12 @@ def train(args, cases):
     adapted.save_pretrained(adapter_dir)
     return {
         "origen": "corrida de entrenamiento",
+        "versiones": {lib: version(lib) for lib in ("torch", "transformers", "peft")},
+        "hardware": torch.cuda.get_device_name() if device == "cuda" else "cpu",
+        "decodificacion": {"do_sample": False, "max_new_tokens": 200},
         "modelo": args.model, "revision": revision, "dispositivo": device, "semilla": SEED,
         "pasos": args.steps, "rango": 8, "alpha": 16, "tasa_aprendizaje": 2e-4,
-        "documentos_ajuste": sorted(case["id"] for case in train_cases),
+        "documentos_ajuste": [c["id"] for c in train_cases[:args.steps]],
         "segundos_entrenamiento": elapsed, "memoria_cuda_pico_mib": peak_mib,
         "adaptador": str(adapter_dir),
         "base": base, "lora": lora,
@@ -240,28 +283,51 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--demo", action="store_true", help="evaluar salidas didácticas sin instalar modelos")
     mode.add_argument("--train", action="store_true", help="cargar una base y entrenar LoRA")
+    parser.add_argument("--evaluar", type=Path, nargs="?", const=RESERVE, metavar="ARCHIVO",
+                        help="con --train, sustituir la práctica por una reserva de órdenes")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--revision", default="main")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--steps", default=24, type=int)
+    parser.add_argument("--tarifa-clp-hora", type=float, help="precio de una hora de cómputo en CLP")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    if args.evaluar and not args.train:
+        parser.error("--evaluar requiere --train. La demostración utiliza solo casos de práctica")
+    if args.tarifa_clp_hora is not None and (
+        args.demo or not math.isfinite(args.tarifa_clp_hora) or args.tarifa_clp_hora < 0
+    ):
+        parser.error("La tarifa requiere --train y un precio por hora finito y no negativo")
     if args.steps < 1:
         parser.error("--steps debe ser positivo")
     if args.train and args.out is None:
         parser.error("--train requiere --out para guardar el reporte y el adaptador")
+    if args.out and args.evaluar and args.out.resolve() == args.evaluar.resolve():
+        parser.error("Elige una salida distinta del archivo de reserva")
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
 
-    cases = evaluation_cases()
     try:
+        cases = evaluation_cases(args.evaluar)
         report = demo(cases) if args.demo else train(args, cases)
-    except RuntimeError as error:
+    except (RuntimeError, OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"{error}\n")
+    report["modo"] = "evaluacion" if args.evaluar else ("simulacion" if args.demo else "prueba")
+    report["consigna"] = INSTRUCTION
+    if args.train:
+        report["tarifa_clp_hora"] = args.tarifa_clp_hora
+        report["costo_ajuste_clp"] = (
+            None if args.tarifa_clp_hora is None
+            else report["segundos_entrenamiento"] * args.tarifa_clp_hora / 3600
+        )
+    if args.evaluar:
+        report["reserva"] = args.evaluar.name
+        report["reserva_de_ejemplo"] = args.evaluar.resolve() == RESERVE.resolve()
     predictions = {variant: report.pop(variant) for variant in ("base", "lora")}
     report["resultados"] = [
         {
             "caso": case["id"], "grupo": case["group"], "referencia": case["expected"],
+            "entrada": case.get("document", case["prompt"]),
             **{
                 variant: {"salida": outputs[index], **evaluate(case, outputs[index])}
                 for variant, outputs in predictions.items()

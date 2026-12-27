@@ -24,3 +24,7 @@ labs/**/sandbox/
 
 # Las tarjetas de evaluación y la pauta docente se entregan por separado.
 /labs/hours/guiones/08-genai-llms-u01-soluciones.md
+
+# Informes locales de medición y transferencia del curso 08
+/labs/08/runs/u05-inference.json
+/labs/08/runs/u06-transferencia.json

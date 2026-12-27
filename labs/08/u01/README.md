@@ -17,8 +17,8 @@ La demostración completa se reproduce con `python3 labs/08/u01/laboratorio.py`.
 
 | Reloj | Añade la etapa a `python3 labs/08/u01/laboratorio.py` | Acción y evidencia |
 |---|---|---|
-| 17:00–17:23 | `inicio` | Cuenta pares, compara las terminaciones y conserva la predicción inicial. |
-| 17:23–18:00 y 18:15–18:35 | `atencion` | Dibuja la máscara, entrega la fila calculada a mano y contrasta tres ejecuciones. |
+| 17:00–17:28 | `inicio` | Vota sobre la orden, cuenta pares y compara dos historias con el mismo final. |
+| 17:28–18:00 y 18:15–18:35 | `atencion` | Predice antes de revelar la traducción. Dibuja la máscara y calcula la fila después de la pausa. Contrasta tres ejecuciones. |
 | 18:35–18:50 | `a` | Cuenta dígitos, calcula el costo y prueba una copia con y sin recorte. |
 | 18:50–19:15 | `b` | Mueve la misma pista y elige un orden según los aciertos y citas. |
 | 19:15–19:55 | `c` | Calcula el núcleo, evalúa tres configuraciones y audita el JSON. |
@@ -50,6 +50,10 @@ Lee solo el campo `texto` de [OC-2041](../ordenes/oc-2041.json). Anota el fragme
 > Se aprobaron $180.000 para las resmas y, tras revisar el tóner, el subtotal y el IVA, el monto aprobado fue ___
 
 Sustituye solo el primer monto por $225.000. Un trigrama predice la pieza siguiente a partir de las dos últimas. Inspecciona la tabla entrenada con tres ejemplos «fue $180.000», «fue $180.000» y «fue $225.000». Compara el sufijo antes y después de escribir el signo de pesos. ¿Qué puede saber el trigrama y qué puede justificar un lector de la orden?
+
+## ¿Cómo se predice sin conocer la palabra siguiente?
+
+En la lámina 33 conserva el español «orden aprobada». En «1. Mezclar», anota qué estado de entrada tiene más peso y predice una palabra. Pulsa «1. Revelar» y luego «2. Mezclar». Dibuja qué información interviene al calcular los nuevos pesos. ¿Qué parte de la traducción ya está escrita? Anota la segunda predicción antes de pulsar «2. Revelar». Compara las dos mezclas con el resumen fijo.
 
 ## De la consulta a la combinación
 

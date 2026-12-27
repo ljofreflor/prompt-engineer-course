@@ -1,8 +1,11 @@
 {
   "origen": "Ejemplo sintético. Documentos, predicciones y preferencias escritos para estudiar el protocolo.",
   "documentos": 6,
+  "protocolo": null,
+  "pares_discordantes": 4,
   "resumen": {
     "A": {
+      "aceptados": 3,
       "tasa_aceptacion": 0.5,
       "abstenciones_correctas": 1,
       "campos_sin_evidencia": 2,
@@ -13,6 +16,7 @@
       }
     },
     "B": {
+      "aceptados": 5,
       "tasa_aceptacion": 0.8333333333333334,
       "abstenciones_correctas": 2,
       "campos_sin_evidencia": 2,
@@ -27,12 +31,42 @@
       "A": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio A-17. Fecha de emisión 12/07/2027. Total $41.500 CLP.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "A-17",
+          "fecha": "2027-07-12",
+          "monto": "41500"
+        }
       },
       "B": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio A-17. Fecha de emisión 12/07/2027. Total $41.500 CLP.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "A-17",
+          "fecha": "2027-07-12",
+          "monto": "41500"
+        }
       }
     },
     "d2": {
@@ -41,12 +75,42 @@
         "aceptado": false,
         "errores": {
           "monto": "sin_respaldo"
+        },
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": false
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "A-18 · Emisión 13/07/2027 · Total ilegible",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "A-18",
+          "fecha": "2027-07-13",
+          "monto": "41000"
         }
       },
       "B": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "A-18 · Emisión 13/07/2027 · Total ilegible",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "A-18",
+          "fecha": "2027-07-13",
+          "monto": null
+        }
       }
     },
     "d3": {
@@ -55,25 +119,85 @@
         "aceptado": false,
         "errores": {
           "monto": "contradiccion"
+        },
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": false
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio B-01 | emitido 14/07/2027 | subtotal $15.000 | total $17.850",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "B-01",
+          "fecha": "2027-07-14",
+          "monto": "15000"
         }
       },
       "B": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio B-01 | emitido 14/07/2027 | subtotal $15.000 | total $17.850",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "B-01",
+          "fecha": "2027-07-14",
+          "monto": "17850"
+        }
       }
     },
     "d4": {
       "A": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio B-02. Emisión: 15/07/2027. Recepción: 18/07/2027. A pagar $26.000.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "B-02",
+          "fecha": "2027-07-15",
+          "monto": "26000"
+        }
       },
       "B": {
         "formato_valido": true,
         "aceptado": false,
         "errores": {
           "fecha": "contradiccion"
+        },
+        "valor_correcto": {
+          "folio": true,
+          "fecha": false,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio B-02. Emisión: 15/07/2027. Recepción: 18/07/2027. A pagar $26.000.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "B-02",
+          "fecha": "2027-07-18",
+          "monto": "26000"
         }
       }
     },
@@ -81,12 +205,42 @@
       "A": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Documento sin folio. Emitido 16/07/2027. Total $5600.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": null,
+          "fecha": "2027-07-16",
+          "monto": "5600"
+        }
       },
       "B": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Documento sin folio. Emitido 16/07/2027. Total $5600.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": null,
+          "fecha": "2027-07-16",
+          "monto": "5600"
+        }
       }
     },
     "d6": {
@@ -97,12 +251,38 @@
           "folio": "formato",
           "fecha": "formato",
           "monto": "formato"
-        }
+        },
+        "valor_correcto": {
+          "folio": null,
+          "fecha": null,
+          "monto": null
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio C-03, emisión 16/07/2027, total $8.150.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": "Total: $8.150"
       },
       "B": {
         "formato_valido": true,
         "aceptado": true,
-        "errores": {}
+        "errores": {},
+        "valor_correcto": {
+          "folio": true,
+          "fecha": true,
+          "monto": true
+        },
+        "evidencia": null,
+        "cita_coincide": {},
+        "entrada": "Folio C-03, emisión 16/07/2027, total $8.150.",
+        "faltas_de_recuperacion": [],
+        "abstenciones_ante_omision": [],
+        "salida_original": {
+          "folio": "C-03",
+          "fecha": "2027-07-16",
+          "monto": "8150"
+        }
       }
     }
   },
@@ -144,6 +324,44 @@
       }
     }
   ],
+  "preferencias": [
+    {
+      "id": "d1",
+      "campo": "monto",
+      "fragmento": "Total $41.500 CLP.",
+      "humano_1": "empate",
+      "humano_2": "empate",
+      "juez_AB": "empate",
+      "juez_BA": "empate"
+    },
+    {
+      "id": "d2",
+      "campo": "monto",
+      "fragmento": "Total ilegible",
+      "humano_1": "B",
+      "humano_2": "B",
+      "juez_AB": "A",
+      "juez_BA": "B"
+    },
+    {
+      "id": "d3",
+      "campo": "monto",
+      "fragmento": "subtotal $15.000 | total $17.850",
+      "humano_1": "B",
+      "humano_2": "B",
+      "juez_AB": "B",
+      "juez_BA": "B"
+    },
+    {
+      "id": "d4",
+      "campo": "fecha",
+      "fragmento": "Emisión: 15/07/2027. Recepción: 18/07/2027.",
+      "humano_1": "A",
+      "humano_2": "empate",
+      "juez_AB": "A",
+      "juez_BA": "A"
+    }
+  ],
   "concordancia": {
     "entre_humanos": {
       "n": 4,
@@ -154,6 +372,21 @@
       "n": 4,
       "acuerdo": 0.75,
       "kappa": 0.6363636363636364
+    },
+    "juez_BA_con_humano_1": {
+      "n": 4,
+      "acuerdo": 1.0,
+      "kappa": 1.0
+    },
+    "juez_AB_con_humano_2": {
+      "n": 4,
+      "acuerdo": 0.5,
+      "kappa": 0.3333333333333333
+    },
+    "juez_BA_con_humano_2": {
+      "n": 4,
+      "acuerdo": 0.75,
+      "kappa": 0.6
     },
     "estabilidad_juez_al_invertir_orden": {
       "n": 4,
