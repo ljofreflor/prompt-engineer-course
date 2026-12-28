@@ -1,0 +1,8 @@
+---
+// Las seis preguntas de la clase 08/U1 y qué necesita cada una. 0 muestra el mapa sin destacar un bloque.
+interface Props { bloque: number }
+const { bloque } = Astro.props;
+---
+<div class="uai-viz u01-mapa" data-viz="uai08-mapa" data-bloque={bloque}
+  aria-label="Mapa de la clase. Explicar cómo escribe lleva a medir lo que cabe y a elegir la cifra. Medir lleva a probar el lugar y a decidir el tamaño. Todo conduce a defender el pago."></div>
+<p class="u01-estatica">Mapa de la clase. 1, cómo escribe → 2, cuánto cabe → 3, si importa el lugar. 1 → 4, qué cifra elige. 2 y 4 → 5, qué tamaño probar. 3, 4 y 5 → defender el pago.</p>

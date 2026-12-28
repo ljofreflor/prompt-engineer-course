@@ -8,18 +8,13 @@
   const ancho = 1080;
   const alto = 232;
 
-  // El recorrido abreviado conserva las 99 anclas. Las flechas y el índice siguen
-  // disponibles para consultar cualquier lámina. Solo se activa en proyección con ?aula.
+  // La ruta de aula salta las láminas cuyo rótulo dice Prelectura, Consulta o Lecturas.
+  // Las flechas y el índice siguen abriendo cualquier lámina. Solo se activa con ?aula.
   if (typeof location !== "undefined" && new URLSearchParams(location.search).has("aula") && !document.body.classList.contains("u01-lectura")) {
     document.querySelector(".reveal")?.addEventListener("ready", () => {
-      const ruta = [
-        1, 2, 10,
-        3, 4, 7, 8, 9, 11, 12,
-        16, 17, 18, 19, 20,
-        22, 23, 30, 32, 33, 34,
-        35, 36, 37, 40, 42, 44, 45, 46,
-      ];
       const clase = window.Reveal;
+      const ruta = clase.getSlides().flatMap((lamina, i) =>
+        /^(Prelectura|Consulta|Lecturas)/.test(lamina.querySelector(".uai-kicker")?.textContent ?? "") ? [] : i + 1);
       function recorrer(direccion) {
         const numero = clase.getIndices().h + 1;
         const destino = ruta[ruta.indexOf(numero) + direccion];
@@ -42,6 +37,72 @@
       clase.on("slidechanged", () => { enlace.href = "?#" + clase.getCurrentSlide().id; });
     }, { once: true });
   }
+
+  // Texto que se completa como en un terminal. Al entrar se escribe la partida letra por letra.
+  // Al avanzar aparece el resultado pieza por pieza, línea tras línea.
+  (function () {
+    const clase = typeof document !== "undefined" && document.querySelector?.(".reveal");
+    if (!clase || !clase.querySelector(".u01-completa")) return;
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+    const espera = (ms) => new Promise(listo => setTimeout(listo, ms));
+    let turno = 0, terminar = () => {};
+    clase.querySelectorAll(".u01-partida").forEach(partida => {
+      const textos = document.createTreeWalker(partida, NodeFilter.SHOW_TEXT), nodos = [];
+      while (textos.nextNode()) nodos.push(textos.currentNode);
+      nodos.forEach(nodo => nodo.replaceWith(...[...nodo.data].map(letra => {
+        const span = document.createElement("span");
+        span.textContent = letra;
+        return span;
+      })));
+    });
+    const partes = (linea, cual) => [...linea.querySelectorAll(cual === "partida" ? ".u01-partida span" : ".u01-resultado b")];
+    function cursor(panel, pieza) {
+      panel.querySelector(".u01-cursor")?.classList.remove("u01-cursor");
+      pieza?.classList.add("u01-cursor");
+    }
+    async function escribir(panel, cual) {
+      const mio = ++turno;
+      terminar();
+      const lineas = [...panel.querySelectorAll(".u01-completa__linea")].map(linea => partes(linea, cual));
+      const fin = () => cursor(panel, cual === "partida" ? lineas[0].at(-1) : lineas.at(-1).at(-1));
+      terminar = () => { lineas.flat().forEach(pieza => pieza.classList.remove("u01-oculto")); fin(); };
+      if (quieto.matches) return terminar();
+      lineas.flat().forEach(pieza => pieza.classList.add("u01-oculto"));
+      cursor(panel);
+      await espera(cual === "partida" ? 350 : 150);
+      for (const piezas of lineas) {
+        // Una partida larga se escribe más rápido, para no hacer esperar a la sala.
+        const ritmo = cual === "partida" ? Math.min(45, 1300 / piezas.length) : 260;
+        for (const pieza of piezas) {
+          if (mio !== turno) return;
+          pieza.classList.remove("u01-oculto");
+          cursor(panel, pieza);
+          await espera(ritmo);
+        }
+      }
+      if (mio === turno) fin();
+    }
+    function entrar() {
+      const panel = window.Reveal.getCurrentSlide()?.querySelector(".u01-completa");
+      turno++;
+      terminar();
+      terminar = () => {};
+      // Al volver desde la lámina siguiente el resultado ya se mostró.
+      if (panel && !panel.querySelector(".u01-resultado.visible")) escribir(panel, "partida");
+    }
+    clase.addEventListener("ready", entrar);
+    clase.addEventListener("slidechanged", entrar);
+    clase.addEventListener("fragmentshown", (e) => {
+      if (e.fragment.matches(".u01-resultado")) escribir(e.fragment.closest(".u01-completa"), "resultado");
+    });
+    clase.addEventListener("fragmenthidden", (e) => {
+      if (!e.fragment.matches(".u01-resultado")) return;
+      turno++;
+      terminar();
+      const panel = e.fragment.closest(".u01-completa");
+      cursor(panel, partes(panel, "partida").length ? partes(panel.querySelector(".u01-completa__linea"), "partida").at(-1) : null);
+    });
+  })();
 
   window.Uai08Lesson = function (host, c, movimiento) {
     host.replaceChildren();
@@ -285,11 +346,21 @@
     function prefijo() {
       // Segmentaciones comprobadas por los tokenizadores de mecanismos.py.
       const montos = ["180", "225"];
-      let fusionar = false, paso = 0;
-      function dibujar() {
+      let fusionar = false, paso = 0, reloj;
+      // «Completar» escribe las piezas que faltan una por una.
+      function completar() {
+        const longitud = fusionar ? 4 : 8;
+        let n = duracion ? 2 : longitud;
+        dibujar(n);
+        reloj = d3.interval(() => {
+          if (n >= longitud || !svg.node().isConnected) return reloj.stop();
+          dibujar(++n);
+        }, 320);
+      }
+      function dibujar(hasta) {
         svg.selectAll("*").remove();
         const longitud = fusionar ? 4 : 8;
-        const n = [1, 2, 3, longitud][paso];
+        const n = hasta ?? [1, 2, 3, longitud][paso];
         const w = 720 / longitud;
         const prefijos = montos.map((trio, fila) => {
           const partes = fusionar ? ["$", trio, ".", "000"] : [...("$" + trio + ".000")];
@@ -304,8 +375,8 @@
         });
         estado.text(`Paso ${n} de ${longitud} · Prefijo A «${prefijos[0]}» · Prefijo B «${prefijos[1]}»`);
       }
-      opciones("Tokenizador", ["Un ID por byte", "64 fusiones"], 0, i => { fusionar = i === 1; dibujar(); });
-      opciones("Piezas generadas", ["Paso 1", "Paso 2", "Paso 3", "Completar"], 0, i => { paso = i; dibujar(); });
+      opciones("Tokenizador", ["Un ID por byte", "64 fusiones"], 0, i => { reloj?.stop(); fusionar = i === 1; dibujar(); });
+      opciones("Piezas generadas", ["Paso 1", "Paso 2", "Paso 3", "Completar"], 0, i => { reloj?.stop(); paso = i; if (i === 3) completar(); else dibujar(); });
       dibujar();
     }
 
@@ -381,7 +452,7 @@
     function mascara() {
       let fila = 1, causal = true;
       const tabla = [];
-      ["1 · valor 2", "2 · valor 6", "3 · valor 100"].forEach((s, j) => texto(svg, 356 + j * 264, 29, s, 24, 800));
+      ["Subtotal · 4", "Aprobación · 10", "Respuesta · 100"].forEach((s, j) => texto(svg, 356 + j * 264, 29, s, 24, 800));
       for (let i = 0; i < 3; i++) {
         const y = 44 + i * 62;
         const rotulo = texto(svg, 132, y + 36, "", 23, 800);
@@ -854,7 +925,41 @@
       dibujar(0);
     }
 
+    // El grafo de la clase. Cada flecha va de una pregunta a la que la necesita.
+    function mapa() {
+      const bloque = Number(host.dataset.bloque);
+      const nodos = [
+        { x: 0, y: 81, a: "1 · Cómo escribe", b: "pieza por pieza", en: [1, 2] },
+        { x: 286, y: 4, a: "2 · Cuánto cabe", b: "y cuánto cuesta", en: [2] },
+        { x: 572, y: 4, a: "3 · Si importa", b: "el lugar de la pista", en: [2] },
+        { x: 286, y: 158, a: "4 · Qué cifra elige", b: "y qué la respalda", en: [3] },
+        { x: 572, y: 158, a: "5 · Qué tamaño", b: "de modelo probar", en: [3, 4] },
+        { x: 858, y: 81, a: "Defender el pago", b: "con una orden nueva", en: [4] },
+      ];
+      const w = 222, h = 70;
+      const punta = svg.append("defs").append("marker").attr("id", "u01-punta-" + bloque).attr("viewBox", "0 0 10 10")
+        .attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto");
+      punta.append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", c.negro);
+      for (const [i, j] of [[0, 1], [0, 3], [1, 2], [1, 4], [3, 4], [2, 5], [3, 5], [4, 5]]) {
+        const p = nodos[i], q = nodos[j], x1 = p.x + w, x2 = q.x, y1 = p.y + h / 2, y2 = q.y + h / 2;
+        // 4 → pago pasa entre las dos filas para no cruzar la caja 5.
+        const d = i === 3 && j === 5 ? `M${x1},${p.y + 14} C${x1 + 90},${y2} ${x2 - 200},${y2} ${x2 - 3},${y2}`
+          : `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2 - 3},${y2}`;
+        svg.append("path").attr("d", d).attr("fill", "none").attr("stroke", c.negro).attr("stroke-width", 2)
+          .attr("marker-end", `url(#u01-punta-${bloque})`);
+      }
+      for (const { x, y, a, b, en } of nodos) {
+        const activo = en.includes(bloque);
+        caja(svg, x, y, w, h, activo ? c.primary : c.soft).attr("stroke", c.negro).attr("stroke-width", activo ? 2 : 1);
+        texto(svg, x + w / 2, y + 30, a, 23, 800);
+        texto(svg, x + w / 2, y + 56, b, 20);
+      }
+      estado.remove();
+      botones.remove();
+    }
+
     const ejemplos = {
+      "uai08-mapa": mapa,
       "uai08-aprender": aprender,
       "uai08-casa": casa,
       "uai08-conteo": conteo,

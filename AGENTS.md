@@ -12,6 +12,14 @@ Site `base` is `/prompt-engineer-course/` (GitHub Pages). Always resolve public 
 
 Do not commit secrets, MCP dumps, one-shot probes, or loop scratch: keep them under `tmp/` (gitignored). Teacher gate credentials live only in env / local notes, not in the repo.
 
+### Observaciones sobre las láminas (`?notas`)
+
+La clase 08/u01 abierta con `?notas` muestra un panel para dejar observaciones por lámina. Con `astro dev` se guardan en `tmp/observaciones/08-u01.json` (gitignored). En el sitio publicado quedan solo en el navegador y se descargan en Markdown.
+
+- Cuando el docente pida aplicar las observaciones, leer ese archivo y tomar las de `estado: "pendiente"`. Ubicar la lámina por `titulo` y `cita`. El número `lamina` puede haber cambiado.
+- Corregir la fuente en `src/content/slides/`, no el HTML. Después marcar esas observaciones como `"resuelta"`, sin borrarlas.
+- El guardado vive en `scripts/observaciones-dev.mjs`. Al cambiarlo, reiniciar con `astro dev stop` y `astro dev --background`, porque la recarga automática no lo vuelve a leer.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
@@ -35,7 +43,7 @@ Source of truth: `src/styles/uai-tokens.css` (from uai.cl Magíster IA).
 - Fonts: **UAI Corporativo** 300 (h1) / 800 (h2); body **Roboto**
 - Labels like site `h4.label-uai`: primary, Roboto 800, no ALL CAPS
 - Brand must read in the first viewport without depending on chrome alone (logo in black top bar, same as `Header.astro`)
-- Avoid “tech dark” decks, purple glow, left accent rails, and floating badge clutter — they read as generic product UI, not UAI
+- Avoid “tech dark” decks, purple glow, left accent rails (incluye el `border-left` de color en recuadros de ejemplo), and floating badge clutter — they read as generic product UI, not UAI
 - **Diseño sigue a la función:** las clases deben destacarse por atractivo visual **sin exagerar**. Tipografía, espacio, un diagrama claro y motion sobrio > ornamentación. Si un elemento no enseña o no jerarquiza, no va. Nada de partículas, glow, confetti ni “wow” vacío
 
 Reveal theme: `public/styles/reveal-uai.css` (keep in sync with `src/styles/reveal-uai.css`). Class page: `src/pages/cursos/[slug]/[unit]/clase/index.astro`.
@@ -56,6 +64,7 @@ Reveal theme: `public/styles/reveal-uai.css` (keep in sync with `src/styles/reve
 - `devToolbar.enabled: false` in `astro.config.mjs` — keeps clase screenshots clean; re-enable temporarily if debugging Astro islands
 - Prose paragraphs that start with `Lab:` render as `.uai-lab` (mono + soft strip); keep lab paths in that form in slide copy
 - **Terminal se ve terminal:** comandos, salidas de shell, `make …`, trazas CLI y prompts de REPL usan `type: "terminal"` (`lines[]` → panel `.uai-terminal` en clase). Paths cortos en prosa pueden seguir con `Lab:` → `.uai-lab`. Nunca como viñeta Roboto ni título Corporativo si el contenido es lo que se escribe o pega en consola
+- **Texto que se completa:** cuando el modelo o el alumno completa un texto, usar `completa` (láminas `prose` e `image`, hoy solo dibujado en 08/u01) y no «___». La partida se escribe sola al entrar y el resultado aparece pieza por pieza al avanzar. Con movimiento reducido y en `?lectura` se ve completo
 - Never use a filesystem path as the slide `title` / h2 — human title in Corporativo; path only in a `Lab:` prose line
 - Critique log (scratch): `tmp/reveal-uai-critique.md` — promote durable lessons into **this file**
 - Keep Reveal overrides registered in `src/content/slides/index.ts` whenever adding `uNN.ts` decks; pair with `src/content/units` blocks when the unit page should show full syllabus copy
@@ -68,7 +77,7 @@ Reveal theme: `public/styles/reveal-uai.css` (keep in sync with `src/styles/reve
 - D3 illustrations: `type: "viz"` + `viz` id from `VizId` in `src/lib/slides.ts`; registry in `public/scripts/reveal-viz.js` (vendor `public/vendor/d3/d3.min.js`). Colors from UAI tokens only. Remount on `slidechanged` so animations replay when revisiting. One idea per viz — sparse, large type, readable from the back row
 - Viz contrast: avoid white fills on `#f3f5f7`; use soft fills / negro / primary on white `.uai-viz` canvas. No unicode-subscript-only labels (use `x_t`)
 - **Ecuaciones → LaTeX** (contenido): en clase usar `type: "equation"` con `latex` y explicación. KaTeX renderiza al compilar. Viz labels siguen en `x_t` ASCII. Marco en `COMPLIANCE.md` §4.9.
-- Available viz ids: `react-loop`, `prompt-anatomy`, `prompt-sensitivity`, `cot-verify`, `injection-surface`, `automation-levels`, `abstain-escalate`, `lost-middle`, `sft-align`, `lora-adapters`, `openness-axes`, `quant-ladder`, `context-stack`, `context-compaction`, `judge-bias`, `self-consistency`, `agent-budget`, `multimodal-surface`, `regression-suite`, `prediction-policy`, `inference-regimes`, `data-cascades`, `design-doc-spine`, `repro-bundle`, `container-artifact`, `concept-drift`, `portability-edge`, `decode-controls`, `align-tax`, `autoregressive`, `eval-levels`, `notebook-to-service`, `multiagent`, `claim-evidence`, `make-buy`, `guardrails`, `reliability-product`, `decision-chain`, `rag-pipeline`, `train-serve-skew`, `ci-pipeline`, `canary-deploy`, `obs-layers`, `posttrain-pipeline`, `adapt-routes`, `cost-crossover`, `latency-ttft-tpot`, `eval-domain`, `risk-layers` — **expand the registry** when adding concepts; do not leave theory-only blocks without a visual
+- **Ids de viz:** la lista vigente es `VizId` en `src/lib/slides.ts`; no copiarla aquí. Antes de dibujar, buscar ahí y en las otras unidades si ya existe el diagrama. Si falta el concepto, ampliar el registry; no dejar bloques de teoría sin visual
 - Thesis slides: keep stack/tool paths out of the hero bullets — put Colab/HF/LM in `Lab:` prose or práctica; otherwise the portada reads like a tooling dump
 - Slide bullets stay human prose — no bare repo paths or hash URLs as list items (put links in `Lab:` prose or unit pages)
 - D3 / GSAP motion must respect `prefers-reduced-motion: reduce` (`tDelay`/`tDur` → 0; kill timelines)
@@ -95,7 +104,7 @@ Default path: **D3 draws → GSAP timelines the enter/exit**. Do not add librari
 - Course meta: `src/data/courses.ts` · programs/syllabi: `src/data/programs.ts` · stack: `src/data/stack.ts` · **mapa del sitio:** `src/data/sitemap.ts` → `/mapa/` (nav primary/secondary; no hardcodear rutas en Header)
 - Unit copy: `src/content/units/` · Reveal overrides: `src/content/slides/<course>/<unit>.ts`
 - Labs under `labs/`; LM Studio default `http://localhost:1234` (OpenAI-compatible). Prefer `content` then fall back to `reasoning_content` for models that only emit reasoning
-- **Labs 1 comando:** `Makefile` en la raíz (`make smoke`, `make lab-09-u02`, `make labs-09`). Documentar nuevos labs ahí y en `/herramientas`
+- **Labs 1 comando:** `Makefile` en la raíz (`make smoke`, `make lab-09-u02`, `make labs-09`). Documentar nuevos labs ahí y en `/herramientas`. Los comandos en láminas y guías usan `python3`; la primera lámina con terminal y el README del lab dicen qué escribir en Windows (`python` o `py`)
 - **Eval-first (programa):** rúbrica transversal en `labs/RUBRIC.md` (08–11); detalle 09 en `labs/09/RUBRIC.md` (formato · calidad · seguridad · costo); golden sets en el repo; scripts de regresión escriben JSON en `labs/09/runs/`. Extender el mismo patrón a 08/10/11 cuando toque el lab
 - **Casos Chile / LATAM:** preferir escenarios locales (SII, ClaveÚnica, minería, banca, sector público, PII) en golden sets y talleres — misma teoría OA; no inventar papers “locales”
 - **Capstone:** scaffold en `labs/capstone/` (README + `DESIGN.md`); enlazar desde 10/u06 y cierres 08/11; cohorte versiona su copia, no el scaffold vacío
@@ -117,9 +126,17 @@ Orden fijo. Sin el 1 no se escribe; la capa pedagógica sola es humo.
 
 El raw se puede reordenar para cumplir el programa de forma exhaustiva. Todo queda explícito en la presentación: un gancho sin sustancia no vale.
 
+**Se cumple si** el ancla, la tesis y «Al finalizar» están, en ese orden, dentro de las primeras cinco láminas. Si la clase tiene una ruta abreviada (`?aula`), las tres también están en ella. `prelectura_thesis` y `outcomes_slide` solo comprueban que existan, no dónde.
+
 ### La lámina es el libro
 
 Mismo rango que la jerarquía. La presentación es el libro de estudio: muchos alumnos están fuera de Santiago, no asisten a la clase y a veces no pueden ver la grabación; queda solo la lámina. Nada del contenido se parte entre voz y pantalla. Cada lámina es autosuficiente — concepto, ejemplo y chequeo en la misma — para estudiarla como libro y cumplir la prelectura. El guion (`labs/hours/guiones/`) es el dictado, no el único lugar de la idea.
+
+**Se cumple si:**
+
+- **Toda pregunta se cierra.** La respuesta está en la misma lámina (`reveal`, `caption`, `explanation`) o abre la siguiente. El `fallback` de un viz dice el resultado, no solo qué hacer. Una pregunta que solo se resuelve conversando va al guion.
+- **El título afirma.** Pueden ser pregunta la portada, las `section` y los diagnósticos con respuesta. En teoría, definición, tabla, ecuación y viz, la pregunta baja al texto y el título dice la idea.
+- **La lámina entrega lo que anuncia.** Si el título o el kicker nombra una afirmación, un autor o una unidad («cada día»), el texto trae esa afirmación o calcula en esa unidad.
 
 ### La ecuación se gana
 
@@ -129,13 +146,67 @@ Mismo rango que la jerarquía y el libro. Vale para toda presentación del repo 
 
 Mismo rango que la jerarquía, el libro y la ecuación. Vale para toda presentación del repo (08–11), no solo el curso 08. La presentación es una transcripción de los documentos fuente (el programa Word, los papers, las lecturas asignadas), reordenada para servir el objetivo pedagógico del curso. El contenido sale de los documentos. El orden lo fija ese objetivo, no la secuencia propia del documento.
 
+**Se cumple si:**
+
+- **Cobertura.** Cada tema de `session[]` y cada resultado de `outcomes` tiene al menos una lámina cuya idea central es ese tema. Una frase en un `caption` no cuenta. Hacer el mapa tema → lámina antes de editar.
+- **Evidencia.** Un hallazgo empírico muestra su cifra o curva, la condición en que se midió y la fuente. Un simulador de aula enseña el mecanismo y se rotula como simulación; no demuestra el fenómeno.
+- **Medida real.** Toda conclusión sobre costo, idioma, latencia o calidad se apoya en una herramienta real (tokenizador, modelo) o en una cifra publicada. El modelo de juguete puede acompañarla, no reemplazarla.
+
 ### Salto conceptual
 
 Mismo rango que la jerarquía, el libro, la ecuación y la transcripción. Vale para toda presentación del repo (08–11), no solo el curso 08. Un salto conceptual es un término, una ecuación o una afirmación que no se rastrea a una lámina previa que lo introdujo con un ejemplo. Cuenta los saltos antes y después de cada reescritura. Es métrica de calidad de la presentación; no la conviertas en gate de `COMPLIANCE.md`.
 
+Contar en el orden numérico y también en la ruta abreviada, que puede mostrar una lámina antes que su definición. Entran los rótulos y botones de los viz, los kickers y los símbolos propios de la clase (un personaje, una estrella). Las siglas se despliegan en su primer uso.
+
+### Hilo hasta el final
+
+Mismo rango. Vale para toda presentación del repo (08–11), no solo el curso 08. La presentación es un grafo dirigido y sin ciclos que termina en la decisión que toma el alumno. Cada lámina nombra en `necesita` las anteriores que la hacen necesaria.
+
+- **Primero el grafo, después la prosa.** Se arma desde la lámina final hacia atrás. Una lámina que no conduce al final se conecta, se une a otra o se retira. No se inventa una dependencia para salvarla.
+- **La prosa muestra la arista.** El texto dice qué dejó pendiente la lámina anterior, explica la idea con el ejemplo y deja abierto lo que retoma la siguiente. `entrada` es la línea bajo el título para decir por qué hace falta ahora.
+- **La explicación manda sobre el formato.** Es una presentación de clase que se proyecta. No se recorta una idea para que quepa. Se divide la lámina.
+
+En 08/u01, `scripts/check-08.mjs` exige que cada dependencia exista y sea anterior, que todas lleguen a «transferencia» y que ninguna lámina de sala quede suelta. El checker no juzga si la arista es verdadera. Eso se lee. El alumno ve los enlaces «Viene de» y «Lleva a» en `?lectura`.
+
 ### Patrones interactivos
 
 Mismo rango. Vale para toda presentación del repo (08–11), no solo el curso 08. Pon en Reveal controles, filtros y selectores que ofrezcan versiones o ejemplos distintos del mismo concepto, construidos desde un molde de referencia compartido. Si el control no cambia la versión ni el ejemplo, no va.
+
+### Ritmo de sala
+
+Mismo rango. Que la presentación sea un libro completo no significa proyectarla entera: la ruta de sala es un subconjunto y el resto lleva kicker `Prelectura` o `Consulta`.
+
+Por cada tramo del guion, sumar los minutos de sus láminas con `MIN_BY_TYPE` de `scripts/hours_fill.py` (tipo ausente = 3) y dividir por los minutos del tramo. Sobre **1,5**, sacar láminas de la ruta o citar un ensayo cronometrado que lo justifique. El umbral es provisional hasta tener ensayos. `hours_fill_pct` no sirve para esto: se corta en 100 % y solo detecta falta de material.
+
+### Ejercicio que crece (deseable)
+
+Vale para toda presentación del repo (08–11). Es un deseable, no una regla del mismo rango que las anteriores ni un gate. Tomar un ejercicio simple e irlo ampliando a medida que se aprenden más conceptos y contenidos. Pueden ser varios ejercicios.
+
+- **Parte simple.** La primera versión se resuelve con lo que el alumno ya sabe.
+- **Crece con el concepto.** Cada ampliación usa el concepto recién visto y conserva los datos y el resultado anterior, para que se note qué cambió.
+- **Se retoma por su nombre.** La lámina recuerda en una línea en qué quedó el ejercicio, para quien estudia sin la clase.
+- **Varios, si hace falta.** Abrir otro ejercicio cuando el concepto no cabe en el primero sin forzarlo.
+
+### Al mover o agregar láminas
+
+Enlazar por clave (`numeroU01("…")`), no por número. En el mismo cambio, actualizar lo que cita números u horas: guion, hoja, README y prelectura del lab, vista profesor, ruta abreviada (`public/scripts/08-u01.js`) y `scripts/check-08.mjs`. Buscar también las horas citadas en frases del guion, no solo en los encabezados.
+
+### Antes de cerrar una presentación
+
+L3 en verde no prueba nada de lo anterior: el checker busca señales, no calidad. Leer la presentación completa en silencio y anotar en `tmp/pedagogy-critique.md`, antes y después del cambio:
+
+| Qué contar | Meta |
+|---|---|
+| Posición de ancla, tesis y «Al finalizar» | ≤ 5, y en la ruta abreviada |
+| Preguntas sin respuesta en su lámina o la siguiente | 0 |
+| Títulos en pregunta fuera de portada, `section` y diagnóstico | 0 |
+| Temas del programa sin lámina propia | 0 |
+| Hallazgos sin cifra, condición o fuente | 0 |
+| Saltos conceptuales, en ambos órdenes | 0 |
+| Láminas que no conducen al final o no dicen por qué aparecen | 0 |
+| Tramos con ritmo sobre 1,5 sin ensayo | 0 |
+
+Citar los números de lámina de cada falla. Si una meta no se alcanza, decir cuál y por qué. No son gates de `COMPLIANCE.md`.
 
 ## Program compliance (coverage × quality)
 
@@ -253,7 +324,7 @@ Every loop tick should:
 
 1. Run `python3 scripts/compliance_check.py` and note the worst units (lowest L / most ✗). Si el curso 08 sigue bajo las 28 h lectivas (guion + práctica citada), **ese es el tick** — marco: `COMPLIANCE.md`. For a **giant sweep / program vs deck**, use skill `course-compliance-auditor` → `tmp/compliance-audit.md`
 2. Screenshot + critique one Reveal clase vs UAI brand (L4); fix the highest-severity issue
-3. **Pedagogy editor:** critique one unit vs learning outcomes + `references/pedagogy_trends.md` (rule `.cursor/rules/pedagogy-editor.mdc`); log `tmp/pedagogy-critique.md`; apply highest-severity fix; promote durable criteria to `COMPLIANCE.md` (+ checker when stable)
+3. **Pedagogy editor:** critique one unit vs learning outcomes + `references/pedagogy_trends.md` (rule `.cursor/rules/pedagogy-editor.mdc`); count with «Antes de cerrar una presentación» and log `tmp/pedagogy-critique.md`; apply highest-severity fix; promote durable criteria to `COMPLIANCE.md` (+ checker when stable)
 4. **D3 exemplify (mandatory unless blocked):** add or upgrade ≥1 ilustración animada (`type: "viz"` + registry) en la unidad con peor densidad (1 viz / muchos bloques, orden 08→11). Concepto primero; no relleno ornamental
 5. Advance the worst compliance gaps (raise units toward L2, then L3; incluir gaps soft prelectura / programa↔deck) **and** theory OA downloads when keys are missing
 6. Advance **one** small slice of **Market differentiation** (table above); log in `tmp/market-backlog.md` — el slice #8 (D3) puede coincidir con el paso 4. For an **external practice / tip-theater sweep**, use skill `course-practice-auditor` → `tmp/practice-audit.md` (does not replace step 1)

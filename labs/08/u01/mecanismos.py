@@ -120,8 +120,9 @@ def softmax(puntajes):
     return [m / fsum(masas) for m in masas]
 
 
-CLAVES = (0.0, log(3), 9.0)
-VALORES = (2, 6, 100)
+# OC-2041: subtotal, aprobación y la respuesta que ya está escrita al entrenar.
+CLAVES = (0.0, log(2), 9.0)
+VALORES = (4, 10, 100)
 
 
 def atencion(fila=2, claves=CLAVES, valores=VALORES, causal=True, posicion=False, q=1):
@@ -141,16 +142,17 @@ def atencion(fila=2, claves=CLAVES, valores=VALORES, causal=True, posicion=False
 
 
 def consultar_orden(q):
-    """Láminas 32 y 33. Cada pista aporta una señal interna, no una cantidad en CLP."""
-    return atencion(claves=(0, log(2)), valores=(4, 10), q=q)
+    """Láminas 41 y 42. Cada pista aporta una señal interna, no una cantidad en CLP."""
+    return atencion(claves=CLAVES[:2], valores=VALORES[:2], q=q)
 
 
 def controles():
-    permuta = dict(claves=(CLAVES[1], CLAVES[0], CLAVES[2]), valores=(6, 2, 100))
+    permuta = dict(claves=(CLAVES[1], CLAVES[0], CLAVES[2]), valores=(VALORES[1], VALORES[0], VALORES[2]))
     return {
         "referencia": atencion(),
-        "solo_valor_futuro": atencion(valores=(2, 6, 1000)),
+        "solo_valor_futuro": atencion(valores=(*VALORES[:2], 1000)),
         "solo_sin_mascara": atencion(causal=False),
+        "consulta_subtotal": atencion(q=-1),
         "permutada": atencion(**permuta),
         "con_posicion": atencion(posicion=True),
         "con_posicion_permutada": atencion(posicion=True, **permuta),

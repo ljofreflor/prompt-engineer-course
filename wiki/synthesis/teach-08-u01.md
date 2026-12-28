@@ -8,7 +8,7 @@ sources:
   - references/bibliography.bib
   - wiki/entities/08-u01.md
   - wiki/pedagogy/authoring-08.md
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # 08/U1 · ¿Cuánto pasado necesitamos para predecir el futuro?
@@ -23,31 +23,33 @@ Una persona puede adivinar una letra mirando el sujeto. Autorizar un gasto exige
 
 | Hora | Láminas | Problema, intervención y producto |
 |---|---|---|
-| 17:00–17:08 | 1, 2, 10 | Ubicar las siete unidades y las evaluaciones. Formar parejas y votar el pago con una cita de la orden. |
-| 17:08–17:18 | 3, 4, 7–9, 11, 12 | Distinguir clase de letra, carácter, token y monto autorizado. Recuperar el voto al descubrir la última línea. |
-| 17:18–17:28 | 16–20 | Cambiar el importe y conservar el sufijo. Explicar dos continuaciones posibles y cómo la elegida se incorpora al prefijo. |
-| 17:28–17:42 | 22, 23, 30, 32–34 | Contrastar resumen fijo y atención. Dibujar la consulta antes de revelar la siguiente palabra. |
-| 17:42–18:00 | 35–37, 40, 42, 44, 45 | Traducir, separar entrenamiento de generación y anticipar el efecto de cambiar el valor futuro de 100 a 1.000. |
+| 17:00–17:12 | 1–5 | Votar el pago con una cita de la orden. Leer la tesis y los cinco resultados. Ubicar las siete unidades y las evaluaciones. |
+| 17:12–17:23 | 6, 10, 13, 14 | Distinguir clase de letra, letra, token y monto autorizado. Recuperar el voto al descubrir la última línea. |
+| 17:23–17:36 | 18–21 | Cambiar el importe y conservar el sufijo. Explicar dos continuaciones posibles y cómo la elegida se incorpora al prefijo. |
+| 17:36–17:46 | 23, 31, 33, 34 | Contrastar resumen fijo y atención. Dibujar la consulta antes de revelar la siguiente palabra. |
+| 17:46–18:00 | 36, 38, 40, 42, 45 | Traducir, separar entrenamiento de generación y anticipar el efecto de cambiar el valor futuro de 100 a 1.000. |
 | 18:00–18:15 | 45 | Pausa. Conservar el estado de la pizarra. |
-| 18:15–18:35 | 46–52 | Completar la fila, cambiar el valor futuro, restaurarlo y quitar la máscara. Distinguir peso, acceso y posición. Entregar el cálculo, el código y una conclusión limitada a la cabeza estudiada. |
-| 18:35–19:15 | 53–64 | A, 15 min. Segmentar y estimar costo. B, 25 min. Mover la pista con el multiconjunto de IDs fijo. Conservar el error y un posible empate. |
-| 19:15–19:55 | 65–77 | C, 40 min. Apuesta individual, contraste por parejas y auditoría conjunta. Registrar tres núcleos y separar sintaxis, esquema y respaldo. |
-| 19:55–20:15 | 78–84 | Presupuestar dos entrenamientos, leer la curva y guardar una hipótesis de pérdida. |
-| 20:15–20:30 | 84 | Pausa. Dejar ambos planes visibles. |
-| 20:30–20:45 | 85–89 | Recuperar la hipótesis y defender una medición antes de decidir qué modelo servir. |
-| 20:45–21:30 | 90–99 | Pilotos y línea base de equipo, 20 min. Explicaciones rivales y repetición por pares, 15 min. Documento nuevo, justificación individual y cierre, 10 min. |
+| 18:15–18:35 | 46–51 | Completar la fila, cambiar el valor futuro, restaurarlo y quitar la máscara. Distinguir peso, acceso y posición. Entregar el cálculo, el código y una conclusión limitada a la cabeza estudiada. |
+| 18:35–19:15 | 53, 54, 56–66 | A, 15 min. Segmentar, estimar costo y contrastar con dos tokenizadores reales. B, 25 min. Leer los aciertos de Liu por posición. Mover la pista con el multiconjunto de IDs fijo. Conservar el error y un posible empate. |
+| 19:15–19:55 | 67–80 | C, 40 min. Apuesta individual, contraste por parejas y auditoría conjunta. Registrar tres núcleos y separar repetición, sintaxis, esquema y respaldo. |
+| 19:55–20:15 | 81, 83–87 | Presupuestar dos entrenamientos, leer la curva y guardar una hipótesis de pérdida. |
+| 20:15–20:30 | 87 | Pausa. Dejar ambos planes visibles. |
+| 20:30–20:45 | 88–92 | Recuperar la hipótesis y defender una medición antes de decidir qué modelo servir. |
+| 20:45–21:30 | 93–99 y 101 | Pilotos y línea base de equipo, 20 min. Explicaciones rivales y repetición por pares, 15 min. Documento nuevo, justificación individual y cierre, 10 min. |
 
-El [programa](../../src/data/programs/08-genai-llms.json) agrupa arquitectura, tokenización y contexto, decodificación y escalamiento. La práctica que abre B2 concluye un problema de B1. La decisión que abre B4 concluye el de B3. La ruta de proyección con `?aula` conserva 28 láminas en la primera hora. Los atajos N y P siguen esa ruta. El índice mantiene la lectura completa, incluidos gradiente, compuertas y tabla histórica. Recurrencia y atención ocupan 32 min antes de la primera pausa y 20 después. Escalamiento se reparte en 20 y 15. Suma lectiva de 28 + 52 + 40 + 40 + 35 + 45 = 240 minutos. Las dos pausas completan 270.
+El [programa](../../src/data/programs/08-genai-llms.json) agrupa arquitectura, tokenización y contexto, decodificación y escalamiento. La práctica que abre B2 concluye un problema de B1. La decisión que abre B4 concluye el de B3. La ruta de proyección con `?aula` recorre 74 láminas en los cuatro bloques, 22 en la primera hora. Los atajos N y P siguen esa ruta, que salta los rótulos «Prelectura», «Consulta» y «Lecturas». El índice mantiene las 102, incluidas compuertas, aprendizaje de la tabla de vectores y tabla histórica. Recurrencia y atención ocupan 24 min antes de la primera pausa y 20 después. Escalamiento se reparte en 20 y 15. Suma lectiva de 36 + 44 + 40 + 40 + 35 + 45 = 240 minutos. Las dos pausas completan 270.
+
+El ejercicio de OC-2041 crece en nueve pasos (láminas 2, 13, 18–20, 23, 40, 42, 45, 47–50, 56 y 93) y P01 en cinco (63, 68, 70, 75 y 79). La atención usa siempre las claves 0 y ln 2 y los valores 4 y 10. La máscara agrega una tercera línea y conserva la salida 8. El [guion](../../labs/hours/guiones/08-genai-llms-u01.md#dos-ejercicios-que-crecen) resume en qué queda cada paso.
 
 ## Matriz de los cinco resultados oficiales
 
 | Resultado y explicación | Actividades del alumno | Evidencia | Corrección y recuperación |
 |---|---|---|---|
-| 1 · Generación autorregresiva. Láminas 10–21 y 22–52. [Vaswani](../sources/vaswani2017attention.md), figura 1, ecuación 1 y tabla 1. | Construir el mismo sufijo, comparar dos rutas de acceso, calcular y perturbar una fila causal. | Dos apuestas, producto de probabilidades, dibujo, fila calculada, código y tres salidas. | Justifica qué se puede ver y qué se debe generar. Separa una intervención de su control y limita la afirmación causal. Si hay fuga futura, rehacer la máscara antes de normalizar. |
-| 2 · Tokenización, español, costo y cifras. Láminas 12–16 y 53–57. [Jurafsky y Martin](../sources/jurafskymartin2026slp.md), §2.4. | Prueba A. Contar dígitos y presupuestar mil órdenes con dos vocabularios. Copiar el total en español e inglés, con un límite de 48 tokens y sin recorte. | Versión, IDs, segmentos, reconstrucción, discrepancia de conteo, tarifa en CLP y acierto de copia por texto y condición. | Reconstrucción exacta, unidades de precio coherentes y un error de conteo. Delimita el efecto del recorte a estas dos frases. Si infiere calidad a partir del costo, pedir una tarea y una métrica independientes. |
-| 3 · Posición y uso de evidencia. Láminas 48–50 y 58–64. [Liu](../sources/liu2024lostmiddle.md), figura 1 y §2. | Prueba B. Mover una oración entre tres posiciones y anticipar los resultados de dos políticas de acceso. | Frecuencias de IDs, acierto y cita por ubicación, propuesta de rediseño. | Longitud y multiplicidad constantes. Admite empates e identifica qué impone el simulador. Si atribuye el efecto al modelo, pedir los IDs del motor y comprobar truncamiento. |
-| 4 · Decodificación, variación y reproducibilidad. Láminas 65–77 y 90–96. [Holtzman](https://arxiv.org/abs/1904.09751), §§3.1 y 3.3. | Prueba C. Cambiar T y p por separado, contrastar con la opción voraz y evaluar contenido y formato. | Logits, masas, núcleo, probabilidades finales, respuestas distintas y aciertos sobre tres intentos por configuración. | Aplica temperatura primero, incluye la opción que alcanza o supera p, renormaliza y justifica la configuración y el límite de la semilla. Si confunde validez y verdad, dejar las claves y cambiar el importe. |
-| 5 · Escalamiento y elección de tamaño. Láminas 78–89. [Kaplan](../sources/kaplan2020scaling.md), §2, y [Hoffmann](../sources/hoffmann2022chinchilla.md), tablas 1, 2 y 6 y apéndice D.2. | Calcular ambos planes, contrastar la hipótesis con el ajuste e identificar una condición que cambiaría la decisión. | Dos presupuestos, ejes y unidades, umbral de revisiones humanas para mil órdenes y medición pendiente. | Separa igualdad de FLOP, pérdida estimada y costo de uso. Condiciona la decisión al mínimo de calidad y plazo. Si lee exponentes como porcentajes, pedir los factores al cuadruplicar el presupuesto. |
+| 1 · Generación autorregresiva. Láminas 2, 6–22 y 23–52. [Vaswani](../sources/vaswani2017attention.md), figura 1, ecuación 1 y tabla 1. | Construir el mismo sufijo, comparar dos rutas de acceso, calcular y perturbar una fila causal. | Dos apuestas, producto de probabilidades, dibujo, fila calculada, código y tres salidas. | Justifica qué se puede ver y qué se debe generar. Separa una intervención de su control y limita la afirmación causal. Si hay fuga futura, rehacer la máscara antes de normalizar. |
+| 2 · Tokenización, español, costo y cifras. Láminas 13–18 y 53–58. [Jurafsky y Martin](../sources/jurafskymartin2026slp.md), §2.4. | Prueba A. Contar dígitos y presupuestar mil órdenes con dos vocabularios. Copiar el total en español e inglés, con un límite de 48 tokens y sin recorte. | Versión, IDs, segmentos, reconstrucción, discrepancia de conteo, tarifa en CLP y acierto de copia por texto y condición. | Reconstrucción exacta, unidades de precio coherentes y un error de conteo. Delimita el efecto del recorte a estas dos frases. Si infiere calidad a partir del costo, pedir una tarea y una métrica independientes. |
+| 3 · Posición y uso de evidencia. Láminas 48–50 y 59–66. [Liu](../sources/liu2024lostmiddle.md), figura 1 y tablas 1 y 6. | Prueba B. Mover una oración entre tres posiciones y anticipar los resultados de dos políticas de acceso. | Frecuencias de IDs, acierto y cita por ubicación, propuesta de rediseño. | Longitud y multiplicidad constantes. Admite empates e identifica qué impone el simulador. Si atribuye el efecto al modelo, pedir los IDs del motor y comprobar truncamiento. |
+| 4 · Decodificación, variación y reproducibilidad. Láminas 67–80 y 93–99. [Holtzman](https://arxiv.org/abs/1904.09751), §§3.1 y 3.3, y [Atil](https://arxiv.org/abs/2408.04667). | Prueba C. Cambiar T y p por separado, contrastar con la opción voraz y evaluar contenido y formato. | Logits, masas, núcleo, probabilidades finales, respuestas distintas y aciertos sobre tres intentos por configuración. | Aplica temperatura primero, incluye la opción que alcanza o supera p, renormaliza y justifica la configuración y el límite de la semilla. Si confunde validez y verdad, dejar las claves y cambiar el importe. |
+| 5 · Escalamiento y elección de tamaño. Láminas 81–92. [Kaplan](../sources/kaplan2020scaling.md), §2, y [Hoffmann](../sources/hoffmann2022chinchilla.md), tablas 1, 2 y 6 y apéndice D.2. | Calcular ambos planes, contrastar la hipótesis con el ajuste e identificar una condición que cambiaría la decisión. | Dos presupuestos, ejes y unidades, umbral de revisiones humanas para mil órdenes y medición pendiente. | Separa igualdad de FLOP, pérdida estimada y costo de uso. Condiciona la decisión al mínimo de calidad y plazo. Si lee exponentes como porcentajes, pedir los factores al cuadruplicar el presupuesto. |
 
 ### Antes, durante y después
 

@@ -5583,6 +5583,7 @@
   }
 
   var registry = {
+    "uai08-mapa": vizUai08Lesson,
     "uai08-translate": vizUai08Lesson,
     "uai08-arquitectura": vizUai08Lesson,
     "uai08-conteo": vizUai08Lesson,

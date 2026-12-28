@@ -22,6 +22,12 @@ export const changelogQuarters: ChangelogQuarter[] = [
       "Compliance L3 en 08–11, ilustraciones D3/GSAP en clase, rúbrica eval-first, casos Chile y scaffold de capstone transversal.",
     items: [
       {
+        date: "2026-12-28",
+        title: "Curso 08 · La clase 1 abre con la orden de compra",
+        detail: "La orden, la tesis y los objetivos pasan a las primeras cuatro láminas y cada pregunta trae su respuesta. Se añaden mediciones con tokenizadores reales, los aciertos de Liu por posición y dos estudios de reproducibilidad. La ruta de sala cubre los cuatro bloques. La orden OC-2041 crece en nueve pasos con los mismos números, del voto a la decisión. Cada lámina declara de cuáles viene, un mapa ordena los bloques y la prosa explica por qué hace falta cada paso.",
+        tags: ["08", "Pedagogía"],
+      },
+      {
         date: "2026-12-27",
         title: "Curso 08 · Del monto autorizado a la defensa del proyecto",
         detail: "La primera hora incorpora una ruta de aula y la traducción revela cada palabra después de la consulta. Los 48 diagnósticos piden justificar la decisión. LoRA se prueba con órdenes nuevas y la evaluación conserva las citas y los recortes de inferencia.",

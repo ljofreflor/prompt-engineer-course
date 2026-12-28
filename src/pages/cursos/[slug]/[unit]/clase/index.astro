@@ -6,12 +6,15 @@ import katex from "katex";
 import muestraCasa from "../../../../../../labs/08/u01/casa.json";
 import "katex/dist/katex.min.css";
 import SlideSources from "../../../../../components/SlideSources.astro";
+import Completa from "../../../../../components/Completa.astro";
+import MapaClase08 from "../../../../../components/MapaClase08.astro";
 import IndiceClase08 from "../../../../../components/IndiceClase08.astro";
 import { courses, getCourse } from "../../../../../data/courses";
 import { getProgram } from "../../../../../data/programs";
 import { slidesFromUnit, type Slide } from "../../../../../lib/slides";
 import { getSlideOverride } from "../../../../../content/slides";
 import { asset } from "../../../../../lib/base";
+import { hilosU01 } from "../../../../../content/slides/08-genai-llms/u01";
 
 export function getStaticPaths() {
   return courses.flatMap((c) =>
@@ -42,6 +45,7 @@ const vizJsV = assetHash("public/scripts/reveal-viz.js");
 const revealCssV = assetHash("public/styles/reveal-uai.css");
 
 const firstLesson = course.code === "08" && unit.id === "u01";
+const hilos = firstLesson ? hilosU01 : undefined;
 const fonts = {
   corp300: asset("fonts/uai-corp-300.otf"),
   corp800: asset("fonts/uai-corp-800.otf"),
@@ -156,7 +160,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                       </p>
                     </div>
                   </div>
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -167,7 +171,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                   <hr class="title-rule" />
                   <h1>{s.title}</h1>
                   {s.subtitle && <p class="uai-muted">{s.subtitle}</p>}
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -179,7 +183,8 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                     <p class="uai-kicker">{parts.kicker}</p>
                     <h2>{parts.topic}</h2>
                     {s.prompt && <p class="u01-pregunta">{s.prompt}</p>}
-                    <SlideSources sources={s.sources} />
+                    {s.mapa !== undefined && <MapaClase08 bloque={s.mapa} />}
+                    <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                   </div>
                 </section>
               );
@@ -189,16 +194,18 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 <section id={slideId} class="slide-content" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                   <ul>
                     {s.items.map((item) => (
                       <li>{item}</li>
                     ))}
                   </ul>
+                  {s.mapa !== undefined && <MapaClase08 bloque={s.mapa} />}
                   {s.resources && <nav class="u01-recursos" aria-label="Material de la unidad">
                     <a href={exitHref + "#lecturas"}>Índice de la unidad</a>
                     <a href={asset("labs/08/u01.zip")} download>Descargar práctica y cuaderno</a>
                   </nav>}
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -208,6 +215,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                   data-auto-animate-id={s.animate} data-background-color="#ffffff">
                   <p class="uai-kicker">{s.kicker}</p>
                   <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                   <table aria-label={s.title}>
                     <thead><tr>{s.headers.map((h) => <th scope="col">{h}</th>)}</tr></thead>
                     <tbody>
@@ -220,7 +228,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                     </tbody>
                   </table>
                   <p class="u01-pregunta">{s.caption}</p>
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -229,14 +237,16 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 <section id={slideId} class="slide-content u01-escena" data-background-color="#ffffff">
                   <p class="uai-kicker">{s.kicker}</p>
                   <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                   <div class="u01-inicio">
                     <img src={asset(s.src)} alt={s.alt} />
                     <div>
                       <p>{s.prompt}</p>
+                      {s.completa && <Completa lineas={s.completa} />}
                       <p class="fragment u01-pregunta">{s.caption}</p>
                     </div>
                   </div>
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -245,9 +255,10 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 <section id={slideId} class="slide-content slide-image" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                   <img class="slide-shot" src={asset(s.src)} alt={s.alt} />
                   {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -256,12 +267,13 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 <section id={slideId} class:list={["slide-content", "slide-viz", { "slide-viz--sourced": s.sources?.length }]} data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                   <div class="uai-viz" data-viz={s.viz}
                     data-muestras={s.viz === "uai08-casa" ? JSON.stringify(muestraCasa.ejemplos) : undefined}
                     aria-label={s.title}></div>
                   {s.fallback && <p class="u01-estatica">{s.fallback}</p>}
                   {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -270,6 +282,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 <section id={slideId} class="slide-content slide-equation" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                   <div class="slide-equation__math" set:html={katex.renderToString(s.latex, {
                     displayMode: true,
                     throwOnError: true,
@@ -277,7 +290,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                     trust: false,
                   })} />
                   {s.explanation && <p>{s.explanation}</p>}
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -286,6 +299,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                 <section id={slideId} class="slide-content slide-terminal" data-background-color="#ffffff">
                   {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                   <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                   <div class="uai-terminal" role="region" aria-label="Terminal">
                     <div class="uai-terminal__chrome" aria-hidden="true">
                       <span class="uai-terminal__dot" />
@@ -296,7 +310,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                     <pre class="uai-terminal__body"><code>{s.lines.join("\n")}</code></pre>
                   </div>
                   {s.caption && <p class="uai-muted slide-caption">{s.caption}</p>}
-                  <SlideSources sources={s.sources} />
+                  <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
                 </section>
               );
             }
@@ -304,6 +318,7 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
               <section id={slideId} class="slide-content slide-prose" data-background-color="#ffffff">
                 {s.kicker && <p class="uai-kicker">{s.kicker}</p>}
                 <h2>{s.title}</h2>
+                  {s.entrada && <p class="u01-entrada">{s.entrada}</p>}
                 {s.examples && (
                   <dl class="u01-pasajes">
                     {s.examples.map(({ label, before, focus, after }) => (
@@ -314,11 +329,12 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
                     ))}
                   </dl>
                 )}
+                {s.completa && <Completa lineas={s.completa} />}
                 {s.paragraphs.map((p) => (
                   <p class={/^Lab\b/i.test(p) ? "uai-lab" : undefined}>{p}</p>
                 ))}
                 {s.reveal && <p class="fragment u01-pregunta">{s.reveal}</p>}
-                <SlideSources sources={s.sources} />
+                <SlideSources sources={s.sources} respuesta={s.respuesta} hilo={hilos?.[i]} />
               </section>
             );
           })
@@ -330,6 +346,23 @@ function sectionParts(s: Extract<Slide, { type: "section" }>) {
     <script is:inline src={asset("vendor/gsap/gsap.min.js")}></script>
     {firstLesson && <script is:inline src={asset("scripts/08-u01.js") + "?v=" + assetHash("public/scripts/08-u01.js")}></script>}
     <script is:inline src={`${asset("scripts/reveal-viz.js")}?v=${vizJsV}`}></script>
+    {firstLesson && (
+      <script is:inline define:vars={{ observaciones: {
+        clase: `${course.code}-${unit.id}`,
+        servidor: import.meta.env.DEV ? asset("__observaciones") : "",
+        js: `${asset("scripts/observaciones.js")}?v=${assetHash("public/scripts/observaciones.js")}`,
+        css: `${asset("styles/observaciones.css")}?v=${assetHash("public/styles/observaciones.css")}`,
+      } }}>
+        // El panel de observaciones solo se descarga con ?notas.
+        if (new URLSearchParams(location.search).has("notas")) {
+          const estilo = Object.assign(document.createElement("link"), { rel: "stylesheet", href: observaciones.css });
+          const guion = Object.assign(document.createElement("script"), { src: observaciones.js });
+          Object.assign(guion.dataset, { clase: observaciones.clase, servidor: observaciones.servidor });
+          document.head.append(estilo);
+          document.body.append(guion);
+        }
+      </script>
+    )}
     <script is:inline>
       (function bootReveal() {
         function start() {

@@ -52,6 +52,7 @@ export type VizId =
   | "portability-edge"
   | "decode-controls"
   | "align-tax"
+  | "uai08-mapa"
   | "uai08-translate"
   | "uai08-arquitectura"
   | "uai08-conteo"
@@ -95,7 +96,10 @@ export type SlideSource = {
   url: string;
 };
 
-export type Slide = { sources?: SlideSource[] } & (
+/** Una línea que se completa. Cada elemento de `resultado` es una pieza que aparece por separado. */
+export type LineaCompleta = { label: string; partida: string | string[]; resultado: string[] };
+
+export type Slide = { sources?: SlideSource[]; /** Texto que se completa como en un terminal, en láminas prose e image. */ completa?: LineaCompleta[]; /** Por qué hace falta esta lámina ahora. Va bajo el título. */ entrada?: string; /** Respuesta que se revela al avanzar. */ respuesta?: string; /** Mapa de la clase con el bloque actual destacado. 0 lo muestra completo. */ mapa?: number } & (
   | { type: "title"; kicker: string; title: string; subtitle?: string; illustration?: { src: string; alt: string; reveal: string } }
   | { type: "bullets"; kicker?: string; title: string; items: string[]; resources?: boolean }
   | {

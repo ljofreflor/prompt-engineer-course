@@ -44,6 +44,21 @@ for (const [index, expected] of required.entries()) {
   for (const id of expected) assert(visuals.includes(id), unit + " perdió " + id);
   for (const id of visuals) assert.equal(typeof registry[id], "function", unit + " sin registro para " + id);
   if (index === 0) {
+    // El hilo es un grafo sin ciclos: cada lámina depende de anteriores y conduce al final.
+    const lugar = new Map(slides.map((s, i) => [s.hito, i]));
+    assert.equal(lugar.size, slides.length, "Hay claves repetidas en u01");
+    const enRuta = s => !/^(Prelectura|Consulta|Lecturas)/.test(s.kicker ?? "");
+    const fin = lugar.get("transferencia");
+    const llega = new Set([fin]);
+    for (let i = slides.length - 1; i >= 0; i--) {
+      const { hito, necesita } = slides[i];
+      assert(i === 0 || necesita.length, hito + " no viene de ninguna lámina");
+      for (const n of necesita) assert(lugar.has(n) && lugar.get(n) < i, hito + " necesita " + n + ", que no está antes");
+      if (llega.has(i)) for (const n of necesita) llega.add(lugar.get(n));
+      if (i && enRuta(slides[i])) assert(necesita.some(n => enRuta(slides[lugar.get(n)])), hito + " queda suelta en la ruta de sala");
+    }
+    const sueltas = slides.filter((_, i) => i < fin && !llega.has(i)).map(s => s.hito);
+    assert.deepEqual(sueltas, [], "Láminas que no conducen al final");
     for (const id of expected) assert(lesson.includes('"' + id + '":'), "Falta el control de " + id);
     const refs = slides.map(s => s.src ?? s.illustration?.src).filter(Boolean);
     for (const src of images) {

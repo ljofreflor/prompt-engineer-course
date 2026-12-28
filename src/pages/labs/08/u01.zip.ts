@@ -28,6 +28,7 @@ export function GET() {
     "Curso 08 · Clase 1\n\nAbre labs/08/u01/prelectura.md y la guía README.md en esa carpeta.\n" +
     "Usa clase1.ipynb o abre una terminal aquí, junto a LEEME.txt, y ejecuta\n\n" +
     "python3 labs/08/u01/laboratorio.py comprobar\n\n" +
+    "En Windows escribe python en lugar de python3. Si no responde, prueba con py.\n" +
     "Necesitas Python 3.10 o posterior. La práctica base funciona sin red.\n",
   );
   const zip = zipSync(entradas, { mtime: new Date(2026, 0, 1) });

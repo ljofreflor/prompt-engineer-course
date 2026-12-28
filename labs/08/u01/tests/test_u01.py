@@ -87,10 +87,13 @@ class Secuencia(unittest.TestCase):
 
     def test_causal_y_controles(self):
         casos = m.controles()
-        self.assertEqual(casos["referencia"]["pesos"], [0.25, 0.75, 0])
-        self.assertEqual(casos["referencia"]["salida"], 5)
+        for peso, esperado in zip(casos["referencia"]["pesos"], (1/3, 2/3, 0)):
+            self.assertAlmostEqual(peso, esperado)
+        # Con máscara, la tercera línea no cambia lo calculado con las dos primeras.
+        self.assertAlmostEqual(casos["referencia"]["salida"], m.consultar_orden(1)["salida"])
+        self.assertAlmostEqual(casos["consulta_subtotal"]["salida"], m.consultar_orden(-1)["salida"])
         self.assertEqual(casos["solo_valor_futuro"], casos["referencia"])
-        self.assertAlmostEqual(casos["solo_sin_mascara"]["salida"], 99.95312741)
+        self.assertAlmostEqual(casos["solo_sin_mascara"]["salida"], 99.96595150)
         self.assertEqual(m.atencion(fila=3), casos["solo_sin_mascara"])
         for caso in casos.values():
             self.assertAlmostEqual(sum(caso["pesos"]), 1)
@@ -99,10 +102,10 @@ class Secuencia(unittest.TestCase):
 
     def test_posicion_y_visibilidad_son_intervenciones_distintas(self):
         c = m.controles()
-        self.assertEqual(c["permutada"]["salida"], c["referencia"]["salida"])
-        self.assertAlmostEqual(c["con_posicion"]["salida"], 38/7)
-        self.assertAlmostEqual(c["con_posicion_permutada"]["salida"], 4.4)
-        self.assertNotEqual(c["fila_1"]["salida"], c["fila_1_permutada"]["salida"])
+        self.assertAlmostEqual(c["permutada"]["salida"], c["referencia"]["salida"])
+        self.assertAlmostEqual(c["con_posicion"]["salida"], 8.8)
+        self.assertAlmostEqual(c["con_posicion_permutada"]["salida"], 7)
+        self.assertEqual((c["fila_1"]["salida"], c["fila_1_permutada"]["salida"]), (4, 10))
 
     def test_otra_muestra_y_digitos(self):
         for tok in (m.BYTE, m.BPE):
