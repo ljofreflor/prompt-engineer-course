@@ -1,0 +1,18 @@
+---
+// Texto que se completa como en un terminal. La partida se escribe al entrar en la lámina y
+// el resultado aparece pieza por pieza al avanzar. Sin animación, el HTML ya trae todo el texto.
+import type { LineaCompleta } from "../lib/slides";
+interface Props { lineas: LineaCompleta[] }
+const { lineas } = Astro.props;
+---
+<div class="u01-completa" role="group" aria-label="Texto que se completa">
+  <div class="u01-completa__barra" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="u01-completa__lineas">
+    {lineas.map(({ label, partida, resultado }) => (
+      <div class="u01-completa__linea">
+        <span class="u01-completa__rotulo">{label}</span>
+        <span class="u01-completa__texto"><span class="u01-partida">{typeof partida === "string" ? partida : partida.map(pieza => <b>{pieza}</b>)}</span><span class="u01-resultado fragment" data-fragment-index="0">{resultado.map(pieza => <b>{pieza}</b>)}</span></span>
+      </div>
+    ))}
+  </div>
+</div>

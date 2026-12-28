@@ -99,7 +99,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
     <section aria-labelledby="sesion">
       <h2 id="sesion">Actividades del alumno</h2>
       <p>Cuatro bloques de 60 minutos lectivos. Las dos pausas de 15 minutos van aparte. Las pruebas A, B y C ya están incluidas en las cuatro horas.</p>
-      <p>En la ruta de aula, las teclas <kbd>N</kbd> y <kbd>P</kbd> recorren 28 láminas durante la primera hora. Las flechas y el índice permiten consultar las 99.</p>
+      <p>En la ruta de aula, las teclas <kbd>N</kbd> y <kbd>P</kbd> recorren la ruta de sala. Las láminas rotuladas «Prelectura» o «Consulta» quedan para estudiar. Las flechas y el índice permiten abrir las {slides.length}.</p>
       <ol>
         {content.blocks.map((bloque, i) => (
           <li>
@@ -121,6 +121,7 @@ const lamina = (n: number) => `${clase}#lamina-${n}`;
           <p>{content.lab.body}</p>
           <p>Desde la carpeta descomprimida, comprueba el entorno con este comando.</p>
           <pre><code>python3 labs/08/u01/laboratorio.py comprobar</code></pre>
+          <p>En Windows escribe <code>python</code> en lugar de <code>python3</code>.</p>
           <p><a href={asset("herramientas/")}>Configuración opcional de LM Studio</a></p>
         </>
       )}

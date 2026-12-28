@@ -50,7 +50,7 @@ def guardar(datos, carpeta):
     """Escribe en un directorio nuevo por corrida. Conserva la evidencia anterior."""
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=False)
-    informe = {"python": platform.python_version(), "version_lab": "1.2",
+    informe = {"python": platform.python_version(), "version_lab": "1.3",
                "consigna": CONSIGNA, "etapas": datos}
     (carpeta / "registro.json").write_text(
         json.dumps(informe, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")

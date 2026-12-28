@@ -1,12 +1,20 @@
 ---
 import type { SlideSource } from "../lib/slides";
 
+type Paso = { n: number; titulo: string };
+
 interface Props {
   sources?: SlideSource[];
+  /** Cierra la pregunta de la lámina. Se revela al avanzar y siempre se ve en lectura continua. */
+  respuesta?: string;
+  /** Láminas de las que viene y a las que lleva. Solo se ve en lectura continua. */
+  hilo?: { viene: Paso[]; lleva: Paso[] };
 }
 
-const { sources } = Astro.props;
+const { sources, respuesta, hilo } = Astro.props;
+const tramos = hilo ? [["Viene de", hilo.viene], ["Lleva a", hilo.lleva]] as const : [];
 ---
+{respuesta && <p class="fragment slide-respuesta"><strong>Respuesta</strong> · {respuesta}</p>}
 {
   sources?.length ? (
     <ul class="slide-sources" aria-label="Fuentes de la diapositiva">
@@ -16,3 +24,10 @@ const { sources } = Astro.props;
     </ul>
   ) : null
 }
+{tramos.some(([, pasos]) => pasos.length) && (
+  <nav class="u01-hilo" aria-label="Hilo de la clase">
+    {tramos.map(([rotulo, pasos]) => pasos.length > 0 && (
+      <p><strong>{rotulo}</strong> {pasos.map(({ n, titulo }, i) => <>{i > 0 && " · "}<a href={`#lamina-${n}`}>{n}. {titulo}</a></>)}</p>
+    ))}
+  </nav>
+)}

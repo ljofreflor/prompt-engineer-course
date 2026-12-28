@@ -4,15 +4,31 @@ Nombre y equipo __________  Versión de Python __________  Identificador de corr
 
 Anota primero tu hipótesis. En pareja, una persona ejecuta y la otra verifica. Intercambien roles en B. Si una respuesta falla, guarda la primera versión y el cambio. Trabaja con los datos sintéticos de [la guía](README.md).
 
+## El ejercicio de la orden, paso a paso
+
+Completa una fila cada vez que la clase vuelva a OC-2041. La pregunta es siempre la misma, «Monto aprobado: $___».
+
+| Paso | Lo que agrega | Tu resultado |
+|---|---|---|
+| 1 · Voto | La línea que autoriza el pago | |
+| 2 · Piezas | El lugar donde se separan $180.000 y $225.000 | |
+| 3 · Trigrama | La probabilidad de «$180» y lo que no alcanza a ver | |
+| 4 · Una nota | Lo que se pierde al guardar una sola cifra | |
+| 5 · Atención | Los pesos del subtotal y de la aprobación, y la mezcla | |
+| 6 · Máscara | El efecto de agregar la respuesta y ocultarla | |
+| 7 · Orden | El efecto de intercambiar las líneas, con y sin posición | |
+| 8 · Costo | Tokens de la orden completa y costo de mil órdenes | |
+| 9 · Decisión | Tu voto final y la prueba que lo sostiene | |
+
 ## 1 · De la letra a la orden · 17:00–18:00
 
 1. OC-2041. ¿Firmarías el pago de $225.000? ___ Monto que defenderías ___ y cita literal ___. Dibuja una estrella junto a la pista. Tapa tu voto y anota una continuación probable del modelo ___.
 2. ПРАВИЛ. Pares CV ___ / consonantes con sucesora ___. ¿Qué cambia si añades А? Completa «aprobad_» y explica qué pista necesitas para elegir la vocal. ¿Qué línea de OC-2041 cumple ese papel? Tras el signo $, ¿qué token sigue en cada lectura?
 3. Cambia solo el monto inicial. Últimos dos tokens ___ y fila del trigrama ___. ¿Por qué dos historias distintas reciben la misma predicción? Calcula la probabilidad de «$» seguido de «180». Tras «$2», anota dos continuaciones posibles y una que exija corregir el prefijo.
-4. Dibuja la nota que usarías para conservar el monto autorizado. Compara el resumen fijo con las mezclas de la lámina 33. Antes de cada revelación anota el prefijo ___, la pista con más peso ___ y la palabra que propones ___. Dibuja qué información determina los pesos. En el Transformer, ¿qué parte aporta la consulta Q y cuál entrega las claves K y los valores V? ¿Qué distingue entrenar de generar?
+4. Dibuja la nota que usarías para conservar el monto autorizado. Compara el resumen fijo con las mezclas de la lámina 34. Antes de cada revelación anota el prefijo ___, la pista con más peso ___ y la palabra que propones ___. Dibuja qué información determina los pesos. En el Transformer, ¿qué parte aporta la consulta Q y cuál entrega las claves K y los valores V? ¿Qué distingue entrenar de generar?
 5. Antes de la pausa. Dibuja las posiciones que puede consultar la fila 2. Si el valor futuro pasa de 100 a 1.000, predigo que ___ porque ___. Conserva tu predicción.
 
-**Ampliación autónoma.** Compara «c | asa» y «ca | sa». ¿Qué se conserva al unir? ¿Qué puede cambiar al consultar la tabla? Dibuja las tres rutas del Transformer. En el paso «Sumar» de la lámina 36, ¿qué queda si la actualización vale cero?
+**Ampliación autónoma.** Compara «c | asa» y «ca | sa». ¿Qué se conserva al unir? ¿Qué puede cambiar al consultar la tabla? Dibuja las tres rutas del Transformer. En el paso «Sumar» de la lámina 37, ¿qué queda si la actualización vale cero?
 
 ## 2 · De la máscara al documento · 18:15–19:15
 
@@ -23,6 +39,7 @@ Antes de ejecutar, calcula a mano los tres pesos, su suma y la salida. Adjunta c
 | Referencia | | | | |
 | Solo valor futuro | | | | |
 | Solo sin máscara | | | | |
+| Solo consulta −1 | | | | |
 | Pares permutados | | | | |
 | Posición añadida y permutación | | | | |
 

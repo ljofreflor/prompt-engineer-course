@@ -13,12 +13,14 @@ python3 --version
 python3 labs/08/u01/laboratorio.py comprobar
 ```
 
+En Windows escribe `python` en lugar de `python3` en todos los comandos de esta guía. Si no responde, prueba con `py`.
+
 La demostración completa se reproduce con `python3 labs/08/u01/laboratorio.py`. En el repositorio, `make lab-08-u01` es equivalente y `make test-08-u01` comprueba el solucionario. Úsala **después** de hacer tus predicciones. Para trabajar en clase ejecuta una etapa a la vez, según la tabla. Si usas Jupyter, abre el cuaderno en su propia carpeta o desde la raíz. No necesita internet una vez instalado el entorno de cuadernos.
 
 | Reloj | Añade la etapa a `python3 labs/08/u01/laboratorio.py` | Acción y evidencia |
 |---|---|---|
-| 17:00–17:28 | `inicio` | Vota sobre la orden, cuenta pares y compara dos historias con el mismo final. |
-| 17:28–18:00 y 18:15–18:35 | `atencion` | Predice antes de revelar la traducción. Dibuja la máscara y calcula la fila después de la pausa. Contrasta tres ejecuciones. |
+| 17:00–17:36 | `inicio` | Vota sobre la orden, cuenta pares y compara dos historias con el mismo final. |
+| 17:36–18:00 y 18:15–18:35 | `atencion` | Predice antes de revelar la traducción. Dibuja la máscara y calcula la fila después de la pausa. Contrasta tres ejecuciones. |
 | 18:35–18:50 | `a` | Cuenta dígitos, calcula el costo y prueba una copia con y sin recorte. |
 | 18:50–19:15 | `b` | Mueve la misma pista y elige un orden según los aciertos y citas. |
 | 19:15–19:55 | `c` | Calcula el núcleo, evalúa tres configuraciones y audita el JSON. |
@@ -29,7 +31,7 @@ Son **240 minutos lectivos**. Las pausas van de 18:00 a 18:15 y de 20:15 a 20:30
 
 ## ¿Qué hizo perder la pista?
 
-En la lámina 4 cuenta los pares que empiezan en C y en V. ¿Qué fracción de cada grupo termina en V? Compara ПРАВИЛ con АИПРВЛ. La etapa `inicio` guarda los dos recuentos y reconstruye las frecuencias de la lámina 6 en `oneguin_1913`. Usa los recuentos publicados por [Márkov, traducción de 2006, pp. 594, 596 y 597](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6). Son 19.999 pares en 20.000 letras. No se requiere descargar la novela.
+En la lámina 7 cuenta los pares que empiezan en C y en V. ¿Qué fracción de cada grupo termina en V? Compara ПРАВИЛ con АИПРВЛ. La etapa `inicio` guarda los dos recuentos y reconstruye las frecuencias de la lámina 9 en `oneguin_1913`. Usa los recuentos publicados por [Márkov, traducción de 2006, pp. 594, 596 y 597](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf#page=6). Son 19.999 pares en 20.000 letras. No se requiere descargar la novela.
 
 Pasa a «La orden fue aprobad_» y «El pago fue aprobad_». Las dos terminaciones son vocales y las dos vienen detrás de «ad». Para decidir la letra tuviste que volver al sujeto. En la orden de compra la pista que importa cambia. Ahora necesitas distinguir «autorizada» de «subtotal». Anota tu predicción antes de mirar cada resultado y conserva el primer intento.
 
@@ -53,17 +55,17 @@ Sustituye solo el primer monto por $225.000. Un trigrama predice la pieza siguie
 
 ## ¿Cómo se predice sin conocer la palabra siguiente?
 
-En la lámina 33 conserva el español «orden aprobada». En «1. Mezclar», anota qué estado de entrada tiene más peso y predice una palabra. Pulsa «1. Revelar» y luego «2. Mezclar». Dibuja qué información interviene al calcular los nuevos pesos. ¿Qué parte de la traducción ya está escrita? Anota la segunda predicción antes de pulsar «2. Revelar». Compara las dos mezclas con el resumen fijo.
+En la lámina 34 conserva el español «orden aprobada». En «1. Mezclar», anota qué estado de entrada tiene más peso y predice una palabra. Pulsa «1. Revelar» y luego «2. Mezclar». Dibuja qué información interviene al calcular los nuevos pesos. ¿Qué parte de la traducción ya está escrita? Anota la segunda predicción antes de pulsar «2. Revelar». Compara las dos mezclas con el resumen fijo.
 
 ## De la consulta a la combinación
 
 En las láminas 41 y 42 vuelves a OC-2041. Cada pista se representa con una clave y un valor. El subtotal tiene clave 0 y valor 4. La aprobación tiene clave ln 2 y valor 10. Son números inventados para representar una señal interna de la red. El resultado de la mezcla tampoco es un precio.
 
-Conserva las pistas y cambia la consulta. Con 1 buscas la aprobación, con −1 el subtotal y con 0 no favoreces a ninguno. Multiplica la consulta por cada clave, toma las dos exponenciales, divide cada una por la suma y combina los valores con esos pesos. ¿Cómo cambia la mezcla? Comprueba tu explicación en `consulta_oc` del registro de `inicio`. Después pasa al problema nuevo de tres posiciones.
+Conserva las pistas y cambia la consulta. Con 1 buscas la aprobación, con −1 el subtotal y con 0 no favoreces a ninguno. Multiplica la consulta por cada clave, toma las dos exponenciales, divide cada una por la suma y combina los valores con esos pesos. ¿Cómo cambia la mezcla? Comprueba tu explicación en `consulta_oc` del registro de `inicio`. Conserva la salida 8. En el paso siguiente las dos líneas quedan iguales y se agrega una tercera.
 
-Usa [mecanismos.py](mecanismos.py). Tapa lo que queda a la derecha de la segunda posición. Con consulta 1, dimensión 1, claves 0, ln(3), 9 y valores 2, 6, 100, exponencia las afinidades visibles, divide por la suma y combina valores. Anota tu predicción antes de la pausa. Al volver, contrasta con Python.
+Usa [mecanismos.py](mecanismos.py). La tercera posición es la respuesta, que al entrenar ya está escrita. Tapa lo que queda a la derecha de la segunda. Con consulta 1, dimensión 1, claves 0, ln(2), 9 y valores 4, 10, 100, exponencia las afinidades visibles, divide por la suma y combina valores. Anota tu predicción antes de la pausa. Al volver, contrasta con Python.
 
-1. Corre la fila original. Cambia únicamente el tercer valor a 1.000. Restaura 100 y desactiva la máscara. Copia el código que corriste y registra pesos y salidas.
+1. Corre la fila original. Cambia únicamente el tercer valor a 1.000. Restaura 100 y desactiva la máscara. Con la máscara puesta, prueba también la consulta −1. Copia el código que corriste y registra pesos y salidas. Explica por qué la referencia coincide con las dos líneas anteriores.
 2. Permuta juntos los dos primeros pares clave–valor con consulta fija. Prueba otra vez con un sesgo de ln(2) en la segunda columna. Es una intervención artificial, diferente de la señal sinusoidal de 2017.
 3. Repite la permutación en la fila 1. Identifica qué par pertenece ahora al conjunto visible. ¿Hasta dónde alcanza la equivalencia que observaste en la fila 2?
 
