@@ -19,6 +19,23 @@ ARRANQUE
 2. Registra el SHA inicial y los cambios ajenos. No los borres ni los pises. Retoma desde tmp/curso08/estado.md si existe, contrastándolo con el estado real. Trabaja en la copia local. En esta ejecución no hagas push, PR, merge ni despliegue, no cierres issues ni cambies notas o criterios oficiales. No uses datos reales, credenciales ni servicios pagados.
 3. Ejecuta python3 scripts/compliance_check.py --strict. Guarda la línea base de cada unidad. Distingue L1 estructura, L2 teoría y respaldo, L3 práctica y L4 revisión docente. El éxito de --strict no acredita L3, L4 ni duración. Si las siete ya están en L3, empieza por la falla pedagógica más grave.
 
+PRUEBA DEL ALUMNO · OBLIGATORIA ANTES DE ACEPTAR UN CAMBIO
+Haz dos pasadas distintas. Como autor puedes consultar todo el repositorio. Como lector recorre la presentación en orden, sin notas del profesor, sin soluciones del laboratorio y sin mirar láminas futuras. Evalúa por separado la ruta completa y la de aula: una explicación omitida no cuenta como conocimiento previo.
+
+Antes de aceptar una lámina, contesta con lo que el estudiante ya vio: ¿qué problema quedó abierto en la lámina anterior?, ¿qué aporta esta y qué puede hacer ahora el alumno que antes no podía? Cita el dato, el dibujo o la definición que permite dar ese paso. Si necesitas información futura para responder, reescribe la explicación. Para la primera lámina, parte de una decisión concreta. No conviertas estas preguntas de revisión en secciones visibles ni repitas una plantilla en todas las láminas.
+
+Busca la primera frase que suene bien pero no se pueda explicar. Si dice «la pista», «lo anterior», «ese valor» o «el modelo entiende», exige un referente preciso y una operación observable. Si introduce una metáfora, muestra qué representa y dónde deja de funcionar. No reemplaces una definición por un lema. Conserva el humor, el ritmo y el suspenso cuando abren una pregunta que el alumno sí puede formular. Si el problema es un salto, repara primero la transición o el orden y solo después la redacción.
+
+Ejemplo de calibración, no una plantilla:
+- Antes: «La consulta busca, la clave responde y el valor aporta».
+- Problema: «responde» confunde la comparación con la información que se combina.
+- Punto de partida: «La orden muestra $180.000 aprobados, un subtotal de $225.000 y un total de $267.750. ¿Qué línea importa si queremos saber cuánto se autorizó?».
+- Título posible: «La pregunta cambia el peso de cada línea».
+- Explicación: «En este ejemplo representamos cada línea con una clave y un valor. Comparamos la consulta con cada clave para calcular un puntaje. Convertimos los puntajes en pesos y combinamos los valores con esos pesos». Si aún no enseñaste a calcular los pesos, déjalo como el problema siguiente. No afirmes que los pesos garantizan una respuesta correcta ni que una línea sea siempre un token.
+- Prueba de comprensión: «Sin cambiar la orden, ahora pregunto por el subtotal. ¿Qué cambia y qué se mantiene?». Espera una predicción antes de mostrar la explicación. En este ejemplo con claves y valores fijos cambia la consulta y pueden cambiar los pesos.
+
+Relee las láminas anterior, modificada y siguiente como una conversación. Registra en la bitácora la frase original, el dato que faltaba, la nueva versión y qué respuesta concreta puede dar ahora un alumno. Cada tres cambios relee el bloque seguido. Si el nuevo texto es más elegante pero menos exacto o más difícil de seguir, descártalo. No confundas tu lectura simulada con una validación de alumnos reales.
+
 BUCLE
 A. Elige una sola brecha. Prioriza un error que impida aprender o completar la tarea, luego una contradicción entre materiales, después problemas de ritmo, claridad, accesibilidad o presentación. Si empatan, elige la unidad menos revisada. No vuelvas a pulir U1 por inercia.
 B. Intenta resolver el ejercicio como alumno, solo con lo que ve el alumno. Identifica la primera decisión que no podría justificar. Cita la lámina, el paso del laboratorio o la frase exacta. Define antes de editar una prueba que hoy falle y qué observarás si queda corregida.
